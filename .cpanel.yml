@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/nevisaresearchir/public_html/ && /bin/cp index.html robots.txt sitemap.xml "$DEPLOYPATH"
+    - export DEPLOYPATH=/home/nevisaresearchir/public_html/ && /bin/mkdir -p "$DEPLOYPATH/samples" && /bin/cp samples/* "$DEPLOYPATH/samples/"
