@@ -1,5 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/nevisaresearchir/public_html/ && /bin/cp index.html robots.txt sitemap.xml "$DEPLOYPATH"
-    - export DEPLOYPATH=/home/nevisaresearchir/public_html/ && /bin/mkdir -p "$DEPLOYPATH/samples" && /bin/cp samples/* "$DEPLOYPATH/samples/"
+    - export DEPLOYPATH=/home/nevisaresearchir/public_html/
+    - /bin/cp index.html robots.txt sitemap.xml $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/samples
+    - /bin/cp samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx samples/Bay-Lesson-01B-Ijab-Qabul.pptx $DEPLOYPATH/samples/
