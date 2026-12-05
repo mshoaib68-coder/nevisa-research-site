@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Sync files to public_html via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
