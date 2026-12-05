@@ -1,0 +1,16 @@
+name: cPanel reachability test
+
+# Read-only probe: does a GitHub runner reach the cPanel API port (2083)?
+# Triggered manually only (workflow_dispatch). Deploys nothing, needs no secrets.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe cPanel 2083
+        run: |
+          echo "Probing https://185.10.74.203:2083/ ..."
+          code=$(curl -sk -o /dev/null -w "%{http_code}" --max-time 20 https://185.10.74.203:2083/ || echo "000")
+          echo "HTTP code from runner: $code"
