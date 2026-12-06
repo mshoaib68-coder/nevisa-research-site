@@ -1,0 +1,19 @@
+name: Telegram read-only diagnostic
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check bot and channel membership without publishing
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_LIBRARY_CHAT_ID: ${{ secrets.TELEGRAM_LIBRARY_CHAT_ID }}
+        run: node telegram-diagnostic.cjs
