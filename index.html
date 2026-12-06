@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نویسا پژوهش | آموزش، مشاوره و خدمات تخصصی پژوهش</title>
 <meta name="description" content="آموزش روش تحقیق و مقاله‌نویسی، مشاوره علمی، ترجمه تخصصی، ویراستاری، طراحی پاورپوینت و محصولات آموزشی نویسا پژوهش. برای ثبت سفارش با مدیر در ارتباط باشید.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1">
 <meta name="theme-color" content="#F7F6F2">
 <link rel="canonical" href="https://nevisaresearch.ir/">
 <meta property="og:type" content="website">
@@ -24,6 +24,7 @@
 {"@type":"Person","name":"رضا ملازاده یامچی","jobTitle":"پژوهشگر و مدرس دانشگاه","worksFor":{"@type":"Organization","name":"نویسا پژوهش"},"sameAs":["https://civilica.com/p/246804/","https://www.magiran.com/author/profile/499475/","https://ensani.ir/fa/article/author/213663"]}
 ]}
 </script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Vazirmatn,Tahoma,sans-serif;letter-spacing:0}
@@ -101,6 +102,10 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <a onclick="showView('shop')" href="#shop" id="menu-shop">فروشگاه</a>
 <a onclick="showView('about')" href="#about" id="menu-about">درباره ما</a>
 </div>
+<div class="panel" style="margin-top:24px;text-align:right">
+<h2 id="seoResourcesTitle">راهنمای خدمات و منابع نویسا</h2>
+<ul><li><a href="research-training.html" id="seoTraining">آموزش روش تحقیق و مقاله‌نویسی</a></li><li><a href="translation-editing.html" id="seoTranslation">ترجمه تخصصی و ویراستاری علمی</a></li><li><a href="research-support.html" id="seoSupport">مشاوره و دستیار پژوهشی</a></li><li><a href="educational-products.html" id="seoProducts">درس‌نامه و طراحی پاورپوینت آموزشی</a></li><li><a href="library.html" id="seoLibrary">معرفی کتاب‌ها و منابع پژوهشی</a></li></ul>
+</div>
 </div>
 </div>
 
@@ -145,6 +150,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="جست‌وجو در عنوان کتاب یا نویسنده…" oninput="renderBooks()">
 </div>
 <div class="tabs" id="booksTabs"></div>
+<p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
 <p class="sub" id="booksPolicy">منابع رایگان با مجوز انتشار و کتاب‌های قابل سفارش پس از بررسی شرایط عرضه در این بخش معرفی می‌شوند. دریافت فایل در کانال به معنای رایگان بودن یا مجوز فروش نیست.</p>
 <div class="grid" id="booksGrid"></div>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
@@ -260,11 +266,14 @@ let activeBookCat = 'همه';
 function renderBooksTabs(){renderBooksTabs2();}
 function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
 function renderBooks(){
-const q = (document.getElementById('booksSearch').value || '').trim();
-const selectedCategory = booksCats.fa[booksCats[curLang].indexOf(activeBookCat)] || 'همه';
-const list = books.filter(b => (selectedCategory==='همه' || b.cat===selectedCategory) && (!q || normalizeSearch(b.title+' '+b.author).includes(normalizeSearch(q))));
-document.getElementById('booksGrid').innerHTML = list.map(b=>`<div class="card"><div><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.author)} — ${escapeHtml(curLang==='ar' ? (booksCats.ar[booksCats.fa.indexOf(b.cat)] || b.cat) : b.cat)}</p></div><div class="foot"><a class="small-btn teal" href="${escapeHtml(safeLink(b.link))}" target="_blank" rel="noopener">${curLang==='ar'?'عرض':'مشاهده'}</a></div></div>`).join('');
-const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد كتب متاحة بهذا البحث.':'کتابی مطابق این جست‌وجو در دسترس نیست.';}
+ const q=normalizeSearch(document.getElementById('booksSearch').value||'');
+ const selectedCategory=booksCats.fa[booksCats[curLang].indexOf(activeBookCat)]||'همه';
+ const list=books.filter(b=>(selectedCategory==='همه'||b.cat===selectedCategory)&&(!q||normalizeSearch([b.title,b.author,b.descriptionFa,b.descriptionAr,b.cat].join(' ')).includes(q)));
+ document.getElementById('booksGrid').innerHTML=list.map(b=>{
+ const ar=curLang==='ar',name=b.author||(ar?'المؤلف غير محدد':'مؤلف مشخص نشده'),cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name)+' — '+escapeHtml(cat)+'</p><p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p><p class="sub">'+(ar?'تعريف بالمصدر؛ الإتاحة بعد الاستفسار':'معرفی منبع؛ شرایط دسترسی با استعلام')+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استفسار عن المصدر':'استعلام از مدیر')+'</a></div></article>';
+ }).join('');
+ const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
 
 const TOPIC_LABEL = {fa:{topic:'موضوع',method:'روش',writing:'نگارش',defense:'دفاع',ai:'هوش مصنوعی'}, ar:{topic:'الموضوع',method:'المنهج',writing:'الكتابة',defense:'المناقشة',ai:'الذكاء الاصطناعي'}};
@@ -354,6 +363,13 @@ function setLang(l){
   setText('heroTitle', ar ? 'من اختيار الموضوع إلى جلسة المناقشة، بوضوح ودون ارتباك' : 'از انتخاب موضوع تا جلسهٔ دفاع، روشن و بی‌سردرگمی');
   setText('heroP1', ar ? 'من أين أجد موضوع البحث؟ هذا أول وأصعب سؤال لدى كثير من الباحثين — حتى قبل خطة البحث والمنهج. إن لم يكن لديك موضوع بعد، أو لديك موضوع ولا تعرف إن كان صحيحًا أم لا، فابدأ من هنا: خطوة بخطوة، حتى تصل إلى موضوع محدد، قابل للدفاع، ومناسب لتخصصك.' : 'موضوع پژوهش را از کجا پیدا کنم؟ این، اولین و سخت‌ترین سؤال بسیاری از پژوهشگران است — حتی پیش از طرح‌نامه و روش. اگر هنوز موضوع ندارید، یا موضوعی دارید ولی نمی‌دانید درست است یا نه، از همین‌جا شروع کنید: قدم‌به‌قدم، تا موضوعی مشخص، قابل دفاع و متناسب با رشته‌تان برسید.');
   setText('heroP2', ar ? 'بعد الموضوع، يأتي دور خطة البحث، ومنهج البحث، وكتابة المقالة، وجلسة المناقشة — كل خطوة بنقطة قصيرة ورابط مباشر إلى منشور الموضوع نفسه.' : 'بعد از موضوع، نوبت طرح‌نامه، روش پژوهش، مقاله‌نویسی و جلسهٔ دفاع است — هر قدم با یک نکتهٔ کوتاه و یک لینک مستقیم به پست همان موضوع.');
+  setText('seoResourcesTitle',ar?'دليل الخدمات والمصادر':'راهنمای خدمات و منابع نویسا');
+  setText('seoTraining',ar?'تعليم منهجية البحث والكتابة العلمية':'آموزش روش تحقیق و مقاله‌نویسی');
+  setText('seoTranslation',ar?'الترجمة والتحرير العلمي':'ترجمه تخصصی و ویراستاری علمی');
+  setText('seoSupport',ar?'الاستشارة والمساعدة البحثية':'مشاوره و دستیار پژوهشی');
+  setText('seoProducts',ar?'الدروس والعروض التعليمية':'درس‌نامه و طراحی پاورپوینت آموزشی');
+  setText('seoLibrary',ar?'التعريف بالكتب والمصادر':'معرفی کتاب‌ها و منابع پژوهشی');
+  setText('libraryStaticLink',ar?'قائمة المصادر الكاملة بالفارسية':'فهرست کامل معرفی منابع کتابخانه');
   setText('heroServices',ar?'الخدمات وتسجيل الطلب':'مشاهده خدمات و ثبت سفارش');
   setText('heroStart', ar ? 'خارطة الطريق المجانية' : 'شروع نقشهٔ راه رایگان');
   setText('heroTitle',ar?'نویسا پژوهش؛ من التعلّم إلى خدمات البحث والنشر':'نویسا پژوهش؛ از آموزش تا خدمات تخصصی پژوهش و نشر');
