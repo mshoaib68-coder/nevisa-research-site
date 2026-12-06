@@ -4,6 +4,7 @@ const {parseContent,mergeApproved}=require('./import-reviewed.cjs');
 const root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),data=parseContent(read('data/content.js'));
+const shop=JSON.parse(read('data/shop.js').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
 const issues=[],warnings=[];
 function check(ok,msg){if(!ok)issues.push(msg)}
 const urls=[];
@@ -31,7 +32,7 @@ try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
 const nodes=new Map();
 function el(id){if(!nodes.has(id)){const classes=new Set(id==='view-home'?['view','active']:id.startsWith('view-')?['view']:[]);nodes.set(id,{id,value:['topicFilter','langFilter'].includes(id)?'all':'',style:{},textContent:'',innerHTML:'',classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x)},setAttribute(){},querySelector(){return null}})}return nodes.get(id)}
 ids.forEach(el);
-const sandbox={window:{NEVISA_CONTENT:JSON.parse(JSON.stringify(data)),scrollTo(){}},document:{documentElement:{},getElementById:id=>nodes.get(id)||null,querySelectorAll:q=>q==='.view'?[...nodes.values()].filter(n=>n.id.startsWith('view-')):[],querySelector:()=>null},localStorage:{getItem:()=>null,setItem(){}},URL,console};
+const sandbox={window:{NEVISA_CONTENT:JSON.parse(JSON.stringify(data)),NEVISA_SHOP:shop,scrollTo(){}},document:{documentElement:{},getElementById:id=>nodes.get(id)||null,querySelectorAll:q=>q==='.view'?[...nodes.values()].filter(n=>n.id.startsWith('view-')):[],querySelector:()=>null},localStorage:{getItem:()=>null,setItem(){}},URL,console};
 try{
  vm.createContext(sandbox);vm.runInContext(script,sandbox,{timeout:3000});
  assert.equal(sandbox.document.documentElement.lang,'fa');
@@ -44,10 +45,19 @@ try{
  assert.equal(el('view-archive').classList.contains('active'),true);
  assert.ok(el('libraryGrid').innerHTML.includes(data.library[0].title));
  assert.ok(el('booksEmpty').textContent.length);
+ assert.equal(vm.runInContext('shopProducts.filter(productValid).length',sandbox),shop.products.length);
+ assert.equal(vm.runInContext("productValid({...shopProducts[0],download:'samples/paid.pdf'})",sandbox),false);
+ assert.equal(vm.runInContext("publicDownload({...shopProducts[1],download:'samples/../secret.pdf'})",sandbox),null);
+ assert.equal(vm.runInContext("publicDownload({...shopProducts[1],download:'https://example.org/file.pdf'})",sandbox),null);
+ assert.equal(new Set(shop.products.map(p=>p.id)).size,shop.products.length);
+ for(const p of shop.products){if(p.access==='free')assert.ok(fs.existsSync(path.join(root,p.download)));for(const k of p.samples||[])assert.ok(shop.products.some(x=>x.id===k&&x.access==='free'));}
+ vm.runInContext("openProductOrder('bay-course-48')",sandbox);
+ assert.ok(el('orderMessage').value.includes('bay-course-48'));
+ assert.ok(el('productOrderTelegram').href.startsWith('https://t.me/Minimal_110?text='));
 }catch(e){issues.push('DOM smoke test: '+e.message)}
 // Synthetic review fixture must never be written to site content.
 const fixture={kind:'article',lang:'fa',topic:'method',title:'Synthetic test',desc:'Test only',step:'Test only',link:'https://t.me/NevisaResearch/999999999',approvedForPublication:false};
 try{mergeApproved(data,[fixture]);issues.push('Unapproved import accepted')}catch(e){}
 try{mergeApproved(data,[{...fixture,approvedForPublication:true,link:'https://t.me/c/123/1'}]);issues.push('Private link accepted')}catch(e){}
-const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
+const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
