@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8']};
+ const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8']};
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -43,7 +43,27 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksEmpty').isVisible(),true);
   await page.evaluate(()=>setLang('fa'));
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
+  await page.evaluate(()=>showView('shop'));
+  assert.equal(await page.locator('#shopGrid article').count(),3);
+  await page.locator('#shopAccess').selectOption('free');
+  assert.equal(await page.locator('#shopGrid article').count(),2);
+  assert.equal(await page.locator('#shopGrid article a[href^="samples/"]').count(),2);
+  await page.locator('#shopAccess').selectOption('paid');
+  assert.equal(await page.locator('#shopGrid article').count(),1);
+  await page.locator('#shopGrid article button').click();
+  assert.equal(await page.locator('#view-order').isVisible(),true);
+  assert.ok((await page.locator('#orderMessage').inputValue()).includes('bay-course-48'));
+  const tg=new URL(await page.locator('#productOrderTelegram').getAttribute('href'));
+  assert.equal(tg.origin+tg.pathname,'https://t.me/Minimal_110');
+  assert.ok(tg.searchParams.get('text').includes('bay-course-48'));
+  await page.evaluate(()=>{setLang('ar');showView('shop')});
+  assert.equal(await page.locator('#shopGrid article').count(),1);
+  await page.locator('#shopCategory').selectOption('book');
+  assert.equal(await page.locator('#shopEmpty').isVisible(),true);
+  await page.locator('#shopCategory').selectOption('all');
+  await page.locator('#shopSearch').fill('zznoresultzz');
+  assert.equal(await page.locator('#shopGrid article').count(),0);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal and books');
+  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, books, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
