@@ -18,6 +18,15 @@ const server=http.createServer((req,res)=>{
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('lang'),'fa');
+  await page.locator('#heroServices').click();
+  assert.equal(await page.locator('#view-services').isVisible(),true);
+  assert.equal(await page.locator('#servicesGrid article').count(),6);
+  assert.equal(await page.locator('#servicesGrid article a[href="https://t.me/Minimal_110"]').count(),6);
+  assert.equal(await page.locator('#orderEitaa').getAttribute('href'),'https://eitaa.com/Minimal_110');
+  await page.evaluate(()=>setLang('ar'));
+  assert.equal(await page.locator('#servicesGrid article').count(),6);
+  assert.ok((await page.locator('#servicesTitle').innerText()).includes('الخدمات'));
+  await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#menu-archive').click();
   assert.equal(await page.locator('#libraryGrid .card').count(),14);
   await page.locator('#langFilter').selectOption('ar');
@@ -35,6 +44,6 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>setLang('fa'));
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('Chromium mobile smoke passed: language switch, 14 articles, FA/AR filters, search, modal, book category and empty state');
+  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal and books');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
