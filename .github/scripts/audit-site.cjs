@@ -25,7 +25,7 @@ const articleIds=new Set(),articleUrls=new Set();
 for(const r of data.library){check(Number.isSafeInteger(r.id)&&!articleIds.has(r.id),'duplicate/invalid article ID');articleIds.add(r.id);check(['fa','ar'].includes(r.lang),'invalid article language');check(['topic','method','writing','defense','ai'].includes(r.topic),'invalid article topic');for(const k of ['title','desc','step'])check(typeof r[k]==='string'&&r[k].trim().length>0,'missing article '+k);link(r.link,'article');check(!articleUrls.has(r.link.toLowerCase()),'duplicate article link');articleUrls.add(r.link.toLowerCase())}
 for(const r of [...data.roadmap,...data.roadmapAr])for(const l of r.links)link(l.u,'roadmap');
 for(const r of data.books)link(r.link,'book');
-for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${'))continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u)),'missing local resource: '+u)}
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u)),'missing local resource: '+u)}
 const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
 // Use a deliberately small DOM harness for actual application initialization and event functions.
