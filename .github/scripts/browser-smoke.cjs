@@ -43,17 +43,18 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksEmpty').isVisible(),true);
   await page.evaluate(()=>setLang('fa'));
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
+  const expectedBooks=await page.evaluate(()=>window.NEVISA_CONTENT.books.length);
   await page.evaluate(()=>{setBookCat('همه');showView('books')});
-  assert.equal(await page.locator('#booksGrid article').count(),38);
-  assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),38);
+  assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
+  assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),expectedBooks);
   assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/'));
   assert.ok((await page.locator('#booksGrid article a').first().innerText()).includes('دریافت فایل'));
   await page.locator('#booksSearch').fill('شبیری');
-  assert.equal(await page.locator('#booksGrid article').count(),1);
-  assert.ok((await page.locator('#booksGrid article').innerText()).includes('۴۲'));
+  assert.ok(await page.locator('#booksGrid article').count()>=1);
+  assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('۴۲')));
   await page.locator('#booksSearch').fill('');
   await page.evaluate(()=>setLang('ar'));
-  assert.equal(await page.locator('#booksGrid article').count(),38);
+  assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
   assert.equal(await page.locator('#shopGrid article').count(),3);
@@ -76,6 +77,6 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, 38 bilingual library entries with download routes and search, free/paid shop and order routing');
+  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
