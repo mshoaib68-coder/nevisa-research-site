@@ -1,0 +1,68 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {parseContent,mergeApproved}=require('./import-reviewed.cjs');
+const root=path.resolve(__dirname,'../..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('index.html'),data=parseContent(read('data/content.js'));
+const shop=JSON.parse(read('data/shop.js').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
+const issues=[],warnings=[];
+function check(ok,msg){if(!ok)issues.push(msg)}
+const urls=[];
+function link(u,where){try{const x=new URL(u);check(x.protocol==='https:'&&!x.username&&!x.password,where+': unsafe URL');check(!/^\/c\/|^\+|^\/joinchat/i.test(x.hostname==='t.me'?x.pathname:''),where+': private/invite URL');if(x.hostname==='t.me')check(!/^\/\+/.test(x.pathname),where+': invite URL');urls.push(x.href)}catch(e){issues.push(where+': malformed URL')}}
+const canonical=html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+check(canonical==='https://nevisaresearch.ir/','canonical mismatch');
+check(/<html lang="fa" dir="rtl">/.test(html),'root language/direction');
+check(/<meta name="viewport"/.test(html),'viewport missing');
+check(/<title>[^<]+<\/title>/.test(html),'title missing');
+const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];check(!!desc,'description missing');
+if(desc&&[...desc].length>170)warnings.push('Description length merits human review');
+check(read('robots.txt').includes('Sitemap: '+canonical+'sitemap.xml'),'robots sitemap mismatch');
+check(read('sitemap.xml').includes('<loc>'+canonical+'</loc>'),'sitemap canonical mismatch');
+for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid JSON-LD')}}
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).filter(x=>!x.includes('$'));
+check(new Set(ids).size===ids.length,'duplicate HTML IDs');
+const articleIds=new Set(),articleUrls=new Set();
+for(const r of data.library){check(Number.isSafeInteger(r.id)&&!articleIds.has(r.id),'duplicate/invalid article ID');articleIds.add(r.id);check(['fa','ar'].includes(r.lang),'invalid article language');check(['topic','method','writing','defense','ai'].includes(r.topic),'invalid article topic');for(const k of ['title','desc','step'])check(typeof r[k]==='string'&&r[k].trim().length>0,'missing article '+k);link(r.link,'article');check(!articleUrls.has(r.link.toLowerCase()),'duplicate article link');articleUrls.add(r.link.toLowerCase())}
+for(const r of [...data.roadmap,...data.roadmapAr])for(const l of r.links)link(l.u,'roadmap');
+for(const r of data.books)link(r.link,'book');
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u)),'missing local resource: '+u)}
+const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
+// Use a deliberately small DOM harness for actual application initialization and event functions.
+const nodes=new Map();
+function el(id){if(!nodes.has(id)){const classes=new Set(id==='view-home'?['view','active']:id.startsWith('view-')?['view']:[]);nodes.set(id,{id,value:['topicFilter','langFilter'].includes(id)?'all':'',style:{},textContent:'',innerHTML:'',classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x)},setAttribute(){},querySelector(){return null}})}return nodes.get(id)}
+ids.forEach(el);
+const sandbox={window:{NEVISA_CONTENT:JSON.parse(JSON.stringify(data)),NEVISA_SHOP:shop,scrollTo(){}},document:{documentElement:{},getElementById:id=>nodes.get(id)||null,querySelectorAll:q=>q==='.view'?[...nodes.values()].filter(n=>n.id.startsWith('view-')):[],querySelector:()=>null},localStorage:{getItem:()=>null,setItem(){}},URL,console};
+try{
+ vm.createContext(sandbox);vm.runInContext(script,sandbox,{timeout:3000});
+ assert.equal(sandbox.document.documentElement.lang,'fa');
+ vm.runInContext("setLang('ar');setBookCat(booksCats.ar[1]);setLang('fa');",sandbox);assert.equal(vm.runInContext('activeBookCat',sandbox),'فقه');
+ assert.equal(vm.runInContext("normalizeSearch('كتاب‌ علمي')===normalizeSearch('کتاب علمی')",sandbox),true);
+ assert.equal(vm.runInContext("safeLink('https://user:pass@example.org/')",sandbox),'#');
+ assert.equal(vm.runInContext("safeLink('javascript:alert(1)')",sandbox),'#');
+ vm.runInContext("showView('archive');showView('not-a-view');openModal(-1);setLang('invalid');",sandbox);
+ assert.equal(sandbox.document.documentElement.lang,'fa');
+ assert.equal(el('view-archive').classList.contains('active'),true);
+ assert.ok(el('libraryGrid').innerHTML.includes(data.library[0].title));
+ assert.ok(el('booksEmpty').textContent.length);
+ assert.equal(vm.runInContext('shopProducts.filter(productValid).length',sandbox),shop.products.length);
+ assert.equal(vm.runInContext("productValid({...shopProducts[0],download:'samples/paid.pdf'})",sandbox),false);
+ assert.equal(vm.runInContext("publicDownload({...shopProducts[1],download:'samples/../secret.pdf'})",sandbox),null);
+ assert.equal(vm.runInContext("publicDownload({...shopProducts[1],download:'https://example.org/file.pdf'})",sandbox),null);
+ assert.equal(new Set(shop.products.map(p=>p.id)).size,shop.products.length);
+ for(const p of shop.products){if(p.access==='free')assert.ok(fs.existsSync(path.join(root,p.download)));for(const k of p.samples||[])assert.ok(shop.products.some(x=>x.id===k&&x.access==='free'));}
+ vm.runInContext("openProductOrder('bay-course-48')",sandbox);
+ assert.ok(el('orderMessage').value.includes('bay-course-48'));
+ assert.ok(el('productOrderTelegram').href.startsWith('https://t.me/Minimal_110?text='));
+}catch(e){issues.push('DOM smoke test: '+e.message)}
+// Synthetic review fixture must never be written to site content.
+const fixture={kind:'article',lang:'fa',topic:'method',title:'Synthetic test',desc:'Test only',step:'Test only',link:'https://t.me/NevisaResearch/999999999',approvedForPublication:false};
+try{mergeApproved(data,[fixture]);issues.push('Unapproved import accepted')}catch(e){}
+try{mergeApproved(data,[{...fixture,approvedForPublication:true,link:'https://t.me/c/123/1'}]);issues.push('Private link accepted')}catch(e){}
+const seoPages=['library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html'];
+const seenTitles=new Set();
+for(const p of seoPages){const t=read(p);check(t.includes('href="https://nevisaresearch.ir/'+p+'"'),'missing page canonical '+p);check(read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/'+p+'</loc>'),'missing sitemap entry '+p);check(html.includes('href="'+p+'"'),'missing crawlable homepage link '+p);const title=t.match(/<title>([^<]+)<\/title>/)?.[1];check(!!title&&!seenTitles.has(title),'missing or duplicate page title '+p);seenTitles.add(title);check((t.match(/<h1>/g)||[]).length===1,'page H1 '+p);check(/<meta name="description" content="[^"]+"/.test(t),'page description '+p);check(t.includes('href="https://t.me/Minimal_110"'),'manager route '+p);for(const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid page schema '+p)}}}
+check((read('library.html').match(/<article id="book-/g)||[]).length===data.books.length,'static library count');
+for(const b of data.books){check(b.access==='inquiry'&&b.link==='https://t.me/Minimal_110'&&!!b.descriptionFa&&!!b.descriptionAr&&!!b.basis,'bibliographic metadata guard');}
+const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
+console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;

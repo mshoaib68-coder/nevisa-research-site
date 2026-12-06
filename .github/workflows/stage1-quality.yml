@@ -1,0 +1,27 @@
+name: Experimental site quality
+on:
+  push:
+    branches: [daneshban-stage1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/daneshban-stage1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static and bilingual DOM smoke audit
+        run: node .github/scripts/audit-site.cjs
+      - name: Install isolated Chromium test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real browser bilingual and mobile smoke test
+        run: node .github/scripts/browser-smoke.cjs
