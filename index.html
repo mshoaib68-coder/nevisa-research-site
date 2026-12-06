@@ -20,7 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","inLanguage":"fa"},
-{"@type":"Organization","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","sameAs":["https://t.me/NevisaResearch","https://t.me/Zad_alBahith","https://eitaa.com/NevisaResearch"]},
+{"@type":"Organization","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","sameAs":["https://t.me/NevisaResearch","https://t.me/Zad_alBahith","https://eitaa.com/NevisaResearch","https://ble.ir/nevisaresearch"]},
 {"@type":"Person","name":"رضا ملازاده یامچی","jobTitle":"پژوهشگر و مدرس دانشگاه","worksFor":{"@type":"Organization","name":"نویسا پژوهش"},"sameAs":["https://civilica.com/p/246804/","https://www.magiran.com/author/profile/499475/","https://ensani.ir/fa/article/author/213663"]}
 ]}
 </script>
@@ -201,7 +201,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </section>
 </div>
 
-<footer><p id="footerCta" style="font-weight:900;color:#183152;font-size:17px">مشورت، ثبت سفارش و خرید: با ادمین در <a href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام</a> یا <a href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا</a> (@Minimal_110) در تماس باشید.</p><p id="footerDesc">نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView('about')" href="#about">درباره ما</a></p><p id="footerContact">ارتباط: @Minimal_110 — <span dir="ltr">09142353876</span></p></footer>
+<footer><p><a href="https://ble.ir/nevisaresearch" target="_blank" rel="noopener" id="footerBale">کانال نویسا پژوهش در بله</a></p><p id="footerCta" style="font-weight:900;color:#183152;font-size:17px">مشورت، ثبت سفارش و خرید: با ادمین در <a href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام</a> یا <a href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا</a> (@Minimal_110) در تماس باشید.</p><p id="footerDesc">نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView('about')" href="#about">درباره ما</a></p><p id="footerContact">ارتباط: @Minimal_110 — <span dir="ltr">09142353876</span></p></footer>
 </div>
 
 <div class="modal-back" id="joinModalBack" onclick="if(event.target===this)closeJoinModal()">
@@ -211,6 +211,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <p><a class="small-btn teal" style="display:block;padding:12px;margin:10px 0" href="https://t.me/NevisaResearch" target="_blank" rel="noopener" id="joinFa">کانال فارسی در تلگرام</a></p>
 <p><a class="small-btn teal" style="display:block;padding:12px;margin:10px 0" href="https://t.me/Zad_alBahith" target="_blank" rel="noopener" id="joinAr">کانال عربی در تلگرام</a></p>
 <p><a class="small-btn teal" style="display:block;padding:12px;margin:10px 0" href="https://eitaa.com/NevisaResearch" target="_blank" rel="noopener" id="joinEitaa">کانال در ایتا</a></p>
+<p><a class="small-btn teal" style="display:block;padding:12px;margin:10px 0" href="https://ble.ir/nevisaresearch" target="_blank" rel="noopener" id="joinBale">کانال نویسا در بله</a></p>
 <button class="small-btn" id="joinClose" onclick="closeJoinModal()">بستن</button>
 </div>
 </div>
@@ -419,6 +420,8 @@ function setLang(l){
   setText('joinChoose', ar ? 'اختر بنفسك:' : 'خودتان انتخاب کنید:');
   setText('joinFa', ar ? 'القناة الفارسية في تيليغرام' : 'کانال فارسی در تلگرام');
   setText('joinAr', ar ? 'القناة العربية في تيليغرام' : 'کانال عربی در تلگرام');
+  setText('joinBale', ar ? 'قناة نویسا في بله' : 'کانال نویسا در بله');
+  setText('footerBale', ar ? 'قناة نویسا البحثية في بله' : 'کانال نویسا پژوهش در بله');
   setText('joinEitaa', ar ? 'القناة في إيتا' : 'کانال در ایتا');
   setText('joinClose', ar ? 'إغلاق' : 'بستن');
   setText('modalLink', ar ? 'قراءة المنشور في تيليغرام' : 'خواندن پست در تلگرام');
