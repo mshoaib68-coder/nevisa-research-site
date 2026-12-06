@@ -1,0 +1,19 @@
+name: Read-only FTPS certificate check
+on:
+  workflow_dispatch:
+  push:
+    branches: [daneshban-stage1]
+    paths: ['.github/workflows/ftp-certificate-check.yml']
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Inspect public certificate without authentication
+        run: |
+          host=ftp.nevisaresearch.ir
+          timeout 20 openssl s_client -connect "$host:21" -starttls ftp -servername "$host" -verify_hostname "$host" -showcerts </dev/null > /tmp/nevisa-ftps-cert.txt 2>&1 || true
+          grep -E 'verify error:|Verify return code:|Verification error:' /tmp/nevisa-ftps-cert.txt || true
+          openssl x509 -in /tmp/nevisa-ftps-cert.txt -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256
