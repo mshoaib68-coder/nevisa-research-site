@@ -152,7 +152,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 <div class="tabs" id="booksTabs"></div>
 <p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
-<p class="sub" id="booksPolicy">برای دریافت منابع رایگان کتابخانه، یک‌بار عضو کانال شوید و سپس از پیوند هر اثر به پیام اصلی و فایل آن برسید. نیازی به تماس با مدیر نیست.</p><p><a class="btn btn-teal" id="libraryJoin" href="#books" target="_blank" rel="noopener">عضویت رایگان در کتابخانه نویسا</a></p>
+<p class="sub" id="booksPolicy">منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.</p><p><a class="btn btn-teal" id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">مشاهده تازه‌های کتابخانه در تلگرام</a></p>
 <div class="grid" id="booksGrid"></div>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
 </div>
@@ -386,8 +386,8 @@ function setLang(l){
   setText('orderTelegram',ar?'التواصل عبر تيليغرام':'ارتباط در تلگرام');
   setText('orderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
   setText('shopIntro',ar?'منتجات تعليمية قابلة للطلب ونماذج مجانية. تواصل مع المدير لمعرفة السعر والتوفر الحاليين.':'محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.');
-  setText('booksPolicy',ar?'انضم إلى قناة المكتبة مجاناً مرة واحدة، ثم افتح المنشور الأصلي لكل مصدر لتحميل ملفه. لا حاجة إلى التواصل مع المدير.':'برای دریافت منابع رایگان کتابخانه، یک‌بار عضو کانال شوید و سپس از پیوند هر اثر به پیام اصلی و فایل آن برسید. نیازی به تماس با مدیر نیست.');
-  setText('libraryJoin',ar?'الانضمام المجاني إلى مكتبة نویسا':'عضویت رایگان در کتابخانه نویسا');setLibraryJoin();
+  setText('booksPolicy',ar?'ابحث عن المصادر حسب الموضوع أو العنوان، وانتقل إلى المنشور الأصلي في تلغرام. يمكنك الانضمام إلى القناة لمتابعة المصادر الجديدة.':'منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.');
+  setText('libraryJoin',ar?'تصفّح جديد مكتبة نویسا على تلغرام':'مشاهده تازه‌های کتابخانه در تلگرام');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'من نحن'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'درباره ما'};
   Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
