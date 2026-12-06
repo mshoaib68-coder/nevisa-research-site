@@ -223,8 +223,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "جلدی از مجموعه‌ای در نقد و مقایسه اعتقادی اسلام، مسیحیت و یهودیت از دیدگاه مؤلف.",
       "descriptionAr": "جزء من مجموعة في المقارنة العقدية بين الإسلام والمسيحية واليهودية من منظور المؤلف.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/45"
     },
     {
       "id": "book-02",
@@ -234,8 +234,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "جلدی از مجموعه‌ای در نقد و مقایسه اعتقادی اسلام، مسیحیت و یهودیت از دیدگاه مؤلف.",
       "descriptionAr": "جزء من مجموعة في المقارنة العقدية بين الإسلام والمسيحية واليهودية من منظور المؤلف.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/46"
     },
     {
       "id": "book-03",
@@ -245,8 +245,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "جلدی از مجموعه‌ای در نقد و مقایسه اعتقادی اسلام، مسیحیت و یهودیت از دیدگاه مؤلف.",
       "descriptionAr": "جزء من مجموعة في المقارنة العقدية بين الإسلام والمسيحية واليهودية من منظور المؤلف.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/47"
     },
     {
       "id": "book-04",
@@ -256,8 +256,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "جلدی از مجموعه‌ای در نقد و مقایسه اعتقادی اسلام، مسیحیت و یهودیت از دیدگاه مؤلف.",
       "descriptionAr": "جزء من مجموعة في المقارنة العقدية بين الإسلام والمسيحية واليهودية من منظور المؤلف.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/48"
     },
     {
       "id": "book-05",
@@ -267,8 +267,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "جلدی از مجموعه‌ای در نقد و مقایسه اعتقادی اسلام، مسیحیت و یهودیت از دیدگاه مؤلف.",
       "descriptionAr": "جزء من مجموعة في المقارنة العقدية بين الإسلام والمسيحية واليهودية من منظور المؤلف.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/49"
     },
     {
       "id": "book-06",
@@ -278,8 +278,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "مجموعه مقالات درباره مبانی نظری تمدن غربی.",
       "descriptionAr": "مجموعة مقالات في الأسس النظرية للحضارة الغربية.",
       "basis": "معرفی کانال و صفحه عنوان",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/50"
     },
     {
       "id": "book-07",
@@ -289,8 +289,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "نوشته‌ای درباره پیوندهای فکری شیخیه با پیدایش بابیت و بهائیت، از دیدگاه نویسنده.",
       "descriptionAr": "دراسة في الصلات الفكرية بين الشيخية ونشأة البابية والبهائية من منظور المؤلف.",
       "basis": "صفحه عنوان و فهرست",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/51"
     },
     {
       "id": "book-08",
@@ -300,8 +300,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "بررسی تاریخی فعالیت بهائیان در آذربایجان با استناد به اسناد مورد استفاده مؤلف.",
       "descriptionAr": "دراسة تاريخية لنشاط البهائيين في أذربيجان استناداً إلى وثائق المؤلف.",
       "basis": "صفحه عنوان و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/52"
     },
     {
       "id": "book-09",
@@ -311,8 +311,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "نوشته‌ای در موضوع مدعیان مهدویت.",
       "descriptionAr": "مادة حول مدّعي المهدوية.",
       "basis": "صفحه عنوان و فهرست",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/53"
     },
     {
       "id": "book-10",
@@ -322,8 +322,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "بحثی درباره بهره‌برداری از باور مهدویت در جریان‌های مذهبی از دیدگاه نویسنده.",
       "descriptionAr": "بحث في توظيف الاعتقاد بالمهدوية لدى تيارات دينية من منظور المؤلف.",
       "basis": "صفحه عنوان و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/54"
     },
     {
       "id": "book-11",
@@ -333,8 +333,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "نوشته‌ای با ارجاع به منابع تاریخی درباره بهائیت؛ معرفی بر اساس بخش‌های خوانای نسخه.",
       "descriptionAr": "مادة تحيل إلى مصادر تاريخية حول البهائية، بناءً على الأجزاء المقروءة.",
       "basis": "صفحه عنوان و ارجاعات",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/55"
     },
     {
       "id": "book-12",
@@ -344,8 +344,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "معرفی و نقد تاریخی بهائیت از آغاز تا دوره معاصر از دیدگاه مؤلف.",
       "descriptionAr": "عرض ونقد تاريخي للبهائية من نشأتها إلى العصر المعاصر من منظور المؤلف.",
       "basis": "صفحه عنوان",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/56"
     },
     {
       "id": "book-13",
@@ -355,8 +355,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "مطالعه کتاب‌شناختی درباره چاپ‌ها و اختلاف نسخه‌های آثار بهائی.",
       "descriptionAr": "دراسة ببليوغرافية في طبعات النصوص البهائية واختلاف نسخها.",
       "basis": "صفحه عنوان و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/57"
     },
     {
       "id": "book-14",
@@ -366,8 +366,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "فهرست آثار و مشخصات کتاب‌شناختی منابع مرتبط با بهائیت.",
       "descriptionAr": "قائمة بالمصادر وبياناتها الببليوغرافية المتعلقة بالبهائية.",
       "basis": "صفحه عنوان و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/58"
     },
     {
       "id": "book-15",
@@ -377,8 +377,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "نوشته‌ای درباره زندگی و شخصیت حسن بصری.",
       "descriptionAr": "مادة عن حياة الحسن البصري وشخصيته.",
       "basis": "صفحه عنوان و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/61"
     },
     {
       "id": "book-16",
@@ -388,8 +388,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "اثری در بررسی فلسفه از منظر قرآن و عترت، با رویکرد انتقادی مؤلف.",
       "descriptionAr": "دراسة للفلسفة من منظور القرآن والعترة وفق المقاربة النقدية للمؤلف.",
       "basis": "صفحه عنوان و فهرست",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/62"
     },
     {
       "id": "book-17",
@@ -399,8 +399,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "بررسی جریان‌ها و مناقشات تاریخی امامت و قائمیت بر اساس فهرست اثر؛ مؤلف در نسخه مشخص نشده است.",
       "descriptionAr": "دراسة في التيارات والنزاعات التاريخية حول الإمامة والقائمية وفق فهرس الكتاب؛ المؤلف غير محدد.",
       "basis": "صفحه عنوان و فهرست",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/63"
     },
     {
       "id": "book-18",
@@ -410,8 +410,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "منبعی با موضوع تاریخ تصوف؛ معرفی اولیه بر اساس نام فایل، نیازمند مقابله با صفحه عنوان.",
       "descriptionAr": "مصدر في تاريخ التصوف؛ تعريف أولي وفق اسم الملف.",
       "basis": "نام فایل",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/64"
     },
     {
       "id": "book-19",
@@ -421,8 +421,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "اثری درباره سرچشمه‌های تصوف در ایران؛ معرفی اولیه بر اساس نام فایل.",
       "descriptionAr": "كتاب عن جذور التصوف في إيران؛ تعريف أولي وفق اسم الملف.",
       "basis": "نام فایل",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/65"
     },
     {
       "id": "book-20",
@@ -432,8 +432,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "یادداشتی انتقادی درباره غلو عرفانی در حاشیه گرامیداشت سید هاشم حداد.",
       "descriptionAr": "مقالة نقدية حول الغلو العرفاني على هامش تكريم السيد هاشم الحداد.",
       "basis": "معرفی کانال و عنوان",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/68"
     },
     {
       "id": "book-21",
@@ -443,8 +443,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "متن ۱۰۴ جلسه شرح بدایة الحکمة، برای مطالعه مباحث فلسفی.",
       "descriptionAr": "نص ١٠٤ دروس في شرح بداية الحكمة لدراسة المسائل الفلسفية.",
       "basis": "معرفی کانال و صفحه عنوان",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/69"
     },
     {
       "id": "book-22",
@@ -454,8 +454,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "متن ۴۲ درس علم رجال؛ شامل مباحثی مانند نسبت رجال با درایه و تراجم.",
       "descriptionAr": "نص ٤٢ درساً في علم الرجال، ومنها علاقته بالدراية والتراجم.",
       "basis": "معرفی کانال و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/70"
     },
     {
       "id": "book-23",
@@ -465,8 +465,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "منبعی درباره خاندان‌ها و رجال حکومتگر ایران؛ بر اساس نام فایل و بخش‌های خوانای متن.",
       "descriptionAr": "مصدر عن الأسر ورجال الحكم في إيران وفق اسم الملف والأجزاء المقروءة.",
       "basis": "نام فایل و متن",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/71"
     },
     {
       "id": "book-24",
@@ -476,8 +476,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "اثری در نقد و تفسیر اندیشه میشل فوکو درباره دانش و قدرت.",
       "descriptionAr": "كتاب في نقد وتفسير فكر ميشيل فوكو حول المعرفة والسلطة.",
       "basis": "صفحه شناسنامه",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/72"
     },
     {
       "id": "book-25",
@@ -487,8 +487,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "اثر داستانی زویا پیرزاد؛ معرفی اولیه بر اساس نام فایل.",
       "descriptionAr": "عمل روائي لزويا بيرزاد؛ تعريف أولي وفق اسم الملف.",
       "basis": "نام فایل",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/73"
     },
     {
       "id": "book-26",
@@ -498,8 +498,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "رمانی درباره زندگی سه نسل زن در تهران، مطابق معرفی آغاز نسخه.",
       "descriptionAr": "رواية عن حياة ثلاثة أجيال من النساء في طهران وفق التعريف الوارد في النسخة.",
       "basis": "صفحه عنوان و معرفی",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/74"
     },
     {
       "id": "book-27",
@@ -509,8 +509,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "کتابی در حوزه خودیاری درباره شیوه هو اوپونو پونو؛ معرفی به معنای تأیید ادعاهای اثر نیست.",
       "descriptionAr": "كتاب في المساعدة الذاتية حول هو أوبونو بونو؛ التعريف لا يعني تأييد ادعاءاته.",
       "basis": "صفحه عنوان",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/76"
     },
     {
       "id": "book-28",
@@ -520,8 +520,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "مجموعه‌ای درباره چهره‌های برجسته دارای معلولیت، بر اساس صفحه عنوان.",
       "descriptionAr": "مجموعة عن شخصيات بارزة من ذوي الإعاقة وفق صفحة العنوان.",
       "basis": "صفحه عنوان OCR",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/77"
     },
     {
       "id": "book-29",
@@ -531,8 +531,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "مجموعه ترجیعات مولوی برای مطالعه شعر فارسی.",
       "descriptionAr": "مجموعة ترجیعات مولوي لدراسة الشعر الفارسي.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/78"
     },
     {
       "id": "book-30",
@@ -542,8 +542,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "کلیات دیوان شمس، از آثار شعری مولوی.",
       "descriptionAr": "ديوان شمس، من آثار مولوي الشعرية.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/79"
     },
     {
       "id": "book-31",
@@ -553,8 +553,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "کتابی درباره حرفه‌ای‌شدن و توسعه عملکرد فردی، بر اساس معرفی کانال.",
       "descriptionAr": "كتاب حول الاحتراف وتطوير الأداء الفردي وفق تعريف القناة.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/80"
     },
     {
       "id": "book-32",
@@ -564,8 +564,8 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "مدخل دانشنامه‌ای درباره امام حسن عسکری (ع).",
       "descriptionAr": "مادة موسوعية حول الإمام الحسن العسكري (ع).",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/81"
     },
     {
       "id": "book-33",
@@ -575,8 +575,63 @@ window.NEVISA_CONTENT = {
       "descriptionFa": "اثری از عبید زاکانی، نویسنده و طنزپرداز فارسی‌زبان.",
       "descriptionAr": "أثر لعبيد زاكاني، الكاتب والفكاهي الفارسي.",
       "basis": "معرفی کانال",
-      "access": "inquiry",
-      "link": "https://t.me/Minimal_110"
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/82"
+    },
+    {
+      "id": "book-34",
+      "title": "عرفان اسلامی و عرفان التقاطی",
+      "author": "",
+      "cat": "علوم عقلی",
+      "descriptionFa": "نوشته‌ای با موضوع نسبت عرفان اسلامی و عرفان التقاطی؛ معرفی اولیه بر اساس نام فایل.",
+      "descriptionAr": "مادة حول العلاقة بين العرفان الإسلامي والعرفان الانتقائي؛ تعريف أولي وفق اسم الملف.",
+      "basis": "نام فایل؛ معرفی اولیه",
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/59"
+    },
+    {
+      "id": "book-35",
+      "title": "آفتاب و سایه‌ها",
+      "author": "دکتر فعالی (بر اساس نام فایل)",
+      "cat": "علوم عقلی",
+      "descriptionFa": "فایل ارائه آموزشی با عنوان آفتاب و سایه‌ها؛ محتوای اسلایدها هنوز مقابله نشده است.",
+      "descriptionAr": "عرض تعليمي بعنوان الشمس والظلال؛ لم تُراجع الشرائح بعد.",
+      "basis": "نام فایل؛ معرفی اولیه",
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/60"
+    },
+    {
+      "id": "book-36",
+      "title": "مقالاتی پیرامون عقل",
+      "author": "",
+      "cat": "علوم عقلی",
+      "descriptionFa": "مجموعه‌ای با موضوع عقل؛ معرفی اولیه بر اساس نام فایل.",
+      "descriptionAr": "مجموعة مقالات حول العقل؛ تعريف أولي وفق اسم الملف.",
+      "basis": "نام فایل؛ معرفی اولیه",
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/66"
+    },
+    {
+      "id": "book-37",
+      "title": "انجمن اخوت و فراماسونری",
+      "author": "",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "منبعی با موضوع انجمن اخوت و فراماسونری؛ معرفی اولیه بر اساس نام فایل.",
+      "descriptionAr": "مصدر حول جمعية الأخوة والماسونية؛ تعريف أولي وفق اسم الملف.",
+      "basis": "نام فایل؛ معرفی اولیه",
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/67"
+    },
+    {
+      "id": "book-38",
+      "title": "سه کتاب از زویا پیرزاد",
+      "author": "زویا پیرزاد",
+      "cat": "ادبیات",
+      "descriptionFa": "مجموعه‌ای از سه اثر داستانی زویا پیرزاد، بر اساس نام فایل.",
+      "descriptionAr": "مجموعة من ثلاثة أعمال قصصية لزويا بيرزاد وفق اسم الملف.",
+      "basis": "نام فایل؛ معرفی اولیه",
+      "access": "channel-free",
+      "link": "https://t.me/c/4417641525/75"
     }
   ],
   "roadmapAr": [
@@ -700,5 +755,11 @@ window.NEVISA_CONTENT = {
       "q": "هل يمكن للذكاء الاصطناعي أن يكتب البحث بدلًا مني؟",
       "a": "لا. الذكاء الاصطناعي للأفكار والبحث والمسودة والتحرير، لا لاختلاق مصدر أو رقم أو اقتباس. يجب أن تراجع كل مخرجاته وتتحقق منها بنفسك."
     }
-  ]
+  ],
+  "libraryAccess": {
+    "joinUrl": "https://t.me/+0xImQmNpRik4ODlk",
+    "postBase": "https://t.me/c/4417641525",
+    "mode": "channel-free",
+    "note": "Owner-authorized reader access; no mirrored files"
+  }
 };
