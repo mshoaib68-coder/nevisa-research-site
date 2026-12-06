@@ -40,14 +40,14 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>{showView('books');setBookCat('فقه');setLang('ar')});
   assert.equal(await page.locator('html').getAttribute('lang'),'ar');
   assert.equal(await page.locator('#booksTabs .active').innerText(),'الفقه');
-  assert.equal(await page.locator('#booksEmpty').isVisible(),true);
+  assert.equal(await page.locator('#booksEmpty').isVisible(),await page.evaluate(()=>!window.NEVISA_CONTENT.books.some(b=>b.cat==='فقه')));
   await page.evaluate(()=>setLang('fa'));
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
   const expectedBooks=await page.evaluate(()=>window.NEVISA_CONTENT.books.length);
   await page.evaluate(()=>{setBookCat('همه');showView('books')});
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),expectedBooks);
-  assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/'));
+  assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/NevisaLibrary'));
   assert.ok((await page.locator('#booksGrid article a').first().innerText()).includes('دریافت فایل'));
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
