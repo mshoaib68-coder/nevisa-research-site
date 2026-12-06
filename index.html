@@ -74,6 +74,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 .modal{background:#fff;border-radius:18px;padding:28px;max-width:640px;width:100%;max-height:85vh;overflow:auto}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:28px 20px}.menu{gap:18px}}
+.shop-grid .card{min-height:250px}.shop-grid .price{color:#183152;font-size:20px;font-weight:800}.shop-grid .old-price{color:#6B7280;font-size:14px;font-weight:400}.shop-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.shop-tag{background:#E8F3F1;color:#0D6E66;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.shop-controls input{flex:1}.shop-controls select{min-width:140px}.shop-grid .foot{align-items:center}
 </style>
 </head>
 <body>
@@ -164,13 +165,34 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 
 <div class="view" id="view-shop">
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
-<h2 id="shopTitle">فروشگاه</h2>
-<p class="sub" id="shopIntro">محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.</p>
-<p class="sub" id="shopCat">دسته: فقه</p>
-<div class="grid">
-<div class="card"><div><div style="display:flex;justify-content:space-between;gap:8px"><span>فقه</span><span class="ar-label">۵۰٪ تخفیف راه‌اندازی</span></div><h3 style="margin-top:10px" id="shopCardTitle">دروس تمهیدیه — کتاب البیع (فقط پاورپوینت)</h3><p id="shopCardDesc">بستهٔ کامل کتاب البیع: ۴۸ درس پاورپوینت خودخوان، در ۸ بحث: شروط عقد البیع، شروط المتعاقدین، شروط العوضین، الخیارات، الربا، بیع الصرف، بیع السلف، محرمات در شریعت. متن کامل عربی، با ترجمه و شرح.</p><p id="shopCardPrice" style="color:#183152;font-weight:800">قیمت اصلی: <s>۹۶۰٬۰۰۰ تومان</s> — با ۵۰٪ تخفیف راه‌اندازی: ۴۸۰٬۰۰۰ تومان (هر درس ۱۰٬۰۰۰ تومان) — پرداخت دستی</p><p>۴۸ درس پاورپوینت خودخوان.</p><p id="shopCardSamples">۲ درس اول رایگان: <a href="samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx">درس ۱: حقیقت البیع</a> — <a href="samples/Bay-Lesson-01B-Ijab-Qabul.pptx">درس ۲: ایجاب و قبول</a></p></div><div class="foot"><p id="shopOrderHead" style="font-weight:900;color:#183152;font-size:18px">برای مشورت قبل از خرید، ثبت سفارش و پرداخت دستی، با ادمین در تماس باشید:</p><p><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام: @Minimal_110</a> <a class="small-btn teal" href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا: @Minimal_110</a></p></div></div>
+<h2 id="shopTitle">فروشگاه نویسا</h2>
+<p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
+<div class="controls shop-controls">
+<input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
+<select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
+<select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
 </div>
-<p class="sub" id="shopNote">سایر عقدها (الاجاره، المزارعه، المساقاة، الشرکة، الضمان، الحوالة و الکفالة) پس از تکمیل، به همین فروشگاه اضافه می‌شوند. فایل‌های خریداری‌شده پس از تأیید پرداخت، دستی تحویل داده می‌شوند و لینک عمومی دانلود ندارند.</p>
+<p class="sub" id="shopCount" role="status"></p>
+<div class="grid shop-grid" id="shopGrid"></div>
+<p class="sub" id="shopEmpty" role="status" style="display:none"></p>
+<section class="panel" style="margin-top:24px">
+<h3 id="shopOrderHead">ثبت سفارش و تحویل</h3>
+<p id="shopNote">قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل فایل پولی فقط پس از توافق مستقیم است.</p>
+<p><a class="small-btn teal" id="shopManagerTg" href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام: @Minimal_110</a> <a class="small-btn" id="shopManagerEitaa" href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا: @Minimal_110</a></p>
+</section>
+</div>
+<div class="view" id="view-order">
+<button class="back" onclick="showView('shop')">← بازگشت به صفحهٔ اصلی</button>
+<h2 id="productOrderTitle">درخواست خرید</h2>
+<section class="panel">
+<h3 id="orderProductName"></h3>
+<p id="orderProductPrice"></p>
+<p id="orderProductHelp">متن زیر را برای مدیر ارسال کنید تا موجودی، قیمت و نحوه تحویل را بررسی کند.</p>
+<textarea id="orderMessage" rows="4" readonly aria-label="متن آماده سفارش" style="width:100%;padding:12px;resize:vertical"></textarea>
+<p><button class="small-btn" id="copyOrder" onclick="copyOrderMessage()">کپی متن درخواست</button> <span id="orderCopyStatus" role="status"></span></p>
+<p><a class="btn btn-teal" id="productOrderTelegram" href="https://t.me/Minimal_110" target="_blank" rel="noopener">ارسال در تلگرام</a> <a class="btn btn-line" id="productOrderEitaa" href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ارتباط در ایتا</a></p>
+<p class="sub" id="orderNoPayment">این صفحه پرداخت انجام نمی‌دهد و اطلاعات شخصی شما را ذخیره یا ارسال نمی‌کند. پیام را خودتان برای مدیر بفرستید.</p>
+</section>
 </div>
 
 <footer><p id="footerCta" style="font-weight:900;color:#183152;font-size:17px">مشورت، ثبت سفارش و خرید: با ادمین در <a href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام</a> یا <a href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا</a> (@Minimal_110) در تماس باشید.</p><p id="footerDesc">نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView('about')" href="#about">درباره ما</a></p><p id="footerContact">ارتباط: @Minimal_110 — <span dir="ltr">09142353876</span></p></footer>
@@ -197,6 +219,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <script src="data/content.js"></script>
+<script src="data/shop.js"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };
@@ -269,6 +292,56 @@ function renderServices(){
  el.innerHTML=services.map(s=>'<article class="card"><div><h3>'+escapeHtml(s[curLang][0])+'</h3><p>'+escapeHtml(s[curLang][1])+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استفسار وطلب':'مشاوره و ثبت سفارش')+'</a></div></article>').join('');
 }
 
+
+const shopProducts=(window.NEVISA_SHOP?.version===1&&Array.isArray(window.NEVISA_SHOP.products)?window.NEVISA_SHOP.products:[]);
+let selectedOrder=null;
+const shopLabels={
+ fa:{categories:{all:'همه محصولات',course:'درس‌نامه و دوره',book:'کتاب',slides:'پاورپوینت',other:'سایر محصولات'},access:{all:'همه انواع عرضه',free:'رایگان',paid:'پولی'},price:'تومان',free:'رایگان',ask:'استعلام قیمت و سفارش',download:'دریافت رایگان',confirm:'موجودی و قیمت نهایی با مدیر',sample:'نمونه رایگان',empty:'محصولی با این فیلتر یافت نشد.',count:'محصول',request:'درخواست خرید',copy:'متن درخواست کپی شد.'},
+ ar:{categories:{all:'جميع المنتجات',course:'الدروس والدورات',book:'الكتب',slides:'العروض التقديمية',other:'منتجات أخرى'},access:{all:'جميع أنواع الإتاحة',free:'مجاني',paid:'مدفوع'},price:'تومان',free:'مجاني',ask:'استفسار وطلب شراء',download:'تحميل مجاني',confirm:'تأكيد السعر والتوفر لدى المدير',sample:'نموذج مجاني',empty:'لم يُعثر على منتجات بهذا الترشيح.',count:'منتج',request:'طلب شراء',copy:'نُسخ نص الطلب.'}
+};
+function publicDownload(p){
+ const d=p.download;
+ return p.access==='free'&&typeof d==='string'&&/^samples\/[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|pptx)$/i.test(d)&&!d.includes('..')?d:null;
+}
+function productValid(p){
+ return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman);
+}
+function shopPrice(p){
+ const l=shopLabels[curLang];
+ return p.access==='free'?l.free:new Intl.NumberFormat(curLang==='ar'?'ar':'fa-IR').format(p.priceToman)+' '+l.price;
+}
+function shopOptions(id,labels){
+ const node=document.getElementById(id);if(!node)return;
+ const v=node.value;
+ node.innerHTML=Object.entries(labels).map(([k,t])=>'<option value="'+escapeHtml(k)+'">'+escapeHtml(t)+'</option>').join('');
+ node.value=Object.hasOwn(labels,v)?v:'all';
+}
+function renderShop(){
+ const l=shopLabels[curLang],grid=document.getElementById('shopGrid');if(!grid)return;
+ const q=normalizeSearch(document.getElementById('shopSearch')?.value||'');
+ const cat=document.getElementById('shopCategory')?.value||'all',access=document.getElementById('shopAccess')?.value||'all';
+ const list=shopProducts.filter(productValid).filter(p=>(cat==='all'||p.category===cat)&&(access==='all'||p.access===access)&&(!q||normalizeSearch(p[curLang].title+' '+p[curLang].description+' '+p.fa.title+' '+p.ar.title).includes(q)));
+ grid.innerHTML=list.map(p=>{
+ const item=p[curLang],dl=publicDownload(p);
+ const samples=(Array.isArray(p.samples)?p.samples:[]).map(id=>shopProducts.find(x=>x.id===id&&productValid(x)&&publicDownload(x))).filter(Boolean).map(x=>'<a href="'+escapeHtml(publicDownload(x))+'" class="small-btn">'+escapeHtml(x[curLang].title)+'</a>').join('');
+ const old=p.access==='paid'&&p.originalPriceToman>p.priceToman?'<s class="old-price">'+escapeHtml(new Intl.NumberFormat(curLang==='ar'?'ar':'fa-IR').format(p.originalPriceToman))+' '+l.price+'</s> ':'';
+ return '<article class="card" data-product="'+escapeHtml(p.id)+'"><div><div class="shop-tags"><span class="shop-tag">'+escapeHtml(l.categories[p.category])+'</span><span class="shop-tag">'+escapeHtml(l.access[p.access])+'</span><span class="shop-tag">'+escapeHtml(p.format.toUpperCase())+'</span></div><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.description)+'</p><p class="price">'+old+escapeHtml(shopPrice(p))+'</p>'+(p.access==='paid'?'<p>'+escapeHtml(l.confirm)+'</p>':'')+'</div><div class="foot">'+(dl?'<a class="small-btn teal" href="'+escapeHtml(dl)+'">'+escapeHtml(l.download)+'</a>':'<button class="small-btn teal" onclick="openProductOrder(\''+p.id+'\')">'+escapeHtml(l.ask)+'</button>')+samples+'</div></article>';
+ }).join('');
+ setText('shopCount',String(list.length)+' '+l.count);
+ const empty=document.getElementById('shopEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=l.empty;}
+}
+function renderOrder(){
+ const p=shopProducts.find(x=>x.id===selectedOrder&&productValid(x)&&x.access==='paid');if(!p)return;
+ const ar=curLang==='ar';
+ setText('orderProductName',p[curLang].title);setText('orderProductPrice',shopPrice(p));
+ const msg=ar?'مرحباً، أود الاستفسار عن شراء: '+p.ar.title+' ('+p.id+'). يرجى تأكيد السعر والتوفر وطريقة التسليم.':'سلام، برای خرید '+p.fa.title+' ('+p.id+') درخواست دارم. لطفاً قیمت نهایی، موجودی و شیوه تحویل را اعلام بفرمایید.';
+ const node=document.getElementById('orderMessage');if(node)node.value=msg;
+ const tg=document.getElementById('productOrderTelegram');if(tg)tg.href='https://t.me/Minimal_110?text='+encodeURIComponent(msg);
+ setText('orderCopyStatus','');
+}
+function openProductOrder(id){if(!shopProducts.some(p=>p.id===id&&productValid(p)&&p.access==='paid'))return;selectedOrder=id;renderOrder();showView('order');}
+async function copyOrderMessage(){const el=document.getElementById('orderMessage');if(!el)return;try{await navigator.clipboard.writeText(el.value);setText('orderCopyStatus',shopLabels[curLang].copy);}catch(e){el.focus();el.select();setText('orderCopyStatus',curLang==='ar'?'انسخ النص المحدد يدوياً.':'متن انتخاب‌شده را دستی کپی کنید.');}}
+
 function setLang(l){
   l = l==='ar'?'ar':'fa';
   const previousCategory = booksCats[curLang]?.indexOf(activeBookCat) ?? 0;
@@ -308,16 +381,21 @@ function setLang(l){
   setText('aboutMission', ar ? 'نویسا پژوهش تعليم منهجية البحث والكتابة العلمية لطلبة الماجستير والدكتوراه والباحثين الناطقين بالفارسية والعربية.' : 'نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.');
   setHTML('aboutAdmin', ar ? 'المدير العلمي: رضا ملازاده یامچی، باحث ومدرّس جامعي في علوم القرآن والحديث واللاهوت.<br>مقالاته: <a href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سيفيليكا</a> · <a href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">ماغيران</a> · <a href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">بوابة العلوم الإنسانية الشاملة</a>' : 'مدیر علمی: رضا ملازاده یامچی، پژوهشگر و مدرس دانشگاه در حوزهٔ علوم قرآن و حدیث و الهیات.<br>مقالات او: <a href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سیویلیکا</a> · <a href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">مگیران</a> · <a href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a>');
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
-  setText('shopTitle', ar ? 'المتجر' : 'فروشگاه');
-  setText('shopCat', ar ? 'الفئة: الفقه' : 'دسته: فقه');
-  setText('shopCardTitle', ar ? 'دروس تمهيدية — كتاب البيع (باوربوينت فقط)' : 'دروس تمهیدیه — کتاب البیع (فقط پاورپوینت)');
-  setText('shopCardDesc', ar ? 'حزمة كتاب البيع: ٤٨ درس باوربوينت للدراسة الذاتية، في ٨ مباحث: شروط عقد البيع، شروط المتعاقدين، شروط العوضين، الخيارات، الربا، بيع الصرف، بيع السلف، المحرمات في الشريعة. النص العربي الكامل، مع الترجمة والشرح.' : 'بستهٔ کامل کتاب البیع: ۴۸ درس پاورپوینت خودخوان، در ۸ بحث: شروط عقد البیع، شروط المتعاقدین، شروط العوضین، الخیارات، الربا، بیع الصرف، بیع السلف، محرمات در شریعت. متن کامل عربی، با ترجمه و شرح.');
-  setHTML('shopCardPrice', ar ? 'السعر الأصلي: <s>960,000 تومان</s> — بخصم إطلاق 50%: 480,000 تومان (كل درس 10,000 تومان) — الدفع اليدوي' : 'قیمت اصلی: <s>۹۶۰٬۰۰۰ تومان</s> — با ۵۰٪ تخفیف راه‌اندازی: ۴۸۰٬۰۰۰ تومان (هر درس ۱۰٬۰۰۰ تومان) — پرداخت دستی');
-  setHTML('shopCardSamples', ar ? 'أول درسين مجانًا: <a href="samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx">الدرس ١: حقيقة البيع</a> — <a href="samples/Bay-Lesson-01B-Ijab-Qabul.pptx">الدرس ٢: الإيجاب والقبول</a>' : '۲ درس اول رایگان: <a href="samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx">درس ۱: حقیقت البیع</a> — <a href="samples/Bay-Lesson-01B-Ijab-Qabul.pptx">درس ۲: ایجاب و قبول</a>');
-  setText('shopOrderHead', ar ? 'للاستشارة قبل الشراء، وتسجيل الطلب، والدفع اليدوي، تواصل مع المدير:' : 'برای مشورت قبل از خرید، ثبت سفارش و پرداخت دستی، با ادمین در تماس باشید:');
-  const tgBtn = document.querySelector('#view-shop a[href="https://t.me/Minimal_110"]'); if(tgBtn) tgBtn.textContent = ar ? 'تيليغرام: @Minimal_110' : 'تلگرام: @Minimal_110';
-  setText('shopBtnEitaa', ar ? 'إيتا: @Minimal_110' : 'ایتا: @Minimal_110');
-  setText('shopNote', ar ? 'تُضاف العقود الأخرى (الإجارة، المزارعة، المساقاة، الشركة، الضمان، الحوالة والكفالة) إلى هذا المتجر بعد إكمالها. تُسلَّم الملفات المشتراة بعد تأكيد الدفع، يدويًا، وليس لها رابط تحميل عام.' : 'سایر عقدها (الاجاره، المزارعه، المساقاة، الشرکة، الضمان، الحوالة و الکفالة) پس از تکمیل، به همین فروشگاه اضافه می‌شوند. فایل‌های خریداری‌شده پس از تأیید پرداخت، دستی تحویل داده می‌شوند و لینک عمومی دانلود ندارند.');
+  setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
+  setText('shopIntro',ar?'دروس وكتب وعروض تعليمية؛ موارد مجانية ومنتجات قابلة للطلب.':'درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.');
+  setText('shopOrderHead',ar?'تسجيل الطلب والتسليم':'ثبت سفارش و تحویل');
+  setText('shopNote',ar?'يؤكد المدير السعر النهائي والتوفر. الدفع وتسليم الملفات المدفوعة بعد الاتفاق المباشر.':'قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل فایل پولی فقط پس از توافق مستقیم است.');
+  setText('shopManagerTg',ar?'تيليغرام: @Minimal_110':'تلگرام: @Minimal_110');
+  setText('shopManagerEitaa',ar?'إيتا: @Minimal_110':'ایتا: @Minimal_110');
+  setText('productOrderTitle',ar?'طلب شراء':'درخواست خرید');
+  setText('orderProductHelp',ar?'أرسل النص إلى المدير لتأكيد السعر والتوفر والتسليم.':'متن زیر را برای مدیر ارسال کنید تا موجودی، قیمت و نحوه تحویل را بررسی کند.');
+  setText('copyOrder',ar?'نسخ نص الطلب':'کپی متن درخواست');
+  setText('productOrderTelegram',ar?'التواصل عبر تيليغرام':'ارسال در تلگرام');
+  setText('productOrderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
+  setText('orderNoPayment',ar?'لا تُجري الصفحة أي دفع ولا تخزّن أو ترسل بياناتك الشخصية. أرسل الرسالة بنفسك.':'این صفحه پرداخت انجام نمی‌دهد و اطلاعات شخصی شما را ذخیره یا ارسال نمی‌کند. پیام را خودتان برای مدیر بفرستید.');
+  const ss=document.getElementById('shopSearch');if(ss){ss.placeholder=ar?'البحث في المنتجات':'جست‌وجوی محصول';ss.setAttribute('aria-label',ss.placeholder);}
+  shopOptions('shopCategory',shopLabels[curLang].categories);shopOptions('shopAccess',shopLabels[curLang].access);
+  renderShop();renderOrder();
   setHTML('footerCta', ar ? 'للاستشارة، وتسجيل الطلب، والشراء: تواصل مع المدير في <a href=\"https://t.me/Minimal_110\" target=\"_blank\" rel=\"noopener\">تيليغرام</a> أو <a href=\"https://eitaa.com/Minimal_110\" target=\"_blank\" rel=\"noopener\">إيتا</a> (@Minimal_110).' : 'مشورت، ثبت سفارش و خرید: با ادمین در <a href=\"https://t.me/Minimal_110\" target=\"_blank\" rel=\"noopener\">تلگرام</a> یا <a href=\"https://eitaa.com/Minimal_110\" target=\"_blank\" rel=\"noopener\">ایتا</a> (@Minimal_110) در تماس باشید.');
   setHTML('footerDesc', ar ? 'نویسا پژوهش — تعليم منهجية البحث، وكتابة المقالة، والمقترح، والأطروحة لطلبة الماجستير والدكتوراه. <a onclick="showView(\'about\')" href="#about">من نحن</a>' : 'نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView(\'about\')" href="#about">درباره ما</a>');
   const fc = document.getElementById('footerContact'); if(fc){const ph = fc.querySelector('span'); const phHtml = ph ? ph.outerHTML : ''; fc.innerHTML = (ar ? 'للتواصل: @Minimal_110 — ' : 'ارتباط: @Minimal_110 — ') + phHtml;}
