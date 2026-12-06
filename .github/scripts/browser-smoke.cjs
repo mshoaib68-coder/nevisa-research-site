@@ -44,13 +44,16 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>setLang('fa'));
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
   await page.evaluate(()=>{setBookCat('همه');showView('books')});
-  assert.equal(await page.locator('#booksGrid article').count(),33);
+  assert.equal(await page.locator('#booksGrid article').count(),38);
+  assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),38);
+  assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/'));
+  assert.ok((await page.locator('#booksGrid article a').first().innerText()).includes('دریافت فایل'));
   await page.locator('#booksSearch').fill('شبیری');
   assert.equal(await page.locator('#booksGrid article').count(),1);
   assert.ok((await page.locator('#booksGrid article').innerText()).includes('۴۲'));
   await page.locator('#booksSearch').fill('');
   await page.evaluate(()=>setLang('ar'));
-  assert.equal(await page.locator('#booksGrid article').count(),33);
+  assert.equal(await page.locator('#booksGrid article').count(),38);
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
   assert.equal(await page.locator('#shopGrid article').count(),3);
@@ -73,6 +76,6 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, 33 bilingual bibliographic entries and search, free/paid shop and order routing');
+  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, 38 bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
