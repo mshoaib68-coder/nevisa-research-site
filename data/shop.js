@@ -54,7 +54,7 @@ window.NEVISA_SHOP = {
         "title": "نموذج الدرس ٢: الإيجاب والقبول",
         "description": "نموذج مجاني من حزمة كتاب البيع."
       },
-      "download": "samples/Bay-Lesson-01B-Ijab-Qabul-v4.pptx"
+      "download": "samples/Bay-Lesson-01B-Ijab-Qabul.pptx"
     }
   ]
 };
