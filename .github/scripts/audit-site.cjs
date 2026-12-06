@@ -25,7 +25,7 @@ const articleIds=new Set(),articleUrls=new Set();
 for(const r of data.library){check(Number.isSafeInteger(r.id)&&!articleIds.has(r.id),'duplicate/invalid article ID');articleIds.add(r.id);check(['fa','ar'].includes(r.lang),'invalid article language');check(['topic','method','writing','defense','ai'].includes(r.topic),'invalid article topic');for(const k of ['title','desc','step'])check(typeof r[k]==='string'&&r[k].trim().length>0,'missing article '+k);link(r.link,'article');check(!articleUrls.has(r.link.toLowerCase()),'duplicate article link');articleUrls.add(r.link.toLowerCase())}
 for(const r of [...data.roadmap,...data.roadmapAr])for(const l of r.links)link(l.u,'roadmap');
 const la=data.libraryAccess;
-check(la?.mode==='channel-free'&&/^https:\/\/t\.me\/(?:\+[A-Za-z0-9_-]+|joinchat\/[A-Za-z0-9_-]+|[A-Za-z0-9_]{5,})$/.test(la.joinUrl)&&/^https:\/\/t\.me\/(?:c\/[0-9]+|[A-Za-z0-9_]{5,})$/.test(la.postBase),'approved library access configuration');
+check(la?.mode==='channel-free'&&la.joinUrl==='https://t.me/NevisaLibrary'&&la.postBase===la.joinUrl,'verified public library configuration');
 const bookLinks=new Set();
 for(const r of data.books){check(r.access==='channel-free'&&r.link.startsWith(la.postBase+'/')&&/^[1-9]\d*$/.test(r.link.slice(la.postBase.length+1))&&!bookLinks.has(r.link),'library scoped link and unique post');bookLinks.add(r.link);}
 for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u)),'missing local resource: '+u)}
@@ -66,7 +66,9 @@ const seoPages=['library.html','research-training.html','translation-editing.htm
 const seenTitles=new Set();
 for(const p of seoPages){const t=read(p);check(t.includes('href="https://nevisaresearch.ir/'+p+'"'),'missing page canonical '+p);check(read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/'+p+'</loc>'),'missing sitemap entry '+p);check(html.includes('href="'+p+'"'),'missing crawlable homepage link '+p);const title=t.match(/<title>([^<]+)<\/title>/)?.[1];check(!!title&&!seenTitles.has(title),'missing or duplicate page title '+p);seenTitles.add(title);check((t.match(/<h1>/g)||[]).length===1,'page H1 '+p);check(/<meta name="description" content="[^"]+"/.test(t),'page description '+p);check(t.includes('href="https://t.me/Minimal_110"'),'manager route '+p);for(const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid page schema '+p)}}}
 check((read('library.html').match(/<article id="book-/g)||[]).length===data.books.length,'static library count');
-check(read('library.html').includes('href="'+la.joinUrl+'"'),'static reader join');
+check(read('library.html').includes('href="'+la.joinUrl+'"'),'static public channel');
+check(read('library.html').includes('id="library-item-list"'),'static ItemList metadata');
+check(!html.includes('یک‌بار عضو کانال شوید'),'no membership requirement');
 for(const b of data.books)check(read('library.html').includes('href="'+b.link+'"'),'static book post link');
 check(!html.includes('ابتدا آموزش‌های رایگان را ببینید')&&!html.includes('استعلام از مدیر'),'old sales and inquiry copy removed');
 try{assert.equal(vm.runInContext('libraryPostLink(books[0])',sandbox),data.books[0].link);assert.equal(vm.runInContext("libraryPostLink({...books[0],link:'https://evil.example/1'})",sandbox),'#');assert.equal(el('libraryJoin').href,la.joinUrl);}catch(e){issues.push('Library access test: '+e.message)}
