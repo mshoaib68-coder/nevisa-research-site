@@ -1,13 +1,13 @@
 name: Experimental site quality
 on:
   push:
-    branches: [daneshban-stage1]
+    branches: [daneshban-stage1, daneshban-library-refresh]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
-    if: github.ref == 'refs/heads/daneshban-stage1'
+    if: github.ref == 'refs/heads/daneshban-stage1' || github.ref == 'refs/heads/daneshban-library-refresh'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:

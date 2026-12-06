@@ -88,10 +88,11 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <!-- صفحهٔ اصلی: فقط هیرو + لینک‌های داخل صفحه -->
 <div class="view active" id="view-home">
 <div class="hero">
-<h1 id="heroTitle">نویسا پژوهش؛ از آموزش تا خدمات تخصصی پژوهش و نشر</h1>
-<p id="heroP1">روش تحقیق و نگارش علمی را یاد بگیرید و متناسب با نیازتان از مشاوره، ترجمه، ویراستاری و طراحی محتوای آموزشی بهره ببرید.</p><p id="heroP2" style="font-size:16px">ابتدا آموزش‌های رایگان را ببینید یا برای دریافت خدمات تخصصی و محصولات آموزشی با مدیر نویسا ارتباط بگیرید.</p>
-<a class="btn btn-teal" onclick="showView('services')" href="#services" id="heroServices">مشاهده خدمات و ثبت سفارش</a>
-<a class="btn btn-line" onclick="showView('roadmap')" href="#roadmap" id="heroStart">شروع نقشهٔ راه رایگان</a>
+<h1 id="heroTitle">نویسا پژوهش؛ از یک پرسش خوب تا پژوهشی خواندنی</h1>
+<p id="heroP1">انتخاب موضوع، یافتن منابع و نوشتن متن علمی گاهی از خود پژوهش دشوارتر به نظر می‌رسد. نویسا کمک می‌کند این مسیر را روشن‌تر و سنجیده‌تر طی کنید.</p><p id="heroP2" style="font-size:16px">هر پرسش، آغاز یک مسیر تازه است. در میان آموزش‌ها، کتاب‌ها و تجربه‌های پژوهشی بگردید؛ از همان جایی شروع کنید که امروز به آن نیاز دارید.</p>
+<a class="btn btn-teal" onclick="showView('roadmap')" href="#roadmap" id="heroStart">مسیر پژوهش من</a>
+<a class="btn btn-line" onclick="showView('books')" href="#books" id="heroLibrary">گنجینه کتاب‌ها</a>
+<a class="btn btn-line" onclick="showView('services')" href="#services" id="heroServices">همراهی تخصصی در پژوهش</a>
 <button class="btn btn-line" style="font-size:16px;cursor:pointer" onclick="openJoinModal()" id="heroJoin">عضویت در کانال</button>
 <div class="menu">
 <a onclick="showView('roadmap')" href="#roadmap" id="menu-roadmap">نقشهٔ راه</a>
@@ -151,7 +152,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 <div class="tabs" id="booksTabs"></div>
 <p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
-<p class="sub" id="booksPolicy">منابع رایگان با مجوز انتشار و کتاب‌های قابل سفارش پس از بررسی شرایط عرضه در این بخش معرفی می‌شوند. دریافت فایل در کانال به معنای رایگان بودن یا مجوز فروش نیست.</p>
+<p class="sub" id="booksPolicy">برای دریافت منابع رایگان کتابخانه، یک‌بار عضو کانال شوید و سپس از پیوند هر اثر به پیام اصلی و فایل آن برسید. نیازی به تماس با مدیر نیست.</p><p><a class="btn btn-teal" id="libraryJoin" href="#books" target="_blank" rel="noopener">عضویت رایگان در کتابخانه نویسا</a></p>
 <div class="grid" id="booksGrid"></div>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
 </div>
@@ -263,6 +264,9 @@ function closeJoinModal(){document.getElementById('joinModalBack').style.display
 
 const booksCategories = ['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'];
 const books = window.NEVISA_CONTENT.books;
+const libraryAccess=window.NEVISA_CONTENT.libraryAccess;
+function libraryPostLink(b){const base=libraryAccess?.postBase;if(typeof base!=='string'||!/^https:\/\/t\.me\/(?:c\/[0-9]+|[A-Za-z0-9_]{5,})$/.test(base)||typeof b.link!=='string'||!b.link.startsWith(base+'/')||!/^\d+$/.test(b.link.slice(base.length+1))||b.access!=='channel-free')return '#';return b.link;}
+function setLibraryJoin(){const e=document.getElementById('libraryJoin');const u=libraryAccess?.joinUrl;if(e&&typeof u==='string'&&/^https:\/\/t\.me\/(?:\+[A-Za-z0-9_-]+|joinchat\/[A-Za-z0-9_-]+|[A-Za-z0-9_]{5,})$/.test(u))e.href=u;}
 let activeBookCat = 'همه';
 function renderBooksTabs(){renderBooksTabs2();}
 function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
@@ -272,7 +276,7 @@ function renderBooks(){
  const list=books.filter(b=>(selectedCategory==='همه'||b.cat===selectedCategory)&&(!q||normalizeSearch([b.title,b.author,b.descriptionFa,b.descriptionAr,b.cat].join(' ')).includes(q)));
  document.getElementById('booksGrid').innerHTML=list.map(b=>{
  const ar=curLang==='ar',name=b.author||(ar?'المؤلف غير محدد':'مؤلف مشخص نشده'),cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name)+' — '+escapeHtml(cat)+'</p><p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p><p class="sub">'+(ar?'تعريف بالمصدر؛ الإتاحة بعد الاستفسار':'معرفی منبع؛ شرایط دسترسی با استعلام')+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استفسار عن المصدر':'استعلام از مدیر')+'</a></div></article>';
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name)+' — '+escapeHtml(cat)+'</p><p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p></div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
  }).join('');
  const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
@@ -361,9 +365,6 @@ function setLang(l){
   document.documentElement.lang = l;
   const ar = l==='ar';
   document.title = ar ? 'نویسا پژوهش | التعليم والاستشارات والخدمات البحثية' : 'نویسا پژوهش | آموزش، مشاوره و خدمات تخصصی پژوهش';
-  setText('heroTitle', ar ? 'من اختيار الموضوع إلى جلسة المناقشة، بوضوح ودون ارتباك' : 'از انتخاب موضوع تا جلسهٔ دفاع، روشن و بی‌سردرگمی');
-  setText('heroP1', ar ? 'من أين أجد موضوع البحث؟ هذا أول وأصعب سؤال لدى كثير من الباحثين — حتى قبل خطة البحث والمنهج. إن لم يكن لديك موضوع بعد، أو لديك موضوع ولا تعرف إن كان صحيحًا أم لا، فابدأ من هنا: خطوة بخطوة، حتى تصل إلى موضوع محدد، قابل للدفاع، ومناسب لتخصصك.' : 'موضوع پژوهش را از کجا پیدا کنم؟ این، اولین و سخت‌ترین سؤال بسیاری از پژوهشگران است — حتی پیش از طرح‌نامه و روش. اگر هنوز موضوع ندارید، یا موضوعی دارید ولی نمی‌دانید درست است یا نه، از همین‌جا شروع کنید: قدم‌به‌قدم، تا موضوعی مشخص، قابل دفاع و متناسب با رشته‌تان برسید.');
-  setText('heroP2', ar ? 'بعد الموضوع، يأتي دور خطة البحث، ومنهج البحث، وكتابة المقالة، وجلسة المناقشة — كل خطوة بنقطة قصيرة ورابط مباشر إلى منشور الموضوع نفسه.' : 'بعد از موضوع، نوبت طرح‌نامه، روش پژوهش، مقاله‌نویسی و جلسهٔ دفاع است — هر قدم با یک نکتهٔ کوتاه و یک لینک مستقیم به پست همان موضوع.');
   setText('seoResourcesTitle',ar?'دليل الخدمات والمصادر':'راهنمای خدمات و منابع نویسا');
   setText('seoTraining',ar?'تعليم منهجية البحث والكتابة العلمية':'آموزش روش تحقیق و مقاله‌نویسی');
   setText('seoTranslation',ar?'الترجمة والتحرير العلمي':'ترجمه تخصصی و ویراستاری علمی');
@@ -371,11 +372,12 @@ function setLang(l){
   setText('seoProducts',ar?'الدروس والعروض التعليمية':'درس‌نامه و طراحی پاورپوینت آموزشی');
   setText('seoLibrary',ar?'التعريف بالكتب والمصادر':'معرفی کتاب‌ها و منابع پژوهشی');
   setText('libraryStaticLink',ar?'قائمة المصادر الكاملة بالفارسية':'فهرست کامل معرفی منابع کتابخانه');
-  setText('heroServices',ar?'الخدمات وتسجيل الطلب':'مشاهده خدمات و ثبت سفارش');
-  setText('heroStart', ar ? 'خارطة الطريق المجانية' : 'شروع نقشهٔ راه رایگان');
-  setText('heroTitle',ar?'نویسا پژوهش؛ من التعلّم إلى خدمات البحث والنشر':'نویسا پژوهش؛ از آموزش تا خدمات تخصصی پژوهش و نشر');
-  setText('heroP1',ar?'تعلّم منهجية البحث والكتابة العلمية، واستفد من الاستشارة والترجمة والتحرير وإعداد المواد التعليمية وفق احتياجاتك.':'روش تحقیق و نگارش علمی را یاد بگیرید و متناسب با نیازتان از مشاوره، ترجمه، ویراستاری و طراحی محتوای آموزشی بهره ببرید.');
-  setText('heroP2',ar?'تصفّح المواد المجانية أولاً، أو تواصل مع المدير للاستفسار عن الخدمات والمنتجات التعليمية.':'ابتدا آموزش‌های رایگان را ببینید یا برای دریافت خدمات تخصصی و محصولات آموزشی با مدیر نویسا ارتباط بگیرید.');
+  setText('heroTitle',ar?"نویسا پژوهش؛ من سؤال جيّد إلى بحث جدير بالقراءة":"نویسا پژوهش؛ از یک پرسش خوب تا پژوهشی خواندنی");
+  setText('heroP1',ar?"قد يبدو اختيار الموضوع والعثور على المصادر والكتابة العلمية أصعب من البحث نفسه. تساعدك نویسا على استكشاف هذا المسار بوضوح وتأنٍّ.":"انتخاب موضوع، یافتن منابع و نوشتن متن علمی گاهی از خود پژوهش دشوارتر به نظر می‌رسد. نویسا کمک می‌کند این مسیر را روشن‌تر و سنجیده‌تر طی کنید.");
+  setText('heroP2',ar?"كل سؤال بداية لمسار جديد. تصفّح الدروس والكتب والخبرات البحثية، وابدأ من حيث تحتاج اليوم.":"هر پرسش، آغاز یک مسیر تازه است. در میان آموزش‌ها، کتاب‌ها و تجربه‌های پژوهشی بگردید؛ از همان جایی شروع کنید که امروز به آن نیاز دارید.");
+  setText('heroServices',ar?'مرافقة تخصصية في البحث':'همراهی تخصصی در پژوهش');
+  setText('heroLibrary',ar?'كنوز المكتبة':'گنجینه کتاب‌ها');
+  setText('heroStart', ar ? 'مساري البحثي' : 'مسیر پژوهش من');
   setText('servicesTitle',ar?'الخدمات التخصصية':'خدمات تخصصی نویسا پژوهش');
   setText('servicesIntro',ar?'اختر الخدمة وتواصل مع المدير لمعرفة نطاق العمل والتكلفة وموعد التسليم.':'خدمت موردنیاز را انتخاب کنید و برای بررسی جزئیات، هزینه و زمان تحویل با مدیر نویسا در ارتباط باشید.');
   setText('orderTitle',ar?'كيف تسجّل طلبك؟':'چگونه سفارش ثبت کنیم؟');
@@ -384,7 +386,8 @@ function setLang(l){
   setText('orderTelegram',ar?'التواصل عبر تيليغرام':'ارتباط در تلگرام');
   setText('orderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
   setText('shopIntro',ar?'منتجات تعليمية قابلة للطلب ونماذج مجانية. تواصل مع المدير لمعرفة السعر والتوفر الحاليين.':'محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.');
-  setText('booksPolicy',ar?'تُعرض المصادر المجانية المرخّصة والكتب القابلة للطلب بعد مراجعة شروط الإتاحة. وجود ملف في القناة لا يعني أنه مجاني أو مرخّص للبيع.':'منابع رایگان با مجوز انتشار و کتاب‌های قابل سفارش پس از بررسی شرایط عرضه در این بخش معرفی می‌شوند. دریافت فایل در کانال به معنای رایگان بودن یا مجوز فروش نیست.');
+  setText('booksPolicy',ar?'انضم إلى قناة المكتبة مجاناً مرة واحدة، ثم افتح المنشور الأصلي لكل مصدر لتحميل ملفه. لا حاجة إلى التواصل مع المدير.':'برای دریافت منابع رایگان کتابخانه، یک‌بار عضو کانال شوید و سپس از پیوند هر اثر به پیام اصلی و فایل آن برسید. نیازی به تماس با مدیر نیست.');
+  setText('libraryJoin',ar?'الانضمام المجاني إلى مكتبة نویسا':'عضویت رایگان در کتابخانه نویسا');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'من نحن'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'درباره ما'};
   Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
