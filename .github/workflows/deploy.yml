@@ -1,36 +1,111 @@
 name: Deploy site via FTPS
-
-# Syncs the repo files straight into public_html over FTPS.
-# Bypasses the cPanel API entirely (its port answers GitHub runners with a
-# JS bot-check page, so UAPI calls cannot work from Actions).
-# Triggers on every push to main, and manually.
-# Needs 3 repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
+permissions:
+  contents: read
+concurrency:
+  group: nevisa-production-deploy
+  cancel-in-progress: false
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-
-      - name: Sync files to public_html via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          security: loose
-          local-dir: ./
-          server-dir: /public_html/
-          exclude: |
-            **/.git*
-            **/.github/**
-            .cpanel.yml
-            README.md
-            docs/**
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate release
+        run: node .github/scripts/audit-site.cjs
+      - name: Verify scoped FTP account and publish allowlisted site files
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 <<'PY'
+          import os, ssl, ftplib, io, hashlib, pathlib, sys
+          files = [
+              'data/content.js', 'data/shop.js',
+              'samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx',
+              'samples/Bay-Lesson-01B-Ijab-Qabul.pptx',
+              'library.html', 'research-training.html', 'translation-editing.html',
+              'research-support.html', 'educational-products.html',
+              'robots.txt', 'sitemap.xml', 'index.html'
+          ]
+          stage = 'configuration'
+          try:
+              server=os.environ['FTP_SERVER'].strip()
+              user=os.environ['FTP_USERNAME'].strip()
+              password=os.environ['FTP_PASSWORD']
+              if user.lower() != 'daneshban@nevisaresearch.ir' or not server or not password:
+                  raise ValueError('Dedicated account configuration invalid')
+              payloads={p:pathlib.Path(p).read_bytes() for p in files}
+              stage='TLS and authentication'
+              with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=25) as ftp:
+                  ftp.connect(server,21)
+                  ftp.login(user,password)
+                  ftp.prot_p()
+                  print('FTPS authenticated with certificate validation.',flush=True)
+                  stage='destination verification'
+                  ftp.cwd('/')
+                  def retrieve(name):
+                      buf=io.BytesIO()
+                      ftp.retrbinary('RETR '+name,buf.write)
+                      return buf.getvalue()
+                  old=retrieve('index.html')
+                  if b'nevisaresearch.ir' not in old or b'Minimal_110' not in old:
+                      raise ValueError('Existing site identity does not match')
+                  print('Existing website verified at FTP account root; no nested public_html.',flush=True)
+                  stage='publish'
+                  for dirname in ('data','samples'):
+                      try: ftp.cwd('/'+dirname)
+                      except ftplib.error_perm:
+                          ftp.cwd('/')
+                          ftp.mkd(dirname)
+                      finally: ftp.cwd('/')
+                  for name,data in payloads.items():
+                      try: same=retrieve(name)==data
+                      except ftplib.error_perm as exc:
+                          if not str(exc).startswith('550'):raise
+                          same=False
+                      if not same:
+                          temp=name+'.nevisa-release-'+os.environ['GITHUB_RUN_ID']+'.tmp'
+                          ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                          if retrieve(temp)!=data:raise ValueError('Temporary upload verification failed')
+                          ftp.rename(temp,name)
+                      if retrieve(name)!=data:raise ValueError('Remote file mismatch')
+                      print('Verified: '+name,flush=True)
+                  print('Publication complete: all 12 allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
+          except Exception as exc:
+              code=str(exc)[:3] if isinstance(exc,ftplib.Error) and str(exc)[:3].isdigit() else ''
+              print('Deployment stopped at '+stage+': '+type(exc).__name__+' '+code,flush=True)
+              sys.exit(1)
+          PY
+      - name: Verify public website over HTTPS
+        run: |
+          python3 <<'PY'
+          import urllib.request, pathlib, os, time, sys
+          base='https://nevisaresearch.ir/'
+          targets=['index.html','data/content.js','data/shop.js','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','sitemap.xml']
+          for attempt in range(3):
+              missing=[]
+              for p in targets:
+                  try:
+                      url=base+('' if p=='index.html' else p)+'?release='+os.environ['GITHUB_SHA']
+                      req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'Nevisa deployment verification'})
+                      with urllib.request.urlopen(req,timeout=12) as response:
+                          actual=response.read(4*1024*1024)
+                      if actual!=pathlib.Path(p).read_bytes():missing.append(p)
+                  except Exception:missing.append(p)
+              if not missing:
+                  print('Public HTTPS verification passed: nine files match release.');break
+              if attempt<2:time.sleep(5)
+          else:
+              print('Public verification incomplete: '+', '.join(missing));sys.exit(1)
+          PY
