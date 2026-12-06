@@ -177,43 +177,26 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 </div>
 
+<script src="data/content.js"></script>
 <script>
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : '#'; } catch(e) { return '#'; } };
 const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 function showView(id){
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
 document.getElementById('view-'+id).classList.add('active');
 window.scrollTo({top:0,behavior:'smooth'});
 }
-const roadmap = [
-{title:'۱. موضوع و مسئله', knot:'گرهٔ رایج: موضوع خیلی کلی یا تکراری انتخاب می‌شود و مسئلهٔ پژوهش روشن نیست.', steps:['مسئله را در یک جمله بنویس: چه چیزی، برای چه کسانی، چرا مهم است؟','سه کلیدواژهٔ اصلی موضوع را جدا کن و در پایگاه‌های فارسی جست‌وجو کن.','موضوع را با یک مسئلهٔ مشخص محدود کن، نه با یک حوزهٔ کلی.'], links:[{t:'الموضوع المتمحور حول إشكالية (عربی)',u:'https://t.me/Zad_alBahith/32'},{t:'سمات الموضوع المناسب (عربی)',u:'https://t.me/Zad_alBahith/30'},{t:'در پایگاه‌های فارسی، کلیدواژه بده',u:'https://t.me/NevisaResearch/1491'}]},
-{title:'۲. طرح‌نامه', knot:'گرهٔ رایج: طرح‌نامه پراکنده نوشته می‌شود و اجزای آن به هم وصل نیستند.', steps:['عنوان، مسئله، هدف و پرسش را در یک صفحه کنار هم بنویس.','روش و ابزار گردآوری را متناسب با همان پرسش انتخاب کن.','پیش‌نویس را یک بار کامل بخوان و هر جمله‌ای را که به پرسش وصل نیست، حذف یا اصلاح کن.'], links:[{t:'تدوین خطة البحث (عربی)',u:'https://t.me/Zad_alBahith/22'},{t:'عنوان البحث (عربی)',u:'https://t.me/Zad_alBahith/33'}]},
-{title:'۳. روش و پیشینه', knot:'گرهٔ رایج: روش بدون توجه به پرسش انتخاب می‌شود و مقاله‌ها سطحی خوانده می‌شوند.', steps:['اول پرسش را بنویس، بعد بگو کدام روش به همان پرسش جواب می‌دهد.','مقاله را در سه عبور بخوان: کلی، ساختار، جزئیاتِ لازم.','برای هر منبع، یک جمله بنویس که دقیقاً چه چیزی از آن گرفته‌ای.'], links:[{t:'اختیار منهج البحث (عربی)',u:'https://t.me/Zad_alBahith/31'},{t:'خواندن مقاله در سه عبور هدفمند',u:'https://t.me/NevisaResearch/1496'}]},
-{title:'۴. نگارش و دفاع', knot:'گرهٔ رایج: متن طولانی می‌شود، پیام اصلی گم می‌شود و اسلایدها شلوغ‌اند.', steps:['چکیده را در پنج جمله بنویس: مسئله، هدف، روش، یافته، نتیجه.','متن را پارافریز کن، نه با عوض کردن چند کلمه.','هر اسلاید دفاع فقط یک پیام داشته باشد.'], links:[{t:'اسلاید دفاع: یک اسلاید، یک پیام',u:'https://t.me/NevisaResearch/1494'},{t:'چکیده را در پنج جمله بنویس',u:'https://t.me/NevisaResearch/1485'},{t:'پارافریز کن، نه کپیِ با کلمات عوض‌شده',u:'https://t.me/NevisaResearch/1489'}]}
-];
-const library = [
-{id:1,lang:'fa',topic:'topic',title:'استاد راهنما، استاد مشاور، ناظر و داور',desc:'تفاوت نقش‌ها در پروژهٔ پژوهشی.',step:'برای هر نقش، در یک خط بنویس: از او چه انتظاری داری و چه چیزی از او نمی‌خواهی. این خط را در طرح‌نامه‌ات نگه دار.',link:'https://t.me/NevisaResearch/1495'},
-{id:2,lang:'fa',topic:'topic',title:'دانش‌پژوه: رکن اصلی پروژه',desc:'هشت شرط یک تحقیق همه‌جانبه.',step:'پروژه‌ات را با همان هشت شرط بسنج و ضعیف‌ترین شرط را اول تقویت کن.',link:'https://t.me/NevisaResearch/1493'},
-{id:3,lang:'fa',topic:'ai',title:'جست‌وجوی منابع با هوش مصنوعی و راستی‌آزمایی هر منبع',desc:'هوش مصنوعی برای جست‌وجو و ایده است، نه برای ساختن منبع.',step:'هر منبعی را که هوش مصنوعی پیشنهاد داد، در پایگاه اصلی جست‌وجو کن و فقط وقتی اصل آن را دیدی، در فهرستت بیاور.',link:'https://t.me/NevisaResearch/1497'},
-{id:4,lang:'fa',topic:'ai',title:'هوش مصنوعی کجا کمک می‌کند و کجا نباید به آن اعتماد کرد',desc:'مرز استفادهٔ درست از هوش مصنوعی در پژوهش.',step:'برای هر کار، بنویس: این کار را هوش مصنوعی انجام می‌دهد یا من؟ اگر جواب، منبع یا عدد است، حتماً خودت بررسی کن.',link:'https://t.me/NevisaResearch/1492'},
-{id:5,lang:'fa',topic:'method',title:'خواندن مقاله در سه عبور هدفمند',desc:'عبور اول کلی، دوم ساختار، سوم جزئیات لازم.',step:'مقالهٔ بعدی را سه بار بخوان: بار اول فقط چکیده و نتیجه، بار دوم تیترها و جدول‌ها، بار سوم فقط بخشی که به پرسش تو مربوط است.',link:'https://t.me/NevisaResearch/1496'},
-{id:6,lang:'fa',topic:'defense',title:'اسلاید دفاع: یک اسلاید، یک پیام',desc:'هر اسلاید فقط یک پیام داشته باشد.',step:'اسلایدهای دفاعت را باز کن و بالای هر اسلاید، پیام آن را در یک جمله بنویس؛ اگر دو پیام دارد، به دو اسلاید تقسیمش کن.',link:'https://t.me/NevisaResearch/1494'},
-{id:7,lang:'fa',topic:'method',title:'در پایگاه‌های فارسی، جمله ننویس؛ کلیدواژه بده',desc:'جست‌وجوی دقیق با کلیدواژه، نه جملهٔ کامل.',step:'پرسشت را به سه کلیدواژه بشکن و هر ترکیب را جداگانه جست‌وجو کن؛ نتایج را با هم مقایسه کن.',link:'https://t.me/NevisaResearch/1491'},
-{id:8,lang:'fa',topic:'writing',title:'چکیده را در پنج جمله بنویس',desc:'مسئله، هدف، روش، یافته، نتیجه.',step:'چکیده‌ات را در پنج جمله بازنویسی کن؛ هر جمله فقط یک بخش را بگوید.',link:'https://t.me/NevisaResearch/1485'},
-{id:9,lang:'fa',topic:'writing',title:'پارافریز کن، نه کپیِ با کلمات عوض‌شده',desc:'بازگویی با فهم خودت، نه تعویض کلمه.',step:'متن منبع را ببند، با زبان خودت بنویس، بعد دوباره با منبع مقایسه کن که معنا عوض نشده باشد.',link:'https://t.me/NevisaResearch/1489'},
-{id:10,lang:'ar',topic:'topic',title:'الموضوع المتمحور حول إشكالية',desc:'في مقابل الموضوع العام والمكرر.',step:'اكتب إشكاليتك في جملة واحدة، ثم حدّد الكلمات المفتاحية الثلاث وقيّد الموضوع بها.',link:'https://t.me/Zad_alBahith/32'},
-{id:11,lang:'ar',topic:'topic',title:'سمات الموضوع المناسب',desc:'سمات الموضوع المناسب للبحث.',step:'قيّم موضوعك بسمات الموضوع المناسب، وابدأ بتقوية أضعف سمة فيه.',link:'https://t.me/Zad_alBahith/30'},
-{id:12,lang:'ar',topic:'topic',title:'عنوان البحث',desc:'العنوان وعد البحث.',step:'اكتب عنوانك، ثم اسأل: هل يظهر فيه الموضوع والزاوية والنطاق؟ إن لم يظهر، أعد صياغته.',link:'https://t.me/Zad_alBahith/33'},
-{id:13,lang:'ar',topic:'method',title:'اختیار منهج البحث',desc:'اختيار المنهج المناسب للسؤال.',step:'اكتب سؤالك أولًا، ثم اختر المنهج الذي يجيب عنه مباشرة، لا المنهج الأشهر.',link:'https://t.me/Zad_alBahith/31'},
-{id:14,lang:'ar',topic:'writing',title:'ملاحظات المشرف: تصحيح، سؤال، اقتراح',desc:'قسّم كل ملاحظة إلى ثلاث فئات.',step:'قسّم ملاحظات مشرفك إلى تصحيح وسؤال واقتراح، وابدأ بالتصحيحات قبل إعادة الكتابة.',link:'https://t.me/Zad_alBahith/29'}
-];
+const roadmap = window.NEVISA_CONTENT.roadmap;
+const library = window.NEVISA_CONTENT.library;
 let activeTab = 0;
 function renderTabs(){
-document.getElementById('tabs').innerHTML = roadmap.map((r,i)=>`<button class="tab ${i===activeTab?'active':''}" onclick="setTab(${i})">${r.title}</button>`).join('');
+document.getElementById('tabs').innerHTML = roadmap.map((r,i)=>`<button class="tab ${i===activeTab?'active':''}" onclick="setTab(${i})">${escapeHtml(r.title)}</button>`).join('');
 const r = roadmap[activeTab];
-document.getElementById('roadmapPanel').innerHTML = `<p><strong>گرهٔ رایج:</strong> ${r.knot}</p><p><strong>چک‌لیست سه‌گامی:</strong></p><ul>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ul><p><strong>پست‌های همین مرحله:</strong></p><p>${r.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join(' &nbsp;·&nbsp; ')}</p>`;
+document.getElementById('roadmapPanel').innerHTML = `<p><strong>گرهٔ رایج:</strong> ${escapeHtml(r.knot)}</p><p><strong>چک‌لیست سه‌گامی:</strong></p><ul>${r.steps.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ul><p><strong>پست‌های همین مرحله:</strong></p><p>${r.links.map(l=>`<a href="${escapeHtml(safeLink(l.u))}" target="_blank" rel="noopener">${escapeHtml(l.t)}</a>`).join(' &nbsp;·&nbsp; ')}</p>`;
 }
 function setTab(i){activeTab=i;renderTabs2();}
-function cardHtml(it){const tl = TOPIC_LABEL[it.lang][it.topic]||it.topic;return `<div class="card"><div><div style="display:flex;justify-content:space-between;gap:8px"><span>${tl}</span>${it.lang==='ar'?'<span class="ar-label">العربية</span>':'<span style="color:#0D6E66;font-weight:700;font-size:13px">فارسی</span>'}</div><h3 style="margin-top:10px">${it.title}</h3><p>${it.desc}</p></div><div class="foot"><button class="small-btn" onclick="openModal(${it.id})">${it.lang==='ar'?'الخطوة العملية':'گام عملی'}</button><a class="small-btn teal" href="${it.link}" target="_blank" rel="noopener">${it.lang==='ar'?'تيليغرام':'تلگرام'}</a></div></div>`;}
+function cardHtml(it){const tl = TOPIC_LABEL[it.lang][it.topic]||it.topic;return `<div class="card"><div><div style="display:flex;justify-content:space-between;gap:8px"><span>${tl}</span>${it.lang==='ar'?'<span class="ar-label">العربية</span>':'<span style="color:#0D6E66;font-weight:700;font-size:13px">فارسی</span>'}</div><h3 style="margin-top:10px">${escapeHtml(it.title)}</h3><p>${escapeHtml(it.desc)}</p></div><div class="foot"><button class="small-btn" onclick="openModal(${Number(it.id)})">${it.lang==='ar'?'الخطوة العملية':'گام عملی'}</button><a class="small-btn teal" href="${escapeHtml(safeLink(it.link))}" target="_blank" rel="noopener">${it.lang==='ar'?'تيليغرام':'تلگرام'}</a></div></div>`;}
 function renderLibrary(){
 const q = (document.getElementById('searchInput').value || '').trim();
 const topic = document.getElementById('topicFilter').value;
@@ -222,45 +205,31 @@ const list = library.filter(it => (topic==='all' || it.topic===topic) && (lang==
 document.getElementById('libraryGrid').innerHTML = list.map(cardHtml).join('');
 document.getElementById('emptyMsg').style.display = list.length ? 'none' : 'block';
 }
-function openModal(id){const it = library.find(x=>x.id===id);document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = it.link;document.getElementById('modalBack').style.display='flex';}
+function openModal(id){const it = library.find(x=>x.id===id);document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = safeLink(it.link);document.getElementById('modalBack').style.display='flex';}
 function closeModal(){document.getElementById('modalBack').style.display='none';}
 function openJoinModal(){document.getElementById('joinModalBack').style.display='flex';}
 function closeJoinModal(){document.getElementById('joinModalBack').style.display='none';}
 
 const booksCategories = ['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'];
-const books = [];
+const books = window.NEVISA_CONTENT.books;
 let activeBookCat = 'همه';
 function renderBooksTabs(){renderBooksTabs2();}
 function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
 function renderBooks(){
 const q = (document.getElementById('booksSearch').value || '').trim();
-const list = books.filter(b => (activeBookCat==='همه' || b.cat===activeBookCat) && (!q || (b.title+b.author).includes(q)));
-document.getElementById('booksGrid').innerHTML = list.map(b=>`<div class="card"><div><h3>${b.title}</h3><p>${b.author} — ${b.cat}</p></div><div class="foot"><a class="small-btn teal" href="${b.link}" target="_blank" rel="noopener">مشاهده</a></div></div>`).join('');
+const selectedCategory = booksCats.fa[booksCats[curLang].indexOf(activeBookCat)] || 'همه';
+const list = books.filter(b => (selectedCategory==='همه' || b.cat===selectedCategory) && (!q || (b.title+b.author).includes(q)));
+document.getElementById('booksGrid').innerHTML = list.map(b=>`<div class="card"><div><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.author)} — ${escapeHtml(curLang==='ar' ? (booksCats.ar[booksCats.fa.indexOf(b.cat)] || b.cat) : b.cat)}</p></div><div class="foot"><a class="small-btn teal" href="${escapeHtml(safeLink(b.link))}" target="_blank" rel="noopener">مشاهده</a></div></div>`).join('');
 }
 
 const TOPIC_LABEL = {fa:{topic:'موضوع',method:'روش',writing:'نگارش',defense:'دفاع',ai:'هوش مصنوعی'}, ar:{topic:'الموضوع',method:'المنهج',writing:'الكتابة',defense:'المناقشة',ai:'الذكاء الاصطناعي'}};
-const roadmapAr = [
-{title:'١. الموضوع والإشكالية', knot:'يُختار موضوع عام جدًا أو مكرر، ولا تكون إشكالية البحث واضحة.', steps:['اكتب الإشكالية في جملة واحدة: ما الشيء، ولمن، ولماذا هو مهم؟','افصل الكلمات المفتاحية الثلاث للموضوع وابحث بها في قواعد البيانات الفارسية.','قيّد الموضوع بإشكالية محددة، لا بمجال عام.'], links:[{t:'الموضوع المتمحور حول إشكالية',u:'https://t.me/Zad_alBahith/32'},{t:'سمات الموضوع المناسب',u:'https://t.me/Zad_alBahith/30'},{t:'ابحث بالكلمات المفتاحية في قواعد البيانات الفارسية',u:'https://t.me/NevisaResearch/1491'}]},
-{title:'٢. خطة البحث', knot:'تُكتب خطة البحث مبعثرة، ولا ترتبط أجزاؤها بعضها ببعض.', steps:['اكتب العنوان والإشكالية والهدف والسؤال في صفحة واحدة جنبًا إلى جنب.','اختر المنهج وأداة جمع البيانات المناسبة للسؤال نفسه.','اقرأ المسودة كاملة مرة واحدة، واحذف أو صحح كل جملة لا ترتبط بالسؤال.'], links:[{t:'تدوین خطة البحث',u:'https://t.me/Zad_alBahith/22'},{t:'عنوان البحث',u:'https://t.me/Zad_alBahith/33'}]},
-{title:'٣. المنهج والخلفية', knot:'يُختار المنهج دون النظر إلى السؤال، وتُقرأ المقالات قراءة سطحية.', steps:['اكتب السؤال أولًا، ثم قل أي منهج يجيب عن السؤال نفسه.','اقرأ المقالة في ثلاث مرات هادفة: عامة، وبنية، وتفاصيل لازمة.','اكتب عن كل مصدر جملة واحدة تقول بالضبط ماذا أخذت منه.'], links:[{t:'اختیار منهج البحث',u:'https://t.me/Zad_alBahith/31'},{t:'قراءة المقالة في ثلاث مرات هادفة',u:'https://t.me/NevisaResearch/1496'}]},
-{title:'٤. الكتابة والمناقشة', knot:'يطول النص، وتضيع الرسالة الأساسية، وتزدحم الشرائح.', steps:['اكتب الملخص في خمس جمل: الإشكالية، والهدف، والمنهج، والنتيجة، والخلاصة.','أعد الصياغة بفهمك، لا بتبديل بضع كلمات.','لتكن لكل شريحة في المناقشة رسالة واحدة فقط.'], links:[{t:'شريحة المناقشة: شريحة واحدة، رسالة واحدة',u:'https://t.me/NevisaResearch/1494'},{t:'اكتب الملخص في خمس جمل',u:'https://t.me/NevisaResearch/1485'},{t:'أعد الصياغة ولا تنسخ بتبديل الكلمات',u:'https://t.me/NevisaResearch/1489'}]}
-];
-const faqFa = [
-{q:'روش تحقیق خیلی سخت و خشک است؟',a:'نه لزوماً. وقتی هر قدم کوچک و مشخص باشد، کار جلو می‌رود. شروع کنید با یک نکتهٔ کوتاه، مثل خواندن مقاله در سه عبور هدفمند، و بعد قدم بعدی را بردارید.'},
-{q:'وقت ندارم؛ از کجا شروع کنم؟',a:'از نقشهٔ راه شروع کنید و فقط مرحله‌ای را که الان در آن هستید بخوانید. لازم نیست همهٔ پست‌ها را یک‌جا بخوانید.'},
-{q:'کانال فارسی و عربی چه فرقی دارند؟',a:'دو کانال مستقل‌اند، هر کدام با زبان و اصطلاحات بومی خودش: فارسی در @NevisaResearch و عربی در @Zad_alBahith.'},
-{q:'آیا هوش مصنوعی می‌تواند به‌جای من پژوهش بنویسد؟',a:'نه. هوش مصنوعی برای ایده، جست‌وجو، پیش‌نویس و ویرایش است؛ نه برای ساختن منبع، عدد یا نقل‌قول. هر خروجی را باید خودتان بررسی و راستی‌آزمایی کنید.'}
-];
-const faqAr = [
-{q:'هل منهجية البحث صعبة وجافة جدًا؟',a:'ليس بالضرورة. عندما تكون كل خطوة صغيرة ومحددة، يتقدم العمل. ابدأ بنقطة قصيرة، مثل قراءة المقالة في ثلاث مرات هادفة، ثم انتقل إلى الخطوة التالية.'},
-{q:'ليس لدي وقت؛ من أين أبدأ؟',a:'ابدأ من خارطة الطريق واقرأ فقط المرحلة التي أنت فيها الآن. لا حاجة إلى قراءة كل المنشورات دفعة واحدة.'},
-{q:'ما الفرق بين القناتين الفارسية والعربية؟',a:'قناتان مستقلتان، كل منهما بلغتها ومصطلحاتها المحلية: الفارسية في @NevisaResearch والعربية في @Zad_alBahith.'},
-{q:'هل يمكن للذكاء الاصطناعي أن يكتب البحث بدلًا مني؟',a:'لا. الذكاء الاصطناعي للأفكار والبحث والمسودة والتحرير، لا لاختلاق مصدر أو رقم أو اقتباس. يجب أن تراجع كل مخرجاته وتتحقق منها بنفسك.'}
-];
+const roadmapAr = window.NEVISA_CONTENT.roadmapAr;
+const faqFa = window.NEVISA_CONTENT.faqFa;
+const faqAr = window.NEVISA_CONTENT.faqAr;
 const booksCats = {fa:['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'], ar:['الكل','الفقه','أصول الفقه','القرآني','علوم الحديث','الأخلاق','العقائد','العلوم العقلية','الأديان والفرق','السيرة','التاريخ والجغرافيا','الأدب','المعاجم','السياسي','العلوم الجديدة','المجلات']};
 let curLang = 'fa';
-function renderFaq(){const list = curLang==='ar'?faqAr:faqFa;document.getElementById('faqList').innerHTML = list.map(f=>`<div class="faq-item"><h3>${f.q}</h3><p>${f.a}</p></div>`).join('');}
-function renderTabs2(){const arr = curLang==='ar'?roadmapAr:roadmap;document.getElementById('tabs').innerHTML = arr.map((r,i)=>`<button class="tab ${i===activeTab?'active':''}" onclick="setTab(${i})">${r.title}</button>`).join('');const r = arr[activeTab];const k = curLang==='ar'?'العقدة الشائعة:':'گرهٔ رایج:';const c = curLang==='ar'?'قائمة الخطوات الثلاث:':'چک‌لیست سه‌گامی:';const pl = curLang==='ar'?'منشورات المرحلة نفسها:':'پست‌های همین مرحله:';document.getElementById('roadmapPanel').innerHTML = `<p><strong>${k}</strong> ${r.knot}</p><p><strong>${c}</strong></p><ul>${r.steps.map(x=>`<li>${x}</li>`).join('')}</ul><p><strong>${pl}</strong></p><p>${r.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`).join(' &nbsp;·&nbsp; ')}</p>`;}
+function renderFaq(){const list = curLang==='ar'?faqAr:faqFa;document.getElementById('faqList').innerHTML = list.map(f=>`<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('');}
+function renderTabs2(){const arr = curLang==='ar'?roadmapAr:roadmap;document.getElementById('tabs').innerHTML = arr.map((r,i)=>`<button class="tab ${i===activeTab?'active':''}" onclick="setTab(${i})">${escapeHtml(r.title)}</button>`).join('');const r = arr[activeTab];const k = curLang==='ar'?'العقدة الشائعة:':'گرهٔ رایج:';const c = curLang==='ar'?'قائمة الخطوات الثلاث:':'چک‌لیست سه‌گامی:';const pl = curLang==='ar'?'منشورات المرحلة نفسها:':'پست‌های همین مرحله:';document.getElementById('roadmapPanel').innerHTML = `<p><strong>${k}</strong> ${escapeHtml(r.knot)}</p><p><strong>${c}</strong></p><ul>${r.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul><p><strong>${pl}</strong></p><p>${r.links.map(l=>`<a href="${escapeHtml(safeLink(l.u))}" target="_blank" rel="noopener">${escapeHtml(l.t)}</a>`).join(' &nbsp;·&nbsp; ')}</p>`;}
 function setText(id, txt){const el=document.getElementById(id); if(el) el.textContent=txt;}
 function setHTML(id, html){const el=document.getElementById(id); if(el) el.innerHTML=html;}
 function setLang(l){
