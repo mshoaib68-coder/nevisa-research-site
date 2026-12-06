@@ -6,6 +6,7 @@
 <title>نویسا پژوهش | آموزش روش تحقیق، مقاله‌نویسی و پایان‌نامه‌نویسی</title>
 <meta name="description" content="موضوع پژوهش را از کجا پیدا کنم؟ نویسا پژوهش، آموزش گام‌به‌گام انتخاب موضوع، طرح‌نامه، روش تحقیق، مقاله‌نویسی و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری است.">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="canonical" href="https://nevisaresearch.ir/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
@@ -113,9 +114,9 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <h2 id="archiveTitle">آرشیو نکات</h2>
 <p class="sub" id="archiveSub">همهٔ نکته‌ها از پست‌های منتشرشدهٔ کانال‌ها هستند. جست‌وجو کنید، بر اساس موضوع یا زبان فیلتر کنید، پیش از رفتن به تلگرام، گام عملی هر نکته را بخوانید.</p>
 <div class="controls">
-<input id="searchInput" type="search" placeholder="جست‌وجو در عنوان و توضیح…" oninput="renderLibrary()">
-<select id="topicFilter" onchange="renderLibrary()"><option value="all">همهٔ موضوع‌ها</option><option value="topic">موضوع</option><option value="method">روش</option><option value="writing">نگارش</option><option value="defense">دفاع</option><option value="ai">هوش مصنوعی</option></select>
-<select id="langFilter" onchange="renderLibrary()"><option value="all">فارسی و عربی</option><option value="fa">فقط فارسی</option><option value="ar">فقط عربی</option></select>
+<input id="searchInput" aria-label="جست‌وجوی مطالب" type="search" placeholder="جست‌وجو در عنوان و توضیح…" oninput="renderLibrary()">
+<select id="topicFilter" aria-label="موضوع" onchange="renderLibrary()"><option value="all">همهٔ موضوع‌ها</option><option value="topic">موضوع</option><option value="method">روش</option><option value="writing">نگارش</option><option value="defense">دفاع</option><option value="ai">هوش مصنوعی</option></select>
+<select id="langFilter" aria-label="زبان محتوا" onchange="renderLibrary()"><option value="all">فارسی و عربی</option><option value="fa">فقط فارسی</option><option value="ar">فقط عربی</option></select>
 </div>
 <div class="grid" id="libraryGrid"></div>
 <p id="emptyMsg" style="display:none;color:#6B7280">نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.</p>
@@ -125,10 +126,11 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="booksTitle">کتابخانه</h2>
 <div class="controls">
-<input id="booksSearch" type="search" placeholder="جست‌وجو در عنوان کتاب یا نویسنده…" oninput="renderBooks()">
+<input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="جست‌وجو در عنوان کتاب یا نویسنده…" oninput="renderBooks()">
 </div>
 <div class="tabs" id="booksTabs"></div>
 <div class="grid" id="booksGrid"></div>
+<p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
 </div>
 
 <div class="view" id="view-about">
@@ -180,11 +182,13 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <script src="data/content.js"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : '#'; } catch(e) { return '#'; } };
+const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };
+const normalizeSearch = value => String(value ?? '').normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[\u200c\s]+/g,' ').trim().toLowerCase();
 const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 function showView(id){
+const target = document.getElementById('view-'+id); if(!target || !target.classList.contains('view')) return;
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-document.getElementById('view-'+id).classList.add('active');
+target.classList.add('active');
 window.scrollTo({top:0,behavior:'smooth'});
 }
 const roadmap = window.NEVISA_CONTENT.roadmap;
@@ -201,11 +205,11 @@ function renderLibrary(){
 const q = (document.getElementById('searchInput').value || '').trim();
 const topic = document.getElementById('topicFilter').value;
 const lang = document.getElementById('langFilter').value;
-const list = library.filter(it => (topic==='all' || it.topic===topic) && (lang==='all' || it.lang===lang) && (!q || (it.title+it.desc).includes(q)));
+const list = library.filter(it => (topic==='all' || it.topic===topic) && (lang==='all' || it.lang===lang) && (!q || normalizeSearch(it.title+' '+it.desc).includes(normalizeSearch(q))));
 document.getElementById('libraryGrid').innerHTML = list.map(cardHtml).join('');
 document.getElementById('emptyMsg').style.display = list.length ? 'none' : 'block';
 }
-function openModal(id){const it = library.find(x=>x.id===id);document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = safeLink(it.link);document.getElementById('modalBack').style.display='flex';}
+function openModal(id){const it = library.find(x=>x.id===id);if(!it)return;document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = safeLink(it.link);document.getElementById('modalBack').style.display='flex';}
 function closeModal(){document.getElementById('modalBack').style.display='none';}
 function openJoinModal(){document.getElementById('joinModalBack').style.display='flex';}
 function closeJoinModal(){document.getElementById('joinModalBack').style.display='none';}
@@ -218,8 +222,9 @@ function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
 function renderBooks(){
 const q = (document.getElementById('booksSearch').value || '').trim();
 const selectedCategory = booksCats.fa[booksCats[curLang].indexOf(activeBookCat)] || 'همه';
-const list = books.filter(b => (selectedCategory==='همه' || b.cat===selectedCategory) && (!q || (b.title+b.author).includes(q)));
-document.getElementById('booksGrid').innerHTML = list.map(b=>`<div class="card"><div><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.author)} — ${escapeHtml(curLang==='ar' ? (booksCats.ar[booksCats.fa.indexOf(b.cat)] || b.cat) : b.cat)}</p></div><div class="foot"><a class="small-btn teal" href="${escapeHtml(safeLink(b.link))}" target="_blank" rel="noopener">مشاهده</a></div></div>`).join('');
+const list = books.filter(b => (selectedCategory==='همه' || b.cat===selectedCategory) && (!q || normalizeSearch(b.title+' '+b.author).includes(normalizeSearch(q))));
+document.getElementById('booksGrid').innerHTML = list.map(b=>`<div class="card"><div><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.author)} — ${escapeHtml(curLang==='ar' ? (booksCats.ar[booksCats.fa.indexOf(b.cat)] || b.cat) : b.cat)}</p></div><div class="foot"><a class="small-btn teal" href="${escapeHtml(safeLink(b.link))}" target="_blank" rel="noopener">${curLang==='ar'?'عرض':'مشاهده'}</a></div></div>`).join('');
+const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد كتب متاحة بهذا البحث.':'کتابی مطابق این جست‌وجو در دسترس نیست.';}
 }
 
 const TOPIC_LABEL = {fa:{topic:'موضوع',method:'روش',writing:'نگارش',defense:'دفاع',ai:'هوش مصنوعی'}, ar:{topic:'الموضوع',method:'المنهج',writing:'الكتابة',defense:'المناقشة',ai:'الذكاء الاصطناعي'}};
@@ -233,7 +238,10 @@ function renderTabs2(){const arr = curLang==='ar'?roadmapAr:roadmap;document.get
 function setText(id, txt){const el=document.getElementById(id); if(el) el.textContent=txt;}
 function setHTML(id, html){const el=document.getElementById(id); if(el) el.innerHTML=html;}
 function setLang(l){
+  l = l==='ar'?'ar':'fa';
+  const previousCategory = booksCats[curLang]?.indexOf(activeBookCat) ?? 0;
   curLang = l;
+  activeBookCat = booksCats[l][Math.max(0,previousCategory)] || booksCats[l][0];
   try{localStorage.setItem('nevisa-lang', l);}catch(e){}
   document.documentElement.lang = l;
   const ar = l==='ar';
@@ -276,11 +284,11 @@ function setLang(l){
   setText('joinClose', ar ? 'إغلاق' : 'بستن');
   setText('modalLink', ar ? 'قراءة المنشور في تيليغرام' : 'خواندن پست در تلگرام');
   setText('modalClose', ar ? 'إغلاق' : 'بستن');
-  const si = document.getElementById('searchInput'); if(si) si.placeholder = ar ? 'ابحث في العنوان والوصف…' : 'جست‌وجو در عنوان و توضیح…';
-  const bs = document.getElementById('booksSearch'); if(bs) bs.placeholder = ar ? 'ابحث في عنوان الكتاب أو مؤلفه…' : 'جست‌وجو در عنوان کتاب یا نویسنده…';
-  const tf = document.getElementById('topicFilter'); if(tf){const opts = ar ? [['all','كل الموضوعات'],['topic','الموضوع'],['method','المنهج'],['writing','الكتابة'],['defense','المناقشة'],['ai','الذكاء الاصطناعي']] : [['all','همهٔ موضوع‌ها'],['topic','موضوع'],['method','روش'],['writing','نگارش'],['defense','دفاع'],['ai','هوش مصنوعی']]; const v=tf.value; tf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); tf.value=v;}
-  const lf = document.getElementById('langFilter'); if(lf){const opts = ar ? [['all','الفارسية والعربية'],['fa','الفارسية فقط'],['ar','العربية فقط']] : [['all','فارسی و عربی'],['fa','فقط فارسی'],['ar','فقط عربی']]; const v=lf.value; lf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); lf.value=v;}
-  const em = document.getElementById('emptyMsg'); if(em) em.textContent = ar ? 'لم تُعثر على نقطة بهذا الترشيح. خفف الترشيح.' : 'نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.';
+  const si = document.getElementById('searchInput'); if(si){si.placeholder = ar ? 'ابحث في العنوان والوصف…' : 'جست‌وجو در عنوان و توضیح…';si.setAttribute('aria-label',ar?'البحث في المنشورات':'جست‌وجوی مطالب');}
+  const bs = document.getElementById('booksSearch'); if(bs){bs.placeholder = ar ? 'ابحث في عنوان الكتاب أو مؤلفه…' : 'جست‌وجو در عنوان کتاب یا نویسنده…';bs.setAttribute('aria-label',ar?'البحث في الكتب':'جست‌وجوی کتاب');}
+  const tf = document.getElementById('topicFilter'); if(tf){tf.setAttribute('aria-label',ar?'الموضوع':'موضوع');const opts = ar ? [['all','كل الموضوعات'],['topic','الموضوع'],['method','المنهج'],['writing','الكتابة'],['defense','المناقشة'],['ai','الذكاء الاصطناعي']] : [['all','همهٔ موضوع‌ها'],['topic','موضوع'],['method','روش'],['writing','نگارش'],['defense','دفاع'],['ai','هوش مصنوعی']]; const v=tf.value; tf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); tf.value=v;}
+  const lf = document.getElementById('langFilter'); if(lf){lf.setAttribute('aria-label',ar?'لغة المحتوى':'زبان محتوا');const opts = ar ? [['all','الفارسية والعربية'],['fa','الفارسية فقط'],['ar','العربية فقط']] : [['all','فارسی و عربی'],['fa','فقط فارسی'],['ar','فقط عربی']]; const v=lf.value; lf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); lf.value=v;}
+  const em = document.getElementById('emptyMsg'); if(em) em.textContent = ar ? 'لم يُعثر على نتيجة بهذا الترشيح. خفّف عوامل التصفية.' : 'نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.';
   if(!booksCats[curLang].includes(activeBookCat)) activeBookCat = booksCats[curLang][0];
   renderTabs2(); renderLibrary(); renderBooksTabs2(); renderBooks(); renderFaq();
 }
