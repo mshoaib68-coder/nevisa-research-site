@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
+const crypto=require('node:crypto');
+function assetVersion(file){const bytes=fs.readFileSync(path.join(root,file));return crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,12);}
 const {parseContent}=require('./import-reviewed.cjs');
 const {validateEditorial}=require('./editorial-quality.cjs');
 const d=parseContent(fs.readFileSync(path.join(root,'data/content.js'),'utf8'));
@@ -18,3 +20,5 @@ const schema=JSON.stringify({"@context":"https://schema.org","@type":"ItemList",
 h=h.replace(/<script id="library-item-list" type="application\/ld\+json">[\s\S]*?<\/script>/,'').replace('</head>','<script id="library-item-list" type="application/ld+json">'+schema+'</script></head>');
 return h;};
 const p=path.join(root,'library.html');const h=render(d,fs.readFileSync(p,'utf8'));if((h.match(/<article id="book-/g)||[]).length!==d.books.length)throw Error('Static library generation failed');fs.writeFileSync(p,h);console.log(JSON.stringify({staticLibrary:d.books.length}));
+
+const indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');for(const file of ['data/content.js','data/shop.js']){const re=new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?v=[a-f0-9]+)?"','g');if(!re.test(index))throw Error('Missing asset '+file);index=index.replace(re,'src="'+file+'?v='+assetVersion(file)+'"');}fs.writeFileSync(indexPath,index);
