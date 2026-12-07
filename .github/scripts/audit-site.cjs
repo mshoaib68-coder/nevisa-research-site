@@ -3,6 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const {parseContent,mergeApproved}=require('./import-reviewed.cjs');
 const {validateEditorial,forbidden}=require('./editorial-quality.cjs');
 const root=path.resolve(__dirname,'../..');
+const crypto=require('node:crypto');
+function assetVersion(file){const bytes=fs.readFileSync(path.join(root,file));return crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,12);}
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),data=parseContent(read('data/content.js'));
 const shop=JSON.parse(read('data/shop.js').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
@@ -10,6 +12,7 @@ const issues=[],warnings=[];
 function check(ok,msg){if(!ok)issues.push(msg)}
 const urls=[];
 function link(u,where){try{const x=new URL(u);check(x.protocol==='https:'&&!x.username&&!x.password,where+': unsafe URL');check(!/^\/c\/|^\+|^\/joinchat/i.test(x.hostname==='t.me'?x.pathname:''),where+': private/invite URL');if(x.hostname==='t.me')check(!/^\/\+/.test(x.pathname),where+': invite URL');urls.push(x.href)}catch(e){issues.push(where+': malformed URL')}}
+for(const file of ['data/content.js','data/shop.js'])check(html.includes('src="'+file+'?v='+assetVersion(file)+'"'),'stale asset version '+file);
 const canonical=html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
 check(canonical==='https://nevisaresearch.ir/','canonical mismatch');
 check(/<html lang="fa" dir="rtl">/.test(html),'root language/direction');
@@ -29,7 +32,7 @@ const la=data.libraryAccess;
 check(la?.mode==='channel-free'&&la.joinUrl==='https://t.me/NevisaLibrary'&&la.postBase===la.joinUrl,'verified public library configuration');
 const bookLinks=new Set();
 for(const r of data.books){check(r.access==='channel-free'&&r.link.startsWith(la.postBase+'/')&&/^[1-9]\d*$/.test(r.link.slice(la.postBase.length+1))&&!bookLinks.has(r.link),'library scoped link and unique post');bookLinks.add(r.link);}
-for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u)),'missing local resource: '+u)}
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u.split('?')[0])),'missing local resource: '+u)}
 const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
 // Use a deliberately small DOM harness for actual application initialization and event functions.

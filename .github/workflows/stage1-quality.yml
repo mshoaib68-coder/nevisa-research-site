@@ -1,7 +1,7 @@
 name: Experimental site quality
 on:
   push:
-    branches: [daneshban-stage1, daneshban-library-refresh, daneshban-public-library-20261206, daneshban-editorial-quality-20261207]
+    branches: [daneshban-stage1, daneshban-library-refresh, daneshban-public-library-20261206, daneshban-editorial-quality-20261207, daneshban-cache-20261207]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       - name: Static and bilingual DOM smoke audit
         run: |
           node .github/scripts/render-library.cjs
-          git diff --exit-code -- library.html
+          git diff --exit-code -- library.html index.html
           node .github/scripts/audit-site.cjs
       - name: Install isolated Chromium test tools
         run: |

@@ -226,8 +226,8 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 </div>
 
-<script src="data/content.js"></script>
-<script src="data/shop.js"></script>
+<script src="data/content.js?v=6eef765a29db"></script>
+<script src="data/shop.js?v=1355db40357e"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };

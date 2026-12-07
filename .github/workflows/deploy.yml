@@ -109,3 +109,32 @@ jobs:
           else:
               print('Public verification incomplete: '+', '.join(missing));sys.exit(1)
           PY
+      - name: Verify ordinary visitor URLs and versioned assets
+        run: |
+          python3 <<'PY'
+          import hashlib, pathlib, urllib.request, time, sys
+          base='https://nevisaresearch.ir/'
+          targets={'':'index.html','library.html':'library.html'}
+          for p in ('data/content.js','data/shop.js'):
+              b=pathlib.Path(p).read_bytes()
+              v=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()[:12]
+              targets[p+'?v='+v]=p
+          for attempt in range(3):
+              stale=[]
+              for route,p in targets.items():
+                  try:
+                      req=urllib.request.Request(base+route,headers={'User-Agent':'Mozilla/5.0 (compatible; Nevisa visitor verification)'})
+                      with urllib.request.urlopen(req,timeout=12) as res:
+                          actual=res.read(4*1024*1024)
+                          if actual!=pathlib.Path(p).read_bytes():
+                              stale.append(route or '/')
+                              print('Ordinary URL stale:',route or '/', 'Age:',res.headers.get('Age','none'),'Cache-Control:',res.headers.get('Cache-Control','none'),flush=True)
+                  except Exception as e:
+                      stale.append(route or '/')
+                      print('Ordinary URL failed:',route or '/',type(e).__name__,flush=True)
+              if not stale:
+                  print('Ordinary visitor HTML and fingerprinted assets match release.');break
+              if attempt<2:time.sleep(5)
+          else:
+              print('Ordinary visitor verification failed: '+', '.join(stale));sys.exit(1)
+          PY
