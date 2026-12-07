@@ -2,15 +2,16 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const {parseContent}=require('./import-reviewed.cjs');
+const {validateEditorial}=require('./editorial-quality.cjs');
 const d=parseContent(fs.readFileSync(path.join(root,'data/content.js'),'utf8'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const a=d.libraryAccess;
 if(a?.mode!=='channel-free'||a.joinUrl!=='https://t.me/NevisaLibrary'||a.postBase!==a.joinUrl)throw Error('Invalid public library configuration');;
 const ids=new Set(),links=new Set();
-for(const b of d.books){if(!/^book-[0-9]+$/.test(b.id)||ids.has(b.id)||links.has(b.link)||b.access!=='channel-free'||!b.link.startsWith(a.postBase+'/')||!/^[1-9]\d*$/.test(b.link.slice(a.postBase.length+1))||!b.descriptionFa||!b.descriptionAr||!b.basis)throw Error('Invalid library entry');ids.add(b.id);links.add(b.link);}
+for(const b of d.books){if(!/^book-[0-9]+$/.test(b.id)||ids.has(b.id)||links.has(b.link)||b.access!=='channel-free'||!b.link.startsWith(a.postBase+'/')||!/^[1-9]\d*$/.test(b.link.slice(a.postBase.length+1))||!b.basis)throw Error('Invalid library entry');validateEditorial(b);ids.add(b.id);links.add(b.link);}
 
 const render=(d,h)=>{const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const a=d.libraryAccess;const cats=[...new Set(d.books.map(b=>b.cat))];const intro='<p>کتابخانه نویسا، جایی برای کشف منابع تازه و ادامه مسیر مطالعه است. نام کتاب، نویسنده یا موضوع دلخواه را در فهرست پیدا کنید و برای دریافت فایل به پیام اصلی آن در کانال عمومی کتابخانه بروید. عضویت در کانال برای دنبال‌کردن تازه‌ها اختیاری است.</p><p><a class="cta" href="'+esc(a.joinUrl)+'" target="_blank" rel="noopener">مشاهده تازه‌های کتابخانه در تلگرام</a></p><p>تعداد منابع معرفی‌شده: '+d.books.length+'</p><nav aria-label="موضوعات کتابخانه">'+cats.map((cat,i)=>'<a href="#category-'+(i+1)+'">'+esc(cat)+'</a>').join('')+'</nav>';
-const articles=cats.map((cat,i)=>'<section id="category-'+(i+1)+'"><h2>'+esc(cat)+'</h2>'+d.books.filter(b=>b.cat===cat).map(b=>'<article id="'+esc(b.id)+'"><h3>'+esc(b.title)+'</h3><p><strong>پدیدآورنده:</strong> '+esc(b.author||'مشخص نشده')+'</p><p>'+esc(b.descriptionFa)+'</p><small>مبنای معرفی: '+esc(b.basis)+'</small><p><a class="cta" href="'+esc(b.link)+'" target="_blank" rel="noopener">مشاهده «'+esc(b.title)+'» در کتابخانه</a></p></article>').join('')+'</section>').join('');
+const articles=cats.map((cat,i)=>'<section id="category-'+(i+1)+'"><h2>'+esc(cat)+'</h2>'+d.books.filter(b=>b.cat===cat).map(b=>'<article id="'+esc(b.id)+'"><h3>'+esc(b.title)+'</h3>'+(b.author?'<p><strong>پدیدآورنده:</strong> '+esc(b.author)+'</p>':'')+(b.descriptionFa?'<p>'+esc(b.descriptionFa)+'</p>':'')+'<p><a class="cta" href="'+esc(b.link)+'" target="_blank" rel="noopener">مشاهده «'+esc(b.title)+'» در کتابخانه</a></p></article>').join('')+'</section>').join('');
 h=h.replace(/(<main><h1>[\s\S]*?<\/h1>)[\s\S]*?(<section class="contact">)/,(_,a,b)=>a+intro+articles+b);
 h=h.replaceAll('دسترسی رایگان به پیام‌های منابع در کانال کتابخانه نویسا.','معرفی کتاب‌ها و نویسندگان، دسته‌بندی موضوعی و پیوند مستقیم به کانال عمومی کتابخانه نویسا.').replaceAll('استعلام شرایط دسترسی.','معرفی کتاب‌ها و نویسندگان، دسته‌بندی موضوعی و پیوند مستقیم به کانال عمومی کتابخانه نویسا.');
 const schema=JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"فهرست منابع کتابخانه نویسا",numberOfItems:d.books.length,itemListElement:d.books.map((b,i)=>({"@type":"ListItem",position:i+1,name:b.title,url:"https://nevisaresearch.ir/library.html#"+b.id}))}).replace(/</g,"\\u003c");
