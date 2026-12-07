@@ -85,5 +85,17 @@ try{validateEditorial({...data.books[0],descriptionFa:'معرفی اولیه ب�
 const bookFixture={kind:'book',title:'Synthetic test book',author:'Synthetic author',cat:'فقه',descriptionFa:'',descriptionAr:'',basis:'Synthetic identity evidence for this isolated test only',editorialStatus:'metadata-only',link:'https://t.me/NevisaLibrary/999999999',messageId:999999999,channelPostVerified:true};
 try{const result=mergeApproved(data,[bookFixture]);check(result.stats.added===1&&result.data.books.at(-1).descriptionFa==='','verified channel post authorizes metadata-only listing')}catch(e){issues.push('book import test: '+e.message)}
 for(const bad of [{...bookFixture,channelPostVerified:false},{...bookFixture,messageId:999999998},{...bookFixture,link:'https://t.me/OtherChannel/999999999'},{...bookFixture,descriptionFa:'معرفی اولیه بر اساس نام فایل'}]){try{mergeApproved(data,[bad]);issues.push('invalid book import accepted')}catch(e){}}
+// Burst acceptance test: 100 verified library posts; no model/network calls or production data mutation.
+try{
+ const original=JSON.stringify(data);
+ const batch=Array.from({length:100},(_,i)=>({...bookFixture,title:'Synthetic burst test '+i,messageId:900000000+i,link:'https://t.me/NevisaLibrary/'+(900000000+i)}));
+ const one=mergeApproved(data,batch);
+ assert.equal(one.stats.added,100);assert.equal(one.data.books.length,data.books.length+100);
+ assert.equal(new Set(one.data.books.map(b=>b.id)).size,one.data.books.length);
+ const repeat=mergeApproved(one.data,batch);
+ assert.equal(repeat.stats.unchanged,100);assert.equal(repeat.stats.added,0);
+ assert.equal(JSON.stringify(data),original);
+ console.log('Burst intake regression: 100 authorized metadata listings imported without model; repeat is idempotent');
+}catch(e){issues.push('100-book burst test: '+e.message)}
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
