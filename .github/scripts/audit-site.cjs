@@ -32,7 +32,7 @@ const la=data.libraryAccess;
 check(la?.mode==='channel-free'&&la.joinUrl==='https://t.me/NevisaLibrary'&&la.postBase===la.joinUrl,'verified public library configuration');
 const bookLinks=new Set();
 for(const r of data.books){check(r.access==='channel-free'&&r.link.startsWith(la.postBase+'/')&&/^[1-9]\d*$/.test(r.link.slice(la.postBase.length+1))&&!bookLinks.has(r.link),'library scoped link and unique post');bookLinks.add(r.link);}
-for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u.split('?')[0])),'missing local resource: '+u)}
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u.split(/[?#]/)[0])),'missing local resource: '+u)}
 const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
 // Use a deliberately small DOM harness for actual application initialization and event functions.
