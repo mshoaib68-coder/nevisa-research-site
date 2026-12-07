@@ -80,5 +80,10 @@ for(const b of data.books){check(b.access==='channel-free'&&bookLinks.has(b.link
 for(const b of data.books){try{validateEditorial(b)}catch(e){issues.push(e.message)}}
 check(!forbidden.test(read('library.html').replace(/<script[\s\S]*?<\/script>/g,'')),'static library has no internal editorial notes');
 try{validateEditorial({...data.books[0],descriptionFa:'معرفی اولیه بر اساس نام فایل'});issues.push('Draft-language gate failed')}catch(e){}
+
+// The administrator's verified library post authorizes listing, independently of copy completion.
+const bookFixture={kind:'book',title:'Synthetic test book',author:'Synthetic author',cat:'فقه',descriptionFa:'',descriptionAr:'',basis:'Synthetic identity evidence for this isolated test only',editorialStatus:'metadata-only',link:'https://t.me/NevisaLibrary/999999999',messageId:999999999,channelPostVerified:true};
+try{const result=mergeApproved(data,[bookFixture]);check(result.stats.added===1&&result.data.books.at(-1).descriptionFa==='','verified channel post authorizes metadata-only listing')}catch(e){issues.push('book import test: '+e.message)}
+for(const bad of [{...bookFixture,channelPostVerified:false},{...bookFixture,messageId:999999998},{...bookFixture,link:'https://t.me/OtherChannel/999999999'},{...bookFixture,descriptionFa:'معرفی اولیه بر اساس نام فایل'}]){try{mergeApproved(data,[bad]);issues.push('invalid book import accepted')}catch(e){}}
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
