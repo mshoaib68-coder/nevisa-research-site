@@ -297,6 +297,8 @@ function setText(id, txt){const el=document.getElementById(id); if(el) el.textCo
 function setHTML(id, html){const el=document.getElementById(id); if(el) el.innerHTML=html;}
 
 const services = [
+{fa:['داوری علمی مقاله پیش از ارسال','ارزیابی انسجام مسئله، روش، استدلال و منابع؛ دریافت گزارش اولویت‌های اصلاح.'],ar:['مراجعة المقالة قبل تقديمها','تقييم اتساق الإشكالية والمنهج والاستدلال والمصادر، مع تقرير بأولويات التصحيح.']},
+{fa:['بازنگری مقاله ردشده','تحلیل نظر داوران و تدوین برنامه اصلاح با مشارکت پژوهشگر.'],ar:['مراجعة المقالة المرفوضة','تحليل ملاحظات المحكّمين ووضع خطة للمراجعة بمشاركة الباحث.']},
 {fa:['آموزش مقاله‌نویسی و روش تحقیق','آموزش گام‌به‌گام انتخاب مسئله، روش، ساختار مقاله و نگارش علمی.'],ar:['تعليم كتابة المقالات ومنهجية البحث','تعليم تدريجي لاختيار الإشكالية والمنهج وبنية المقالة والكتابة العلمية.']},
 {fa:['مشاوره علمی و پژوهشی','راهنمایی در انتخاب موضوع، طرح پژوهش، روش‌شناسی و برنامه‌ریزی پژوهش.'],ar:['الاستشارة العلمية والبحثية','إرشاد في اختيار الموضوع وخطة البحث والمنهجية والتخطيط.']},
 {fa:['دستیار پژوهشی','راهنمایی در یافتن و بررسی منابع و سازمان‌دهی شواهد؛ با رعایت امانت علمی.'],ar:['المساعد البحثي','إرشاد في العثور على المصادر وفحصها وتنظيم الشواهد مع مراعاة الأمانة العلمية.']},
@@ -307,7 +309,7 @@ const services = [
 function renderServices(){
  const ar=curLang==='ar';
  const el=document.getElementById('servicesGrid');if(!el)return;
- el.innerHTML=services.map(s=>'<article class="card"><div><h3>'+escapeHtml(s[curLang][0])+'</h3><p>'+escapeHtml(s[curLang][1])+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استفسار وطلب':'مشاوره و ثبت سفارش')+'</a></div></article>').join('');
+ el.innerHTML=services.map((s,i)=>{const page=i<2?'research-support.html#scientific-services':i===2?'research-training.html':i===3||i===4?'research-support.html':i===5||i===6?'translation-editing.html':'educational-products.html';return `<article class="card"><div><h3>${escapeHtml(s[curLang][0])}</h3><p>${escapeHtml(s[curLang][1])}</p></div><div class="foot"><a class="small-btn" href="${page}">${ar?'تفاصيل الخدمة':'جزئیات خدمت'}</a> <a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">${ar?'استشارة المدير':'مشورت با مدیر'}</a></div></article>`;}).join('');
 }
 
 
