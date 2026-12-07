@@ -48,7 +48,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),expectedBooks);
   assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/NevisaLibrary'));
-  assert.ok((await page.locator('#booksGrid article a').first().innerText()).includes('دریافت فایل'));
+  assert.ok((await page.locator('#booksGrid article a[href^="https://t.me/"]').first().innerText()).includes('دریافت فایل'));
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
   assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('۴۲')));
