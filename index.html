@@ -18,11 +18,7 @@
 <meta name="twitter:title" content="نویسا پژوهش | آموزش، مشاوره و خدمات تخصصی پژوهش">
 <meta name="twitter:description" content="آموزش روش تحقیق و مقاله‌نویسی، مشاوره علمی، ترجمه تخصصی، ویراستاری، طراحی پاورپوینت و محصولات آموزشی نویسا پژوهش. برای ثبت سفارش با مدیر در ارتباط باشید.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","inLanguage":"fa"},
-{"@type":"Organization","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","sameAs":["https://t.me/NevisaResearch","https://t.me/Zad_alBahith","https://eitaa.com/NevisaResearch","https://ble.ir/nevisaresearch"]},
-{"@type":"Person","name":"رضا ملازاده یامچی","jobTitle":"پژوهشگر و مدرس دانشگاه","worksFor":{"@type":"Organization","name":"نویسا پژوهش"},"sameAs":["https://civilica.com/p/246804/","https://www.magiran.com/author/profile/499475/","https://ensani.ir/fa/article/author/213663"]}
-]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","inLanguage":"fa"},{"@type":"Organization","name":"نویسا پژوهش","alternateName":"Nevisa Research","url":"https://nevisaresearch.ir/","sameAs":["https://t.me/NevisaResearch","https://t.me/Zad_alBahith","https://eitaa.com/NevisaResearch","https://ble.ir/nevisaresearch"]},{"@type":"Person","name":"رضا ملازاده یامچی","jobTitle":"پژوهشگر و مدرس دانشگاه","worksFor":{"@type":"Organization","name":"نویسا پژوهش"},"sameAs":["https://civilica.com/p/246804/","https://www.magiran.com/author/profile/499475/","https://ensani.ir/fa/article/author/213663","https://www.noormags.ir/view/fa/creator/450146/%D8%B1%D8%B6%D8%A7_%D9%85%D9%84%D8%A7%D8%B2%D8%A7%D8%AF%D9%87_%DB%8C%D8%A7%D9%85%DA%86%DB%8C"]},{"@type":"Person","name":"میثم شعیب","alumniOf":{"@type":"CollegeOrUniversity","name":"دانشگاه فردوسی مشهد"},"sameAs":["https://www.magiran.com/author/profile/457370/%D9%85%DB%8C%D8%AB%D9%85-%D8%B4%D8%B9%DB%8C%D8%A8","https://www.noormags.ir/view/fa/creator/250004/%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8","https://ensani.ir/fa/article/author/170297","https://orcid.org/0000-0003-2904-9601"]}]}
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
@@ -80,7 +76,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </head>
 <body>
 <header><div class="head">
-<span class="logo" onclick="showView('home')">نویسا پژوهش</span><div><button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
+<span class="logo" onclick="showView('home')">نویسا پژوهش</span><div><a class="small-btn" id="headerContact" onclick="showView('about')" href="#about">ارتباط با ما</a> <button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
 </div></header>
 
 <div class="wrap">
@@ -101,8 +97,10 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <a onclick="showView('faq')" href="#faq" id="menu-faq">پرسش‌های پرتکرار</a>
 <a onclick="showView('services')" href="#services" id="menu-services">خدمات پژوهشی</a>
 <a onclick="showView('shop')" href="#shop" id="menu-shop">فروشگاه</a>
-<a onclick="showView('about')" href="#about" id="menu-about">درباره ما</a>
+<a onclick="showView('about')" href="#about" id="menu-about">مدیران و ارتباط با ما</a>
+<a href="publications.html" id="menu-publications">آثار علمی</a>
 </div>
+<section class="panel" style="margin-top:20px;text-align:start"><h2 id="homeTeamTitle">با مدیران نویسا آشنا شوید</h2><p id="homeTeamText">رضا ملازاده یامچی و میثم شعیب؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.</p><a class="btn btn-teal" id="homeContact" onclick="showView('about')" href="#about">معرفی مدیران و ارتباط با ما</a> <a class="btn btn-line" id="homePapers" href="publications.html">مشاهده آثار علمی</a></section>
 <div class="panel" style="margin-top:24px;text-align:right">
 <h2 id="seoResourcesTitle">راهنمای خدمات و منابع نویسا</h2>
 <ul><li><a href="research-training.html" id="seoTraining">آموزش روش تحقیق و مقاله‌نویسی</a></li><li><a href="translation-editing.html" id="seoTranslation">ترجمه تخصصی و ویراستاری علمی</a></li><li><a href="research-support.html" id="seoSupport">مشاوره و دستیار پژوهشی</a></li><li><a href="educational-products.html" id="seoProducts">درس‌نامه و طراحی پاورپوینت آموزشی</a></li><li><a href="library.html" id="seoLibrary">معرفی کتاب‌ها و منابع پژوهشی</a></li></ul>
@@ -160,9 +158,10 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 
 <div class="view" id="view-about">
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
-<h2 id="aboutTitle">درباره ما</h2>
+<h2 id="aboutTitle">مدیران نویسا و ارتباط با ما</h2>
 <p id="aboutMission">نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.</p>
-<p id="aboutAdmin">مدیر علمی: رضا ملازاده یامچی، پژوهشگر و مدرس دانشگاه در حوزهٔ علوم قرآن و حدیث و الهیات.<br>مقالات او: <a href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سیویلیکا</a> · <a href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">مگیران</a> · <a href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a></p>
+<div class="grid" id="teamProfiles"><article class="card"><h3>رضا ملازاده یامچی</h3><p id="teamBio0">پژوهشگر و مدرس دانشگاه؛ علوم قرآن و حدیث و الهیات</p><p class="profile-links"><a class="small-btn" href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سیویلیکا</a> <a class="small-btn" href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">مگیران</a> <a class="small-btn" href="https://www.noormags.ir/view/fa/creator/450146/%D8%B1%D8%B6%D8%A7_%D9%85%D9%84%D8%A7%D8%B2%D8%A7%D8%AF%D9%87_%DB%8C%D8%A7%D9%85%DA%86%DB%8C" target="_blank" rel="noopener">نورمگز</a> <a class="small-btn" href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a></p></article>
+<article class="card"><h3>میثم شعیب</h3><p id="teamBio1">دانش‌آموخته دکتری فقه و مبانی حقوق اسلامی، دانشگاه فردوسی مشهد</p><p class="profile-links"><a class="small-btn" href="https://www.magiran.com/author/profile/457370/%D9%85%DB%8C%D8%AB%D9%85-%D8%B4%D8%B9%DB%8C%D8%A8" target="_blank" rel="noopener">مگیران</a> <a class="small-btn" href="https://www.noormags.ir/view/fa/creator/250004/%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8" target="_blank" rel="noopener">نورمگز</a> <a class="small-btn" href="https://civilica.com/search/paper/n-%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8/" target="_blank" rel="noopener">سیویلیکا (جست‌وجوی آثار)</a> <a class="small-btn" href="https://ensani.ir/fa/article/author/170297" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a> <a class="small-btn" href="https://orcid.org/0000-0003-2904-9601" target="_blank" rel="noopener">ORCID</a></p></article></div><p><a id="aboutPapers" class="btn btn-teal" href="publications.html">مشاهده مقالات علمی مدیران</a></p><section class="panel"><h3 id="contactTitle">ارتباط مستقیم با نویسا</h3><p><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام: @Minimal_110</a> <a class="small-btn" href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا</a> <a class="small-btn" href="tel:09142353876" dir="ltr">09142353876</a></p></section>
 </div>
 
 <div class="view" id="view-faq">
@@ -394,7 +393,7 @@ function setLang(l){
   setText('booksPolicy',ar?'ابحث عن المصادر حسب الموضوع أو العنوان، وانتقل إلى المنشور الأصلي في تلغرام. يمكنك الانضمام إلى القناة لمتابعة المصادر الجديدة.':'منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.');
   setText('libraryJoin',ar?'تصفّح جديد مكتبة نویسا على تلغرام':'مشاهده تازه‌های کتابخانه در تلگرام');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
-  const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'من نحن'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'درباره ما'};
+  const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'الإدارة والتواصل'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'مدیران و ارتباط با ما'};
   Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
   document.querySelectorAll('.back').forEach(b=>b.textContent = ar ? '← العودة إلى الصفحة الرئيسية' : '← بازگشت به صفحهٔ اصلی');
   setText('roadmapTitle', ar ? 'خارطة الطريق' : 'نقشهٔ راه');
@@ -402,9 +401,18 @@ function setLang(l){
   setText('archiveTitle', ar ? 'أرشيف النقاط' : 'آرشیو نکات');
   setText('archiveSub', ar ? 'كل النقاط من منشورات القنوات المنشورة. ابحث، ورشّح بحسب الموضوع أو اللغة، واقرأ الخطوة العملية لكل نقطة قبل الذهاب إلى تيليغرام.' : 'همهٔ نکته‌ها از پست‌های منتشرشدهٔ کانال‌ها هستند. جست‌وجو کنید، بر اساس موضوع یا زبان فیلتر کنید، پیش از رفتن به تلگرام، گام عملی هر نکته را بخوانید.');
   setText('booksTitle', ar ? 'المكتبة' : 'کتابخانه');
-  setText('aboutTitle', ar ? 'من نحن' : 'درباره ما');
+  setText('aboutTitle', ar ? 'الإدارة والتواصل' : 'مدیران نویسا و ارتباط با ما');
   setText('aboutMission', ar ? 'نویسا پژوهش تعليم منهجية البحث والكتابة العلمية لطلبة الماجستير والدكتوراه والباحثين الناطقين بالفارسية والعربية.' : 'نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.');
-  setHTML('aboutAdmin', ar ? 'المدير العلمي: رضا ملازاده یامچی، باحث ومدرّس جامعي في علوم القرآن والحديث واللاهوت.<br>مقالاته: <a href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سيفيليكا</a> · <a href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">ماغيران</a> · <a href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">بوابة العلوم الإنسانية الشاملة</a>' : 'مدیر علمی: رضا ملازاده یامچی، پژوهشگر و مدرس دانشگاه در حوزهٔ علوم قرآن و حدیث و الهیات.<br>مقالات او: <a href="https://civilica.com/p/246804/" target="_blank" rel="noopener">سیویلیکا</a> · <a href="https://www.magiran.com/author/profile/499475/" target="_blank" rel="noopener">مگیران</a> · <a href="https://ensani.ir/fa/article/author/213663" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a>');
+  setText('headerContact',ar?'اتصل بنا':'ارتباط با ما');
+  setText('menu-publications',ar?'الأعمال العلمية':'آثار علمی');
+  setText('homeTeamTitle',ar?'تعرّف على إدارة نویسا':'با مدیران نویسا آشنا شوید');
+  setText('homeTeamText',ar?'رضا ملازاده يامچي وميثم شعيب؛ للتعرف على مجالاتهما البحثية وأعمالهما العلمية راجع ملفات المؤلفين.':'رضا ملازاده یامچی و میثم شعیب؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.');
+  setText('homeContact',ar?'التعريف بالإدارة والتواصل':'معرفی مدیران و ارتباط با ما');
+  setText('homePapers',ar?'الأعمال العلمية':'مشاهده آثار علمی');
+  setText('aboutPapers',ar?'مقالات الإدارة العلمية':'مشاهده مقالات علمی مدیران');
+  setText('contactTitle',ar?'التواصل المباشر مع نویسا':'ارتباط مستقیم با نویسا');
+  setText('teamBio0',ar?"باحث ومدرّس جامعي في علوم القرآن والحديث واللاهوت":"پژوهشگر و مدرس دانشگاه؛ علوم قرآن و حدیث و الهیات");
+  setText('teamBio1',ar?"حاصل على الدكتوراه في الفقه وأصول الحقوق الإسلامية من جامعة فردوسي في مشهد":"دانش‌آموخته دکتری فقه و مبانی حقوق اسلامی، دانشگاه فردوسی مشهد");
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
   setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
   setText('shopIntro',ar?'دروس وكتب وعروض تعليمية؛ موارد مجانية ومنتجات قابلة للطلب.':'درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.');
@@ -446,6 +454,7 @@ function renderBooksTabs2(){const cats = booksCats[curLang]; document.getElement
 
 try{curLang = localStorage.getItem('nevisa-lang')||'fa';}catch(e){curLang='fa';}
 setLang(curLang);
+if(window.location&&/^#[a-z-]+$/.test(window.location.hash))showView(window.location.hash.slice(1));
 
 </script>
 </body>

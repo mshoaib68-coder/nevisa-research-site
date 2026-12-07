@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8']};
+ const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8']};
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -18,6 +18,14 @@ const server=http.createServer((req,res)=>{
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('lang'),'fa');
+  await page.locator('#headerContact').click();
+  assert.equal(await page.locator('#view-about').isVisible(),true);
+  assert.equal(await page.locator('#teamProfiles article').count(),2);
+  assert.ok((await page.locator('#teamProfiles').innerText()).includes('میثم شعیب'));
+  await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
+  await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
+  await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
+  await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#heroServices').click();
   assert.equal(await page.locator('#view-services').isVisible(),true);
   assert.equal(await page.locator('#servicesGrid article').count(),6);
