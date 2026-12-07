@@ -1,7 +1,7 @@
 name: Experimental site quality
 on:
   push:
-    branches: [daneshban-stage1, daneshban-library-refresh, daneshban-public-library-20261206, daneshban-editorial-quality-20261207, daneshban-cache-20261207]
+    branches: ['daneshban-*']
   workflow_dispatch:
 permissions:
   contents: read
