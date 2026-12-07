@@ -5,7 +5,7 @@ function validateEditorial(b,{newEntry=false}={}){
  if(typeof b.author!=='string'||typeof b.title!=='string'||!b.title.trim())throw Error('Missing title/author field '+b.id);
  if(forbidden.test([b.title,b.author,b.descriptionFa,b.descriptionAr].join(' ')))throw Error('Internal drafting note in public copy '+b.id);
  if(b.editorialStatus==='metadata-only'){
-   if(newEntry||b.descriptionFa!==''||b.descriptionAr!=='')throw Error('Unreviewed descriptions may not be published '+b.id);
+   if(b.descriptionFa!==''||b.descriptionAr!==''||typeof b.basis!=='string'||b.basis.trim().length<15)throw Error('Metadata-only listing requires documented identity and no unsupported descriptions '+b.id);
    return;
  }
  for(const k of ['descriptionFa','descriptionAr'])if(typeof b[k]!=='string'||b[k].trim().length<45||b[k].length>900)throw Error('Missing/substandard '+k+' '+b.id);
