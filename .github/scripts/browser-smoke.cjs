@@ -22,7 +22,9 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#view-about').isVisible(),true);
   assert.equal(await page.locator('#teamProfiles article').count(),2);
   assert.ok((await page.locator('#teamProfiles').innerText()).includes('میثم شعیب'));
+  assert.equal(await page.locator('#view-about a[href^="https://scholar.google.com/citations"]').count(),2);
   await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
+  assert.ok((await page.locator('#scholarTitle').innerText()).includes('Google Scholar'));
   await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
@@ -71,6 +73,8 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
   assert.equal(await page.locator('#shopGrid article').count(),3);
+  await page.locator('#bookShopFilter').click();assert.equal(await page.locator('#shopCategory').inputValue(),'book');assert.equal(await page.locator('#bookShopEmpty').isVisible(),true);
+  await page.locator('#allShopFilter').click();assert.equal(await page.locator('#shopGrid article').count(),3);
   await page.locator('#shopAccess').selectOption('free');
   assert.equal(await page.locator('#shopGrid article').count(),2);
   assert.equal(await page.locator('#shopGrid article a[href^="samples/"]').count(),2);
@@ -89,6 +93,19 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopCategory').selectOption('all');
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);
+  // A synthetic book exists only in the isolated browser test, never in the site's catalogue.
+  await page.evaluate(b=>{window.NEVISA_SHOP.products.push(b);setLang('fa');showSaleBooks();},{"id":"synthetic-book-test","category":"book","format":"pdf","access":"paid","availability":"confirm","priceToman":50000,"originalPriceToman":100000,"fa":{"title":"آزمون غیرواقعی","description":"نمونه آزمون"},"ar":{"title":"اختبار","description":"اختبار"},"book":{"saleAuthorized":true,"coverAuthorized":true,"editionFormat":"pdf","fa":{"author":"نویسنده آزمایشی","publisher":"ناشر آزمایشی","subject":"روش تحقیق","audience":"پژوهشگران"},"ar":{"author":"مؤلف تجريبي","publisher":"ناشر تجريبي","subject":"منهجية البحث","audience":"الباحثون"},"language":"fa","edition":"test","pages":120,"coverUrl":"https://img.ketabrah.com/test.jpg","checkedDate":"2026-12-01","sourceUrl":"https://ketabrah.com/book/999999-test","listPriceToman":100000,"currentPriceToman":80000}});
+  assert.equal(await page.locator('#shopGrid article').count(),1);
+  assert.equal(await page.locator('#shopGrid .sale-cover').getAttribute('src'),'https://img.ketabrah.com/test.jpg');
+  assert.ok((await page.locator('#shopGrid .sale-price').innerText()).includes('قیمت ویژه نویسا'));
+  assert.equal(await page.locator('#shopGrid a[href^="https://ketabrah.com/book/"]').count(),1);
+  await page.locator('#shopSearch').fill('نویسنده آزمایشی');assert.equal(await page.locator('#shopGrid article').count(),1);
+  await page.locator('#shopGrid article button').click();
+  assert.equal(await page.locator('#view-order').isVisible(),true);
+  assert.ok((await page.locator('#orderMessage').inputValue()).includes('synthetic-book-test'));
+  assert.equal(new URL(await page.locator('#productOrderTelegram').getAttribute('href')).pathname,'/Minimal_110');
+  await page.evaluate(()=>{setLang('ar');showView('shop');showSaleBooks()});
+  assert.ok((await page.locator('#shopGrid .sale-price').innerText()).includes('سعر نویسا'));
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
