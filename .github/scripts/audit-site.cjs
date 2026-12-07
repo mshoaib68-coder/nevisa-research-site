@@ -12,7 +12,7 @@ const issues=[],warnings=[];
 function check(ok,msg){if(!ok)issues.push(msg)}
 const urls=[];
 function link(u,where){try{const x=new URL(u);check(x.protocol==='https:'&&!x.username&&!x.password,where+': unsafe URL');check(!/^\/c\/|^\+|^\/joinchat/i.test(x.hostname==='t.me'?x.pathname:''),where+': private/invite URL');if(x.hostname==='t.me')check(!/^\/\+/.test(x.pathname),where+': invite URL');urls.push(x.href)}catch(e){issues.push(where+': malformed URL')}}
-for(const file of ['data/content.js','data/shop.js'])check(html.includes('src="'+file+'?v='+assetVersion(file)+'"'),'stale asset version '+file);
+for(const file of ['data/content.js','data/shop.js','data/discovery.js'])check(html.includes('src="'+file+'?v='+assetVersion(file)+'"'),'stale asset version '+file);
 const canonical=html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
 check(canonical==='https://nevisaresearch.ir/','canonical mismatch');
 check(/<html lang="fa" dir="rtl">/.test(html),'root language/direction');
@@ -41,7 +41,7 @@ function el(id){if(!nodes.has(id)){const classes=new Set(id==='view-home'?['view
 ids.forEach(el);
 const sandbox={window:{NEVISA_CONTENT:JSON.parse(JSON.stringify(data)),NEVISA_SHOP:shop,scrollTo(){}},document:{documentElement:{},getElementById:id=>nodes.get(id)||null,querySelectorAll:q=>q==='.view'?[...nodes.values()].filter(n=>n.id.startsWith('view-')):[],querySelector:()=>null},localStorage:{getItem:()=>null,setItem(){}},URL,console};
 try{
- vm.createContext(sandbox);vm.runInContext(script,sandbox,{timeout:3000});
+ vm.createContext(sandbox);vm.runInContext(read('data/discovery.js'),sandbox,{timeout:3000});vm.runInContext(script,sandbox,{timeout:10000});
  assert.equal(sandbox.document.documentElement.lang,'fa');
  vm.runInContext("setLang('ar');setBookCat(booksCats.ar[1]);setLang('fa');",sandbox);assert.equal(vm.runInContext('activeBookCat',sandbox),'فقه');
  assert.equal(vm.runInContext("normalizeSearch('كتاب‌ علمي')===normalizeSearch('کتاب علمی')",sandbox),true);
@@ -97,5 +97,14 @@ try{
  assert.equal(JSON.stringify(data),original);
  console.log('Burst intake regression: 100 authorized metadata listings imported without model; repeat is idempotent');
 }catch(e){issues.push('100-book burst test: '+e.message)}
+const discovery=require('../../data/discovery.js');
+try{
+ assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
+ assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
+ assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
+ for(const b of data.books){const related=discovery.related(data.books,b);assert.ok(related.length<=3&&related.every(r=>r.id!==b.id&&data.books.includes(r)));assert.equal(new Set(related.map(r=>r.id)).size,related.length);}
+ check(!read('data/discovery.js').includes('daneshban-vault'),'public discovery does not access private vault');
+ console.log('Discovery checks passed: multilingual query, empty result, valid related links');
+}catch(e){issues.push('Discovery checks: '+e.message)}
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
