@@ -20,7 +20,8 @@ function mergeApproved(data,batch){
  const stats={added:0,updated:0,unchanged:0};
  let nextId=Math.max(0,...out.library.map(x=>x.id))+1;
  for(const r of batch){
-  if(!r||r.approvedForPublication!==true)throw Error("Human publication clearance is required");
+  if(!r)throw Error("Missing import record");
+  if(r.kind!=='book'&&r.approvedForPublication!==true)throw Error("Article publication clearance is required");
   let list,item;
   if(r.kind==='article'){
    const link=publicPost(str(r.link,'link',400));
@@ -34,9 +35,10 @@ function mergeApproved(data,batch){
    const supplied=publicPost(str(r.link,'link',400));
    if(!/^https:\/\/t\.me\/nevisalibrary\/[1-9]\d*$/.test(supplied))throw Error('Book source outside public Nevisa library');
    const link='https://t.me/NevisaLibrary/'+supplied.split('/').pop();
+   if(r.channelPostVerified!==true||r.messageId!==Number(link.split('/').pop()))throw Error('Verified official library book post and matching message ID required');
    const previous=list.find(x=>key(x.link)===key(link));
    const nextBookId=Math.max(0,...list.map(x=>Number(x.id?.split('-')[1])||0))+1;
-   item={id:previous?.id||'book-'+String(nextBookId).padStart(2,'0'),title:str(r.title,'title',300),author:r.author?str(r.author,'author',250):'',cat:r.cat,descriptionFa:str(r.descriptionFa,'descriptionFa',900),descriptionAr:str(r.descriptionAr,'descriptionAr',900),basis:str(r.basis,'basis',1200),editorialStatus:r.editorialStatus,access:'channel-free',link};
+   item={id:previous?.id||'book-'+String(nextBookId).padStart(2,'0'),title:str(r.title,'title',300),author:r.author?str(r.author,'author',250):'',cat:r.cat,descriptionFa:r.editorialStatus==='metadata-only'&&r.descriptionFa===''?'':str(r.descriptionFa,'descriptionFa',900),descriptionAr:r.editorialStatus==='metadata-only'&&r.descriptionAr===''?'':str(r.descriptionAr,'descriptionAr',900),basis:str(r.basis,'basis',1200),editorialStatus:r.editorialStatus,access:'channel-free',link};
    validateEditorial(item,{newEntry:true});
    const norm=x=>x.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
    const duplicate=list.find(x=>norm(x.title)===norm(item.title)&&norm(x.author)===norm(item.author)&&key(x.link)!==key(item.link));
