@@ -148,11 +148,12 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="booksTitle">کتابخانه</h2>
 <div class="controls">
-<input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="جست‌وجو در عنوان کتاب یا نویسنده…" oninput="renderBooks()">
+<input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="جست‌وجو بر اساس عنوان، نویسنده یا موضوع…" oninput="renderBooks()">
 </div>
 <div class="tabs" id="booksTabs"></div>
 <p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
 <p class="sub" id="booksPolicy">منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.</p><p><a class="btn btn-teal" id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">مشاهده تازه‌های کتابخانه در تلگرام</a></p>
+<p id="booksResultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="booksGrid"></div>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
 </div>
@@ -226,7 +227,8 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 </div>
 
-<script src="data/content.js?v=26b97313f95a"></script>
+<script src="data/content.js?v=9a1461164230"></script>
+<script src="data/discovery.js?v=001e77fbc14b"></script>
 <script src="data/shop.js?v=1355db40357e"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,10 +275,13 @@ function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
 function renderBooks(){
  const q=normalizeSearch(document.getElementById('booksSearch').value||'');
  const selectedCategory=booksCats.fa[booksCats[curLang].indexOf(activeBookCat)]||'همه';
- const list=books.filter(b=>(selectedCategory==='همه'||b.cat===selectedCategory)&&(!q||normalizeSearch([b.title,b.author,b.descriptionFa,b.descriptionAr,b.cat].join(' ')).includes(q)));
+ const list=window.NEVISA_DISCOVERY.rank(books,q,selectedCategory);
+ const count=document.getElementById('booksResultCount');if(count)count.textContent=curLang==='ar'?list.length+' مصدر':list.length+' منبع';
  document.getElementById('booksGrid').innerHTML=list.map(b=>{
  const ar=curLang==='ar',name=b.author||'',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
+ const related=window.NEVISA_DISCOVERY.related(books,b,3);
+ const suggestions=related.length?'<p class="related-books"><strong>'+(ar?'مصادر ذات صلة':'منابع مرتبط از نظر موضوع یا نویسنده')+'</strong> '+related.map(r=>'<a href="library.html#'+escapeHtml(r.id)+'">'+escapeHtml(r.title)+'</a>').join(' · ')+'</p>':'';
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
  }).join('');
  const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
@@ -430,7 +435,7 @@ function setLang(l){
   setText('modalLink', ar ? 'قراءة المنشور في تيليغرام' : 'خواندن پست در تلگرام');
   setText('modalClose', ar ? 'إغلاق' : 'بستن');
   const si = document.getElementById('searchInput'); if(si){si.placeholder = ar ? 'ابحث في العنوان والوصف…' : 'جست‌وجو در عنوان و توضیح…';si.setAttribute('aria-label',ar?'البحث في المنشورات':'جست‌وجوی مطالب');}
-  const bs = document.getElementById('booksSearch'); if(bs){bs.placeholder = ar ? 'ابحث في عنوان الكتاب أو مؤلفه…' : 'جست‌وجو در عنوان کتاب یا نویسنده…';bs.setAttribute('aria-label',ar?'البحث في الكتب':'جست‌وجوی کتاب');}
+  const bs = document.getElementById('booksSearch'); if(bs){bs.placeholder = ar ? 'ابحث حسب العنوان أو المؤلف أو الموضوع…' : 'جست‌وجو بر اساس عنوان، نویسنده یا موضوع…';bs.setAttribute('aria-label',ar?'البحث في الكتب':'جست‌وجوی کتاب');}
   const tf = document.getElementById('topicFilter'); if(tf){tf.setAttribute('aria-label',ar?'الموضوع':'موضوع');const opts = ar ? [['all','كل الموضوعات'],['topic','الموضوع'],['method','المنهج'],['writing','الكتابة'],['defense','المناقشة'],['ai','الذكاء الاصطناعي']] : [['all','همهٔ موضوع‌ها'],['topic','موضوع'],['method','روش'],['writing','نگارش'],['defense','دفاع'],['ai','هوش مصنوعی']]; const v=tf.value; tf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); tf.value=v;}
   const lf = document.getElementById('langFilter'); if(lf){lf.setAttribute('aria-label',ar?'لغة المحتوى':'زبان محتوا');const opts = ar ? [['all','الفارسية والعربية'],['fa','الفارسية فقط'],['ar','العربية فقط']] : [['all','فارسی و عربی'],['fa','فقط فارسی'],['ar','فقط عربی']]; const v=lf.value; lf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); lf.value=v;}
   const em = document.getElementById('emptyMsg'); if(em) em.textContent = ar ? 'لم يُعثر على نتيجة بهذا الترشيح. خفّف عوامل التصفية.' : 'نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.';
