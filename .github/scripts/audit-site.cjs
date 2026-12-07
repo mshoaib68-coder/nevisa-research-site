@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {parseContent,mergeApproved}=require('./import-reviewed.cjs');
+const {validateEditorial,forbidden}=require('./editorial-quality.cjs');
 const root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),data=parseContent(read('data/content.js'));
@@ -72,6 +73,9 @@ check(!html.includes('یک‌بار عضو کانال شوید'),'no membership 
 for(const b of data.books)check(read('library.html').includes('href="'+b.link+'"'),'static book post link');
 check(!html.includes('ابتدا آموزش‌های رایگان را ببینید')&&!html.includes('استعلام از مدیر'),'old sales and inquiry copy removed');
 try{assert.equal(vm.runInContext('libraryPostLink(books[0])',sandbox),data.books[0].link);assert.equal(vm.runInContext("libraryPostLink({...books[0],link:'https://evil.example/1'})",sandbox),'#');assert.equal(el('libraryJoin').href,la.joinUrl);}catch(e){issues.push('Library access test: '+e.message)}
-for(const b of data.books){check(b.access==='channel-free'&&bookLinks.has(b.link)&&!!b.descriptionFa&&!!b.descriptionAr&&!!b.basis,'bibliographic metadata guard');}
+for(const b of data.books){check(b.access==='channel-free'&&bookLinks.has(b.link)&&!!b.basis,'bibliographic metadata guard');}
+for(const b of data.books){try{validateEditorial(b)}catch(e){issues.push(e.message)}}
+check(!forbidden.test(read('library.html').replace(/<script[\s\S]*?<\/script>/g,'')),'static library has no internal editorial notes');
+try{validateEditorial({...data.books[0],descriptionFa:'معرفی اولیه بر اساس نام فایل'});issues.push('Draft-language gate failed')}catch(e){}
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;

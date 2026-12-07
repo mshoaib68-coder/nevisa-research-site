@@ -1,5 +1,6 @@
 // Offline draft generator. No Telegram/GitHub credentials or network calls.
 'use strict';
+const {validateEditorial}=require('./editorial-quality.cjs');
 function parseContent(source){
  const m=source.match(/^\s*window\.NEVISA_CONTENT\s*=\s*([\s\S]+);\s*$/);
  if(!m)throw Error("Unexpected content wrapper");
@@ -29,7 +30,14 @@ function mergeApproved(data,batch){
    item={id:previous?previous.id:nextId++,lang:r.lang,topic:r.topic,title:str(r.title,'title',250),desc:str(r.desc,'desc',1500),step:str(r.step,'step',1500),link:previous?previous.link:link};
   }else if(r.kind==='book'){
    if(!categories.includes(r.cat))throw Error("Invalid book category");
-   list=out.books;item={title:str(r.title,'title',300),author:str(r.author,'author',250),cat:r.cat,link:publicBook(str(r.link,'link',1000))};
+   list=out.books;
+   const supplied=publicPost(str(r.link,'link',400));
+   if(!/^https:\/\/t\.me\/nevisalibrary\/[1-9]\d*$/.test(supplied))throw Error('Book source outside public Nevisa library');
+   const link='https://t.me/NevisaLibrary/'+supplied.split('/').pop();
+   const previous=list.find(x=>key(x.link)===key(link));
+   const nextBookId=Math.max(0,...list.map(x=>Number(x.id?.split('-')[1])||0))+1;
+   item={id:previous?.id||'book-'+String(nextBookId).padStart(2,'0'),title:str(r.title,'title',300),author:r.author?str(r.author,'author',250):'',cat:r.cat,descriptionFa:str(r.descriptionFa,'descriptionFa',900),descriptionAr:str(r.descriptionAr,'descriptionAr',900),basis:str(r.basis,'basis',1200),editorialStatus:r.editorialStatus,access:'channel-free',link};
+   validateEditorial(item,{newEntry:true});
    const norm=x=>x.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
    const duplicate=list.find(x=>norm(x.title)===norm(item.title)&&norm(x.author)===norm(item.author)&&key(x.link)!==key(item.link));
    if(duplicate)throw Error("Possible duplicate book: review manually");
