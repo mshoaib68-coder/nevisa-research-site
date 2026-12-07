@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8']};
+ const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8']};
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -52,7 +52,12 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
   assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('۴۲')));
+  await page.locator('#booksSearch').fill('Islamic jurisprudence');
+  assert.ok(await page.locator('#booksGrid article').count()>0);
+  assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('فقه')));
+  await page.locator('#booksSearch').fill('zzunknownzz');assert.equal(await page.locator('#booksEmpty').isVisible(),true);
   await page.locator('#booksSearch').fill('');
+  assert.ok(await page.locator('#booksGrid .related-books a').count()>0);
   await page.evaluate(()=>setLang('ar'));
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   await page.evaluate(()=>setLang('fa'));
