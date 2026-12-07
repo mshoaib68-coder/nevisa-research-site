@@ -31,7 +31,7 @@ jobs:
           python3 <<'PY'
           import os, ssl, ftplib, io, hashlib, pathlib, sys
           files = [
-              'data/content.js', 'data/shop.js',
+              'data/content.js', 'data/shop.js', 'data/discovery.js',
               'samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx',
               'samples/Bay-Lesson-01B-Ijab-Qabul.pptx',
               'library.html', 'research-training.html', 'translation-editing.html',
@@ -81,7 +81,7 @@ jobs:
                           ftp.rename(temp,name)
                       if retrieve(name)!=data:raise ValueError('Remote file mismatch')
                       print('Verified: '+name,flush=True)
-                  print('Publication complete: all 12 allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
+                  print('Publication complete: all 13 allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
           except Exception as exc:
               code=str(exc)[:3] if isinstance(exc,ftplib.Error) and str(exc)[:3].isdigit() else ''
               print('Deployment stopped at '+stage+': '+type(exc).__name__+' '+code,flush=True)
@@ -92,7 +92,7 @@ jobs:
           python3 <<'PY'
           import urllib.request, pathlib, os, time, sys
           base='https://nevisaresearch.ir/'
-          targets=['index.html','data/content.js','data/shop.js','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','sitemap.xml']
+          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','sitemap.xml']
           for attempt in range(3):
               missing=[]
               for p in targets:
@@ -104,7 +104,7 @@ jobs:
                       if actual!=pathlib.Path(p).read_bytes():missing.append(p)
                   except Exception:missing.append(p)
               if not missing:
-                  print('Public HTTPS verification passed: nine files match release.');break
+                  print('Public HTTPS verification passed: ten files match release.');break
               if attempt<2:time.sleep(5)
           else:
               print('Public verification incomplete: '+', '.join(missing));sys.exit(1)
@@ -115,7 +115,7 @@ jobs:
           import hashlib, pathlib, urllib.request, time, sys
           base='https://nevisaresearch.ir/'
           targets={'':'index.html','library.html':'library.html'}
-          for p in ('data/content.js','data/shop.js'):
+          for p in ('data/content.js','data/shop.js','data/discovery.js'):
               b=pathlib.Path(p).read_bytes()
               v=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()[:12]
               targets[p+'?v='+v]=p
