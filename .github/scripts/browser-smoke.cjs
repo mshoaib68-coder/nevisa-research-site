@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8']};
+ const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/research-support.html':['research-support.html','text/html; charset=utf-8'],'/research-training.html':['research-training.html','text/html; charset=utf-8'],'/translation-editing.html':['translation-editing.html','text/html; charset=utf-8'],'/educational-products.html':['educational-products.html','text/html; charset=utf-8']};
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -28,11 +28,26 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#heroServices').click();
   assert.equal(await page.locator('#view-services').isVisible(),true);
-  assert.equal(await page.locator('#servicesGrid article').count(),6);
-  assert.equal(await page.locator('#servicesGrid article a[href="https://t.me/Minimal_110"]').count(),6);
+  assert.equal(await page.locator('#servicesGrid article').count(),8);
+  assert.equal(await page.locator('#servicesGrid article a[href="https://t.me/Minimal_110"]').count(),8);
   assert.equal(await page.locator('#orderEitaa').getAttribute('href'),'https://eitaa.com/Minimal_110');
-  await page.evaluate(()=>setLang('ar'));
-  assert.equal(await page.locator('#servicesGrid article').count(),6);
+  assert.equal(await page.locator('#servicesGrid article a[href="research-support.html#scientific-services"]').count(),2);
+  assert.ok((await page.locator('#servicesGrid article').first().innerText()).includes('داوری علمی'));
+  const detail=await page.locator('#servicesGrid article a:not([href^="https:"])').evaluateAll(xs=>xs.map(x=>x.href));
+  assert.equal(detail.length,8);
+  for(const url of new Set(detail)){assert.ok(url.startsWith(origin+'/'));const response=await page.request.get(url);assert.equal(response.status(),200);}
+  await page.locator('#servicesGrid article a[href="research-support.html#scientific-services"]').first().click();
+  assert.ok(await page.locator('#scientific-services').isVisible());
+  await page.goto(origin+'/research-training.html#research-checklist');
+  assert.ok(await page.locator('#research-checklist').isVisible());
+  assert.equal(await page.locator('#research-checklist ol li').count(),5);
+  await page.locator('#research-checklist a').click();
+  assert.ok(await page.locator('#scientific-services').isVisible());
+  await page.goto(origin+'/#services');
+  await page.evaluate(()=>{showView('services');setLang('ar')});
+  assert.equal(await page.locator('#servicesGrid article').count(),8);
+  assert.ok((await page.locator('#servicesGrid article').first().innerText()).includes('مراجعة المقالة'));
+  assert.equal(await page.locator('#servicesGrid article a[href="https://t.me/Minimal_110"]').count(),8);
   assert.ok((await page.locator('#servicesTitle').innerText()).includes('الخدمات'));
   await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#menu-archive').click();
@@ -90,6 +105,6 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);
   assert.equal(errors.length,0,errors.join('\n'));
-  console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
+  console.log('Chromium mobile smoke passed: eight bilingual services and real service detail routes, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
