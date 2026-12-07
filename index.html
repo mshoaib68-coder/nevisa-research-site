@@ -309,7 +309,7 @@ const services = [
 function renderServices(){
  const ar=curLang==='ar';
  const el=document.getElementById('servicesGrid');if(!el)return;
- el.innerHTML=services.map((s,i)=>{const page=i<2?'research-support.html#scientific-services':i===2?'research-training.html':i===3||i===4?'research-support.html':i===5||i===6?'translation-editing.html':'educational-products.html';return '<article class="card"><div><h3>'+escapeHtml(s[curLang][0])+'</h3><p>'+escapeHtml(s[curLang][1])+'</p></div><div class="foot"><a class="small-btn" href="'+page+'">'+(ar?'تفاصيل الخدمة':'جزئیات خدمت')+'</a> <a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استشارة المدير':'مشورت با مدیر')+'</a></div></article>';}).join('');
+ el.innerHTML=services.map((s,i)=>{const page=i<2?'research-support.html#scientific-services':i===2?'research-training.html':i===3||i===4?'research-support.html':i===5||i===6?'translation-editing.html':'educational-products.html';return `<article class="card"><div><h3>${escapeHtml(s[curLang][0])}</h3><p>${escapeHtml(s[curLang][1])}</p></div><div class="foot"><a class="small-btn" href="${page}">${ar?'تفاصيل الخدمة':'جزئیات خدمت'}</a> <a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">${ar?'استشارة المدير':'مشورت با مدیر'}</a></div></article>`;}).join('');
 }
 
 
