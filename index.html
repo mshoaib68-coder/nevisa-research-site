@@ -275,8 +275,8 @@ function renderBooks(){
  const selectedCategory=booksCats.fa[booksCats[curLang].indexOf(activeBookCat)]||'همه';
  const list=books.filter(b=>(selectedCategory==='همه'||b.cat===selectedCategory)&&(!q||normalizeSearch([b.title,b.author,b.descriptionFa,b.descriptionAr,b.cat].join(' ')).includes(q)));
  document.getElementById('booksGrid').innerHTML=list.map(b=>{
- const ar=curLang==='ar',name=b.author||(ar?'المؤلف غير محدد':'مؤلف مشخص نشده'),cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name)+' — '+escapeHtml(cat)+'</p><p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p></div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
+ const ar=curLang==='ar',name=b.author||'',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
  }).join('');
  const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
