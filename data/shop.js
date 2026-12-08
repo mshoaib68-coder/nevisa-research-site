@@ -55,6 +55,88 @@ window.NEVISA_SHOP = {
         "description": "نموذج مجاني من حزمة كتاب البيع."
       },
       "download": "samples/Bay-Lesson-01B-Ijab-Qabul.pptx"
+    },
+    {
+      "id": "do-qarn-sokut",
+      "category": "book",
+      "format": "pdf",
+      "access": "paid",
+      "availability": "confirm",
+      "priceToman": 75000,
+      "fa": {
+        "title": "دو قرن سکوت",
+        "description": "زرین‌کوب در این اثر به تحولات سیاسی و فرهنگی ایران از فروپاشی حکومت ساسانی تا ظهور طاهریان می‌پردازد. کتاب فرصتی برای آشنایی با یکی از روایت‌های اثرگذار تاریخ ایران و بررسی انتقادی دیدگاه نویسنده درباره این دوره است."
+      },
+      "ar": {
+        "title": "قرنان من الصمت (دو قرن سکوت)",
+        "description": "يتناول عبد الحسين زرين كوب التحولات السياسية والثقافية في إيران منذ سقوط الدولة الساسانية حتى ظهور الطاهريين. ويتيح الكتاب التعرف إلى إحدى القراءات المؤثرة لهذه المرحلة ومناقشة منظور المؤلف نقدياً."
+      },
+      "book": {
+        "saleAuthorized": true,
+        "coverAuthorized": true,
+        "previewAuthorized": true,
+        "previewPages": 20,
+        "previewPath": "samples/book-do-qarn-sokut-preview.pdf",
+        "previewSha256": "3c2973f42939b5d19add9a5a9e1bef19e2f3c2385dfc80bb41288d386704ce66",
+        "editionFormat": "pdf",
+        "fa": {
+          "author": "عبدالحسین زرین‌کوب",
+          "publisher": "انتشارات روزنامه مهرگان (نسخه چاپی)",
+          "subject": "تاریخ ایران",
+          "audience": "علاقه‌مندان تاریخ و فرهنگ ایران"
+        },
+        "ar": {
+          "author": "عبد الحسين زرين كوب",
+          "publisher": "منشورات صحيفة مهرگان (الطبعة الورقية)",
+          "subject": "تاريخ إيران",
+          "audience": "المهتمون بتاريخ إيران وثقافتها"
+        },
+        "language": "فارسی",
+        "edition": "نسخه الکترونیکی بهمن ۱۳۹۴؛ دارای افزوده‌های مشخص‌شده در متن",
+        "pages": 157,
+        "coverUrl": "samples/book-do-qarn-sokut-cover.jpg"
+      }
+    },
+    {
+      "id": "symphony-of-the-dead",
+      "category": "book",
+      "format": "pdf",
+      "access": "paid",
+      "availability": "confirm",
+      "priceToman": 67500,
+      "fa": {
+        "title": "سمفونی مردگان",
+        "description": "عباس معروفی با روایت چندصدایی زندگی خانواده‌ای در اردبیل، کشمکش میان خواسته‌های فردی و اقتدار خانوادگی را به تصویر می‌کشد. ساختار روایی و جابه‌جایی زاویه دید، اثر را برای علاقه‌مندان به داستان‌نویسی مدرن فارسی و تحلیل روایت نیز قابل توجه می‌کند."
+      },
+      "ar": {
+        "title": "سيمفونية الموتى (سمفونی مردگان)",
+        "description": "يصور عباس معروفي حياة أسرة في أردبيل من خلال سرد متعدد الأصوات يكشف التوتر بين التطلعات الفردية والسلطة الأسرية. ويجعل تنوع زوايا النظر وبنية السرد الرواية جديرة بالاهتمام لدى قراء الأدب الفارسي الحديث ودارسي السرد."
+      },
+      "book": {
+        "saleAuthorized": true,
+        "coverAuthorized": true,
+        "previewAuthorized": true,
+        "previewPages": 20,
+        "previewPath": "samples/book-symphony-of-the-dead-preview.pdf",
+        "previewSha256": "9110a35cdb4cf6f40cd897055877b6611c54497ae37d606c2d7c3942b8259795",
+        "editionFormat": "pdf",
+        "fa": {
+          "author": "عباس معروفی",
+          "publisher": "ققنوس",
+          "subject": "رمان فارسی",
+          "audience": "علاقه‌مندان ادبیات داستانی و تحلیل روایت"
+        },
+        "ar": {
+          "author": "عباس معروفي",
+          "publisher": "ققنوس",
+          "subject": "الرواية الفارسية",
+          "audience": "قراء الأدب ودارسو السرد"
+        },
+        "language": "فارسی",
+        "edition": "اسکن چاپ چهاردهم",
+        "pages": 165,
+        "coverUrl": "samples/book-symphony-of-the-dead-cover.jpg"
+      }
     }
   ]
 };

@@ -34,6 +34,10 @@ jobs:
               'data/content.js', 'data/shop.js', 'data/discovery.js',
               'samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx',
               'samples/Bay-Lesson-01B-Ijab-Qabul.pptx',
+              'samples/book-do-qarn-sokut-preview.pdf',
+              'samples/book-do-qarn-sokut-cover.jpg',
+              'samples/book-symphony-of-the-dead-preview.pdf',
+              'samples/book-symphony-of-the-dead-cover.jpg',
               'library.html', 'publications.html', 'research-training.html', 'translation-editing.html',
               'research-support.html', 'educational-products.html',
               'robots.txt', 'sitemap.xml', 'index.html'
@@ -81,7 +85,7 @@ jobs:
                           ftp.rename(temp,name)
                       if retrieve(name)!=data:raise ValueError('Remote file mismatch')
                       print('Verified: '+name,flush=True)
-                  print('Publication complete: all 14 allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
+                  print('Publication complete: all allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
           except Exception as exc:
               code=str(exc)[:3] if isinstance(exc,ftplib.Error) and str(exc)[:3].isdigit() else ''
               print('Deployment stopped at '+stage+': '+type(exc).__name__+' '+code,flush=True)
@@ -92,7 +96,7 @@ jobs:
           python3 <<'PY'
           import urllib.request, pathlib, os, time, sys
           base='https://nevisaresearch.ir/'
-          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','sitemap.xml']
+          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg']
           for attempt in range(3):
               missing=[]
               for p in targets:
@@ -100,11 +104,11 @@ jobs:
                       url=base+('' if p=='index.html' else p)+'?release='+os.environ['GITHUB_SHA']
                       req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'Nevisa deployment verification'})
                       with urllib.request.urlopen(req,timeout=12) as response:
-                          actual=response.read(4*1024*1024)
+                          actual=response.read(16*1024*1024)
                       if actual!=pathlib.Path(p).read_bytes():missing.append(p)
                   except Exception:missing.append(p)
               if not missing:
-                  print('Public HTTPS verification passed: eleven files match release.');break
+                  print('Public HTTPS verification passed: site and authorized sample assets match release.');break
               if attempt<2:time.sleep(5)
           else:
               print('Public verification incomplete: '+', '.join(missing));sys.exit(1)

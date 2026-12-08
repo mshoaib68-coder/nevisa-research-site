@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8']};
+ if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -74,22 +75,29 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
-  assert.equal(await page.locator('#shopGrid article').count(),3);
+  const counts=await page.evaluate(()=>({all:shopProducts.length,paid:shopProducts.filter(p=>p.access==='paid').length,books:shopProducts.filter(p=>p.category==='book').length}));
+  assert.equal(await page.locator('#shopGrid article').count(),counts.all);
   await page.locator('#shopAccess').selectOption('free');
   assert.equal(await page.locator('#shopGrid article').count(),2);
   assert.equal(await page.locator('#shopGrid article a[href^="samples/"]').count(),2);
   await page.locator('#shopAccess').selectOption('paid');
-  assert.equal(await page.locator('#shopGrid article').count(),1);
-  await page.locator('#shopGrid article button').click();
+  assert.equal(await page.locator('#shopGrid article').count(),counts.paid);
+  await page.locator('#shopGrid article[data-product="bay-course-48"] button').click();
   assert.equal(await page.locator('#view-order').isVisible(),true);
   assert.ok((await page.locator('#orderMessage').inputValue()).includes('bay-course-48'));
   const tg=new URL(await page.locator('#productOrderTelegram').getAttribute('href'));
   assert.equal(tg.origin+tg.pathname,'https://t.me/Minimal_110');
   assert.ok(tg.searchParams.get('text').includes('bay-course-48'));
   await page.evaluate(()=>{setLang('ar');showView('shop')});
-  assert.equal(await page.locator('#shopGrid article').count(),1);
+  assert.equal(await page.locator('#shopGrid article').count(),counts.paid);
   await page.locator('#shopCategory').selectOption('book');
-  assert.equal(await page.locator('#shopEmpty').isVisible(),true);
+  assert.equal(await page.locator('#shopGrid article').count(),counts.books);
+  assert.equal(await page.locator('#shopEmpty').isVisible(),counts.books===0);
+  const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl}))); 
+  for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes('سعر نویسا'));for(const file of [book.preview,book.cover])assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
+  await page.evaluate(()=>{setLang('fa');showSaleBooks()});
+  if(counts.books){assert.ok((await page.locator('#shopGrid .sale-price').first().innerText()).includes('قیمت ویژه نویسا'));await page.locator('#shopGrid article button').first().click();assert.equal(await page.locator('#view-order').isVisible(),true);await page.evaluate(()=>showView('shop'));}
+  await page.evaluate(()=>showAllShop());
   await page.locator('#shopCategory').selectOption('all');
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);

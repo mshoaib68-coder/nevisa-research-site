@@ -70,6 +70,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:28px 20px}.menu{gap:18px}}
 .shop-grid .card{min-height:250px}.shop-grid .price{color:#183152;font-size:20px;font-weight:800}.shop-grid .old-price{color:#6B7280;font-size:14px;font-weight:400}.shop-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.shop-tag{background:#E8F3F1;color:#0D6E66;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.shop-controls input{flex:1}.shop-controls select{min-width:140px}.shop-grid .foot{align-items:center}
+.sale-cover{display:block;width:min(160px,100%);height:220px;object-fit:contain;margin:12px auto;background:#f6f5f0;border-radius:8px}.sale-meta{display:grid;grid-template-columns:minmax(65px,auto) 1fr;gap:4px 10px;font-size:13px;margin:12px 0}.sale-meta dt{color:#64748b}.sale-meta dd{margin:0;overflow-wrap:anywhere}.sale-price{border-top:1px solid #e4e2dd;padding-top:10px;font-size:14px}.sale-price p{margin:4px 0}.sale-price strong{color:#0d6e66;font-size:17px}.sale-price s{color:#64748b}
 </style>
 </head>
 <body>
@@ -172,13 +173,13 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
-<div class="controls shop-controls">
+<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های فروشی</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p></section><div class="controls shop-controls">
 <input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
 <select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
 <select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
 </div>
 <p class="sub" id="shopCount" role="status"></p>
-<div class="grid shop-grid" id="shopGrid"></div>
+<div class="grid shop-grid" id="shopGrid"></div><p class="sub" id="bookShopEmpty" role="status" style="display:none"></p>
 <p class="sub" id="shopEmpty" role="status" style="display:none"></p>
 <section class="panel" style="margin-top:24px">
 <h3 id="shopOrderHead">ثبت سفارش و تحویل</h3>
@@ -226,7 +227,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 
 <script src="data/content.js?v=31a8bfdbdfb8"></script>
 <script src="data/discovery.js?v=001e77fbc14b"></script>
-<script src="data/shop.js?v=1355db40357e"></script>
+<script src="data/shop.js?v=3d2e9201ff5d"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };
@@ -319,8 +320,17 @@ function publicDownload(p){
  const d=p.download;
  return p.access==='free'&&typeof d==='string'&&/^samples\/[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|pptx)$/i.test(d)&&!d.includes('..')?d:null;
 }
+function validBookPrice(p){
+ const b=p.book, pos=x=>Number.isSafeInteger(x)&&x>0, words=x=>typeof x==='string'&&x.trim().length>0;
+ if(!b||p.access!=='paid'||b.saleAuthorized!==true||b.coverAuthorized!==true||b.previewAuthorized!==true||!['pdf','epub','other'].includes(b.editionFormat)||b.editionFormat!==p.format||!['fa','ar'].every(l=>['author','publisher','subject','audience'].every(k=>words(b[l]?.[k])))||!words(b.language)||!words(b.edition)||!pos(b.pages)||!pos(b.previewPages)||b.previewPages>Math.min(20,b.pages-1)||b.previewPath!=='samples/book-'+p.id+'-preview.pdf'||!/^[a-f0-9]{64}$/.test(b.previewSha256||''))return false;
+ const allowed=['saleAuthorized','coverAuthorized','previewAuthorized','editionFormat','fa','ar','language','edition','pages','previewPages','previewPath','previewSha256','coverUrl'];
+ if(Object.keys(b).some(k=>!allowed.includes(k))||Object.hasOwn(p,'originalPriceToman'))return false;
+ if(Object.keys(p).some(k=>!['id','category','format','access','availability','priceToman','fa','ar','book'].includes(k)))return false;
+ if(!['fa','ar'].every(l=>Object.keys(b[l]).every(k=>['author','translator','publisher','subject','audience'].includes(k))&&Object.keys(p[l]).every(k=>['title','description'].includes(k))))return false;
+ return b.coverUrl==='samples/book-'+p.id+'-cover.jpg'&&pos(p.priceToman);
+}
 function productValid(p){
- return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman);
+ return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','epub','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman)&&(p.category!=='book'||validBookPrice(p));
 }
 function shopPrice(p){
  const l=shopLabels[curLang];
@@ -332,18 +342,30 @@ function shopOptions(id,labels){
  node.innerHTML=Object.entries(labels).map(([k,t])=>'<option value="'+escapeHtml(k)+'">'+escapeHtml(t)+'</option>').join('');
  node.value=Object.hasOwn(labels,v)?v:'all';
 }
+function selectShop(cat,access){const c=document.getElementById('shopCategory'),a=document.getElementById('shopAccess'),q=document.getElementById('shopSearch');if(c)c.value=cat;if(a)a.value=access;if(q)q.value='';renderShop();}
+function showSaleBooks(){selectShop('book','paid');}
+function showAllShop(){selectShop('all','all');}
+function bookCardMeta(p){
+ if(p.category!=='book')return '';
+ const b=p.book,ar=curLang==='ar',m=b[curLang],nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
+ const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'الفئة المستهدفة':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'صفحات ملف PDF':'صفحات فایل PDF',nf.format(b.pages)]];
+ const image=`<img class="sale-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(p[curLang].title)}" loading="lazy" width="160" height="220" referrerpolicy="no-referrer">`;
+ const details='<dl class="sale-meta">'+lines.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>';
+ const prices='<div class="sale-price"><p><strong>'+(ar?'سعر نویسا':'قیمت ویژه نویسا')+': '+money(p.priceToman)+'</strong></p></div>';
+ return image+details+prices+`<p><a class="small-btn" href="${escapeHtml(b.previewPath)}" target="_blank" rel="noopener">${ar?'قراءة عينة مجانية':'مطالعه نمونه رایگان'} (${escapeHtml(nf.format(b.previewPages))} ${ar?'صفحة':'صفحه'})</a></p>`;
+}
 function renderShop(){
  const l=shopLabels[curLang],grid=document.getElementById('shopGrid');if(!grid)return;
  const q=normalizeSearch(document.getElementById('shopSearch')?.value||'');
  const cat=document.getElementById('shopCategory')?.value||'all',access=document.getElementById('shopAccess')?.value||'all';
- const list=shopProducts.filter(productValid).filter(p=>(cat==='all'||p.category===cat)&&(access==='all'||p.access===access)&&(!q||normalizeSearch(p[curLang].title+' '+p[curLang].description+' '+p.fa.title+' '+p.ar.title).includes(q)));
+ const list=shopProducts.filter(productValid).filter(p=>(cat==='all'||p.category===cat)&&(access==='all'||p.access===access)&&(!q||normalizeSearch(p[curLang].title+' '+p[curLang].description+' '+p.fa.title+' '+p.ar.title+' '+(p.category==='book'?[p.book.fa.author,p.book.ar.author,p.book.fa.publisher,p.book.ar.publisher,p.book.fa.subject,p.book.ar.subject].join(' '):'')).includes(q)));
  grid.innerHTML=list.map(p=>{
  const item=p[curLang],dl=publicDownload(p);
  const samples=(Array.isArray(p.samples)?p.samples:[]).map(id=>shopProducts.find(x=>x.id===id&&productValid(x)&&publicDownload(x))).filter(Boolean).map(x=>'<a href="'+escapeHtml(publicDownload(x))+'" class="small-btn">'+escapeHtml(x[curLang].title)+'</a>').join('');
  const old=p.access==='paid'&&p.originalPriceToman>p.priceToman?'<s class="old-price">'+escapeHtml(new Intl.NumberFormat(curLang==='ar'?'ar':'fa-IR').format(p.originalPriceToman))+' '+l.price+'</s> ':'';
- return '<article class="card" data-product="'+escapeHtml(p.id)+'"><div><div class="shop-tags"><span class="shop-tag">'+escapeHtml(l.categories[p.category])+'</span><span class="shop-tag">'+escapeHtml(l.access[p.access])+'</span><span class="shop-tag">'+escapeHtml(p.format.toUpperCase())+'</span></div><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.description)+'</p><p class="price">'+old+escapeHtml(shopPrice(p))+'</p>'+(p.access==='paid'?'<p>'+escapeHtml(l.confirm)+'</p>':'')+'</div><div class="foot">'+(dl?'<a class="small-btn teal" href="'+escapeHtml(dl)+'">'+escapeHtml(l.download)+'</a>':'<button class="small-btn teal" onclick="openProductOrder(\''+p.id+'\')">'+escapeHtml(l.ask)+'</button>')+samples+'</div></article>';
+ return '<article class="card" data-product="'+escapeHtml(p.id)+'"><div><div class="shop-tags"><span class="shop-tag">'+escapeHtml(l.categories[p.category])+'</span><span class="shop-tag">'+escapeHtml(l.access[p.access])+'</span><span class="shop-tag">'+escapeHtml(p.format.toUpperCase())+'</span></div><h3>'+escapeHtml(item.title)+'</h3>'+bookCardMeta(p)+'<p>'+escapeHtml(item.description)+'</p>'+(p.category==='book'?'':'<p class="price">'+old+escapeHtml(shopPrice(p))+'</p>')+(p.access==='paid'?'<p>'+escapeHtml(l.confirm)+'</p>':'')+'</div><div class="foot">'+(dl?'<a class="small-btn teal" href="'+escapeHtml(dl)+'">'+escapeHtml(l.download)+'</a>':'<button class="small-btn teal" onclick="openProductOrder(\''+p.id+'\')">'+escapeHtml(l.ask)+'</button>')+samples+'</div></article>';
  }).join('');
- setText('shopCount',String(list.length)+' '+l.count);
+ setText('shopCount',String(list.length)+' '+l.count);const notice=document.getElementById('bookShopEmpty');if(notice){notice.style.display=cat==='book'&&!q&&!list.length?'block':'none';notice.textContent=curLang==='ar'?'لم تُدرج كتب معتمدة للبيع بعد.':'کتاب‌های تأییدشده برای فروش هنوز در این بخش درج نشده‌اند.';}
  const empty=document.getElementById('shopEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=l.empty;}
 }
 function renderOrder(){
@@ -412,6 +434,10 @@ function setLang(l){
   setText('teamBio0',ar?"باحث ومدرّس جامعي في علوم القرآن والحديث واللاهوت":"پژوهشگر و مدرس دانشگاه؛ علوم قرآن و حدیث و الهیات");
   setText('teamBio1',ar?"حاصل على الدكتوراه في الفقه وأصول الحقوق الإسلامية من جامعة فردوسي في مشهد":"دانش‌آموخته دکتری فقه و مبانی حقوق اسلامی، دانشگاه فردوسی مشهد");
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
+  setText('bookShopTitle',ar?'كتب متخصصة بسعر خاص من نویسا':'کتاب‌های تخصصی با قیمت ویژه نویسا');
+  setText('bookShopIntro',ar?'تعريف علمي بالكتاب، وصورة الغلاف، وبيانات النشر وعينة للقراءة وسعر نویسا؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
+  setText('bookShopFilter',ar?'عرض الكتب المعروضة للبيع':'مشاهده کتاب‌های فروشی');
+  setText('allShopFilter',ar?'جميع المنتجات':'همه محصولات');
   setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
   setText('shopIntro',ar?'دروس وكتب وعروض تعليمية؛ موارد مجانية ومنتجات قابلة للطلب.':'درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.');
   setText('shopOrderHead',ar?'تسجيل الطلب والتسليم':'ثبت سفارش و تحویل');
