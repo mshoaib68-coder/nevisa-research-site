@@ -74,6 +74,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 .profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:none;margin:12px 0 0}.profile-links .small-btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:0;padding:7px 8px;border:1px solid #E4E2DD;border-radius:12px;background:#fff;color:#183152;font-size:13px;font-weight:700;line-height:1.55;text-decoration:none;overflow-wrap:anywhere}.profile-links .small-btn.teal{background:#0D6E66;color:#fff;border-color:#0D6E66}.profile-links .small-btn[data-profile="ensani"]{grid-column:1/-1}.profile-links .small-btn:focus-visible{outline:3px solid #ad7416;outline-offset:2px}.manager-card{justify-content:flex-start}.manager-card>p:not(.profile-links){min-height:3.4em;margin:8px 0 0}@media(max-width:360px){.profile-links{grid-template-columns:1fr}}
 #teamProfiles{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){#teamProfiles{grid-template-columns:1fr}}
 .book-page-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.book-page-links a{display:inline-block}
+.sale-price .old-price{color:#4b5563;text-decoration-line:line-through;text-decoration-color:#c62828;text-decoration-thickness:2px;font-size:16px;font-weight:600}.sale-price .discount-amount{font-size:24px;color:#0d6e66;font-weight:900}.sale-price .final-price-label{font-weight:700;color:#183152}.sale-price .discount-label{display:inline-block;background:#e8f3f1;color:#0d6e66;border:1px solid #b5c9c4;border-radius:8px;padding:3px 9px;font-weight:800}.sale-price .saving-amount{color:#0d6e66;font-size:13px}.sale-price .reference-price{font-size:14px}
 </style>
 </head>
 <body>
@@ -195,7 +196,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <h2 id="productOrderTitle">درخواست خرید</h2>
 <section class="panel">
 <h3 id="orderProductName"></h3>
-<p id="orderProductPrice"></p>
+<div id="orderProductPrice"></div>
 <p id="orderProductHelp">متن زیر را برای مدیر ارسال کنید تا موجودی، قیمت و نحوه تحویل را بررسی کند.</p>
 <textarea id="orderMessage" rows="4" readonly aria-label="متن آماده سفارش" style="width:100%;padding:12px;resize:vertical"></textarea>
 <p><button class="small-btn" id="copyOrder" onclick="copyOrderMessage()">کپی متن درخواست</button> <span id="orderCopyStatus" role="status"></span></p>
@@ -328,9 +329,9 @@ function validBookPrice(p){
  if(!b||p.access!=='paid'||b.saleAuthorized!==true||b.coverAuthorized!==true||b.previewAuthorized!==true||!['pdf','epub','other'].includes(b.editionFormat)||b.editionFormat!==p.format||!['fa','ar'].every(l=>['author','publisher','subject','audience'].every(k=>words(b[l]?.[k])))||!words(b.language)||!words(b.edition)||!pos(b.pages)||!pos(b.previewPages)||b.previewPages>Math.min(20,b.pages-1)||b.previewPath!=='samples/book-'+p.id+'-preview.pdf'||!/^[a-f0-9]{64}$/.test(b.previewSha256||''))return false;
  const allowed=['saleAuthorized','coverAuthorized','previewAuthorized','editionFormat','fa','ar','language','edition','pages','previewPages','previewPath','previewSha256','coverUrl'];
  if(Object.keys(b).some(k=>!allowed.includes(k))||Object.hasOwn(p,'originalPriceToman'))return false;
- if(Object.keys(p).some(k=>!['id','category','format','access','availability','priceToman','fa','ar','book'].includes(k)))return false;
+ if(Object.keys(p).some(k=>!['id','category','format','access','availability','priceToman','referencePriceToman','fa','ar','book'].includes(k)))return false;
  if(!['fa','ar'].every(l=>Object.keys(b[l]).every(k=>['author','translator','publisher','subject','audience'].includes(k))&&Object.keys(p[l]).every(k=>['title','description'].includes(k))))return false;
- return b.coverUrl==='samples/book-'+p.id+'-cover.jpg'&&pos(p.priceToman);
+ return b.coverUrl==='samples/book-'+p.id+'-cover.jpg'&&pos(p.priceToman)&&(!Object.hasOwn(p,'referencePriceToman')||(pos(p.referencePriceToman)&&p.referencePriceToman>p.priceToman));
 }
 function productValid(p){
  return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','epub','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman)&&(p.category!=='book'||validBookPrice(p));
@@ -348,13 +349,22 @@ function shopOptions(id,labels){
 function selectShop(cat,access){const c=document.getElementById('shopCategory'),a=document.getElementById('shopAccess'),q=document.getElementById('shopSearch');if(c)c.value=cat;if(a)a.value=access;if(q)q.value='';renderShop();}
 function showSaleBooks(){selectShop('book','paid');}
 function showAllShop(){selectShop('all','all');}
+function discountDisplay(p){
+ const ar=curLang==='ar',nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
+ if(p.access==='free')return '<p class="price">'+escapeHtml(shopLabels[curLang].free)+'</p>';
+ const ref=p.category==='book'?p.referencePriceToman:p.originalPriceToman;
+ const has=Number.isSafeInteger(ref)&&ref>p.priceToman;
+ const label=p.category==='book'?(ar?'السعر المرجعي للطبعة نفسها':'قیمت مرجع همان نسخه'):(ar?'السعر الأصلي':'قیمت اصلی');
+ const pct=has?Math.floor((ref-p.priceToman)/ref*100):0;
+ return '<div class="sale-price">'+(has?'<p class="reference-price">'+label+': <s class="old-price">'+money(ref)+'</s></p><p><span class="discount-label">'+escapeHtml(nf.format(pct))+'٪ '+(ar?'خصم':'تخفیف')+'</span></p>':'')+'<p class="final-price-label">'+(has?(ar?'السعر بعد الخصم':'قیمت با تخفیف'):(ar?'سعر نویسا':'قیمت ویژه نویسا'))+'</p><p><strong class="discount-amount">'+money(p.priceToman)+'</strong></p>'+(has?'<p class="saving-amount">'+(ar?'التوفير: ':'صرفه‌جویی: ')+money(ref-p.priceToman)+'</p>':'')+'</div>';
+}
 function bookCardMeta(p){
  if(p.category!=='book')return '';
  const b=p.book,ar=curLang==='ar',m=b[curLang],nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
  const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'الفئة المستهدفة':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'صفحات ملف PDF':'صفحات فایل PDF',nf.format(b.pages)]];
  const image=`<img class="sale-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(p[curLang].title)}" loading="lazy" width="160" height="220" referrerpolicy="no-referrer">`;
  const details='<dl class="sale-meta">'+lines.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>';
- const prices='<div class="sale-price"><p><strong>'+(ar?'سعر نویسا':'قیمت ویژه نویسا')+': '+money(p.priceToman)+'</strong></p></div>';
+ const prices=discountDisplay(p);
  return image+details+prices+`<p><a class="small-btn" href="${escapeHtml(b.previewPath)}" target="_blank" rel="noopener">${ar?'قراءة عينة مجانية':'مطالعه نمونه رایگان'} (${escapeHtml(nf.format(b.previewPages))} ${ar?'صفحة':'صفحه'})</a></p>`;
 }
 function renderShop(){
@@ -365,8 +375,7 @@ function renderShop(){
  grid.innerHTML=list.map(p=>{
  const item=p[curLang],dl=publicDownload(p);
  const samples=(Array.isArray(p.samples)?p.samples:[]).map(id=>shopProducts.find(x=>x.id===id&&productValid(x)&&publicDownload(x))).filter(Boolean).map(x=>'<a href="'+escapeHtml(publicDownload(x))+'" class="small-btn">'+escapeHtml(x[curLang].title)+'</a>').join('');
- const old=p.access==='paid'&&p.originalPriceToman>p.priceToman?'<s class="old-price">'+escapeHtml(new Intl.NumberFormat(curLang==='ar'?'ar':'fa-IR').format(p.originalPriceToman))+' '+l.price+'</s> ':'';
- return '<article class="card" data-product="'+escapeHtml(p.id)+'"><div><div class="shop-tags"><span class="shop-tag">'+escapeHtml(l.categories[p.category])+'</span><span class="shop-tag">'+escapeHtml(l.access[p.access])+'</span><span class="shop-tag">'+escapeHtml(p.format.toUpperCase())+'</span></div><h3>'+escapeHtml(item.title)+'</h3>'+bookCardMeta(p)+'<p>'+escapeHtml(item.description)+'</p>'+(p.category==='book'?'':'<p class="price">'+old+escapeHtml(shopPrice(p))+'</p>')+(p.access==='paid'?'<p>'+escapeHtml(l.confirm)+'</p>':'')+'</div><div class="foot">'+(dl?'<a class="small-btn teal" href="'+escapeHtml(dl)+'">'+escapeHtml(l.download)+'</a>':'<button class="small-btn teal" onclick="openProductOrder(\''+p.id+'\')">'+escapeHtml(l.ask)+'</button>')+samples+(p.category==='book'?`<a class="small-btn" href="book-${escapeHtml(p.id)}.html">${curLang==='ar'?'تفاصيل الكتاب':'مشخصات و صفحه کتاب'}</a>`:'')+'</div></article>';
+ return '<article class="card" data-product="'+escapeHtml(p.id)+'"><div><div class="shop-tags"><span class="shop-tag">'+escapeHtml(l.categories[p.category])+'</span><span class="shop-tag">'+escapeHtml(l.access[p.access])+'</span><span class="shop-tag">'+escapeHtml(p.format.toUpperCase())+'</span></div><h3>'+escapeHtml(item.title)+'</h3>'+bookCardMeta(p)+'<p>'+escapeHtml(item.description)+'</p>'+(p.category==='book'?'':discountDisplay(p))+(p.access==='paid'?'<p>'+escapeHtml(l.confirm)+'</p>':'')+'</div><div class="foot">'+(dl?'<a class="small-btn teal" href="'+escapeHtml(dl)+'">'+escapeHtml(l.download)+'</a>':'<button class="small-btn teal" onclick="openProductOrder(\''+p.id+'\')">'+escapeHtml(l.ask)+'</button>')+samples+(p.category==='book'?`<a class="small-btn" href="book-${escapeHtml(p.id)}.html">${curLang==='ar'?'تفاصيل الكتاب':'مشخصات و صفحه کتاب'}</a>`:'')+'</div></article>';
  }).join('');
  setText('shopCount',String(list.length)+' '+l.count);const notice=document.getElementById('bookShopEmpty');if(notice){notice.style.display=cat==='book'&&!q&&!list.length?'block':'none';notice.textContent=curLang==='ar'?'لم تُدرج كتب معتمدة للبيع بعد.':'کتاب‌های تأییدشده برای فروش هنوز در این بخش درج نشده‌اند.';}
  const empty=document.getElementById('shopEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=l.empty;}
@@ -374,7 +383,7 @@ function renderShop(){
 function renderOrder(){
  const p=shopProducts.find(x=>x.id===selectedOrder&&productValid(x)&&x.access==='paid');if(!p)return;
  const ar=curLang==='ar';
- setText('orderProductName',p[curLang].title);setText('orderProductPrice',shopPrice(p));
+ setText('orderProductName',p[curLang].title);setHTML('orderProductPrice',discountDisplay(p));
  const msg=ar?'مرحباً، أود الاستفسار عن شراء: '+p.ar.title+' ('+p.id+'). يرجى تأكيد السعر والتوفر وطريقة التسليم.':'سلام، برای خرید '+p.fa.title+' ('+p.id+') درخواست دارم. لطفاً قیمت نهایی، موجودی و شیوه تحویل را اعلام بفرمایید.';
  const node=document.getElementById('orderMessage');if(node)node.value=msg;
  const tg=document.getElementById('productOrderTelegram');if(tg)tg.href='https://t.me/Minimal_110?text='+encodeURIComponent(msg);
