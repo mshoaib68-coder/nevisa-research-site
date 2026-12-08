@@ -178,7 +178,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
-<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
+<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a> <a class="small-btn" href="book-shohar-e-ahu-khanom.html">شوهر آهو خانم</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
 <input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
 <select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
 <select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
@@ -232,7 +232,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 
 <script src="data/content.js?v=440693c9adfd"></script>
 <script src="data/discovery.js?v=001e77fbc14b"></script>
-<script src="data/shop.js?v=acc14bb71bd6"></script>
+<script src="data/shop.js?v=e17c5870ddae"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };

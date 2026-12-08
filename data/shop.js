@@ -139,6 +139,48 @@ window.NEVISA_SHOP = {
         "coverUrl": "samples/book-symphony-of-the-dead-cover.jpg"
       },
       "basePriceToman": 135000
+    },
+    {
+      "id": "shohar-e-ahu-khanom",
+      "category": "book",
+      "format": "pdf",
+      "access": "paid",
+      "availability": "confirm",
+      "basePriceToman": 335000,
+      "priceToman": 167500,
+      "fa": {
+        "title": "شوهر آهو خانم",
+        "description": "رمان اجتماعی علی‌محمد افغانی، با بازنمایی زندگی خانوادگی و مناسبات اجتماعی کرمانشاه، به تعارض‌های زندگی زناشویی و موقعیت زنان در جامعه می‌پردازد."
+      },
+      "ar": {
+        "title": "زوج السيدة آهو (شوهر آهو خانم)",
+        "description": "رواية اجتماعية لعلي محمد أفغاني تصوّر الحياة الأسرية والعلاقات الاجتماعية في كرمانشاه، وتتناول صراعات الحياة الزوجية ومكانة المرأة في المجتمع."
+      },
+      "book": {
+        "fa": {
+          "author": "علی‌محمد افغانی",
+          "publisher": "امیرکبیر (مقدمه ناشر؛ نوبت چاپ نامشخص)",
+          "subject": "رمان فارسی",
+          "audience": "علاقه‌مندان رمان اجتماعی و ادبیات معاصر فارسی"
+        },
+        "ar": {
+          "author": "علي محمد أفغاني",
+          "publisher": "دار أمير كبير (بحسب مقدمة الناشر؛ رقم الطبعة غير محدد)",
+          "subject": "الرواية الفارسية",
+          "audience": "قراء الرواية الاجتماعية والأدب الفارسي المعاصر"
+        },
+        "language": "فارسی",
+        "edition": "نسخه اسکن‌شده فارسی",
+        "editionFormat": "pdf",
+        "pages": 891,
+        "previewPages": 20,
+        "previewPath": "samples/book-shohar-e-ahu-khanom-preview.pdf",
+        "coverUrl": "samples/book-shohar-e-ahu-khanom-cover.jpg",
+        "previewSha256": "8f30c66aaa22b4ae42b34099bb73be71866d391e93f4e534b7df62015505dd6b",
+        "saleAuthorized": true,
+        "coverAuthorized": true,
+        "previewAuthorized": true
+      }
     }
   ]
 };
