@@ -68,6 +68,12 @@ try{
  assert.equal(vm.runInContext("productValid({...testBook,priceToman:0})",sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,originalPriceToman:80000})",sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,referencePriceToman:80000})",sandbox),true);
+ assert.equal(vm.runInContext("productValid({...testBook,basePriceToman:80000})",sandbox),true);
+ for(const base of [0,-1,'80000',80000.5]){sandbox.badBase=base;assert.equal(vm.runInContext("productValid({...testBook,basePriceToman:badBase})",sandbox),false);}
+ assert.ok(vm.runInContext("discountDisplay({...testBook,basePriceToman:80000})",sandbox).includes('قیمت پایه نویسا'));
+ assert.ok(vm.runInContext("discountDisplay({...testBook,basePriceToman:80000})",sandbox).includes('۵۰٪ تخفیف'));
+ assert.ok(!vm.runInContext("discountDisplay({...testBook,basePriceToman:40000})",sandbox).includes('old-price'));
+ assert.ok(vm.runInContext("discountDisplay({...testBook,basePriceToman:80000,referencePriceToman:90000})",sandbox).includes('قیمت مرجع همان نسخه'));
  for(const ref of [0,40000,39999,-1,'80000',80000.5]){sandbox.badRef=ref;assert.equal(vm.runInContext("productValid({...testBook,referencePriceToman:badRef})",sandbox),false);}
  assert.ok(vm.runInContext("discountDisplay({...testBook,referencePriceToman:80000})",sandbox).includes('قیمت با تخفیف'));
  assert.ok(vm.runInContext("discountDisplay({...testBook,referencePriceToman:80000})",sandbox).includes('۵۰٪ تخفیف'));
