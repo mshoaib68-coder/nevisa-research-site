@@ -22,8 +22,12 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#view-about').isVisible(),true);
   assert.equal(await page.locator('#teamProfiles article').count(),2);
   assert.ok((await page.locator('#teamProfiles').innerText()).includes('میثم شعیب'));
+  assert.equal(await page.locator('#teamProfiles article').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
+  assert.equal(await page.locator('#teamProfiles article').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
   await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
   await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
+  assert.equal(await page.locator('article.card').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
+  assert.equal(await page.locator('article.card').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#heroServices').click();
