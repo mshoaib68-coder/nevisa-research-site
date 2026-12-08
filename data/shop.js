@@ -95,7 +95,8 @@ window.NEVISA_SHOP = {
         "edition": "نسخه الکترونیکی بهمن ۱۳۹۴؛ دارای افزوده‌های مشخص‌شده در متن",
         "pages": 157,
         "coverUrl": "samples/book-do-qarn-sokut-cover.jpg"
-      }
+      },
+      "basePriceToman": 150000
     },
     {
       "id": "symphony-of-the-dead",
@@ -136,7 +137,8 @@ window.NEVISA_SHOP = {
         "edition": "اسکن چاپ چهاردهم",
         "pages": 165,
         "coverUrl": "samples/book-symphony-of-the-dead-cover.jpg"
-      }
+      },
+      "basePriceToman": 135000
     }
   ]
 };
