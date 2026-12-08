@@ -72,6 +72,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),expectedBooks);
   assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/NevisaLibrary'));
+  assert.equal(await page.locator('#libraryBale').getAttribute('href'),'https://ble.ir/nevisalibrary');
+  const expectedBale=await page.evaluate(()=>window.NEVISA_CONTENT.books.filter(b=>b.baleAvailable===true).length);
+  assert.equal(await page.locator('#booksGrid a[data-bale-channel="true"]').count(),expectedBale);
+  for(const a of await page.locator('#booksGrid a[data-bale-channel="true"]').all()){assert.equal(await a.getAttribute('href'),'https://ble.ir/nevisalibrary');assert.equal(await a.innerText(),'یافتن کتاب در کانال بله');}
   assert.ok((await page.locator('#booksGrid article a[href^="https://t.me/"]').first().innerText()).includes('دریافت فایل'));
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
@@ -84,6 +88,8 @@ const server=http.createServer((req,res)=>{
   assert.ok(await page.locator('#booksGrid .related-books a').count()>0);
   await page.evaluate(()=>setLang('ar'));
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
+  assert.equal(await page.locator('#libraryBale').innerText(),'المكتبة على بله');
+  assert.equal(await page.locator('#booksGrid a[data-bale-channel="true"]').count(),expectedBale);
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
   assert.equal(await page.locator('#shopBale').getAttribute('href'),'https://ble.ir/nevisaresearch');

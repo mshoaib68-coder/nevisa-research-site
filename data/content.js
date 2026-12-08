@@ -1821,7 +1821,8 @@ window.NEVISA_CONTENT = {
       "basis": "مقابله با صفحه ۴ فایل (عنوان و مؤلف)، فهرست صفحات ۵ تا ۸ و فهرست تفصیلی کپشن پیام ۱۸۳؛ مجوز مدیر از طریق همان پست.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/183"
+      "link": "https://t.me/NevisaLibrary/183",
+      "baleAvailable": true
     },
     {
       "id": "book-135",
@@ -1881,7 +1882,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و مشخصات در کپشن پیام رسمی 198؛ بررسی کتاب‌شناختی: https://beheshti.org/?p=2078&view=print؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/198"
+      "link": "https://t.me/NevisaLibrary/198",
+      "baleAvailable": true
     },
     {
       "id": "book-140",
@@ -2121,7 +2123,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 255؛ عنوان کامل در فهرست منابع مقاله پژوهشی https://dergipark.org.tr/tr/pub/asya/article/804882 ؛ بررسی در سطح اثر",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/255"
+      "link": "https://t.me/NevisaLibrary/255",
+      "baleAvailable": true
     },
     {
       "id": "book-160",
@@ -2706,6 +2709,7 @@ window.NEVISA_CONTENT = {
     "mode": "channel-free",
     "joinUrl": "https://t.me/NevisaLibrary",
     "postBase": "https://t.me/NevisaLibrary",
-    "note": "Public Telegram channel; membership optional; files remain on Telegram"
+    "note": "Public Telegram channel; membership optional; files remain on Telegram",
+    "baleChannelUrl": "https://ble.ir/nevisalibrary"
   }
 };
