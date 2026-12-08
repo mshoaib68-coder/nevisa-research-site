@@ -95,7 +95,12 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#shopGrid article a[href^="samples/"]').count(),2);
   await page.locator('#shopAccess').selectOption('paid');
   assert.equal(await page.locator('#shopGrid article').count(),counts.paid);
-  await page.locator('#shopGrid article[data-product="bay-course-48"] button').click();
+  const courseCard=page.locator('#shopGrid article[data-product="bay-course-48"]');
+  assert.equal(await courseCard.locator('.old-price').count(),1);
+  assert.equal(await courseCard.locator('.discount-label').innerText(),'۵۰٪ تخفیف');
+  assert.equal(await courseCard.locator('.final-price-label').innerText(),'قیمت با تخفیف');
+  assert.equal(await courseCard.locator('.old-price').evaluate(e=>getComputedStyle(e).textDecorationColor),'rgb(198, 40, 40)');
+  await courseCard.locator('button').click();
   assert.equal(await page.locator('#view-order').isVisible(),true);
   assert.ok((await page.locator('#orderMessage').inputValue()).includes('bay-course-48'));
   assert.equal(await page.locator('#productOrderBale').getAttribute('href'),'https://ble.ir/nevisaresearch');
@@ -110,10 +115,10 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopCategory').selectOption('book');
   assert.equal(await page.locator('#shopGrid article').count(),counts.books);
   assert.equal(await page.locator('#shopEmpty').isVisible(),counts.books===0);
-  const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl,price:p.priceToman}))); 
-  for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes('سعر نویسا'));for(const file of [book.preview,book.cover])assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
+  const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl,price:p.priceToman,ref:p.referencePriceToman}))); 
+  for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes(book.ref?'السعر بعد الخصم':'سعر نویسا'));for(const file of [book.preview,book.cover])assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
   await page.evaluate(()=>{setLang('fa');showSaleBooks()});
-  if(counts.books){assert.ok((await page.locator('#shopGrid .sale-price').first().innerText()).includes('قیمت ویژه نویسا'));await page.locator('#shopGrid article button').first().click();assert.equal(await page.locator('#view-order').isVisible(),true);await page.evaluate(()=>showView('shop'));}
+  if(counts.books){assert.ok(/قیمت ویژه نویسا|قیمت با تخفیف/.test(await page.locator('#shopGrid .sale-price').first().innerText()));await page.locator('#shopGrid article button').first().click();assert.equal(await page.locator('#view-order').isVisible(),true);await page.evaluate(()=>showView('shop'));}
   await page.evaluate(()=>showAllShop());
   await page.locator('#shopCategory').selectOption('all');
   await page.locator('#shopSearch').fill('zznoresultzz');
@@ -122,6 +127,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(origin+'/book-'+book.id+'.html');
    await page.locator('#purchase-links').waitFor({state:'visible'});
    assert.equal(await page.locator('#book-price').innerText(),new Intl.NumberFormat('fa-IR').format(book.price)+' تومان');
+   assert.equal(await page.locator('#reference-block').isVisible(),Number.isSafeInteger(book.ref)&&book.ref>book.price);
    assert.equal(await page.locator('a[href="'+book.preview+'"]').count(),1);
    assert.equal(await page.locator('.cover').getAttribute('src'),book.cover);
    const orderUrl=new URL(await page.locator('#order-tg').getAttribute('href'));
@@ -131,6 +137,16 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('a[href="https://ble.ir/nevisaresearch"]').count(),1);
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/book-'+book.id+'.html');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile overflow');
+  }
+  if(actualBooks.length){
+   const data=JSON.parse(fs.readFileSync(path.join(root,'data/shop.js'),'utf8').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
+   const book=data.products.find(p=>p.id===actualBooks[0].id);book.referencePriceToman=book.priceToman*2;
+   await page.route('**/data/shop.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:'window.NEVISA_SHOP = '+JSON.stringify(data)+';'}));
+   await page.goto(origin+'/book-'+book.id+'.html');await page.locator('#reference-block').waitFor({state:'visible'});
+   assert.equal(await page.locator('#discount-percent').innerText(),'۵۰٪ تخفیف');
+   assert.equal(await page.locator('#price-label').innerText(),'قیمت با تخفیف');
+   assert.equal(await page.locator('#reference-price').evaluate(e=>getComputedStyle(e).textDecorationColor),'rgb(198, 40, 40)');
+   await page.unroute('**/data/shop.js');
   }
   if(actualBooks.length){await page.route('**/data/shop.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:'window.NEVISA_SHOP = {"version":1,"products":[]};'}));await page.goto(origin+'/book-'+actualBooks[0].id+'.html');await page.waitForFunction(()=>document.getElementById('book-price').textContent==='نیازمند استعلام');assert.equal(await page.locator('#purchase-links').isVisible(),false);await page.unroute('**/data/shop.js');}
   assert.equal(errors.length,0,errors.join('\n'));
