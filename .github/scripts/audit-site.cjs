@@ -80,7 +80,7 @@ try{
 const fixture={kind:'article',lang:'fa',topic:'method',title:'Synthetic test',desc:'Test only',step:'Test only',link:'https://t.me/NevisaResearch/999999999',approvedForPublication:false};
 try{mergeApproved(data,[fixture]);issues.push('Unapproved import accepted')}catch(e){}
 try{mergeApproved(data,[{...fixture,approvedForPublication:true,link:'https://t.me/c/123/1'}]);issues.push('Private link accepted')}catch(e){}
-const seoPages=['publications.html','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html'];
+const seoPages=['publications.html','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html',...shop.products.filter(p=>p.category==='book').map(p=>'book-'+p.id+'.html')];
 const seenTitles=new Set();
 for(const p of seoPages){const t=read(p);check(t.includes('href="https://nevisaresearch.ir/'+p+'"'),'missing page canonical '+p);check(read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/'+p+'</loc>'),'missing sitemap entry '+p);check(html.includes('href="'+p+'"'),'missing crawlable homepage link '+p);const title=t.match(/<title>([^<]+)<\/title>/)?.[1];check(!!title&&!seenTitles.has(title),'missing or duplicate page title '+p);seenTitles.add(title);check((t.match(/<h1>/g)||[]).length===1,'page H1 '+p);check(/<meta name="description" content="[^"]+"/.test(t),'page description '+p);check(t.includes('href="https://t.me/Minimal_110"'),'manager route '+p);for(const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid page schema '+p)}}}
 check((read('library.html').match(/<article id="book-/g)||[]).length===data.books.length,'static library count');
@@ -126,5 +126,6 @@ check(papers.includes('میثم شعیب')&&papers.includes('رضا ملازاد
 const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
 for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}
 check((papers.match(/<article id="paper-[^"]+" data-publication-type="journal">/g)||[]).length===paperIds.length,'journal-only publication records');
+try{require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'render-book-pages.cjs'),'--check'],{stdio:'inherit'});}catch(e){issues.push('Book page generation check: '+e.message);}
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
