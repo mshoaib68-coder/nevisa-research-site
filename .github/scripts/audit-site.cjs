@@ -123,7 +123,8 @@ try{
 const papers=read('publications.html');
 check(html.includes('id="headerContact"')&&html.includes('id="homeContact"')&&html.includes('id="teamProfiles"'),'prominent contact links');
 check(papers.includes('میثم شعیب')&&papers.includes('رضا ملازاده یامچی'),'both researcher profiles');
-const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=8&&new Set(paperIds).size===paperIds.length,'unique publication records');
-for(const m of papers.matchAll(/<article id="paper-([^"]+)">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}
+const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
+for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}
+check((papers.match(/<article id="paper-[^"]+" data-publication-type="journal">/g)||[]).length===paperIds.length,'journal-only publication records');
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
