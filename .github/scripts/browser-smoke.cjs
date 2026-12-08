@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8']};
+ if(/^\/book-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
@@ -109,7 +110,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopCategory').selectOption('book');
   assert.equal(await page.locator('#shopGrid article').count(),counts.books);
   assert.equal(await page.locator('#shopEmpty').isVisible(),counts.books===0);
-  const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl}))); 
+  const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl,price:p.priceToman}))); 
   for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes('سعر نویسا'));for(const file of [book.preview,book.cover])assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
   await page.evaluate(()=>{setLang('fa');showSaleBooks()});
   if(counts.books){assert.ok((await page.locator('#shopGrid .sale-price').first().innerText()).includes('قیمت ویژه نویسا'));await page.locator('#shopGrid article button').first().click();assert.equal(await page.locator('#view-order').isVisible(),true);await page.evaluate(()=>showView('shop'));}
@@ -117,6 +118,21 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopCategory').selectOption('all');
   await page.locator('#shopSearch').fill('zznoresultzz');
   assert.equal(await page.locator('#shopGrid article').count(),0);
+  for(const book of actualBooks){
+   await page.goto(origin+'/book-'+book.id+'.html');
+   await page.locator('#purchase-links').waitFor({state:'visible'});
+   assert.equal(await page.locator('#book-price').innerText(),new Intl.NumberFormat('fa-IR').format(book.price)+' تومان');
+   assert.equal(await page.locator('a[href="'+book.preview+'"]').count(),1);
+   assert.equal(await page.locator('.cover').getAttribute('src'),book.cover);
+   const orderUrl=new URL(await page.locator('#order-tg').getAttribute('href'));
+   assert.equal(orderUrl.origin+orderUrl.pathname,'https://t.me/Minimal_110');
+   assert.ok(orderUrl.searchParams.get('text').includes(book.id));
+   assert.ok((await page.locator('#order-message').inputValue()).includes(book.id));
+   assert.equal(await page.locator('a[href="https://ble.ir/nevisaresearch"]').count(),1);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/book-'+book.id+'.html');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile overflow');
+  }
+  if(actualBooks.length){await page.route('**/data/shop.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:'window.NEVISA_SHOP = {"version":1,"products":[]};'}));await page.goto(origin+'/book-'+actualBooks[0].id+'.html');await page.waitForFunction(()=>document.getElementById('book-price').textContent==='نیازمند استعلام');assert.equal(await page.locator('#purchase-links').isVisible(),false);await page.unroute('**/data/shop.js');}
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
