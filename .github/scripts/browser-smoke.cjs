@@ -25,10 +25,20 @@ const server=http.createServer((req,res)=>{
   assert.ok((await page.locator('#teamProfiles').innerText()).includes('میثم شعیب'));
   assert.equal(await page.locator('#teamProfiles article').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
   assert.equal(await page.locator('#teamProfiles article').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
+
+  const profileOrder=['scholar','magiran','noormags','civilica','ensani'];
+  async function checkProfiles(selector){
+   const cards=page.locator(selector);assert.equal(await cards.count(),2);
+   for(let i=0;i<2;i++){const links=cards.nth(i).locator('.profile-links a');const keys=await links.evaluateAll(xs=>xs.map(x=>x.dataset.profile));assert.deepEqual(keys,i===0?[...profileOrder,'orcid']:profileOrder);assert.equal(await links.nth(1).innerText(),'مگیران');assert.equal(await links.nth(3).innerText(),'سیویلیکا');}
+   assert.equal(await page.locator('#teamBio1').innerText(),'پژوهشگر و مدرس دانشگاه');
+  }
+  await checkProfiles('#teamProfiles article');
   await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
+  assert.equal(await page.locator('#teamBio1').innerText(),'باحث ومدرّس جامعي');
   await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
   assert.equal(await page.locator('article.card').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
   assert.equal(await page.locator('article.card').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
+  await checkProfiles('article.manager-card');
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
   await page.locator('#heroServices').click();
@@ -75,6 +85,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   await page.evaluate(()=>setLang('fa'));
   await page.evaluate(()=>showView('shop'));
+  assert.equal(await page.locator('#shopBale').getAttribute('href'),'https://ble.ir/nevisaresearch');
+  assert.equal(await page.locator('#shopBale').innerText(),'کانال نویسا در بله');
   const counts=await page.evaluate(()=>({all:shopProducts.length,paid:shopProducts.filter(p=>p.access==='paid').length,books:shopProducts.filter(p=>p.category==='book').length}));
   assert.equal(await page.locator('#shopGrid article').count(),counts.all);
   await page.locator('#shopAccess').selectOption('free');
@@ -85,10 +97,14 @@ const server=http.createServer((req,res)=>{
   await page.locator('#shopGrid article[data-product="bay-course-48"] button').click();
   assert.equal(await page.locator('#view-order').isVisible(),true);
   assert.ok((await page.locator('#orderMessage').inputValue()).includes('bay-course-48'));
+  assert.equal(await page.locator('#productOrderBale').getAttribute('href'),'https://ble.ir/nevisaresearch');
+  assert.equal(await page.locator('#productOrderBale').innerText(),'کانال نویسا در بله');
   const tg=new URL(await page.locator('#productOrderTelegram').getAttribute('href'));
   assert.equal(tg.origin+tg.pathname,'https://t.me/Minimal_110');
   assert.ok(tg.searchParams.get('text').includes('bay-course-48'));
   await page.evaluate(()=>{setLang('ar');showView('shop')});
+  assert.equal(await page.locator('#shopBale').innerText(),'قناة نویسا على بله');
+  assert.equal(await page.locator('#productOrderBale').textContent(),'قناة نویسا على بله');
   assert.equal(await page.locator('#shopGrid article').count(),counts.paid);
   await page.locator('#shopCategory').selectOption('book');
   assert.equal(await page.locator('#shopGrid article').count(),counts.books);
