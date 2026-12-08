@@ -61,6 +61,20 @@ try{
  vm.runInContext("openProductOrder('bay-course-48')",sandbox);
  assert.ok(el('orderMessage').value.includes('bay-course-48'));
  assert.ok(el('productOrderTelegram').href.startsWith('https://t.me/Minimal_110?text='));
+ // A synthetic book only in the test sandbox; never published in data/shop.js.
+ const bookTest={"id":"synthetic-book-test","category":"book","format":"pdf","access":"paid","availability":"confirm","priceToman":40000,"fa":{"title":"آزمون غیرواقعی","description":"نمونه آزمون"},"ar":{"title":"اختبار","description":"اختبار"},"book":{"saleAuthorized":true,"coverAuthorized":true,"previewAuthorized":true,"previewPages":20,"previewPath":"samples/book-synthetic-book-test-preview.pdf","previewSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","editionFormat":"pdf","fa":{"author":"نویسنده آزمایشی","publisher":"ناشر آزمایشی","subject":"روش تحقیق","audience":"پژوهشگران"},"ar":{"author":"مؤلف تجريبي","publisher":"ناشر تجريبي","subject":"منهجية البحث","audience":"الباحثون"},"language":"fa","edition":"test","pages":120,"coverUrl":"samples/book-synthetic-book-test-cover.jpg"}};
+ sandbox.testBook=bookTest;
+ assert.equal(vm.runInContext('productValid(testBook)',sandbox),true);
+ assert.equal(vm.runInContext("productValid({...testBook,priceToman:0})",sandbox),false);
+ assert.equal(vm.runInContext("productValid({...testBook,originalPriceToman:80000})",sandbox),false);
+ for(const bad of [{saleAuthorized:false},{coverAuthorized:false},{previewAuthorized:false},{previewPages:21},{previewPath:'samples/full.pdf'},{sourceUrl:'https://evil.example/book/123'},{coverUrl:'javascript:alert(1)'},{checkedDate:'2026-02-30'},{currentPriceToman:110000},{listPriceToman:100000},{editionFormat:'epub'}]){sandbox.badBook={...bookTest,book:{...bookTest.book,...bad}};assert.equal(vm.runInContext('productValid(badBook)',sandbox),false);}
+ assert.ok(vm.runInContext('bookCardMeta(testBook)',sandbox).includes('قیمت ویژه نویسا'));
+ assert.ok(!/https?:|sourceUrl|currentPriceToman|listPriceToman/.test(vm.runInContext('bookCardMeta(testBook)',sandbox)));
+ assert.ok(!/sourceUrl|currentPriceToman|listPriceToman|checkedDate/.test(JSON.stringify(shop.products.filter(p=>p.category==='book'))),'private pricing data in public catalog');
+ vm.runInContext("showSaleBooks();setLang('ar');showAllShop();setLang('fa')",sandbox);
+ assert.equal(shop.products.some(p=>p.id==='synthetic-book-test'),false);
+ for(const p of shop.products.filter(x=>x.category==='book')){assert.ok(fs.existsSync(path.join(root,p.book.previewPath)),'missing approved preview file');assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p.book.previewPath))).digest('hex'),p.book.previewSha256,'preview hash mismatch');assert.ok(fs.existsSync(path.join(root,p.book.coverUrl)),'missing approved local cover');assert.ok(fs.statSync(path.join(root,p.book.previewPath)).size<=15*1024*1024,'preview size limit');}
+
 }catch(e){issues.push('DOM smoke test: '+e.message)}
 // Synthetic review fixture must never be written to site content.
 const fixture={kind:'article',lang:'fa',topic:'method',title:'Synthetic test',desc:'Test only',step:'Test only',link:'https://t.me/NevisaResearch/999999999',approvedForPublication:false};
