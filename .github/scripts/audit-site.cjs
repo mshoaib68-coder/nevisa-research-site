@@ -67,6 +67,11 @@ try{
  assert.equal(vm.runInContext('productValid(testBook)',sandbox),true);
  assert.equal(vm.runInContext("productValid({...testBook,priceToman:0})",sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,originalPriceToman:80000})",sandbox),false);
+ assert.equal(vm.runInContext("productValid({...testBook,referencePriceToman:80000})",sandbox),true);
+ for(const ref of [0,40000,39999,-1,'80000',80000.5]){sandbox.badRef=ref;assert.equal(vm.runInContext("productValid({...testBook,referencePriceToman:badRef})",sandbox),false);}
+ assert.ok(vm.runInContext("discountDisplay({...testBook,referencePriceToman:80000})",sandbox).includes('قیمت با تخفیف'));
+ assert.ok(vm.runInContext("discountDisplay({...testBook,referencePriceToman:80000})",sandbox).includes('۵۰٪ تخفیف'));
+ assert.ok(!vm.runInContext("discountDisplay(testBook)",sandbox).includes('old-price'));
  for(const bad of [{saleAuthorized:false},{coverAuthorized:false},{previewAuthorized:false},{previewPages:21},{previewPath:'samples/full.pdf'},{sourceUrl:'https://evil.example/book/123'},{coverUrl:'javascript:alert(1)'},{checkedDate:'2026-02-30'},{currentPriceToman:110000},{listPriceToman:100000},{editionFormat:'epub'}]){sandbox.badBook={...bookTest,book:{...bookTest.book,...bad}};assert.equal(vm.runInContext('productValid(badBook)',sandbox),false);}
  assert.ok(vm.runInContext('bookCardMeta(testBook)',sandbox).includes('قیمت ویژه نویسا'));
  assert.ok(!/https?:|sourceUrl|currentPriceToman|listPriceToman/.test(vm.runInContext('bookCardMeta(testBook)',sandbox)));
