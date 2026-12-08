@@ -99,6 +99,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await courseCard.locator('.old-price').count(),1);
   assert.equal(await courseCard.locator('.discount-label').innerText(),'۵۰٪ تخفیف');
   assert.equal(await courseCard.locator('.final-price-label').innerText(),'قیمت با تخفیف');
+   assert.equal(await page.locator('#shopAccess option[value="paid"]').innerText(),'برای فروش');
+   assert.equal(await page.locator('#shopGrid .saving-amount, #shopGrid .base-note').count(),0,'Removed supplementary price copy must not appear in shop');
   assert.equal(await courseCard.locator('.old-price').evaluate(e=>getComputedStyle(e).textDecorationColor),'rgb(198, 40, 40)');
   await courseCard.locator('button').click();
   assert.equal(await page.locator('#view-order').isVisible(),true);
@@ -110,6 +112,8 @@ const server=http.createServer((req,res)=>{
   assert.ok(tg.searchParams.get('text').includes('bay-course-48'));
   await page.evaluate(()=>{setLang('ar');showView('shop')});
   assert.equal(await page.locator('#shopBale').innerText(),'قناة نویسا على بله');
+   assert.equal(await page.locator('#shopAccess option[value="paid"]').innerText(),'للبيع');
+   assert.equal(await page.locator('#shopGrid .saving-amount, #shopGrid .base-note').count(),0);
   assert.equal(await page.locator('#productOrderBale').textContent(),'قناة نویسا على بله');
   assert.equal(await page.locator('#shopGrid article').count(),counts.paid);
   await page.locator('#shopCategory').selectOption('book');
@@ -133,7 +137,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#reference-price').innerText(),nf.format(book.ref)+' تومان');
     assert.equal(await page.locator('#discount-percent').innerText(),nf.format(Math.floor((book.ref-book.price)/book.ref*100))+'٪ تخفیف');
     assert.equal(await page.locator('#reference-label').innerText(),book.market?'قیمت مرجع همان نسخه:':'قیمت پایه نویسا:');
-    assert.equal(await page.locator('#base-note').isVisible(),!book.market);
+    assert.equal(await page.locator('#base-note, #saving-amount').count(),0,'Removed supplementary price copy must not appear on book detail pages');
    }
    assert.equal(await page.locator('a[href="'+book.preview+'"]').count(),1);
    assert.equal(await page.locator('.cover').getAttribute('src'),book.cover);

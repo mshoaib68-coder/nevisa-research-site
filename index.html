@@ -178,7 +178,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
-<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های فروشی</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
+<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
 <input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
 <select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
 <select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
@@ -188,7 +188,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <p class="sub" id="shopEmpty" role="status" style="display:none"></p>
 <section class="panel" style="margin-top:24px">
 <h3 id="shopOrderHead">ثبت سفارش و تحویل</h3>
-<p id="shopNote">قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل فایل پولی فقط پس از توافق مستقیم است.</p>
+<p id="shopNote">قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل نسخه خریداری‌شده پس از هماهنگی مستقیم انجام می‌شود.</p>
 <p><a class="small-btn teal" id="shopManagerTg" href="https://t.me/Minimal_110" target="_blank" rel="noopener">تلگرام: @Minimal_110</a> <a class="small-btn" id="shopManagerEitaa" href="https://eitaa.com/Minimal_110" target="_blank" rel="noopener">ایتا: @Minimal_110</a> <a class="small-btn" id="shopBale" href="https://ble.ir/nevisaresearch" target="_blank" rel="noopener">کانال نویسا در بله</a></p>
 </section>
 </div>
@@ -284,7 +284,7 @@ function renderBooks(){
  const ar=curLang==='ar',name=b.author||'',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
  const related=window.NEVISA_DISCOVERY.related(books,b,3);
  const suggestions=related.length?'<p class="related-books"><strong>'+(ar?'مصادر ذات صلة':'منابع مرتبط از نظر موضوع یا نویسنده')+'</strong> '+related.map(r=>'<a href="library.html#'+escapeHtml(r.id)+'">'+escapeHtml(r.title)+'</a>').join(' · ')+'</p>':'';
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'فتح الملف في المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الكتاب من المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
  }).join('');
  const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
@@ -293,7 +293,7 @@ const TOPIC_LABEL = {fa:{topic:'موضوع',method:'روش',writing:'نگارش'
 const roadmapAr = window.NEVISA_CONTENT.roadmapAr;
 const faqFa = window.NEVISA_CONTENT.faqFa;
 const faqAr = window.NEVISA_CONTENT.faqAr;
-const booksCats = {fa:['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'], ar:['الكل','الفقه','أصول الفقه','القرآني','علوم الحديث','الأخلاق','العقائد','العلوم العقلية','الأديان والفرق','السيرة','التاريخ والجغرافيا','الأدب','المعاجم','السياسي','العلوم الجديدة','المجلات']};
+const booksCats = {fa:['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'], ar:['الكل','الفقه','أصول الفقه','علوم القرآن','علوم الحديث','الأخلاق','العقائد','العلوم العقلية','الأديان والفرق','السيرة','التاريخ والجغرافيا','الأدب','المعاجم','العلوم السياسية','العلوم الحديثة','المجلات']};
 let curLang = 'fa';
 function renderFaq(){const list = curLang==='ar'?faqAr:faqFa;document.getElementById('faqList').innerHTML = list.map(f=>`<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('');}
 function renderTabs2(){const arr = curLang==='ar'?roadmapAr:roadmap;document.getElementById('tabs').innerHTML = arr.map((r,i)=>`<button class="tab ${i===activeTab?'active':''}" onclick="setTab(${i})">${escapeHtml(r.title)}</button>`).join('');const r = arr[activeTab];const k = curLang==='ar'?'العقدة الشائعة:':'گرهٔ رایج:';const c = curLang==='ar'?'قائمة الخطوات الثلاث:':'چک‌لیست سه‌گامی:';const pl = curLang==='ar'?'منشورات المرحلة نفسها:':'پست‌های همین مرحله:';document.getElementById('roadmapPanel').innerHTML = `<p><strong>${k}</strong> ${escapeHtml(r.knot)}</p><p><strong>${c}</strong></p><ul>${r.steps.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul><p><strong>${pl}</strong></p><p>${r.links.map(l=>`<a href="${escapeHtml(safeLink(l.u))}" target="_blank" rel="noopener">${escapeHtml(l.t)}</a>`).join(' &nbsp;·&nbsp; ')}</p>`;}
@@ -301,25 +301,25 @@ function setText(id, txt){const el=document.getElementById(id); if(el) el.textCo
 function setHTML(id, html){const el=document.getElementById(id); if(el) el.innerHTML=html;}
 
 const services = [
-{fa:['آموزش مقاله‌نویسی و روش تحقیق','آموزش گام‌به‌گام انتخاب مسئله، روش، ساختار مقاله و نگارش علمی.'],ar:['تعليم كتابة المقالات ومنهجية البحث','تعليم تدريجي لاختيار الإشكالية والمنهج وبنية المقالة والكتابة العلمية.']},
+{fa:['آموزش مقاله‌نویسی و روش تحقیق','آموزش گام‌به‌گام انتخاب مسئله، روش، ساختار مقاله و نگارش علمی.'],ar:['التدريب على منهجية البحث وكتابة المقالات العلمية','تدريب منهجي على تحديد مشكلة البحث واختيار المنهج وبناء المقالة وصياغتها بأسلوب علمي.']},
 {fa:['مشاوره علمی و پژوهشی','راهنمایی در انتخاب موضوع، طرح پژوهش، روش‌شناسی و برنامه‌ریزی پژوهش.'],ar:['الاستشارة العلمية والبحثية','إرشاد في اختيار الموضوع وخطة البحث والمنهجية والتخطيط.']},
-{fa:['دستیار پژوهشی','راهنمایی در یافتن و بررسی منابع و سازمان‌دهی شواهد؛ با رعایت امانت علمی.'],ar:['المساعد البحثي','إرشاد في العثور على المصادر وفحصها وتنظيم الشواهد مع مراعاة الأمانة العلمية.']},
+{fa:['دستیار پژوهشی','راهنمایی در یافتن و بررسی منابع و سازمان‌دهی شواهد؛ با رعایت امانت علمی.'],ar:['المساعدة البحثية','مساعدة الباحث في الوصول إلى المصادر وتقويمها وتنظيم الأدلة، مع الالتزام بالأمانة العلمية.']},
 {fa:['ترجمه تخصصی','ترجمه کتاب و مقاله با توجه به اصطلاحات تخصصی و وفاداری به متن.'],ar:['الترجمة التخصصية','ترجمة الكتب والمقالات مع مراعاة المصطلحات التخصصية والأمانة للنص.']},
 {fa:['ویراستاری و آماده‌سازی نشر','پالایش زبانی، بررسی ساختار و آماده‌سازی متن برای ارائه یا انتشار.'],ar:['التحرير والإعداد للنشر','تحرير اللغة ومراجعة البنية وإعداد النص للتقديم أو النشر.']},
-{fa:['طراحی پاورپوینت و درس‌نامه','آماده‌سازی اسلایدهای آموزشی، ارائه علمی و بسته‌های درسی.'],ar:['تصميم العروض والمواد التعليمية','إعداد الشرائح التعليمية والعروض العلمية والحزم الدراسية.']}
+{fa:['طراحی پاورپوینت و درس‌نامه','آماده‌سازی اسلایدهای آموزشی، ارائه علمی و بسته‌های درسی.'],ar:['تصميم العروض والمواد التعليمية','إعداد العروض العلمية والشرائح والمواد التعليمية.']}
 ];
 function renderServices(){
  const ar=curLang==='ar';
  const el=document.getElementById('servicesGrid');if(!el)return;
- el.innerHTML=services.map(s=>'<article class="card"><div><h3>'+escapeHtml(s[curLang][0])+'</h3><p>'+escapeHtml(s[curLang][1])+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'استفسار وطلب':'مشاوره و ثبت سفارش')+'</a></div></article>').join('');
+ el.innerHTML=services.map(s=>'<article class="card"><div><h3>'+escapeHtml(s[curLang][0])+'</h3><p>'+escapeHtml(s[curLang][1])+'</p></div><div class="foot"><a class="small-btn teal" href="https://t.me/Minimal_110" target="_blank" rel="noopener">'+(ar?'الاستشارة وطلب الخدمة':'مشاوره و ثبت سفارش')+'</a></div></article>').join('');
 }
 
 
 const shopProducts=(window.NEVISA_SHOP?.version===1&&Array.isArray(window.NEVISA_SHOP.products)?window.NEVISA_SHOP.products:[]);
 let selectedOrder=null;
 const shopLabels={
- fa:{categories:{all:'همه محصولات',course:'درس‌نامه و دوره',book:'کتاب',slides:'پاورپوینت',other:'سایر محصولات'},access:{all:'همه انواع عرضه',free:'رایگان',paid:'پولی'},price:'تومان',free:'رایگان',ask:'استعلام قیمت و سفارش',download:'دریافت رایگان',confirm:'موجودی و قیمت نهایی با مدیر',sample:'نمونه رایگان',empty:'محصولی با این فیلتر یافت نشد.',count:'محصول',request:'درخواست خرید',copy:'متن درخواست کپی شد.'},
- ar:{categories:{all:'جميع المنتجات',course:'الدروس والدورات',book:'الكتب',slides:'العروض التقديمية',other:'منتجات أخرى'},access:{all:'جميع أنواع الإتاحة',free:'مجاني',paid:'مدفوع'},price:'تومان',free:'مجاني',ask:'استفسار وطلب شراء',download:'تحميل مجاني',confirm:'تأكيد السعر والتوفر لدى المدير',sample:'نموذج مجاني',empty:'لم يُعثر على منتجات بهذا الترشيح.',count:'منتج',request:'طلب شراء',copy:'نُسخ نص الطلب.'}
+ fa:{categories:{all:'همه محصولات',course:'درس‌نامه و دوره',book:'کتاب',slides:'پاورپوینت',other:'سایر محصولات'},access:{all:'همه انواع عرضه',free:'رایگان',paid:'برای فروش'},price:'تومان',free:'رایگان',ask:'استعلام قیمت و سفارش',download:'دریافت رایگان',confirm:'موجودی و قیمت نهایی با مدیر',sample:'نمونه رایگان',empty:'محصولی با این فیلتر یافت نشد.',count:'محصول',request:'درخواست خرید',copy:'متن درخواست کپی شد.'},
+ ar:{categories:{all:'جميع المنتجات',course:'الدروس والدورات',book:'الكتب',slides:'العروض التقديمية',other:'منتجات أخرى'},access:{all:'جميع أنواع العرض',free:'مجاني',paid:'للبيع'},price:'تومان',free:'مجاني',ask:'الاستفسار والشراء',download:'تحميل مجاني',confirm:'يُرجى التواصل مع إدارة المتجر للتأكد من السعر والتوافر',sample:'نموذج مجاني',empty:'لا توجد منتجات مطابقة لخيارات البحث.',count:'منتج',request:'طلب شراء',copy:'تم نسخ نص الطلب.'}
 };
 function publicDownload(p){
  const d=p.download;
@@ -358,12 +358,12 @@ function discountDisplay(p){
  const has=Number.isSafeInteger(ref)&&ref>p.priceToman;
  const label=p.category==='book'?(market?(ar?'السعر المرجعي للطبعة نفسها':'قیمت مرجع همان نسخه'):(ar?'السعر الأساسي لدى نویسا':'قیمت پایه نویسا')):(ar?'السعر الأصلي':'قیمت اصلی');
  const pct=has?Math.floor((ref-p.priceToman)/ref*100):0;
- return '<div class="sale-price">'+(has?'<p class="reference-price">'+label+': <s class="old-price">'+money(ref)+'</s></p><p><span class="discount-label">'+escapeHtml(nf.format(pct))+'٪ '+(ar?'خصم':'تخفیف')+'</span></p>':'')+'<p class="final-price-label">'+(has?(ar?'السعر بعد الخصم':'قیمت با تخفیف'):(ar?'سعر نویسا':'قیمت ویژه نویسا'))+'</p><p><strong class="discount-amount">'+money(p.priceToman)+'</strong></p>'+(has?'<p class="saving-amount">'+(ar?'التوفير: ':'صرفه‌جویی: ')+money(ref-p.priceToman)+'</p>':'')+(has&&p.category==='book'&&!market?'<p class="base-note">'+(ar?'خصم الإطلاق من السعر الأساسي الذي حدده المتجر، وليس سعراً سابقاً أو سعراً للسوق.':'تخفیف آغاز فروش نسبت به قیمت پایه تعیین‌شده نویسا؛ نه قیمت سابق یا قیمت بازار.')+'</p>':'')+'</div>';
+ return '<div class="sale-price">'+(has?'<p class="reference-price">'+label+': <s class="old-price">'+money(ref)+'</s></p><p><span class="discount-label">'+escapeHtml(nf.format(pct))+'٪ '+(ar?'خصم':'تخفیف')+'</span></p>':'')+'<p class="final-price-label">'+(has?(ar?'السعر بعد الخصم':'قیمت با تخفیف'):(ar?'سعر نویسا':'قیمت ویژه نویسا'))+'</p><p><strong class="discount-amount">'+money(p.priceToman)+'</strong></p>'+'</div>';
 }
 function bookCardMeta(p){
  if(p.category!=='book')return '';
  const b=p.book,ar=curLang==='ar',m=b[curLang],nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
- const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'الفئة المستهدفة':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'صفحات ملف PDF':'صفحات فایل PDF',nf.format(b.pages)]];
+ const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'لمن يناسب هذا الكتاب؟':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'عدد صفحات الملف (PDF)':'صفحات فایل PDF',nf.format(b.pages)]];
  const image=`<img class="sale-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(p[curLang].title)}" loading="lazy" width="160" height="220" referrerpolicy="no-referrer">`;
  const details='<dl class="sale-meta">'+lines.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>';
  const prices=discountDisplay(p);
@@ -413,14 +413,14 @@ function setLang(l){
   setText('heroTitle',ar?"نویسا پژوهش؛ من سؤال جيّد إلى بحث جدير بالقراءة":"نویسا پژوهش؛ از یک پرسش خوب تا پژوهشی خواندنی");
   setText('heroP1',ar?"قد يبدو اختيار الموضوع والعثور على المصادر والكتابة العلمية أصعب من البحث نفسه. تساعدك نویسا على استكشاف هذا المسار بوضوح وتأنٍّ.":"انتخاب موضوع، یافتن منابع و نوشتن متن علمی گاهی از خود پژوهش دشوارتر به نظر می‌رسد. نویسا کمک می‌کند این مسیر را روشن‌تر و سنجیده‌تر طی کنید.");
   setText('heroP2',ar?"كل سؤال بداية لمسار جديد. تصفّح الدروس والكتب والخبرات البحثية، وابدأ من حيث تحتاج اليوم.":"هر پرسش، آغاز یک مسیر تازه است. در میان آموزش‌ها، کتاب‌ها و تجربه‌های پژوهشی بگردید؛ از همان جایی شروع کنید که امروز به آن نیاز دارید.");
-  setText('heroServices',ar?'مرافقة تخصصية في البحث':'همراهی تخصصی در پژوهش');
+  setText('heroServices',ar?'دعم بحثي متخصص':'همراهی تخصصی در پژوهش');
   setText('heroLibrary',ar?'كنوز المكتبة':'گنجینه کتاب‌ها');
   setText('heroStart', ar ? 'مساري البحثي' : 'مسیر پژوهش من');
   setText('servicesTitle',ar?'الخدمات التخصصية':'خدمات تخصصی نویسا پژوهش');
   setText('servicesIntro',ar?'اختر الخدمة وتواصل مع المدير لمعرفة نطاق العمل والتكلفة وموعد التسليم.':'خدمت موردنیاز را انتخاب کنید و برای بررسی جزئیات، هزینه و زمان تحویل با مدیر نویسا در ارتباط باشید.');
   setText('orderTitle',ar?'كيف تسجّل طلبك؟':'چگونه سفارش ثبت کنیم؟');
   setHTML('orderSteps',ar?'<li>حدّد الخدمة والموضوع.</li><li>وضّح حجم العمل واللغة والمتطلبات والموعد المطلوب.</li><li>تواصل مع المدير للاتفاق على النطاق والتكلفة والتسليم.</li>':'<li>نوع خدمت و موضوع را مشخص کنید.</li><li>حجم کار، زبان، نیازهای خاص و زمان موردنظر را توضیح دهید.</li><li>برای توافق درباره دامنه کار، هزینه و تحویل با مدیر تماس بگیرید.</li>');
-  setText('orderPrivacy',ar?'لا تدخل ملفات بحثية سرية في الجزء العام من الموقع. الدفع والتسليم بعد الاتفاق المباشر.':'فایل‌های محرمانه پژوهشی را در بخش عمومی سایت وارد نکنید. پرداخت و تحویل پس از توافق مستقیم انجام می‌شود.');
+  setText('orderPrivacy',ar?'لا ترفع ملفات بحثية سرية إلى القسم العام من الموقع. الدفع والتسليم بعد الاتفاق المباشر.':'فایل‌های محرمانه پژوهشی را در بخش عمومی سایت وارد نکنید. پرداخت و تحویل پس از توافق مستقیم انجام می‌شود.');
   setText('orderTelegram',ar?'التواصل عبر تيليغرام':'ارتباط در تلگرام');
   setText('orderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
   setText('shopIntro',ar?'منتجات تعليمية قابلة للطلب ونماذج مجانية. تواصل مع المدير لمعرفة السعر والتوفر الحاليين.':'محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.');
@@ -431,31 +431,31 @@ function setLang(l){
   Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
   document.querySelectorAll('.back').forEach(b=>b.textContent = ar ? '← العودة إلى الصفحة الرئيسية' : '← بازگشت به صفحهٔ اصلی');
   setText('roadmapTitle', ar ? 'خارطة الطريق' : 'نقشهٔ راه');
-  setText('roadmapSub', ar ? 'أربع مراحل، بالترتيب. اضغط على كل مرحلة لترى عقدتها الشائعة، وقائمة خطواتها الثلاث، ومنشورات المرحلة نفسها.' : 'چهار مرحله، به ترتیب. روی هر مرحله بزنید تا گرهٔ رایج آن، چک‌لیست سه‌گامی و پست‌های همان مرحله را ببینید.');
-  setText('archiveTitle', ar ? 'أرشيف النقاط' : 'آرشیو نکات');
-  setText('archiveSub', ar ? 'كل النقاط من منشورات القنوات المنشورة. ابحث، ورشّح بحسب الموضوع أو اللغة، واقرأ الخطوة العملية لكل نقطة قبل الذهاب إلى تيليغرام.' : 'همهٔ نکته‌ها از پست‌های منتشرشدهٔ کانال‌ها هستند. جست‌وجو کنید، بر اساس موضوع یا زبان فیلتر کنید، پیش از رفتن به تلگرام، گام عملی هر نکته را بخوانید.');
+  setText('roadmapSub', ar ? 'أربع مراحل متتابعة. اختر مرحلة للاطّلاع على أبرز الصعوبات فيها وثلاث خطوات عملية والمنشورات ذات الصلة.' : 'چهار مرحله، به ترتیب. روی هر مرحله بزنید تا گرهٔ رایج آن، چک‌لیست سه‌گامی و پست‌های همان مرحله را ببینید.');
+  setText('archiveTitle', ar ? 'أرشيف الإرشادات البحثية' : 'آرشیو نکات');
+  setText('archiveSub', ar ? 'تستند هذه الإرشادات إلى منشورات قنواتنا. ابحث بحسب الموضوع أو اللغة، واطّلع على الخطوات العملية قبل الانتقال إلى المنشور الأصلي في تيليغرام.' : 'همهٔ نکته‌ها از پست‌های منتشرشدهٔ کانال‌ها هستند. جست‌وجو کنید، بر اساس موضوع یا زبان فیلتر کنید، پیش از رفتن به تلگرام، گام عملی هر نکته را بخوانید.');
   setText('booksTitle', ar ? 'المكتبة' : 'کتابخانه');
   setText('aboutTitle', ar ? 'الإدارة والتواصل' : 'مدیران نویسا و ارتباط با ما');
-  setText('aboutMission', ar ? 'نویسا پژوهش تعليم منهجية البحث والكتابة العلمية لطلبة الماجستير والدكتوراه والباحثين الناطقين بالفارسية والعربية.' : 'نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.');
+  setText('aboutMission', ar ? 'نویسا پژوهش منصة لتعليم مناهج البحث والكتابة العلمية لطلبة الماجستير والدكتوراه والباحثين الناطقين بالفارسية والعربية.' : 'نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.');
   setText('headerContact',ar?'اتصل بنا':'ارتباط با ما');
   setText('menu-publications',ar?'الأعمال العلمية':'آثار علمی');
   setText('homeTeamTitle',ar?'تعرّف على إدارة نویسا':'با مدیران نویسا آشنا شوید');
   setText('homeTeamText',ar?'ميثم شعيب ورضا ملازاده يامچي؛ للتعرف على مجالاتهما البحثية وأعمالهما العلمية راجع ملفات المؤلفين.':'میثم شعیب و رضا ملازاده یامچی؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.');
-  setText('homeContact',ar?'التعريف بالإدارة والتواصل':'معرفی مدیران و ارتباط با ما');
+  setText('homeContact',ar?'تعرّف على فريق الإدارة وتواصل معنا':'معرفی مدیران و ارتباط با ما');
   setText('homePapers',ar?'الأعمال العلمية':'مشاهده آثار علمی');
-  setText('aboutPapers',ar?'مقالات الإدارة العلمية':'مشاهده مقالات علمی مدیران');
+  setText('aboutPapers',ar?'المقالات العلمية لأعضاء فريق الإدارة':'مشاهده مقالات علمی مدیران');
   setText('contactTitle',ar?'التواصل المباشر مع نویسا':'ارتباط مستقیم با نویسا');
-  setText('teamBio0',ar?"باحث ومدرّس جامعي في علوم القرآن والحديث واللاهوت":"پژوهشگر و مدرس دانشگاه؛ علوم قرآن و حدیث و الهیات");
+  setText('teamBio0',ar?"باحث ومدرّس جامعي في علوم القرآن والحديث والإلهيات":"پژوهشگر و مدرس دانشگاه؛ علوم قرآن و حدیث و الهیات");
   setText('teamBio1',ar?"باحث ومدرّس جامعي":"پژوهشگر و مدرس دانشگاه");
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
   setText('bookShopTitle',ar?'كتب متخصصة بسعر خاص من نویسا':'کتاب‌های تخصصی با قیمت ویژه نویسا');
   setText('bookShopIntro',ar?'تعريف علمي بالكتاب، وصورة الغلاف، وبيانات النشر وعينة للقراءة وسعر نویسا؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
-  setText('bookShopFilter',ar?'عرض الكتب المعروضة للبيع':'مشاهده کتاب‌های فروشی');
+  setText('bookShopFilter',ar?'تصفّح الكتب المعروضة للبيع':'مشاهده کتاب‌های عرضه‌شده برای فروش');
   setText('allShopFilter',ar?'جميع المنتجات':'همه محصولات');
   setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
-  setText('shopIntro',ar?'دروس وكتب وعروض تعليمية؛ موارد مجانية ومنتجات قابلة للطلب.':'درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.');
+  setText('shopIntro',ar?'دروس وكتب وعروض تعليمية؛ مواد مجانية وأخرى معروضة للبيع.':'درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.');
   setText('shopOrderHead',ar?'تسجيل الطلب والتسليم':'ثبت سفارش و تحویل');
-  setText('shopNote',ar?'يؤكد المدير السعر النهائي والتوفر. الدفع وتسليم الملفات المدفوعة بعد الاتفاق المباشر.':'قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل فایل پولی فقط پس از توافق مستقیم است.');
+  setText('shopNote',ar?'يُرجى التواصل مع إدارة المتجر للتأكد من السعر النهائي والتوافر. ويتم الدفع وتسليم النسخة بعد الاتفاق.':'قیمت و موجودی نهایی با مدیر تأیید می‌شود. پرداخت و تحویل نسخه خریداری‌شده پس از هماهنگی مستقیم انجام می‌شود.');
   setText('shopManagerTg',ar?'تيليغرام: @Minimal_110':'تلگرام: @Minimal_110');
   setText('shopManagerEitaa',ar?'إيتا: @Minimal_110':'ایتا: @Minimal_110');
   setText('shopBale',ar?'قناة نویسا على بله':'کانال نویسا در بله');
@@ -470,7 +470,7 @@ function setLang(l){
   shopOptions('shopCategory',shopLabels[curLang].categories);shopOptions('shopAccess',shopLabels[curLang].access);
   renderShop();renderOrder();
   setHTML('footerCta', ar ? 'للاستشارة، وتسجيل الطلب، والشراء: تواصل مع المدير في <a href=\"https://t.me/Minimal_110\" target=\"_blank\" rel=\"noopener\">تيليغرام</a> أو <a href=\"https://eitaa.com/Minimal_110\" target=\"_blank\" rel=\"noopener\">إيتا</a> (@Minimal_110).' : 'مشورت، ثبت سفارش و خرید: با ادمین در <a href=\"https://t.me/Minimal_110\" target=\"_blank\" rel=\"noopener\">تلگرام</a> یا <a href=\"https://eitaa.com/Minimal_110\" target=\"_blank\" rel=\"noopener\">ایتا</a> (@Minimal_110) در تماس باشید.');
-  setHTML('footerDesc', ar ? 'نویسا پژوهش — تعليم منهجية البحث، وكتابة المقالة، والمقترح، والأطروحة لطلبة الماجستير والدكتوراه. <a onclick="showView(\'about\')" href="#about">من نحن</a>' : 'نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView(\'about\')" href="#about">درباره ما</a>');
+  setHTML('footerDesc', ar ? 'نویسا پژوهش — تعليم منهجية البحث، وكتابة المقالات العلمية وإعداد خطط البحث والرسائل الجامعية لطلبة الماجستير والدكتوراه. <a onclick="showView(\'about\')" href="#about">من نحن</a>' : 'نویسا پژوهش — آموزش روش تحقیق، مقاله‌نویسی، پروپوزال و پایان‌نامه‌نویسی برای دانشجویان ارشد و دکتری. <a onclick="showView(\'about\')" href="#about">درباره ما</a>');
   const fc = document.getElementById('footerContact'); if(fc){const ph = fc.querySelector('span'); const phHtml = ph ? ph.outerHTML : ''; fc.innerHTML = (ar ? 'للتواصل: @Minimal_110 — ' : 'ارتباط: @Minimal_110 — ') + phHtml;}
   setText('joinTitle', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   setText('joinChoose', ar ? 'اختر بنفسك:' : 'خودتان انتخاب کنید:');
