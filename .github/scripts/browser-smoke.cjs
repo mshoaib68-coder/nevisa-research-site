@@ -166,6 +166,14 @@ const server=http.createServer((req,res)=>{
    await page.unroute('**/data/shop.js');
   }
   if(actualBooks.length){await page.route('**/data/shop.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:'window.NEVISA_SHOP = {"version":1,"products":[]};'}));await page.goto(origin+'/book-'+actualBooks[0].id+'.html');await page.waitForFunction(()=>document.getElementById('book-price').textContent==='نیازمند استعلام');assert.equal(await page.locator('#purchase-links').isVisible(),false);await page.unroute('**/data/shop.js');}
+  await page.goto(origin+'/arabic-research-iraq.html');
+  assert.equal(await page.locator('html').getAttribute('lang'),'ar');
+  assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+  assert.equal(await page.locator('h1').count(),1);
+  assert.equal(await page.locator('a[href="https://t.me/Zad_alBahith"]').count(),1);
+  assert.equal(await page.locator('a[href="https://t.me/Minimal_110"]').count(),1);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/arabic-research-iraq.html');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Arabic guide mobile overflow');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
