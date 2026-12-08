@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
   await checkProfiles('#teamProfiles article');
   await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
   assert.equal(await page.locator('#teamBio1').innerText(),'باحث ومدرّس جامعي');
-  await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
+  await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"][data-publication-type="journal"]').count()>=20);
   assert.equal(await page.locator('article.card').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
   assert.equal(await page.locator('article.card').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
   await checkProfiles('article.manager-card');
