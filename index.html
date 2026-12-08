@@ -172,7 +172,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
-<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و مقایسه قیمت مستند کتابراه؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های فروشی</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p></section><div class="controls shop-controls">
+<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های فروشی</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p></section><div class="controls shop-controls">
 <input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
 <select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
 <select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
@@ -322,9 +322,11 @@ function publicDownload(p){
 function validBookPrice(p){
  const b=p.book, pos=x=>Number.isSafeInteger(x)&&x>0, words=x=>typeof x==='string'&&x.trim().length>0;
  if(!b||p.access!=='paid'||b.saleAuthorized!==true||b.coverAuthorized!==true||b.previewAuthorized!==true||!['pdf','epub','other'].includes(b.editionFormat)||b.editionFormat!==p.format||!['fa','ar'].every(l=>['author','publisher','subject','audience'].every(k=>words(b[l]?.[k])))||!words(b.language)||!words(b.edition)||!pos(b.pages)||!pos(b.previewPages)||b.previewPages>Math.min(20,b.pages-1)||b.previewPath!=='samples/book-'+p.id+'-preview.pdf'||!/^[a-f0-9]{64}$/.test(b.previewSha256||''))return false;
- if(!/^\d{4}-\d{2}-\d{2}$/.test(b.checkedDate||'')||!Number.isFinite(Date.parse(b.checkedDate))||new Date(b.checkedDate).toISOString().slice(0,10)!==b.checkedDate||b.checkedDate>new Date().toISOString().slice(0,10))return false;
- try{const source=new URL(b.sourceUrl),cover=new URL(b.coverUrl);if(source.protocol!=='https:'||!['ketabrah.com','www.ketabrah.com'].includes(source.hostname)||source.username||source.password||source.port||source.search||source.hash||!/^\/book\/[1-9]\d*(?:-[^/]+)?$/.test(source.pathname)||cover.protocol!=='https:'||cover.hostname!=='img.ketabrah.com'||cover.username||cover.password||cover.port||cover.hash||!/\.(jpe?g|png|webp)$/i.test(cover.pathname))return false;}catch(e){return false;}
- return pos(b.listPriceToman)&&pos(b.currentPriceToman)&&b.currentPriceToman<=b.listPriceToman&&pos(p.priceToman)&&p.priceToman===Math.floor(b.currentPriceToman/2)&&p.originalPriceToman===b.listPriceToman;
+ const allowed=['saleAuthorized','coverAuthorized','previewAuthorized','editionFormat','fa','ar','language','edition','pages','previewPages','previewPath','previewSha256','coverUrl'];
+ if(Object.keys(b).some(k=>!allowed.includes(k))||Object.hasOwn(p,'originalPriceToman'))return false;
+ if(Object.keys(p).some(k=>!['id','category','format','access','availability','priceToman','fa','ar','book'].includes(k)))return false;
+ if(!['fa','ar'].every(l=>Object.keys(b[l]).every(k=>['author','translator','publisher','subject','audience'].includes(k))&&Object.keys(p[l]).every(k=>['title','description'].includes(k))))return false;
+ return b.coverUrl==='samples/book-'+p.id+'-cover.jpg'&&pos(p.priceToman);
 }
 function productValid(p){
  return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','epub','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman)&&(p.category!=='book'||validBookPrice(p));
@@ -345,12 +347,11 @@ function showAllShop(){selectShop('all','all');}
 function bookCardMeta(p){
  if(p.category!=='book')return '';
  const b=p.book,ar=curLang==='ar',m=b[curLang],nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
- const discount=Math.floor((b.listPriceToman-p.priceToman)*100/b.listPriceToman),extra=Math.floor((b.currentPriceToman-p.priceToman)*100/b.currentPriceToman);
  const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'الفئة المستهدفة':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'الصفحات':'صفحات',nf.format(b.pages)]];
  const image=`<img class="sale-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(p[curLang].title)}" loading="lazy" width="160" height="220" referrerpolicy="no-referrer">`;
  const details='<dl class="sale-meta">'+lines.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>';
- const prices='<div class="sale-price"><p>'+(ar?'السعر الأصلي في كتابراه':'قیمت اصلی در کتابراه')+': <s>'+money(b.listPriceToman)+'</s></p><p>'+(ar?'السعر المعروض في كتابراه':'قیمت عرضه در کتابراه')+': '+money(b.currentPriceToman)+'</p><p><strong>'+(ar?'سعر نویسا':'قیمت ویژه نویسا')+': '+money(p.priceToman)+'</strong> · '+escapeHtml(nf.format(discount))+'٪ '+(ar?'خصم من السعر الأصلي':'تخفیف از قیمت اصلی')+(extra>0?' · '+escapeHtml(nf.format(extra))+'٪ '+(ar?'أقل من السعر المعروض':'ارزان‌تر از قیمت عرضه'):'')+'</p><p class="sub">'+(ar?'تاريخ التحقق':'تاریخ بررسی')+': <time dir="ltr">'+escapeHtml(b.checkedDate)+'</time></p></div>';
- return image+details+prices+`<p><a class="small-btn" href="${escapeHtml(b.previewPath)}" target="_blank" rel="noopener">${ar?'قراءة عينة مجانية':'مطالعه نمونه رایگان'} (${escapeHtml(nf.format(b.previewPages))} ${ar?'صفحة':'صفحه'})</a></p><p><a class="small-btn" href="${escapeHtml(b.sourceUrl)}" target="_blank" rel="noopener">${ar?'مصدر السعر: كتابراه':'منبع قیمت: کتابراه'}</a></p>`;
+ const prices='<div class="sale-price"><p><strong>'+(ar?'سعر نویسا':'قیمت ویژه نویسا')+': '+money(p.priceToman)+'</strong></p></div>';
+ return image+details+prices+`<p><a class="small-btn" href="${escapeHtml(b.previewPath)}" target="_blank" rel="noopener">${ar?'قراءة عينة مجانية':'مطالعه نمونه رایگان'} (${escapeHtml(nf.format(b.previewPages))} ${ar?'صفحة':'صفحه'})</a></p>`;
 }
 function renderShop(){
  const l=shopLabels[curLang],grid=document.getElementById('shopGrid');if(!grid)return;
@@ -433,7 +434,7 @@ function setLang(l){
   setText('teamBio1',ar?"حاصل على الدكتوراه في الفقه وأصول الحقوق الإسلامية من جامعة فردوسي في مشهد":"دانش‌آموخته دکتری فقه و مبانی حقوق اسلامی، دانشگاه فردوسی مشهد");
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
   setText('bookShopTitle',ar?'كتب متخصصة بسعر خاص من نویسا':'کتاب‌های تخصصی با قیمت ویژه نویسا');
-  setText('bookShopIntro',ar?'تعريف علمي بالكتاب، وصورة الغلاف، وبيانات النشر ومقارنة السعر الموثق في كتابراه؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی علمی کتاب، تصویر جلد، مشخصات نشر و مقایسه قیمت مستند کتابراه؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
+  setText('bookShopIntro',ar?'تعريف علمي بالكتاب، وصورة الغلاف، وبيانات النشر وعينة للقراءة وسعر نویسا؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
   setText('bookShopFilter',ar?'عرض الكتب المعروضة للبيع':'مشاهده کتاب‌های فروشی');
   setText('allShopFilter',ar?'جميع المنتجات':'همه محصولات');
   setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
