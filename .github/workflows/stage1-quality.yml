@@ -22,6 +22,32 @@ jobs:
           node .github/scripts/render-library.cjs
           git diff --exit-code -- library.html index.html
           node .github/scripts/audit-site.cjs
+      - name: Verify the new library routes in public Telegram previews
+        if: github.ref_name == 'daneshban-library-wave-reconciled-20261208'
+        run: |
+          node <<'JS'
+          const fs=require('node:fs');
+          const data=JSON.parse(fs.readFileSync('data/content.js','utf8').replace(/^window\.NEVISA_CONTENT\s*=\s*/, '').replace(/;\s*$/,''));
+          const ids=data.books.slice(169).map(b=>Number(b.link.split('/').pop()));
+          if(ids.length!==28||new Set(ids).size!==28||ids.some(id=>!Number.isSafeInteger(id)||id<1))throw Error('Unexpected public link batch');
+          (async()=>{
+            const unconfirmed=[];
+            for(let offset=0;offset<ids.length;offset+=4){
+              await Promise.all(ids.slice(offset,offset+4).map(async id=>{
+                try{
+                  const res=await fetch('https://t.me/NevisaLibrary/'+id+'?embed=1&mode=tme',{redirect:'follow',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Mozilla/5.0 (compatible; Nevisa public link audit)'}});
+                  if(!res.ok||new URL(res.url).hostname!=='t.me')throw Error('HTTP '+res.status);
+                  const body=await res.text();
+                  const exact=new RegExp('data-post=["\\\']NevisaLibrary/'+id+'["\\\']','i');
+                  if(!exact.test(body)||/tgme_widget_message_error|Message not found|This message is unavailable/i.test(body))throw Error('Public exact message not confirmed');
+                  console.log('Verified public preview: '+id);
+                }catch(e){unconfirmed.push(id);console.log('Unconfirmed public preview: '+id);}
+              }));
+            }
+            console.log('Verified '+(ids.length-unconfirmed.length)+' of '+ids.length+' exact public previews');
+            if(unconfirmed.length){console.error('Unconfirmed IDs: '+unconfirmed.sort((a,b)=>a-b).join(','));process.exitCode=1;}
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          JS
       - name: Install isolated Chromium test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
