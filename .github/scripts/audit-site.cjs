@@ -9,7 +9,12 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),data=parseContent(read('data/content.js'));
 const shop=JSON.parse(read('data/shop.js').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
 const issues=[],warnings=[];
+const arPage=read('arabic-research-iraq.html');
 function check(ok,msg){if(!ok)issues.push(msg)}
+check(/<html lang="ar" dir="rtl">/.test(arPage),'Arabic landing RTL');
+check((arPage.match(/<h1>/g)||[]).length===1&&arPage.includes('href="https://nevisaresearch.ir/arabic-research-iraq.html"'),'Arabic landing canonical/H1');
+check(html.includes('href="arabic-research-iraq.html"')&&read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/arabic-research-iraq.html</loc>'),'Arabic landing discoverable');
+check(arPage.includes('https://t.me/Zad_alBahith')&&arPage.includes('https://t.me/Minimal_110')&&arPage.includes('لا نكتب الرسائل باسم الطلبة'),'Arabic contact and integrity');
 const urls=[];
 function link(u,where){try{const x=new URL(u);check(x.protocol==='https:'&&!x.username&&!x.password,where+': unsafe URL');check(!/^\/c\/|^\+|^\/joinchat/i.test(x.hostname==='t.me'?x.pathname:''),where+': private/invite URL');if(x.hostname==='t.me')check(!/^\/\+/.test(x.pathname),where+': invite URL');urls.push(x.href)}catch(e){issues.push(where+': malformed URL')}}
 for(const file of ['data/content.js','data/shop.js','data/discovery.js'])check(html.includes('src="'+file+'?v='+assetVersion(file)+'"'),'stale asset version '+file);
