@@ -24,7 +24,8 @@ const server=http.createServer((req,res)=>{
   assert.ok((await page.locator('#teamProfiles').innerText()).includes('میثم شعیب'));
   assert.equal(await page.locator('#view-about a[href^="https://scholar.google.com/citations"]').count(),2);
   await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#headerContact').innerText(),'اتصل بنا');
-  assert.ok((await page.locator('#scholarTitle').innerText()).includes('Google Scholar'));
+  assert.ok((await page.locator('#teamProfiles article').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count())===1);
+  assert.ok((await page.locator('#teamProfiles article').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count())===1);
   await page.goto(origin+'/publications.html');assert.ok(await page.locator('article[id^="paper-"]').count()>=8);
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
