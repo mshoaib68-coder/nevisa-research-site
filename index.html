@@ -154,7 +154,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 <div class="tabs" id="booksTabs"></div>
 <p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
-<p class="sub" id="booksPolicy">منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.</p><p><a class="btn btn-teal" id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">مشاهده تازه‌های کتابخانه در تلگرام</a></p>
+<p class="sub" id="booksPolicy">منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید. همه پیوندهای اصلی در تلگرام در دسترس‌اند؛ نسخه‌های منتقل‌شده را می‌توانید در کانال کتابخانه در بله نیز بیابید. عضویت اختیاری است.</p><p><a class="btn btn-teal" id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">کتابخانه در تلگرام</a> <a class="btn btn-line" id="libraryBale" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">کتابخانه در بله</a></p>
 <p id="booksResultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="booksGrid"></div>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
@@ -230,7 +230,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 </div>
 
-<script src="data/content.js?v=440693c9adfd"></script>
+<script src="data/content.js?v=b108f937a045"></script>
 <script src="data/discovery.js?v=001e77fbc14b"></script>
 <script src="data/shop.js?v=e17c5870ddae"></script>
 <script>
@@ -270,6 +270,7 @@ function closeJoinModal(){document.getElementById('joinModalBack').style.display
 const booksCategories = ['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'];
 const books = window.NEVISA_CONTENT.books;
 const libraryAccess=window.NEVISA_CONTENT.libraryAccess;
+function baleBookAvailable(b){return b.access==='channel-free'&&b.baleAvailable===true&&libraryAccess?.baleChannelUrl==='https://ble.ir/nevisalibrary';}
 function libraryPostLink(b){const base=libraryAccess?.postBase;if(typeof base!=='string'||!/^https:\/\/t\.me\/(?:c\/[0-9]+|[A-Za-z0-9_]{5,})$/.test(base)||typeof b.link!=='string'||!b.link.startsWith(base+'/')||!/^\d+$/.test(b.link.slice(base.length+1))||b.access!=='channel-free')return '#';return b.link;}
 function setLibraryJoin(){const e=document.getElementById('libraryJoin');const u=libraryAccess?.joinUrl;if(e&&typeof u==='string'&&/^https:\/\/t\.me\/(?:\+[A-Za-z0-9_-]+|joinchat\/[A-Za-z0-9_-]+|[A-Za-z0-9_]{5,})$/.test(u))e.href=u;}
 let activeBookCat = 'همه';
@@ -284,7 +285,7 @@ function renderBooks(){
  const ar=curLang==='ar',name=b.author||'',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
  const related=window.NEVISA_DISCOVERY.related(books,b,3);
  const suggestions=related.length?'<p class="related-books"><strong>'+(ar?'مصادر ذات صلة':'منابع مرتبط از نظر موضوع یا نویسنده')+'</strong> '+related.map(r=>'<a href="library.html#'+escapeHtml(r.id)+'">'+escapeHtml(r.title)+'</a>').join(' · ')+'</p>':'';
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الكتاب من المكتبة':'دریافت فایل از کتابخانه')+'</a></div></article>';
+ return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الملف من تلغرام':'دریافت فایل از تلگرام')+'</a>'+(baleBookAvailable(b)?' <a class="small-btn" data-bale-channel="true" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">'+(ar?'البحث عن الكتاب في قناة بله':'یافتن کتاب در کانال بله')+'</a>':'')+'</div></article>';
  }).join('');
  const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
 }
@@ -424,8 +425,8 @@ function setLang(l){
   setText('orderTelegram',ar?'التواصل عبر تيليغرام':'ارتباط در تلگرام');
   setText('orderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
   setText('shopIntro',ar?'منتجات تعليمية قابلة للطلب ونماذج مجانية. تواصل مع المدير لمعرفة السعر والتوفر الحاليين.':'محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.');
-  setText('booksPolicy',ar?'ابحث عن المصادر حسب الموضوع أو العنوان، وانتقل إلى المنشور الأصلي في تلغرام. يمكنك الانضمام إلى القناة لمتابعة المصادر الجديدة.':'منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید و از پیوند هر کتاب به پیام اصلی آن در تلگرام برسید. برای دنبال‌کردن تازه‌های کتابخانه می‌توانید عضو کانال شوید.');
-  setText('libraryJoin',ar?'تصفّح جديد مكتبة نویسا على تلغرام':'مشاهده تازه‌های کتابخانه در تلگرام');setLibraryJoin();
+  setText('booksPolicy',ar?'ابحث عن المصادر بحسب الموضوع أو العنوان. تتاح الروابط الأصلية في تلغرام، ويمكن العثور على الكتب المنقولة في قناة المكتبة على بله أيضاً. الانضمام اختياري.':'منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید. همه پیوندهای اصلی در تلگرام در دسترس‌اند؛ نسخه‌های منتقل‌شده را می‌توانید در کانال کتابخانه در بله نیز بیابید. عضویت اختیاری است.');
+  setText('libraryJoin',ar?'المكتبة على تلغرام':'کتابخانه در تلگرام');setText('libraryBale',ar?'المكتبة على بله':'کتابخانه در بله');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'الإدارة والتواصل'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'مدیران و ارتباط با ما'};
   Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
