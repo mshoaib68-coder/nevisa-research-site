@@ -2818,7 +2818,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library Telegram post 458; bibliographic identity from its accompanying caption.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/458"
+      "link": "https://t.me/NevisaLibrary/458",
+      "baleAvailable": true
     },
     {
       "id": "book-217",
@@ -2842,7 +2843,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library Telegram post 461; bibliographic identity from its accompanying caption.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/461"
+      "link": "https://t.me/NevisaLibrary/461",
+      "baleAvailable": true
     },
     {
       "id": "book-219",
@@ -2854,7 +2856,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library Telegram post 465; bibliographic identity from its accompanying caption.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/465"
+      "link": "https://t.me/NevisaLibrary/465",
+      "baleAvailable": true
     },
     {
       "id": "book-220",
@@ -2866,7 +2869,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library Telegram post 467; bibliographic identity from its accompanying caption.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/467"
+      "link": "https://t.me/NevisaLibrary/467",
+      "baleAvailable": true
     },
     {
       "id": "book-221",
@@ -2878,7 +2882,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library Telegram post 469; bibliographic identity from its accompanying caption.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/469"
+      "link": "https://t.me/NevisaLibrary/469",
+      "baleAvailable": true
     }
   ],
   "roadmapAr": [
