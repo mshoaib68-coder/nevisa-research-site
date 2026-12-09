@@ -2920,6 +2920,78 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/411; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-641420-x548tn ; https://mahdroo.ir/shop/product/book-1377447-3tqfq3; exact PDF edition not independently verified.",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/411"
+    },
+    {
+      "id": "book-225",
+      "title": "تئوری انتخاب",
+      "author": "ویلیام گلاسر",
+      "cat": "علوم جدید",
+      "descriptionFa": "ویلیام گلاسر در این اثر نظریه انتخاب را توضیح می‌دهد و نقش انتخاب‌های فردی، نیازها و انگیزه‌های درونی را در رفتار انسان بررسی می‌کند. این دیدگاه یکی از رویکردهای روان‌شناسی رفتار و روابط انسانی است.",
+      "descriptionAr": "يشرح ويليام غلاسر في هذا الكتاب نظرية الاختيار ودور الاختيارات الفردية والحاجات والدوافع الداخلية في السلوك الإنساني، بوصفها مقاربة في علم النفس والعلاقات الإنسانية.",
+      "basis": "Official library post https://t.me/NevisaLibrary/266; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/266"
+    },
+    {
+      "id": "book-226",
+      "title": "افسردگی نهفته",
+      "author": "مارگارت رابینسون رادرفورد",
+      "cat": "علوم جدید",
+      "descriptionFa": "این اثر به تجربه افسردگی پنهان و نسبت آن با کمال‌گرایی، اضطراب و تلاش برای پنهان کردن رنج عاطفی می‌پردازد. مطالعه آن برای آشنایی با این موضوع سودمند است و جایگزین ارزیابی یا درمان تخصصی نیست.",
+      "descriptionAr": "يتناول هذا الكتاب تجربة الاكتئاب الخفي وصلتها بالكمالية والقلق ومحاولات إخفاء المعاناة العاطفية. ويفيد في التعرف إلى الموضوع ولا يغني عن التقييم أو العلاج المتخصص.",
+      "basis": "Official library post https://t.me/NevisaLibrary/559; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/559"
+    },
+    {
+      "id": "book-227",
+      "title": "سایه به سایه",
+      "author": "نجیب مایل هروی",
+      "cat": "ادبیات",
+      "descriptionFa": "سایه به سایه مجموعه‌ای از مقاله‌ها و رساله‌های نجیب مایل هروی است. برای پژوهشگران ادبیات فارسی و مطالعه آثار و نوشته‌های این پژوهشگر، مجموعه‌ای قابل مراجعه به شمار می‌رود.",
+      "descriptionAr": "يضم كتاب سايه به سايه مجموعة من المقالات والرسائل لنجيب مايل هروي، وهو من المجموعات التي يمكن الرجوع إليها لدراسة كتابات هذا الباحث والأدب الفارسي.",
+      "basis": "Official library post https://t.me/NevisaLibrary/568; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/568"
+    },
+    {
+      "id": "book-228",
+      "title": "در شبستان عرفان",
+      "author": "نجیب مایل هروی (مقدمه و تصحیح)",
+      "cat": "ادبیات",
+      "descriptionFa": "این مجموعه شماری از رساله‌های فارسی پیران ایران را با مقدمه و تصحیح نجیب مایل هروی گرد آورده است. اثر برای بررسی زبان و میراث مکتوب عرفان فارسی و مطالعه متون تصوف مناسب است.",
+      "descriptionAr": "تجمع هذه المجموعة رسائل فارسية لعدد من شيوخ إيران، بمقدمة نجيب مايل هروي وتحقيقه. وتفيد في دراسة لغة التراث العرفاني الفارسي ونصوص التصوف.",
+      "basis": "Official library post https://t.me/NevisaLibrary/569; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/569"
+    },
+    {
+      "id": "book-229",
+      "title": "راهنمای پژوهش علمی به زبان ساده",
+      "author": "مجید حیدری (تألیف و تدوین)",
+      "cat": "علوم جدید",
+      "descriptionFa": "این راهنما با تکیه بر تجربه تدریس روش تحقیق و راهنمایی طرح‌های پژوهشی تدوین شده است. برای دانشجویانی که می‌خواهند با مباحث نظری و عملی پژوهش علمی، به‌ویژه در علوم تربیتی، روان‌شناسی و علوم اجتماعی آشنا شوند، مدخلی آموزشی فراهم می‌کند.",
+      "descriptionAr": "أُعد هذا الدليل بالاستناد إلى خبرة تدريس مناهج البحث والإشراف على المشاريع البحثية، ويقدم مدخلاً تعليمياً للطلبة إلى الجوانب النظرية والتطبيقية للبحث العلمي، ولا سيما في التربية وعلم النفس والعلوم الاجتماعية.",
+      "basis": "Official library post https://t.me/NevisaLibrary/667; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/667"
+    },
+    {
+      "id": "book-230",
+      "title": "احساس و منطق",
+      "author": "ثنا سحر صدیقی",
+      "cat": "ادبیات",
+      "descriptionFa": "رمان احساس و منطق به مواجهه شخصیت‌های داستان با دشواری‌های زندگی و کشمکش میان امید، احساسات و انتخاب‌های فردی می‌پردازد. این اثر در حوزه داستان معاصر قابل مطالعه است.",
+      "descriptionAr": "تتناول رواية إحساس ومنطق مواجهة الشخصيات لصعوبات الحياة والتوتر بين الأمل والعواطف والاختيارات الفردية، وهي من الأعمال التي يمكن قراءتها في إطار السرد المعاصر.",
+      "basis": "Official library post https://t.me/NevisaLibrary/450; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/450"
     }
   ],
   "roadmapAr": [
