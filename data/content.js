@@ -2884,6 +2884,42 @@ window.NEVISA_CONTENT = {
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/469",
       "baleAvailable": true
+    },
+    {
+      "id": "book-222",
+      "title": "نقد عقل محض — نسخه فارسی",
+      "author": "ایمانوئل کانت",
+      "cat": "علوم عقلی",
+      "descriptionFa": "کانت در نقد عقل محض، امکان و حدود شناخت انسانی و نسبت تجربه با ساختارهای پیشینی شناخت را بررسی می‌کند. این نسخه فارسی برای مطالعه فلسفه نقادی و مقایسه اصطلاحات ترجمه با نسخه انگلیسی اثر سودمند است.",
+      "descriptionAr": "يبحث كانط في نقد العقل المحض إمكان المعرفة الإنسانية وحدودها وعلاقة التجربة ببنى المعرفة القبلية. وتفيد النسخة الفارسية في دراسة الفلسفة النقدية ومقارنة مصطلحات الترجمة بالنسخة الإنجليزية.",
+      "editorialStatus": "evidence-reviewed",
+      "basis": "Official library post https://t.me/NevisaLibrary/397; work-level bibliographic evidence: https://3danet.net/deduktion; exact PDF edition not independently verified.",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/397"
+    },
+    {
+      "id": "book-223",
+      "title": "خواجه تاجدار — جلد اول",
+      "author": "منسوب به ژان گور؛ ترجمه و اقتباس ذبیح‌الله منصوری",
+      "cat": "ادبیات",
+      "descriptionFa": "جلد اول خواجه تاجدار بخشی از روایت داستانی زندگی آقامحمدخان قاجار و شکل‌گیری حکومت قاجار است. این اثر با نام ژان گور و اقتباس ذبیح‌الله منصوری شناخته می‌شود و باید آن را رمان تاریخی، نه سند مستقل تاریخ‌نگاری، خواند.",
+      "descriptionAr": "يضم المجلد الأول من خواجه تاجدار جزءاً من السرد الروائي لحياة آغا محمد خان القاجاري ونشأة الحكم القاجاري. ويُعرف العمل بنسبته إلى جان غور واقتباس ذبيح الله منصوري، ويُقرأ بوصفه رواية تاريخية لا وثيقة تاريخية مستقلة.",
+      "editorialStatus": "evidence-reviewed",
+      "basis": "Official library post https://t.me/NevisaLibrary/410; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-641420-x548tn ; https://mahdroo.ir/shop/product/book-1377447-3tqfq3; exact PDF edition not independently verified.",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/410"
+    },
+    {
+      "id": "book-224",
+      "title": "خواجه تاجدار — جلد دوم",
+      "author": "منسوب به ژان گور؛ ترجمه و اقتباس ذبیح‌الله منصوری",
+      "cat": "ادبیات",
+      "descriptionFa": "جلد دوم خواجه تاجدار بخشی از روایت داستانی زندگی آقامحمدخان قاجار و شکل‌گیری حکومت قاجار است. این اثر با نام ژان گور و اقتباس ذبیح‌الله منصوری شناخته می‌شود و باید آن را رمان تاریخی، نه سند مستقل تاریخ‌نگاری، خواند.",
+      "descriptionAr": "يضم المجلد الثاني من خواجه تاجدار جزءاً من السرد الروائي لحياة آغا محمد خان القاجاري ونشأة الحكم القاجاري. ويُعرف العمل بنسبته إلى جان غور واقتباس ذبيح الله منصوري، ويُقرأ بوصفه رواية تاريخية لا وثيقة تاريخية مستقلة.",
+      "editorialStatus": "evidence-reviewed",
+      "basis": "Official library post https://t.me/NevisaLibrary/411; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-641420-x548tn ; https://mahdroo.ir/shop/product/book-1377447-3tqfq3; exact PDF edition not independently verified.",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/411"
     }
   ],
   "roadmapAr": [
