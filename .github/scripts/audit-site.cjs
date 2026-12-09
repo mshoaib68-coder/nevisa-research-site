@@ -73,6 +73,11 @@ try{
  const bookTest={"id":"synthetic-book-test","category":"book","format":"pdf","access":"paid","availability":"confirm","priceToman":40000,"fa":{"title":"آزمون غیرواقعی","description":"نمونه آزمون"},"ar":{"title":"اختبار","description":"اختبار"},"book":{"saleAuthorized":true,"coverAuthorized":true,"previewAuthorized":true,"previewPages":20,"previewPath":"samples/book-synthetic-book-test-preview.pdf","previewSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","editionFormat":"pdf","fa":{"author":"نویسنده آزمایشی","publisher":"ناشر آزمایشی","subject":"روش تحقیق","audience":"پژوهشگران"},"ar":{"author":"مؤلف تجريبي","publisher":"ناشر تجريبي","subject":"منهجية البحث","audience":"الباحثون"},"language":"fa","edition":"test","pages":120,"coverUrl":"samples/book-synthetic-book-test-cover.jpg"}};
  sandbox.testBook=bookTest;
  assert.equal(vm.runInContext('productValid(testBook)',sandbox),true);
+ const noAssets=JSON.parse(JSON.stringify(bookTest));for(const k of ['previewAuthorized','previewPages','previewPath','previewSha256','coverAuthorized','coverUrl'])delete noAssets.book[k];sandbox.noAssets=noAssets;
+ assert.equal(vm.runInContext('productValid(noAssets)',sandbox),true);
+ assert.ok(!/undefined|preview\.pdf|sale-cover/.test(vm.runInContext('bookCardMeta(noAssets)',sandbox)));
+ sandbox.partialAssets={...noAssets,book:{...noAssets.book,previewPath:'samples/full.pdf'}};assert.equal(vm.runInContext('productValid(partialAssets)',sandbox),false);
+ sandbox.partialAssets={...noAssets,book:{...noAssets.book,coverUrl:'javascript:alert(1)'}};assert.equal(vm.runInContext('productValid(partialAssets)',sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,priceToman:0})",sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,originalPriceToman:80000})",sandbox),false);
  assert.equal(vm.runInContext("productValid({...testBook,referencePriceToman:80000})",sandbox),true);
@@ -92,7 +97,7 @@ try{
  assert.ok(!/sourceUrl|currentPriceToman|listPriceToman|checkedDate/.test(JSON.stringify(shop.products.filter(p=>p.category==='book'))),'private pricing data in public catalog');
  vm.runInContext("showSaleBooks();setLang('ar');showAllShop();setLang('fa')",sandbox);
  assert.equal(shop.products.some(p=>p.id==='synthetic-book-test'),false);
- for(const p of shop.products.filter(x=>x.category==='book')){assert.ok(fs.existsSync(path.join(root,p.book.previewPath)),'missing approved preview file');assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p.book.previewPath))).digest('hex'),p.book.previewSha256,'preview hash mismatch');assert.ok(fs.existsSync(path.join(root,p.book.coverUrl)),'missing approved local cover');assert.ok(fs.statSync(path.join(root,p.book.previewPath)).size<=15*1024*1024,'preview size limit');}
+ for(const p of shop.products.filter(x=>x.category==='book')){if(p.book.previewPath){assert.ok(fs.existsSync(path.join(root,p.book.previewPath)),'missing approved preview file');assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p.book.previewPath))).digest('hex'),p.book.previewSha256,'preview hash mismatch');assert.ok(fs.statSync(path.join(root,p.book.previewPath)).size<=15*1024*1024,'preview size limit');}if(p.book.coverUrl)assert.ok(fs.existsSync(path.join(root,p.book.coverUrl)),'missing approved local cover');}
 
 }catch(e){issues.push('DOM smoke test: '+e.message)}
 // Synthetic review fixture must never be written to site content.
