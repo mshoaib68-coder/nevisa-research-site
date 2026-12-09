@@ -74,6 +74,10 @@ try{
  sandbox.testBook=bookTest;
  assert.equal(vm.runInContext('productValid(testBook)',sandbox),true);
  const noAssets=JSON.parse(JSON.stringify(bookTest));for(const k of ['previewAuthorized','previewPages','previewPath','previewSha256','coverAuthorized','coverUrl'])delete noAssets.book[k];sandbox.noAssets=noAssets;
+ const unknownPages=JSON.parse(JSON.stringify(noAssets));delete unknownPages.book.pages;sandbox.unknownPages=unknownPages;
+ assert.equal(vm.runInContext('productValid(unknownPages)',sandbox),true);
+ const missingPreviewPages=JSON.parse(JSON.stringify(bookTest));delete missingPreviewPages.book.pages;sandbox.missingPreviewPages=missingPreviewPages;
+ assert.equal(vm.runInContext('productValid(missingPreviewPages)',sandbox),false);
  assert.equal(vm.runInContext('productValid(noAssets)',sandbox),true);
  assert.ok(!/undefined|preview\.pdf|sale-cover/.test(vm.runInContext('bookCardMeta(noAssets)',sandbox)));
  sandbox.partialAssets={...noAssets,book:{...noAssets.book,previewPath:'samples/full.pdf'}};assert.equal(vm.runInContext('productValid(partialAssets)',sandbox),false);
