@@ -53,22 +53,42 @@ jobs:
                   raise ValueError('Dedicated account configuration invalid')
               payloads={p:pathlib.Path(p).read_bytes() for p in files}
               stage='TLS and authentication'
-              with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=25) as ftp:
-                  ftp.connect(server,21)
-                  ftp.login(user,password)
-                  ftp.prot_p()
-                  print('FTPS authenticated with certificate validation.',flush=True)
-                  stage='destination verification'
-                  ftp.cwd('/')
-                  def retrieve(name):
+              def open_verified():
+                  ftp=ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=25)
+                  try:
+                      ftp.connect(server,21)
+                      ftp.login(user,password)
+                      ftp.prot_p()
+                      ftp.cwd('/')
                       buf=io.BytesIO()
-                      ftp.retrbinary('RETR '+name,buf.write)
-                      return buf.getvalue()
-                  old=retrieve('index.html')
-                  if b'nevisaresearch.ir' not in old or b'Minimal_110' not in old:
-                      raise ValueError('Existing site identity does not match')
-                  print('Existing website verified at FTP account root; no nested public_html.',flush=True)
-                  stage='publish'
+                      ftp.retrbinary('RETR index.html',buf.write)
+                      old=buf.getvalue()
+                      if b'nevisaresearch.ir' not in old or b'Minimal_110' not in old:
+                          raise ValueError('Existing site identity does not match')
+                      print('FTPS authenticated and site root verified.',flush=True)
+                      return ftp
+                  except Exception:
+                      ftp.close()
+                      raise
+              def retrieve(ftp,name):
+                  buf=io.BytesIO()
+                  ftp.retrbinary('RETR '+name,buf.write)
+                  return buf.getvalue()
+              def publish_one(ftp,name,data):
+                  try: same=retrieve(ftp,name)==data
+                  except ftplib.error_perm as exc:
+                      if not str(exc).startswith('550'):raise
+                      same=False
+                  if same:
+                      return
+                  temp=name+'.nevisa-release-'+os.environ['GITHUB_RUN_ID']+'.tmp'
+                  ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                  if retrieve(ftp,temp)!=data:raise ValueError('Temporary upload verification failed')
+                  ftp.rename(temp,name)
+                  if retrieve(ftp,name)!=data:raise ValueError('Remote file mismatch')
+              ftp=open_verified()
+              try:
+                  stage='verify directories'
                   for dirname in ('data','samples'):
                       try: ftp.cwd('/'+dirname)
                       except ftplib.error_perm:
@@ -76,18 +96,18 @@ jobs:
                           ftp.mkd(dirname)
                       finally: ftp.cwd('/')
                   for name,data in payloads.items():
-                      try: same=retrieve(name)==data
-                      except ftplib.error_perm as exc:
-                          if not str(exc).startswith('550'):raise
-                          same=False
-                      if not same:
-                          temp=name+'.nevisa-release-'+os.environ['GITHUB_RUN_ID']+'.tmp'
-                          ftp.storbinary('STOR '+temp,io.BytesIO(data))
-                          if retrieve(temp)!=data:raise ValueError('Temporary upload verification failed')
-                          ftp.rename(temp,name)
-                      if retrieve(name)!=data:raise ValueError('Remote file mismatch')
+                      stage='publish '+name
+                      try:
+                          publish_one(ftp,name,data)
+                      except (TimeoutError,ConnectionError,EOFError):
+                          print('Transient FTPS failure at '+name+'; reconnecting once, verifying destination before retry.',flush=True)
+                          ftp.close()
+                          ftp=open_verified()
+                          publish_one(ftp,name,data)
                       print('Verified: '+name,flush=True)
                   print('Publication complete: all allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
+              finally:
+                  ftp.close()
           except Exception as exc:
               code=str(exc)[:3] if isinstance(exc,ftplib.Error) and str(exc)[:3].isdigit() else ''
               print('Deployment stopped at '+stage+': '+type(exc).__name__+' '+code,flush=True)

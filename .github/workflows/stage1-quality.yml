@@ -23,13 +23,14 @@ jobs:
           git diff --exit-code -- library.html index.html
           node .github/scripts/audit-site.cjs
       - name: Verify the new library routes in public Telegram previews
-        if: github.ref_name == 'daneshban-library-wave-reconciled-20261208'
+        if: github.ref_name == 'daneshban-library-wave-reconciled-20261208' || github.ref_name == 'daneshban-library-reconcile-20261209'
         run: |
           node <<'JS'
           const fs=require('node:fs');
           const data=JSON.parse(fs.readFileSync('data/content.js','utf8').replace(/^window\.NEVISA_CONTENT\s*=\s*/, '').replace(/;\s*$/,''));
-          const ids=data.books.slice(169).map(b=>Number(b.link.split('/').pop()));
-          if(ids.length!==28||new Set(ids).size!==28||ids.some(id=>!Number.isSafeInteger(id)||id<1))throw Error('Unexpected public link batch');
+          const current=process.env.GITHUB_REF_NAME==='daneshban-library-reconcile-20261209';
+          const ids=data.books.slice(current?197:169).map(b=>Number(b.link.split('/').pop()));
+          if(ids.length!==(current?24:28)||new Set(ids).size!==ids.length||ids.some(id=>!Number.isSafeInteger(id)||id<1))throw Error('Unexpected public link batch');
           (async()=>{
             const unconfirmed=[];
             for(let offset=0;offset<ids.length;offset+=4){
