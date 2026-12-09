@@ -753,7 +753,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 91؛ corpus: صفحات ۱ تا ۶؛ https://shiastudies.com/fa/مکتوبات-حدیثی-ائمه-علیهم-السلام/؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/91",
-      "editorialStatus": "evidence-reviewed"
+      "editorialStatus": "evidence-reviewed",
+      "baleAvailable": true
     },
     {
       "id": "book-46",
@@ -2136,7 +2137,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 257؛ https://torbatema.com/1397/08/21/جایگاه-تاریخی-و-فرهنگی-زعفران-دکتر-محمدح/ ؛ https://telegra.ph/رضازاده-شفق-سیاستمدار-صادق-و-مشروطهخواه-09-04؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/257"
+      "link": "https://t.me/NevisaLibrary/257",
+      "baleAvailable": true
     },
     {
       "id": "book-161",
@@ -2376,7 +2378,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی ناشر Penguin Random House: https://www.penguinrandomhouse.com/books/180851/the-guns-of-august-by-barbara-w-tuchman/",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/323"
+      "link": "https://t.me/NevisaLibrary/323",
+      "baleAvailable": true
     },
     {
       "id": "book-181",
@@ -2388,7 +2391,8 @@ window.NEVISA_CONTENT = {
       "basis": "گونه اثر در کتاب‌شناسی نویسنده و ترجمه فارسی: https://www.bashgaheadabiyat.com/product/rastan/؛ نام نمایشنامه و نویسنده احرازشده؛ معرفی موضوعی اثر",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/326"
+      "link": "https://t.me/NevisaLibrary/326",
+      "baleAvailable": true
     },
     {
       "id": "book-182",
@@ -2484,7 +2488,8 @@ window.NEVISA_CONTENT = {
       "basis": "کتاب‌شناسی و معرفی کتابخانه دانشگاه Wollongong Dubai: https://library.uowdubai.ac.ae/cgi-bin/koha/opac-detail.pl?biblionumber=15014؛ https://supervision.ukcge.ac.uk/resources/resource-library/how-to-get-a-phd-5th-ed",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/368"
+      "link": "https://t.me/NevisaLibrary/368",
+      "baleAvailable": true
     },
     {
       "id": "book-190",
@@ -2520,7 +2525,8 @@ window.NEVISA_CONTENT = {
       "basis": "مشخصات اعلام‌شده در پیام رسمی کتابخانه؛ پیوند مستقیم همان پیام",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/377"
+      "link": "https://t.me/NevisaLibrary/377",
+      "baleAvailable": true
     },
     {
       "id": "book-193",
@@ -2532,7 +2538,8 @@ window.NEVISA_CONTENT = {
       "basis": "مشخصات اعلام‌شده در پیام رسمی کتابخانه؛ پیوند مستقیم همان پیام",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/378"
+      "link": "https://t.me/NevisaLibrary/378",
+      "baleAvailable": true
     },
     {
       "id": "book-194",
@@ -2544,7 +2551,8 @@ window.NEVISA_CONTENT = {
       "basis": "مشخصات اعلام‌شده در پیام رسمی کتابخانه؛ پیوند مستقیم همان پیام",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/379"
+      "link": "https://t.me/NevisaLibrary/379",
+      "baleAvailable": true
     },
     {
       "id": "book-195",
@@ -2556,7 +2564,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق عنوان و پدیدآورنده در کپشن رسمی و صفحه نخست متن",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/380"
+      "link": "https://t.me/NevisaLibrary/380",
+      "baleAvailable": true
     },
     {
       "id": "book-196",
@@ -2580,7 +2589,296 @@ window.NEVISA_CONTENT = {
       "basis": "مشخصات و فهرست نسخه دریافتی، صفحات ۲ تا ۵",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/388"
+      "link": "https://t.me/NevisaLibrary/388",
+      "baleAvailable": true
+    },
+    {
+      "id": "book-198",
+      "title": "گزیده مثنوی محمد بلخی",
+      "author": "محمد استعلامی",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 341; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/341"
+    },
+    {
+      "id": "book-199",
+      "title": "پیرمرد و دریا",
+      "author": "ارنست همینگوی",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 394; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/394"
+    },
+    {
+      "id": "book-200",
+      "title": "نقد عقل محض — نسخه انگلیسی",
+      "author": "ایمانوئل کانت",
+      "cat": "علوم عقلی",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 398; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/398"
+    },
+    {
+      "id": "book-201",
+      "title": "محبوس سنت هلن",
+      "author": "اوکتاو اوبری",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 402; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/402"
+    },
+    {
+      "id": "book-202",
+      "title": "ایران و بابر",
+      "author": "ویلیام ارسکین",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 404; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/404"
+    },
+    {
+      "id": "book-203",
+      "title": "چنین مادر، چنین پسر",
+      "author": "الکساندر دوما",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 406; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/406"
+    },
+    {
+      "id": "book-204",
+      "title": "خدا و هستی",
+      "author": "موریس مترلینگ",
+      "cat": "علوم عقلی",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 407; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/407"
+    },
+    {
+      "id": "book-205",
+      "title": "ابن سینا: نابغه‌ای از شرق",
+      "author": "جرج بی. کوچ",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 409; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/409"
+    },
+    {
+      "id": "book-206",
+      "title": "سینوهه، پزشک مخصوص فرعون — جلد ۱",
+      "author": "میکا والتاری",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 412; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/412"
+    },
+    {
+      "id": "book-207",
+      "title": "سینوهه، پزشک مخصوص فرعون — جلد ۲",
+      "author": "میکا والتاری",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 413; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/413"
+    },
+    {
+      "id": "book-208",
+      "title": "غزل‌های شکسپیر",
+      "author": "ویلیام شکسپیر",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 420; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/420"
+    },
+    {
+      "id": "book-209",
+      "title": "داستان‌های برگزیده",
+      "author": "ماکسیم گورکی",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 424; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/424"
+    },
+    {
+      "id": "book-210",
+      "title": "در باب حکمت زندگی",
+      "author": "آرتور شوپنهاور",
+      "cat": "علوم عقلی",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 428; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/428"
+    },
+    {
+      "id": "book-211",
+      "title": "شازده کوچولو",
+      "author": "آنتوان دو سنت‌اگزوپری",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 431; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/431"
+    },
+    {
+      "id": "book-212",
+      "title": "می‌دانم که هیچ نمی‌دانم",
+      "author": "کارل پوپر",
+      "cat": "علوم عقلی",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 436; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/436"
+    },
+    {
+      "id": "book-213",
+      "title": "انسان در جستجوی معنا",
+      "author": "ویکتور فرانکل",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 446; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/446"
+    },
+    {
+      "id": "book-214",
+      "title": "کفش باز",
+      "author": "فیل نایت",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 452; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/452"
+    },
+    {
+      "id": "book-215",
+      "title": "زبان بدن",
+      "author": "آلن پیز",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 454; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/454"
+    },
+    {
+      "id": "book-216",
+      "title": "کندوکاو در مسائل تربیتی ایران",
+      "author": "صمد بهرنگی",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 458; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/458"
+    },
+    {
+      "id": "book-217",
+      "title": "قلب جوهری",
+      "author": "کورنلیا فونکه",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 460; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/460"
+    },
+    {
+      "id": "book-218",
+      "title": "جنگ چهره زنانه ندارد",
+      "author": "سوتلانا آلکسیویچ",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 461; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/461"
+    },
+    {
+      "id": "book-219",
+      "title": "رفیق اعلی",
+      "author": "کریستیان بوبن",
+      "cat": "ادبیات",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 465; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/465"
+    },
+    {
+      "id": "book-220",
+      "title": "زبان و اوتیسم: کاربرد حروف اضافهٔ زبان فارسی",
+      "author": "آمنه زارع، شهین نعمت‌زاده",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 467; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/467"
+    },
+    {
+      "id": "book-221",
+      "title": "از تزار تا شاه",
+      "author": "محمود طلوعی",
+      "cat": "تاریخ و جغرافیا",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "Official library Telegram post 469; bibliographic identity from its accompanying caption.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/469"
     }
   ],
   "roadmapAr": [
