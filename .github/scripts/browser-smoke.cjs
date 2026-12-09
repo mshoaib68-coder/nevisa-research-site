@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
+ const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/analytics.js':['data/analytics.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
  if(/^\/book-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(!files[p]){res.writeHead(404);return res.end()}
@@ -20,6 +20,28 @@ const server=http.createServer((req,res)=>{
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('lang'),'fa');
+  // Disabled production config must not load a Google tag or present a meaningless consent prompt.
+  assert.equal(await page.locator('#analytics-consent').count(),0);
+  assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
+  // Isolated browser fixture: use a synthetic ID and intercepted Google tag, never send data outside the test server.
+  const ap=await browser.newPage({viewport:{width:390,height:844}});
+  let external=0;
+  await ap.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  await ap.route('**/data/analytics.js',r=>r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(path.join(root,'data/analytics.js'),'utf8').replace("const ID='';","const ID='G-TEST12345';").replace("location.hostname!=='nevisaresearch.ir'","false")}));
+  await ap.route('https://www.googletagmanager.com/**',r=>{external++;return r.fulfill({status:200,contentType:'application/javascript',body:'/* isolated test stub */'})});
+  await ap.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  assert.equal(await ap.locator('#analytics-panel').isVisible(),true);
+  assert.equal(external,0);
+  await ap.locator('#analytics-decline').click();assert.equal(external,0);
+  await ap.locator('#analytics-manage').click();await ap.locator('#analytics-accept').click();
+  await ap.waitForFunction(()=>!!window.dataLayer);
+  assert.equal(await ap.evaluate(()=>window['ga-disable-G-TEST12345']),false);
+  await ap.locator('#headerShop').click();await ap.waitForFunction(()=>window.dataLayer.some(x=>x[0]==='event'&&x[1]==='nevisa_shop_view'));
+  assert.ok(await ap.evaluate(()=>window.dataLayer.every(x=>!JSON.stringify(Array.from(x)).includes('?text='))));
+  await ap.locator('#analytics-manage').click();await ap.locator('#analytics-decline').click();
+  assert.equal(await ap.evaluate(()=>window['ga-disable-G-TEST12345']),true);
+  await ap.close();
+
   assert.equal(await page.locator('#headerShop').isVisible(),true);
   assert.equal(await page.locator('#headerShop svg').count(),1);
   assert.ok(await page.locator('#headerShop').evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}));
