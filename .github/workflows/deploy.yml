@@ -42,7 +42,7 @@ jobs:
               'samples/book-shohar-e-ahu-khanom-cover.jpg',
               'library.html', 'publications.html', 'research-training.html', 'translation-editing.html',
               'research-support.html', 'educational-products.html', 'arabic-research-iraq.html',
-              'robots.txt', 'sitemap.xml', 'book-do-qarn-sokut.html', 'book-symphony-of-the-dead.html', 'book-shohar-e-ahu-khanom.html', 'index.html'
+              'robots.txt', 'sitemap.xml', 'book-do-qarn-sokut.html', 'book-symphony-of-the-dead.html', 'book-shohar-e-ahu-khanom.html', 'book-one-hundred-years-of-solitude.html', 'book-constitutional-history-iran-1.html', 'book-constitutional-history-iran-2.html', 'index.html'
           ]
           stage = 'configuration'
           try:
@@ -86,7 +86,11 @@ jobs:
                   if retrieve(ftp,temp)!=data:raise ValueError('Temporary upload verification failed')
                   ftp.rename(temp,name)
                   if retrieve(ftp,name)!=data:raise ValueError('Remote file mismatch')
-              ftp=open_verified()
+              try:
+                  ftp=open_verified()
+              except (TimeoutError,ConnectionError,EOFError):
+                  print('Transient initial FTPS connection failure; reconnecting once with full verification.',flush=True)
+                  ftp=open_verified()
               try:
                   stage='verify directories'
                   for dirname in ('data','samples'):
@@ -118,7 +122,7 @@ jobs:
           python3 <<'PY'
           import urllib.request, pathlib, os, time, sys
           base='https://nevisaresearch.ir/'
-          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html']
+          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html']
           for attempt in range(3):
               missing=[]
               for p in targets:
@@ -140,7 +144,7 @@ jobs:
           python3 <<'PY'
           import hashlib, pathlib, urllib.request, time, sys
           base='https://nevisaresearch.ir/'
-          targets={'':'index.html','library.html':'library.html','publications.html':'publications.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html'}
+          targets={'':'index.html','library.html':'library.html','publications.html':'publications.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html':'book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html':'book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html':'book-constitutional-history-iran-2.html'}
           for p in ('data/content.js','data/shop.js','data/discovery.js'):
               b=pathlib.Path(p).read_bytes()
               v=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()[:12]

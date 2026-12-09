@@ -178,7 +178,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
-<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a> <a class="small-btn" href="book-shohar-e-ahu-khanom.html">شوهر آهو خانم</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
+<section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی کتاب و قیمت ویژه نویسا، همراه با مشخصات نشر، جلد و نمونه مطالعه در صورت دسترسی؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a> <a class="small-btn" href="book-shohar-e-ahu-khanom.html">شوهر آهو خانم</a> <a class="small-btn" href="book-one-hundred-years-of-solitude.html">صد سال تنهایی</a> <a class="small-btn" href="book-constitutional-history-iran-1.html">تاریخ مشروطه ایران — جلد اول</a> <a class="small-btn" href="book-constitutional-history-iran-2.html">تاریخ مشروطه ایران — جلد دوم</a></p><!-- book-pages:end --></section><div class="controls shop-controls">
 <input type="search" id="shopSearch" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" oninput="renderShop()">
 <select id="shopCategory" aria-label="نوع محصول" onchange="renderShop()"></select>
 <select id="shopAccess" aria-label="نوع عرضه" onchange="renderShop()"></select>
@@ -232,7 +232,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 
 <script src="data/content.js?v=f6b333bc7d2a"></script>
 <script src="data/discovery.js?v=001e77fbc14b"></script>
-<script src="data/shop.js?v=e17c5870ddae"></script>
+<script src="data/shop.js?v=be89b0187a01"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : '#'; } catch(e) { return '#'; } };
@@ -328,12 +328,12 @@ function publicDownload(p){
 }
 function validBookPrice(p){
  const b=p.book, pos=x=>Number.isSafeInteger(x)&&x>0, words=x=>typeof x==='string'&&x.trim().length>0;
- if(!b||p.access!=='paid'||b.saleAuthorized!==true||!['pdf','epub','other'].includes(b.editionFormat)||b.editionFormat!==p.format||!['fa','ar'].every(l=>['author','publisher','subject','audience'].every(k=>words(b[l]?.[k])))||!words(b.language)||!words(b.edition)||!pos(b.pages))return false;
+ if(!b||p.access!=='paid'||b.saleAuthorized!==true||!['pdf','epub','other'].includes(b.editionFormat)||b.editionFormat!==p.format||!['fa','ar'].every(l=>['author','publisher','subject','audience'].every(k=>words(b[l]?.[k])))||!words(b.language)||!words(b.edition)||(Object.hasOwn(b,'pages')&&!pos(b.pages)))return false;
  const allowed=['saleAuthorized','coverAuthorized','previewAuthorized','editionFormat','fa','ar','language','edition','pages','previewPages','previewPath','previewSha256','coverUrl'];
  if(Object.keys(b).some(k=>!allowed.includes(k))||Object.hasOwn(p,'originalPriceToman'))return false;
  if(Object.keys(p).some(k=>!['id','category','format','access','availability','priceToman','referencePriceToman','basePriceToman','fa','ar','book'].includes(k)))return false;
  if(!['fa','ar'].every(l=>Object.keys(b[l]).every(k=>['author','translator','publisher','subject','audience'].includes(k))&&Object.keys(p[l]).every(k=>['title','description'].includes(k))))return false;
- return !(['previewAuthorized','previewPages','previewPath','previewSha256'].some(k=>Object.hasOwn(b,k))&&(b.previewAuthorized!==true||!Number.isSafeInteger(b.previewPages)||b.previewPages<1||b.previewPages>Math.min(20,b.pages-1)||b.previewPath!=='samples/book-'+p.id+'-preview.pdf'||!/^[a-f0-9]{64}$/.test(b.previewSha256||'')))&&!(['coverAuthorized','coverUrl'].some(k=>Object.hasOwn(b,k))&&(b.coverAuthorized!==true||b.coverUrl!=='samples/book-'+p.id+'-cover.jpg'))&&pos(p.priceToman)&&(!Object.hasOwn(p,'referencePriceToman')||(pos(p.referencePriceToman)&&p.referencePriceToman>p.priceToman))&&(!Object.hasOwn(p,'basePriceToman')||pos(p.basePriceToman));
+ return !(['previewAuthorized','previewPages','previewPath','previewSha256'].some(k=>Object.hasOwn(b,k))&&(b.previewAuthorized!==true||!Number.isSafeInteger(b.previewPages)||b.previewPages<1||!pos(b.pages)||b.previewPages>Math.min(20,b.pages-1)||b.previewPath!=='samples/book-'+p.id+'-preview.pdf'||!/^[a-f0-9]{64}$/.test(b.previewSha256||'')))&&!(['coverAuthorized','coverUrl'].some(k=>Object.hasOwn(b,k))&&(b.coverAuthorized!==true||b.coverUrl!=='samples/book-'+p.id+'-cover.jpg'))&&pos(p.priceToman)&&(!Object.hasOwn(p,'referencePriceToman')||(pos(p.referencePriceToman)&&p.referencePriceToman>p.priceToman))&&(!Object.hasOwn(p,'basePriceToman')||pos(p.basePriceToman));
 }
 function productValid(p){
  return p&&/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id)&&['course','book','slides','other'].includes(p.category)&&['pdf','pptx','epub','other'].includes(p.format)&&['free','paid'].includes(p.access)&&['confirm','available'].includes(p.availability)&&['fa','ar'].every(l=>typeof p[l]?.title==='string'&&p[l].title.trim()&&typeof p[l]?.description==='string'&&p[l].description.trim())&&(p.access==='free'?p.priceToman===0&&!!publicDownload(p):Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&!Object.hasOwn(p,'download'))&&(!p.originalPriceToman||Number.isSafeInteger(p.originalPriceToman)&&p.originalPriceToman>=p.priceToman)&&(p.category!=='book'||validBookPrice(p));
@@ -364,7 +364,7 @@ function discountDisplay(p){
 function bookCardMeta(p){
  if(p.category!=='book')return '';
  const b=p.book,ar=curLang==='ar',m=b[curLang],nf=new Intl.NumberFormat(ar?'ar':'fa-IR'),money=x=>escapeHtml(nf.format(x)+' '+shopLabels[curLang].price);
- const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'لمن يناسب هذا الكتاب؟':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],[ar?'عدد صفحات الملف (PDF)':'صفحات فایل PDF',nf.format(b.pages)]];
+ const lines=[[ar?'المؤلف':'نویسنده',m.author],...(m.translator?[[ar?'المترجم':'مترجم',m.translator]]:[]),[ar?'الناشر':'ناشر',m.publisher],[ar?'الموضوع':'موضوع',m.subject],[ar?'لمن يناسب هذا الكتاب؟':'مناسب برای',m.audience],[ar?'اللغة والطبعة':'زبان و ویرایش',b.language+' · '+b.edition],...(Number.isSafeInteger(b.pages)?[[ar?'عدد صفحات الملف (PDF)':'صفحات فایل PDF',nf.format(b.pages)]]:[])];
  const image=b.coverUrl?`<img class="sale-cover" src="${escapeHtml(b.coverUrl)}" alt="${escapeHtml(p[curLang].title)}" loading="lazy" width="160" height="220" referrerpolicy="no-referrer">`:'';
  const details='<dl class="sale-meta">'+lines.map(([k,v])=>'<dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd>').join('')+'</dl>';
  const prices=discountDisplay(p);
@@ -450,7 +450,7 @@ function setLang(l){
   setText('teamBio1',ar?"باحث ومدرّس جامعي":"پژوهشگر و مدرس دانشگاه");
   setText('faqTitle', ar ? 'الأسئلة المتكررة' : 'پرسش‌های پرتکرار');
   setText('bookShopTitle',ar?'كتب متخصصة بسعر خاص من نویسا':'کتاب‌های تخصصی با قیمت ویژه نویسا');
-  setText('bookShopIntro',ar?'تعريف علمي بالكتاب، وصورة الغلاف، وبيانات النشر وعينة للقراءة وسعر نویسا؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی علمی کتاب، تصویر جلد، مشخصات نشر و نمونه مطالعه و قیمت ویژه نویسا؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
+  setText('bookShopIntro',ar?'تعريف بالكتاب وسعر نویسا، مع بيانات النشر والغلاف وعينة القراءة عند توافرها؛ الطلب والتسليم بالتنسيق المباشر مع المدير.':'معرفی کتاب و قیمت ویژه نویسا، همراه با مشخصات نشر، جلد و نمونه مطالعه در صورت دسترسی؛ سفارش و تحویل با هماهنگی مستقیم مدیر.');
   setText('bookShopFilter',ar?'تصفّح الكتب المعروضة للبيع':'مشاهده کتاب‌های عرضه‌شده برای فروش');
   setText('allShopFilter',ar?'جميع المنتجات':'همه محصولات');
   setText('shopTitle',ar?'متجر نویسا':'فروشگاه نویسا');
