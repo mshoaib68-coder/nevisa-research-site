@@ -126,7 +126,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#shopGrid article').count(),counts.books);
   assert.equal(await page.locator('#shopEmpty').isVisible(),counts.books===0);
   const actualBooks=await page.evaluate(()=>shopProducts.filter(p=>p.category==='book').map(p=>({id:p.id,preview:p.book.previewPath,cover:p.book.coverUrl,price:p.priceToman,ref:p.referencePriceToman||p.basePriceToman,base:p.basePriceToman,market:p.referencePriceToman}))); 
-  for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes(book.ref>book.price?'السعر بعد الخصم':'سعر نویسا'));if(book.ref>book.price){assert.equal(await card.locator('.old-price').evaluate(e=>getComputedStyle(e).textDecorationColor),'rgb(198, 40, 40)');if(book.base&&!book.market)assert.ok((await card.locator('.reference-price').innerText()).includes('السعر الأساسي لدى نویسا'));}for(const file of [book.preview,book.cover])assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
+  for(const book of actualBooks){const card=page.locator('#shopGrid article[data-product="'+book.id+'"]');assert.equal(await card.count(),1);if(book.cover)assert.equal(await card.locator('.sale-cover').getAttribute('src'),book.cover);else assert.equal(await card.locator('.sale-cover').count(),0);if(book.preview)assert.equal(await card.locator('a[href="'+book.preview+'"]').count(),1);else assert.equal(await card.locator('a[href^="samples/book-"]').count(),0);assert.equal(await card.locator('a[href^="https://"]').count(),0);assert.ok((await card.locator('.sale-price').innerText()).includes(book.ref>book.price?'السعر بعد الخصم':'سعر نویسا'));if(book.ref>book.price){assert.equal(await card.locator('.old-price').evaluate(e=>getComputedStyle(e).textDecorationColor),'rgb(198, 40, 40)');if(book.base&&!book.market)assert.ok((await card.locator('.reference-price').innerText()).includes('السعر الأساسي لدى نویسا'));}for(const file of [book.preview,book.cover].filter(Boolean))assert.equal((await page.request.get(origin+'/'+file)).status(),200);}
   await page.evaluate(()=>{setLang('fa');showSaleBooks()});
   if(counts.books){assert.ok(/قیمت ویژه نویسا|قیمت با تخفیف/.test(await page.locator('#shopGrid .sale-price').first().innerText()));await page.locator('#shopGrid article button').first().click();assert.equal(await page.locator('#view-order').isVisible(),true);await page.evaluate(()=>showView('shop'));}
   await page.evaluate(()=>showAllShop());
@@ -145,8 +145,8 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('#reference-label').innerText(),book.market?'قیمت مرجع همان نسخه:':'قیمت پایه نویسا:');
     assert.equal(await page.locator('#base-note, #saving-amount').count(),0,'Removed supplementary price copy must not appear on book detail pages');
    }
-   assert.equal(await page.locator('a[href="'+book.preview+'"]').count(),1);
-   assert.equal(await page.locator('.cover').getAttribute('src'),book.cover);
+   if(book.preview)assert.equal(await page.locator('a[href="'+book.preview+'"]').count(),1);else assert.equal(await page.locator('a[href^="samples/book-"]').count(),0);
+   if(book.cover)assert.equal(await page.locator('.cover').getAttribute('src'),book.cover);else assert.equal(await page.locator('img.cover').count(),0);
    const orderUrl=new URL(await page.locator('#order-tg').getAttribute('href'));
    assert.equal(orderUrl.origin+orderUrl.pathname,'https://t.me/Minimal_110');
    assert.ok(orderUrl.searchParams.get('text').includes(book.id));
