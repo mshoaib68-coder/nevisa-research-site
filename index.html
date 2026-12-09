@@ -76,11 +76,12 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 .book-page-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.book-page-links a{display:inline-block}
 .sale-price .old-price{color:#4b5563;text-decoration-line:line-through;text-decoration-color:#c62828;text-decoration-thickness:2px;font-size:16px;font-weight:600}.sale-price .discount-amount{font-size:24px;color:#0d6e66;font-weight:900}.sale-price .final-price-label{font-weight:700;color:#183152}.sale-price .discount-label{display:inline-block;background:#e8f3f1;color:#0d6e66;border:1px solid #b5c9c4;border-radius:8px;padding:3px 9px;font-weight:800}.sale-price .saving-amount{color:#0d6e66;font-size:13px}.sale-price .reference-price{font-size:14px}
 .sale-price .base-note{font-size:12px;color:#4b5563;line-height:1.7}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}.shop-icon{flex:none;vertical-align:middle}.header-shop,.menu .shop-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#0D6E66;color:#fff;border:1px solid #0D6E66;border-radius:999px;font-weight:800;text-decoration:none;min-height:44px;padding:8px 15px;white-space:nowrap}.shop-menu-link:hover,.header-shop:hover,.shop-spotlight-link:hover{background:#09534d;color:#fff}.shop-spotlight{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:start;margin:24px 0 0;padding:18px 20px;background:#fff8e8;border:1px solid #d9b56e;border-radius:16px}.shop-spotlight-copy{min-width:0}.shop-spotlight h2{font-size:20px;margin:0 0 4px;color:#183152}.hero .shop-spotlight p{font-size:15px;margin:0;color:#4b5563}.shop-spotlight-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0D6E66;color:#fff;border-radius:12px;font-weight:800;text-decoration:none;min-height:48px;padding:10px 16px;flex-shrink:0}.header-shop:focus-visible,.shop-spotlight-link:focus-visible,.shop-menu-link:focus-visible{outline:3px solid #ad7416;outline-offset:3px}@media(max-width:600px){.head{gap:8px;padding:8px 12px;flex-wrap:wrap}.head .logo{font-size:19px}.header-actions{gap:4px}.header-actions .small-btn{padding:6px 8px;font-size:12px}.header-shop{padding:7px 10px;font-size:13px}.shop-spotlight{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.shop-spotlight-link{width:100%;box-sizing:border-box}}
 </style>
 </head>
 <body>
 <header><div class="head">
-<span class="logo" onclick="showView('home')">نویسا پژوهش</span><div><a class="small-btn" id="headerContact" onclick="showView('about')" href="#about">ارتباط با ما</a> <button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
+<span class="logo" onclick="showView('home')">نویسا پژوهش</span><div class="header-actions"><a class="header-shop" id="headerShop" href="#shop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="headerShopLabel">فروشگاه</span></a><a class="small-btn" id="headerContact" onclick="showView('about')" href="#about">ارتباط با ما</a> <button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
 </div></header>
 
 <div class="wrap">
@@ -94,13 +95,14 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <a class="btn btn-line" onclick="showView('books')" href="#books" id="heroLibrary">گنجینه کتاب‌ها</a>
 <a class="btn btn-line" onclick="showView('services')" href="#services" id="heroServices">همراهی تخصصی در پژوهش</a>
 <button class="btn btn-line" style="font-size:16px;cursor:pointer" onclick="openJoinModal()" id="heroJoin">عضویت در کانال</button>
+<section class="shop-spotlight" aria-labelledby="shopSpotlightTitle"><div class="shop-spotlight-copy"><h2 id="shopSpotlightTitle">فروشگاه نویسا؛ کتاب و محصولات آموزشی</h2><p id="shopSpotlightText">کتاب‌ها با قیمت ویژه، درس‌نامه‌ها و پاورپوینت‌های آموزشی را در یک جا ببینید.</p></div><a class="shop-spotlight-link" href="#shop" id="heroShop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="heroShopLabel">ورود به فروشگاه</span></a></section>
 <div class="menu">
 <a onclick="showView('roadmap')" href="#roadmap" id="menu-roadmap">نقشهٔ راه</a>
 <a onclick="showView('archive')" href="#archive" id="menu-archive">آرشیو</a>
 <a onclick="showView('books')" href="#books" id="menu-books">کتابخانه</a>
 <a onclick="showView('faq')" href="#faq" id="menu-faq">پرسش‌های پرتکرار</a>
 <a onclick="showView('services')" href="#services" id="menu-services">خدمات پژوهشی</a>
-<a onclick="showView('shop')" href="#shop" id="menu-shop">فروشگاه</a>
+<a class="shop-menu-link" onclick="showView('shop')" href="#shop" id="menu-shop"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="menu-shop-label">فروشگاه</span></a>
 <a onclick="showView('about')" href="#about" id="menu-about">مدیران و ارتباط با ما</a>
 <a href="publications.html" id="menu-publications">آثار علمی</a>
 </div>
@@ -230,7 +232,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 </div>
 
-<script src="data/content.js?v=f6b333bc7d2a"></script>
+<script src="data/content.js?v=4dabc2ab95b1"></script>
 <script src="data/discovery.js?v=001e77fbc14b"></script>
 <script src="data/shop.js?v=be89b0187a01"></script>
 <script>
@@ -429,7 +431,7 @@ function setLang(l){
   setText('libraryJoin',ar?'المكتبة على تلغرام':'کتابخانه در تلگرام');setText('libraryBale',ar?'المكتبة على بله':'کتابخانه در بله');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'الإدارة والتواصل'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'مدیران و ارتباط با ما'};
-  Object.keys(menu).forEach(k=>setText('menu-'+k, menu[k]));
+  Object.keys(menu).forEach(k=>setText(k==='shop'?'menu-shop-label':'menu-'+k, menu[k]));
   document.querySelectorAll('.back').forEach(b=>b.textContent = ar ? '← العودة إلى الصفحة الرئيسية' : '← بازگشت به صفحهٔ اصلی');
   setText('roadmapTitle', ar ? 'خارطة الطريق' : 'نقشهٔ راه');
   setText('roadmapSub', ar ? 'أربع مراحل متتابعة. اختر مرحلة للاطّلاع على أبرز الصعوبات فيها وثلاث خطوات عملية والمنشورات ذات الصلة.' : 'چهار مرحله، به ترتیب. روی هر مرحله بزنید تا گرهٔ رایج آن، چک‌لیست سه‌گامی و پست‌های همان مرحله را ببینید.');
@@ -439,6 +441,10 @@ function setLang(l){
   setText('aboutTitle', ar ? 'الإدارة والتواصل' : 'مدیران نویسا و ارتباط با ما');
   setText('aboutMission', ar ? 'نویسا پژوهش منصة لتعليم مناهج البحث والكتابة العلمية لطلبة الماجستير والدكتوراه والباحثين الناطقين بالفارسية والعربية.' : 'نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.');
   setText('headerContact',ar?'اتصل بنا':'ارتباط با ما');
+  setText('headerShopLabel',ar?'المتجر':'فروشگاه');
+  setText('heroShopLabel',ar?'تصفّح المتجر':'ورود به فروشگاه');
+  setText('shopSpotlightTitle',ar?'متجر نویسا؛ كتب ومواد تعليمية':'فروشگاه نویسا؛ کتاب و محصولات آموزشی');
+  setText('shopSpotlightText',ar?'تصفّح الكتب بأسعار خاصة والدروس والعروض التعليمية في مكان واحد.':'کتاب‌ها با قیمت ویژه، درس‌نامه‌ها و پاورپوینت‌های آموزشی را در یک جا ببینید.');
   setText('menu-publications',ar?'الأعمال العلمية':'آثار علمی');
   setText('homeTeamTitle',ar?'تعرّف على إدارة نویسا':'با مدیران نویسا آشنا شوید');
   setText('homeTeamText',ar?'ميثم شعيب ورضا ملازاده يامچي؛ للتعرف على مجالاتهما البحثية وأعمالهما العلمية راجع ملفات المؤلفين.':'میثم شعیب و رضا ملازاده یامچی؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.');
