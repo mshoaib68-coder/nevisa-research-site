@@ -20,6 +20,16 @@ const server=http.createServer((req,res)=>{
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('lang'),'fa');
+  assert.equal(await page.locator('#headerShop').isVisible(),true);
+  assert.equal(await page.locator('#headerShop svg').count(),1);
+  assert.ok(await page.locator('#headerShop').evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}));
+  await page.locator('#headerShop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
+  await page.evaluate(()=>{showView('home');setLang('ar')});assert.equal(await page.locator('#headerShopLabel').innerText(),'المتجر');assert.equal(await page.locator('#heroShopLabel').innerText(),'تصفّح المتجر');
+  await page.locator('#heroShop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
+  await page.evaluate(()=>{showView('home');setLang('fa')});assert.equal(await page.locator('#menu-shop svg').count(),1);
+  await page.locator('#menu-shop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
+  await page.evaluate(()=>showView('home'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator('#headerContact').click();
   assert.equal(await page.locator('#view-about').isVisible(),true);
   assert.equal(await page.locator('#teamProfiles article').count(),2);
