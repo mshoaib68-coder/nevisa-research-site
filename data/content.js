@@ -285,7 +285,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال و صفحه عنوان",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/50",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-07",
@@ -297,7 +298,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و فهرست",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/51",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-08",
@@ -309,7 +311,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/52",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-09",
@@ -321,7 +324,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و فهرست",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/53",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-10",
@@ -333,7 +337,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/54",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-11",
@@ -345,7 +350,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و ارجاعات",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/55",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-12",
@@ -357,7 +363,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/56",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-13",
@@ -369,7 +376,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/57",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-14",
@@ -3076,7 +3084,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 473; corroboration: https://taaghche.com/book/57597/برادران-کارامازوف-جلد-اول. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/473"
+      "link": "https://t.me/NevisaLibrary/473",
+      "baleAvailable": true
     },
     {
       "id": "book-237",
@@ -3088,7 +3097,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 474; corroboration: https://taaghche.com/book/57598/برادران-کارامازوف-جلد-دوم. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/474"
+      "link": "https://t.me/NevisaLibrary/474",
+      "baleAvailable": true
     }
   ],
   "roadmapAr": [
