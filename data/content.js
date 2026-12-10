@@ -2686,7 +2686,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/409; work-level bibliographic evidence: https://nariix.com/خرید/کتاب-تاریخ-جغرافیا/pid_114646/کتاب-ابن-سینا-نابغه-ای-از-شرق-اثر-جرج-بی-کوچ/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/409"
+      "link": "https://t.me/NevisaLibrary/409",
+      "baleAvailable": true
     },
     {
       "id": "book-206",
@@ -2698,7 +2699,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/412; work-level description supported by https://www.bonnierrights.fi/books/the-egyptian/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/412"
+      "link": "https://t.me/NevisaLibrary/412",
+      "baleAvailable": true
     },
     {
       "id": "book-207",
@@ -2710,7 +2712,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/413; work-level description supported by https://www.bonnierrights.fi/books/the-egyptian/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/413"
+      "link": "https://t.me/NevisaLibrary/413",
+      "baleAvailable": true
     },
     {
       "id": "book-208",
@@ -2722,7 +2725,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/420; work-level description supported by https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/about-shakespeares-sonnets/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/420"
+      "link": "https://t.me/NevisaLibrary/420",
+      "baleAvailable": true
     },
     {
       "id": "book-209",
@@ -2734,7 +2738,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/424; work-level bibliographic evidence: https://taaghche.com/book/67860/ ; https://mahdroo.ir/shop/product/book-1523121-5wncx0; exact PDF edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/424"
+      "link": "https://t.me/NevisaLibrary/424",
+      "baleAvailable": true
     },
     {
       "id": "book-210",
@@ -2758,7 +2763,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/431; work-level content checked against https://www.lepetitprince.com/en/the-book/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/431"
+      "link": "https://t.me/NevisaLibrary/431",
+      "baleAvailable": true
     },
     {
       "id": "book-212",
@@ -2770,7 +2776,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/436; work-level description supported by https://www.fadakbook.ir/product/43614/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/436"
+      "link": "https://t.me/NevisaLibrary/436",
+      "baleAvailable": true
     },
     {
       "id": "book-213",
@@ -2782,7 +2789,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/446; work-level content checked against https://www.beacon.org/Mans-Search-for-Meaning-P602.aspx; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/446"
+      "link": "https://t.me/NevisaLibrary/446",
+      "baleAvailable": true
     },
     {
       "id": "book-214",
@@ -2794,7 +2802,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/452; work-level content checked against https://www.simonandschuster.com/books/Shoe-Dog/Phil-Knight/9781501135910; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/452"
+      "link": "https://t.me/NevisaLibrary/452",
+      "baleAvailable": true
     },
     {
       "id": "book-215",
@@ -2806,7 +2815,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/454; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-324058-w3jgd4; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/454"
+      "link": "https://t.me/NevisaLibrary/454",
+      "baleAvailable": true
     },
     {
       "id": "book-216",
@@ -2955,7 +2965,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/568; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/568"
+      "link": "https://t.me/NevisaLibrary/568",
+      "baleAvailable": true
     },
     {
       "id": "book-228",
@@ -2967,7 +2978,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/569; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/569"
+      "link": "https://t.me/NevisaLibrary/569",
+      "baleAvailable": true
     },
     {
       "id": "book-229",
@@ -2979,7 +2991,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/667; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/667"
+      "link": "https://t.me/NevisaLibrary/667",
+      "baleAvailable": true
     },
     {
       "id": "book-230",
