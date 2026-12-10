@@ -115,8 +115,12 @@ check((read('library.html').match(/<article id="book-/g)||[]).length===data.book
 check(read('library.html').includes('href="'+la.joinUrl+'"'),'static public channel');
 check(read('library.html').includes('id="library-item-list"'),'static ItemList metadata');
 check(read('library.html').includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
+check(html.includes('id="seoBaleLibrary"')&&html.includes('id="footerLibraryBale"'),'Bale library visible on homepage and footer');
+const seoManifest=JSON.parse(read('data/library-seo.json'));
+for(const e of seoManifest.entries){const b=data.books.find(b=>b.id===e.id),p=read('library-'+e.slug+'.html');check(!!b&&p.includes('href="'+b.link+'"')&&p.includes('href="'+la.baleChannelUrl+'"'),'both channel routes in independent library page '+e.id);check(p.includes('data-bale-channel="true"')===(b?.baleAvailable===true),'Bale receipt marker in independent page '+e.id);}
+
 check((read('library.html').match(/data-bale-channel="true"/g)||[]).length===baleAvailable.length,'Bale channel links only for delivered books');
-for(const b of data.books){const article=read('library.html').split('<article id="'+b.id+'">')[1]?.split('</article>')[0]||'';check(article.includes('data-bale-channel="true"')===(b.baleAvailable===true),'Bale availability matches static article '+b.id);}
+for(const b of data.books){const article=read('library.html').split('<article id="'+b.id+'">')[1]?.split('</article>')[0]||'';check(article.includes('href="'+la.baleChannelUrl+'"'),'Bale channel route in static article '+b.id);check(article.includes('data-bale-channel="true"')===(b.baleAvailable===true),'Bale availability matches static article '+b.id);}
 check(!html.includes('یک‌بار عضو کانال شوید'),'no membership requirement');
 for(const b of data.books)check(read('library.html').includes('href="'+b.link+'"'),'static book post link');
 check(!html.includes('ابتدا آموزش‌های رایگان را ببینید')&&!html.includes('استعلام از مدیر'),'old sales and inquiry copy removed');
