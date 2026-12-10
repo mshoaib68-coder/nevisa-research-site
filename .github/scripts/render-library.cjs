@@ -20,7 +20,7 @@ h=h.replace(/(<main><h1>[\s\S]*?<\/h1>)[\s\S]*?(<section class="contact">)/,(_,a
 h=h.replaceAll('دسترسی رایگان به پیام‌های منابع در کانال کتابخانه نویسا.','معرفی کتاب‌ها و نویسندگان، دسته‌بندی موضوعی و پیوند مستقیم به کانال عمومی کتابخانه نویسا.').replaceAll('استعلام شرایط دسترسی.','معرفی کتاب‌ها و نویسندگان، دسته‌بندی موضوعی و پیوند مستقیم به کانال عمومی کتابخانه نویسا.');
 const schema=JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"فهرست منابع کتابخانه نویسا",numberOfItems:d.books.length,itemListElement:d.books.map((b,i)=>({"@type":"ListItem",position:i+1,name:b.title,url:"https://nevisaresearch.ir/library.html#"+b.id}))}).replace(/</g,"\\u003c");
 h=h.replace(/<script id="library-item-list" type="application\/ld\+json">[\s\S]*?<\/script>/,'').replace('</head>','<script id="library-item-list" type="application/ld+json">'+schema+'</script></head>');
-return h;};
+return require('./render-library-seo.cjs').applyLibrarySeo(h,d,JSON.parse(fs.readFileSync(path.join(root,'data/library-seo.json'),'utf8')));};
 const p=path.join(root,'library.html');const h=render(d,fs.readFileSync(p,'utf8'));if((h.match(/<article id="book-/g)||[]).length!==d.books.length)throw Error('Static library generation failed');fs.writeFileSync(p,h);console.log(JSON.stringify({staticLibrary:d.books.length}));
 
 const indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');for(const file of ['data/content.js','data/shop.js','data/discovery.js']){const re=new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?v=[a-f0-9]+)?"','g');if(!re.test(index))throw Error('Missing asset '+file);index=index.replace(re,'src="'+file+'?v='+assetVersion(file)+'"');}fs.writeFileSync(indexPath,index);

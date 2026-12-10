@@ -21,7 +21,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate release
-        run: node .github/scripts/audit-site.cjs
+        run: |
+          node .github/scripts/render-library-seo.cjs --check
+          node .github/scripts/audit-site.cjs
       - name: Verify scoped FTP account and publish allowlisted site files
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -29,7 +31,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           python3 <<'PY'
-          import os, ssl, ftplib, io, hashlib, pathlib, sys
+          import os, ssl, ftplib, io, hashlib, pathlib, sys, json, re
           files = [
               'data/content.js', 'data/shop.js', 'data/discovery.js',
               'samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx',
@@ -44,6 +46,11 @@ jobs:
               'research-support.html', 'educational-products.html', 'arabic-research-iraq.html',
               'robots.txt', 'sitemap.xml', 'book-do-qarn-sokut.html', 'book-symphony-of-the-dead.html', 'book-shohar-e-ahu-khanom.html', 'book-one-hundred-years-of-solitude.html', 'book-constitutional-history-iran-1.html', 'book-constitutional-history-iran-2.html', 'index.html'
           ]
+          seo=json.loads(pathlib.Path('data/library-seo.json').read_text())
+          slugs=[e['slug'] for e in seo['entries']]
+          if len(slugs)>60 or len(slugs)!=len(set(slugs)) or not all(re.fullmatch(r'[a-z0-9-]+',s) for s in slugs): raise ValueError('Invalid SEO page manifest')
+          extra=['library-'+s+'.html' for s in slugs]+['library-author-nader-ebrahimi.html']
+          at=files.index('library.html');files[at:at]=extra
           stage = 'configuration'
           try:
               server=os.environ['FTP_SERVER'].strip()
@@ -120,9 +127,10 @@ jobs:
       - name: Verify public website over HTTPS
         run: |
           python3 <<'PY'
-          import urllib.request, pathlib, os, time, sys
+          import urllib.request, pathlib, os, time, sys, json
           base='https://nevisaresearch.ir/'
           targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html']
+          targets += ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']
           for attempt in range(3):
               missing=[]
               for p in targets:
@@ -142,9 +150,11 @@ jobs:
       - name: Verify ordinary visitor URLs and versioned assets
         run: |
           python3 <<'PY'
-          import hashlib, pathlib, urllib.request, time, sys
+          import hashlib, pathlib, urllib.request, time, sys, json
           base='https://nevisaresearch.ir/'
           targets={'':'index.html','library.html':'library.html','publications.html':'publications.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html':'book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html':'book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html':'book-constitutional-history-iran-2.html'}
+          for p in ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']:
+              targets[p]=p
           for p in ('data/content.js','data/shop.js','data/discovery.js'):
               b=pathlib.Path(p).read_bytes()
               v=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()[:12]

@@ -21,6 +21,7 @@ jobs:
         run: |
           node .github/scripts/render-library.cjs
           git diff --exit-code -- library.html index.html
+          node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
       - name: Verify the new library routes in public Telegram previews
         if: github.ref_name == 'daneshban-library-wave-reconciled-20261208' || github.ref_name == 'daneshban-library-reconcile-20261209'
