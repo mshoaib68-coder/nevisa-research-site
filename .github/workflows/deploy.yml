@@ -12,7 +12,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,7 +49,7 @@ jobs:
           ]
           seo=json.loads(pathlib.Path('data/library-seo.json').read_text())
           slugs=[e['slug'] for e in seo['entries']]
-          if len(slugs)>60 or len(slugs)!=len(set(slugs)) or not all(re.fullmatch(r'[a-z0-9-]+',s) for s in slugs): raise ValueError('Invalid SEO page manifest')
+          if len(slugs)>120 or len(slugs)!=len(set(slugs)) or not all(re.fullmatch(r'[a-z0-9-]+',s) for s in slugs): raise ValueError('Invalid SEO page manifest')
           extra=['library-'+s+'.html' for s in slugs]+['library-author-nader-ebrahimi.html']
           at=files.index('library.html');files[at:at]=extra
           stage = 'configuration'
