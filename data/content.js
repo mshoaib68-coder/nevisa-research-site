@@ -2992,6 +2992,90 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/450"
+    },
+    {
+      "id": "book-231",
+      "title": "منیة المرید (جامع المقدمات الحوزویة)",
+      "author": "شهید ثانی، زین‌الدین عاملی",
+      "cat": "اخلاق",
+      "descriptionFa": "این اثر از متون شناخته‌شده اخلاق تعلیم و تعلم در سنت حوزوی است. شهید ثانی مسئولیت‌های اخلاقی استاد و شاگرد، ارزش دانش و آداب تحصیل را از منظر دینی بررسی می‌کند. برای پژوهش در تاریخ آموزش اسلامی و اخلاق پژوهش، زمینه‌ای برای مطالعه مقایسه‌ای فراهم می‌آورد.",
+      "descriptionAr": "من النصوص المعروفة في آداب التعليم والتعلم في التراث الحوزوي؛ يتناول الشهيد الثاني مسؤوليات المعلّم والمتعلّم وقيمة العلم وآداب طلبه، ويفيد في دراسة تاريخ التربية الإسلامية وأخلاقيات البحث.",
+      "basis": "Work-level identity: Daneshban catalog message 97; corroboration: https://alfeker.net/b/2124/. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/97"
+    },
+    {
+      "id": "book-232",
+      "title": "فرستاده؛ از کابل تا کاخ سفید",
+      "author": "زلمی خلیل‌زاد",
+      "cat": "سیاسی",
+      "descriptionFa": "خلیل‌زاد در خاطرات خود مسیر زندگی و تجربه‌های دیپلماتیکش را از افغانستان تا ایالات متحده روایت می‌کند. این اثر برای شناخت نگاه یک کارگزار سیاسی به تحولات افغانستان، عراق و سیاست خارجی آمریکا مفید است؛ در پژوهش تاریخی باید روایت شخصی نویسنده با اسناد و منابع مستقل سنجیده شود.",
+      "descriptionAr": "يسرد زلماي خليل زاد في مذكراته مسيرته الشخصية وتجربته الدبلوماسية بين أفغانستان والولايات المتحدة. ويفيد الكتاب في دراسة منظور أحد الفاعلين السياسيين إلى تحولات أفغانستان والعراق والسياسة الخارجية الأمريكية، مع ضرورة مقارنته بمصادر مستقلة.",
+      "basis": "Work-level identity: Daneshban catalog message 304; corroboration: https://library.mawlana.edu.af/site/home/book_detail/2322. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/304"
+    },
+    {
+      "id": "book-233",
+      "title": "کنیز ملکه مصر",
+      "author": "میکل پیرامو",
+      "cat": "ادبیات",
+      "descriptionFa": "رمانی تاریخی درباره روزگار کلئوپاترا و مناسبات سیاسی و اجتماعی مصر و روم است که در روایت آن، خدمتکار ملکه نقش محوری دارد. اثر برای مطالعه شیوه بازآفرینی تاریخ در داستان مناسب است، اما نباید جزئیات روایی را بدون مراجعه به منابع تاریخی، سند قطعی وقایع تلقی کرد.",
+      "descriptionAr": "رواية تاريخية تتناول زمن كليوباترا والعلاقات السياسية والاجتماعية بين مصر وروما، وتؤدي خادمة الملكة دوراً محورياً في السرد. تفيد في دراسة إعادة تشكيل التاريخ روائياً، ولا تغني تفاصيلها عن الرجوع إلى المصادر التاريخية.",
+      "basis": "Work-level identity: Daneshban catalog message 403; corroboration: https://taaghche.com/book/84569/کنیز-ملکه-مصر. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/403"
+    },
+    {
+      "id": "book-234",
+      "title": "جادوی فکر بزرگ",
+      "author": "دیوید جی. شوارتز",
+      "cat": "علوم جدید",
+      "descriptionFa": "کتابی در حوزه خودیاری و رشد فردی که بر نقش نگرش، هدف‌گذاری، اعتمادبه‌نفس و عادت‌های رفتاری در پیگیری اهداف تأکید دارد. خواننده پژوهشگر بهتر است توصیه‌های عملی نویسنده را از یافته‌های آزمون‌شده روان‌شناسی متمایز کند و حدود شواهد هر ادعا را بسنجد.",
+      "descriptionAr": "كتاب في مجال تطوير الذات يركز على أثر المواقف الذهنية وتحديد الأهداف والثقة بالنفس والعادات السلوكية في السعي إلى الإنجاز. ومن المفيد للقارئ الباحث التمييز بين إرشادات المؤلف ونتائج البحوث النفسية التجريبية.",
+      "basis": "Work-level identity: Daneshban catalog message 449; corroboration: https://taaghche.com/book/80712/جادوی-فکر-بزرگ. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/449"
+    },
+    {
+      "id": "book-235",
+      "title": "آخر شاهنامه",
+      "author": "مهدی اخوان ثالث",
+      "cat": "ادبیات",
+      "descriptionFa": "از دفترهای شعر مهدی اخوان ثالث که برای شناخت زبان حماسی، تجربه شعر نیمایی و نسبت میان خاطره تاریخی و زندگی اجتماعی در شعر معاصر فارسی اهمیت دارد. مطالعه آن در کنار دیگر دفترهای شاعر، زمینه بررسی تصویرپردازی، روایت شاعرانه و کارکرد زبان کهن در شعر نو را فراهم می‌کند.",
+      "descriptionAr": "من دواوين مهدي أخوان ثالث المهمة لدراسة اللغة الملحمية وتجربة الشعر النيمائي وعلاقة الذاكرة التاريخية بالحياة الاجتماعية في الشعر الفارسي الحديث. وتفيد مقارنته بدواوينه الأخرى في تحليل الصورة والسرد الشعري وتوظيف اللغة التراثية.",
+      "basis": "Work-level identity: Daneshban catalog message 470; corroboration: https://ci.nii.ac.jp/ncid/BA73541286 ؛ https://dawawin.ir/daneshnameh/mhdi-akhvan-sals/. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/470"
+    },
+    {
+      "id": "book-236",
+      "title": "برادران کارامازوف — جلد ۱",
+      "author": "فئودور داستایوفسکی",
+      "cat": "ادبیات",
+      "descriptionFa": "جلد نخست رمان برادران کارامازوف، اثری از ادبیات روسیه، در چارچوب تعارض‌های یک خانواده به پرسش‌هایی درباره ایمان، اختیار، مسئولیت اخلاقی و رابطه انسان با دیگری می‌پردازد. این اثر برای مطالعه شخصیت‌پردازی و پیوند اندیشه فلسفی با روایت داستانی مناسب است؛ تقسیم فصل‌ها میان جلدها تابع چاپ و ترجمه است.",
+      "descriptionAr": "الجزء الأول من رواية الإخوة كارامازوف، وهي من الأدب الروسي، يطرح أسئلة الإيمان والحرية والمسؤولية الأخلاقية عبر صراعات عائلية. وتفيد الرواية في دراسة بناء الشخصيات وعلاقة الفكر الفلسفي بالسرد، مع اختلاف تقسيم الفصول بحسب الطبعة والترجمة.",
+      "basis": "Work-level identity: Daneshban catalog message 473; corroboration: https://taaghche.com/book/57597/برادران-کارامازوف-جلد-اول. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/473"
+    },
+    {
+      "id": "book-237",
+      "title": "برادران کارامازوف — جلد ۲",
+      "author": "فئودور داستایوفسکی",
+      "cat": "ادبیات",
+      "descriptionFa": "جلد دوم رمان برادران کارامازوف ادامه اثر واحد داستایوفسکی است، نه رمانی مستقل. برای تحلیل کشمکش اخلاقی، مسئولیت فردی و تحول روابط شخصیت‌ها، باید آن را در پیوند با جلد نخست خواند. در بررسی پژوهشی ترجمه‌های فارسی، تطبیق تقسیم‌بندی مجلدات و متن ترجمه اهمیت دارد.",
+      "descriptionAr": "الجزء الثاني من الإخوة كارامازوف امتداد للرواية نفسها وليس عملاً مستقلاً. وتقتضي دراسة الصراع الأخلاقي والمسؤولية الفردية وتطور علاقات الشخصيات قراءته بالارتباط مع الجزء الأول، مع مراعاة اختلاف تقسيم الفصول بحسب الطبعة والترجمة.",
+      "basis": "Work-level identity: Daneshban catalog message 474; corroboration: https://taaghche.com/book/57598/برادران-کارامازوف-جلد-دوم. Telegram file and exact edition not independently verified.",
+      "editorialStatus": "evidence-reviewed",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/474"
     }
   ],
   "roadmapAr": [
