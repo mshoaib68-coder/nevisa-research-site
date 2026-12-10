@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - name: Validate release
         run: |
+          node .github/scripts/render-library.cjs
           node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
       - name: Verify scoped FTP account and publish allowlisted site files

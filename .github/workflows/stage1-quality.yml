@@ -20,7 +20,7 @@ jobs:
       - name: Static and bilingual DOM smoke audit
         run: |
           node .github/scripts/render-library.cjs
-          git diff --exit-code -- library.html index.html
+          git diff --exit-code -- library.html index.html sitemap.xml 'library-*.html'
           node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
       - name: Verify the new library routes in public Telegram previews

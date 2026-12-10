@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
- if(/^\/book-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(/^\/(?:book|library)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
@@ -184,6 +184,11 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('a[href="https://t.me/Minimal_110"]').count(),1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/arabic-research-iraq.html');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Arabic guide mobile overflow');
+  const seo=JSON.parse(fs.readFileSync(path.join(root,'data/library-seo.json'),'utf8'));
+  await page.goto(origin+'/library.html');for(const e of seo.entries){assert.ok(await page.locator('a[href="library-'+e.slug+'.html"]').count()>=1);}
+  for(const e of seo.entries){const file='library-'+e.slug+'.html';assert.equal((await page.goto(origin+'/'+file)).status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/'+file);assert.equal(await page.locator('a[href="library.html#'+e.id+'"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'SEO mobile overflow '+file);}
+  await page.goto(origin+'/library-author-nader-ebrahimi.html');assert.ok(await page.locator('a[href="library-kalagh-ha-nader-ebrahimi.html"]').count()>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  console.log('Independent book SEO pages mobile and navigation test passed: '+seo.entries.length+' books plus author hub');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}

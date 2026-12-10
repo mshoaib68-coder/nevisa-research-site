@@ -24,3 +24,6 @@ return require('./render-library-seo.cjs').applyLibrarySeo(h,d,JSON.parse(fs.rea
 const p=path.join(root,'library.html');const h=render(d,fs.readFileSync(p,'utf8'));if((h.match(/<article id="book-/g)||[]).length!==d.books.length)throw Error('Static library generation failed');fs.writeFileSync(p,h);console.log(JSON.stringify({staticLibrary:d.books.length}));
 
 const indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');for(const file of ['data/content.js','data/shop.js','data/discovery.js']){const re=new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?v=[a-f0-9]+)?"','g');if(!re.test(index))throw Error('Missing asset '+file);index=index.replace(re,'src="'+file+'?v='+assetVersion(file)+'"');}fs.writeFileSync(indexPath,index);
+
+// Keep independent reviewed library pages synchronized with the public catalog.
+require('./render-library-seo.cjs').run();
