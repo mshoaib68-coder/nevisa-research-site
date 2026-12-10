@@ -389,7 +389,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/58",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-15",
@@ -401,7 +402,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/61",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-16",
@@ -413,7 +415,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و فهرست",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/62",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-17",
@@ -425,7 +428,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و فهرست",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/63",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-18",
@@ -449,7 +453,8 @@ window.NEVISA_CONTENT = {
       "basis": "فهرست مباحث کتاب و رکورد کتاب‌شناختی؛ https://ci.nii.ac.jp/ncid/BA66286098 ؛ https://taaghche.com/book/196422",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/65",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-20",
@@ -629,7 +634,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/59",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-35",
@@ -653,7 +659,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/66",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-37",
@@ -665,7 +672,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/67",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-38",
@@ -2658,7 +2666,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/404; work-level bibliographic evidence: https://ci.nii.ac.jp/ncid/BA67821743?l=en ; https://classicbooks.ir/product/ایران-و-بابر/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/404"
+      "link": "https://t.me/NevisaLibrary/404",
+      "baleAvailable": true
     },
     {
       "id": "book-203",
@@ -2670,7 +2679,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/406; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-1125025-xfsmww ; https://www.ketabnak.com/book/30722/; exact PDF edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/406"
+      "link": "https://t.me/NevisaLibrary/406",
+      "baleAvailable": true
     },
     {
       "id": "book-204",
@@ -2682,7 +2692,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/407; work-level bibliographic evidence: https://mahdroo.ir/shop/product/book-1641218-9xnlzu; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/407"
+      "link": "https://t.me/NevisaLibrary/407",
+      "baleAvailable": true
     },
     {
       "id": "book-205",
@@ -3012,7 +3023,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/450; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/450"
+      "link": "https://t.me/NevisaLibrary/450",
+      "baleAvailable": true
     },
     {
       "id": "book-231",
@@ -3060,7 +3072,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 449; corroboration: https://taaghche.com/book/80712/جادوی-فکر-بزرگ. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/449"
+      "link": "https://t.me/NevisaLibrary/449",
+      "baleAvailable": true
     },
     {
       "id": "book-235",
@@ -3072,7 +3085,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 470; corroboration: https://ci.nii.ac.jp/ncid/BA73541286 ؛ https://dawawin.ir/daneshnameh/mhdi-akhvan-sals/. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/470"
+      "link": "https://t.me/NevisaLibrary/470",
+      "baleAvailable": true
     },
     {
       "id": "book-236",
