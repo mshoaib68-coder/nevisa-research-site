@@ -4,7 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
- const files={'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
+ const files={'/academy.html':['academy.html','text/html; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
  if(/^\/(?:book|library)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(!files[p]){res.writeHead(404);return res.end()}
@@ -189,6 +189,23 @@ const server=http.createServer((req,res)=>{
   for(const e of seo.entries){const file='library-'+e.slug+'.html';assert.equal((await page.goto(origin+'/'+file)).status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/'+file);assert.equal(await page.locator('a[href="library.html#'+e.id+'"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'SEO mobile overflow '+file);}
   await page.goto(origin+'/library-author-nader-ebrahimi.html');assert.ok(await page.locator('a[href="library-kalagh-ha-nader-ebrahimi.html"]').count()>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log('Independent book SEO pages mobile and navigation test passed: '+seo.entries.length+' books plus author hub');
+  await page.goto(origin+'/');assert.equal(await page.locator('#menu-academy').getAttribute('href'),'academy.html');
+  assert.equal((await page.goto(origin+'/academy.html')).status(),200);
+  assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+  assert.equal(await page.locator('form[data-lesson]').count(),3);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Academy mobile overflow');
+  const form=page.locator('form[data-lesson="growth-01"]');
+  for(const [i,v] of [1,2,3].entries())await form.locator('input[name="growth-01-'+i+'"][value="'+v+'"]').check();
+  await form.locator('button[type=submit]').click();
+  assert.equal(await page.locator('#progress').getAttribute('value'),'30');
+  await form.locator('button[type=submit]').click();assert.equal(await page.locator('#progress').getAttribute('value'),'30');
+  await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'30');
+  const retry=page.locator('form[data-lesson="growth-01"]');
+  for(const [i,v] of [0,0,0].entries())await retry.locator('input[name="growth-01-'+i+'"][value="'+v+'"]').check();
+  await retry.locator('button[type=submit]').click();assert.equal(await page.locator('#progress').getAttribute('value'),'30');
+  page.once('dialog',d=>d.accept());await page.locator('#clear-progress').click();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
+  await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
+  console.log('Free academy: navigation, RTL/mobile, quiz grading, no double counting, best score persistence and reset verified');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
