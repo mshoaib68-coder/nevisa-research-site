@@ -39,6 +39,15 @@ try {
  $cols=array_column($db->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC),'name');
  if(!in_array('recovery_hash',$cols,true))$db->exec('ALTER TABLE users ADD COLUMN recovery_hash TEXT');
  if(!in_array('auth_epoch',$cols,true))$db->exec('ALTER TABLE users ADD COLUMN auth_epoch INTEGER NOT NULL DEFAULT 0');
+ // Additive migration; old accounts and progress are retained.
+ $db->exec('BEGIN IMMEDIATE');
+ try{
+  $cols=array_column($db->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC),'name');
+  foreach(['phone'=>'TEXT','notify_optin'=>'INTEGER NOT NULL DEFAULT 0','created_at'=>'INTEGER','last_seen'=>'INTEGER'] as $col=>$type){
+   if(!in_array($col,$cols,true))$db->exec("ALTER TABLE users ADD COLUMN $col $type");
+  }
+  $db->exec('COMMIT');
+ }catch(Throwable $ex){$db->exec('ROLLBACK');throw $ex;}
 } catch(Throwable $e){fail(503,'آموزشگاه هنوز آماده پذیرش نیست.');}
 ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
 $sessionDir=$dir.'/sessions';if(!is_dir($sessionDir)&&!mkdir($sessionDir,0700))fail(503,'آموزشگاه آماده نیست.');if(is_link($sessionDir)||!is_writable($sessionDir)||(!$dev&&(fileperms($sessionDir)&0077)!==0))fail(503,'آموزشگاه آماده نیست.');session_save_path($sessionDir);
@@ -56,13 +65,68 @@ function limit(PDO $db,string $key,int $max,int $window):void{
  $q=$db->prepare('INSERT INTO rate(k,count,since) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET count=excluded.count,since=excluded.since');$q->execute([$key,$n,$since]);$db->exec('DELETE FROM rate WHERE since < '.($now-86400));$db->exec('COMMIT');}
  catch(Throwable $e){try{$db->exec('ROLLBACK');}catch(Throwable $ignored){}fail(503,'دوباره تلاش کنید.');}
 }
+function phone_normalize(mixed $raw):?string{
+ if(!is_string($raw))return null;
+ $s=strtr(trim($raw),array_combine(preg_split('//u','۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩',-1,PREG_SPLIT_NO_EMPTY),str_split('01234567890123456789')));
+ $s=preg_replace('/[\s-]+/u','',$s);
+ if(str_starts_with($s,'+98'))$s='0'.substr($s,3);
+ elseif(str_starts_with($s,'0098'))$s='0'.substr($s,4);
+ return preg_match('/^09[0-9]{9}$/D',$s)?$s:null;
+}
 function progress(PDO $db,int $uid,int $v):array{$q=$db->prepare('SELECT lesson,best,passed FROM progress WHERE user_id=? AND revision=?');$q->execute([$uid,$v]);$p=[];foreach($q as $r)$p[(int)$r['lesson']]=$r;return $p;}
 function unlocked(array $p,int $n):bool{for($i=0;$i<$n;$i++)if(empty($p[$i]['passed']))return false;return true;}
 $uid=(int)($_SESSION['uid']??0);
 if($uid){$q=$db->prepare('SELECT auth_epoch FROM users WHERE id=?');$q->execute([$uid]);$epoch=$q->fetchColumn();if($epoch===false||(int)$epoch!==(int)($_SESSION['epoch']??0)){$_SESSION=[];session_regenerate_id(true);go();}}
 $view=is_string($_GET['view']??null)?$_GET['view']:'lesson';
-if(!in_array($view,['lesson','report','profile','settings','recover'],true))fail(404,'صفحه موجود نیست.');
+if(!in_array($view,['lesson','report','profile','settings','recover','admin'],true))fail(404,'صفحه موجود نیست.');
 $v=(int)$course['version'];$lessons=$course['lessons'];$error='';$feedback=null;
+if($uid && time()-(int)($_SESSION['activity_saved']??0)>300){
+ $q=$db->prepare('UPDATE users SET last_seen=? WHERE id=?');$q->execute([time(),$uid]);$_SESSION['activity_saved']=time();
+}
+// Administrator credential is configured on the host only, never in Git.
+if($view==='admin'){
+ $adminHash=getenv('NEVISA_ACADEMY_ADMIN_HASH');
+ if(!is_string($adminHash)||empty(password_get_info($adminHash)['algo']))fail(503,'پنل مدیریت هنوز تنظیم نشده است.');
+ $adminOK=isset($_SESSION['admin_until'],$_SESSION['admin_fingerprint'])&&$_SESSION['admin_until']>time()&&hash_equals(hash('sha256',$adminHash),$_SESSION['admin_fingerprint']);
+ $adminError='';
+ if($_SERVER['REQUEST_METHOD']==='POST'){
+  if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf']))fail(403,'درخواست معتبر نیست.');
+  $a=$_POST['action']??'';
+  if($a==='admin-login'){
+   limit($db,'admin-ip:'.hash('sha256',$_SERVER['REMOTE_ADDR']??'unknown'),5,900);
+   $secret=$_POST['admin_password']??'';
+   if(is_string($secret)&&strlen($secret)<=72&&password_verify($secret,$adminHash)){
+    session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));$_SESSION['admin_until']=time()+1800;$_SESSION['admin_fingerprint']=hash('sha256',$adminHash);go('?view=admin');
+   }$adminError='رمز مدیریت درست نیست.';
+  }elseif(!$adminOK)fail(403,'دسترسی مدیریت لازم است.');
+  elseif($a==='admin-logout'){unset($_SESSION['admin_until'],$_SESSION['admin_fingerprint']);session_regenerate_id(true);go('?view=admin');}
+  elseif($a!=='admin-export')fail(400,'درخواست نامعتبر است.');
+ }
+ $sql='SELECT u.id,u.first_name,u.last_name,u.username,u.phone,u.notify_optin,u.created_at,u.last_seen,COALESCE(SUM(p.passed),0) AS completed,COALESCE(SUM(p.best)*10,0) AS points FROM users u LEFT JOIN progress p ON p.user_id=u.id AND p.revision=? GROUP BY u.id ORDER BY u.id DESC';
+ function adminDate($n):string{return $n?gmdate('Y-m-d H:i',(int)$n).' UTC':'نامشخص';}
+ function csvSafe($s):string{$s=(string)$s;return preg_match('/^[\s]*[=+@\-]/u',$s)?"'".$s:$s;}
+ if($adminOK&&$_SERVER['REQUEST_METHOD']==='POST'&&($_POST['action']??'')==='admin-export'){
+  header('Content-Type: text/csv; charset=utf-8');header('Content-Disposition: attachment; filename="nevisa-members.csv"');
+  $out=fopen('php://output','w');fwrite($out,"\xEF\xBB\xBF");
+  fputcsv($out,['نام','نام خانوادگی','نام کاربری','شماره همراه (تأییدنشده)','رضایت اطلاع‌رسانی','تاریخ عضویت','آخرین فعالیت','جلسات تکمیل‌شده','امتیاز'],',','"','');
+  $q=$db->prepare($sql);$q->execute([$v]);while($r=$q->fetch(PDO::FETCH_ASSOC)){
+   fputcsv($out,[csvSafe($r['first_name']),csvSafe($r['last_name']),csvSafe($r['username']),$r['phone']?"'".$r['phone']:'', $r['notify_optin']?'بله':'خیر',adminDate($r['created_at']),adminDate($r['last_seen']),$r['completed'],$r['points']],',','"','');
+  }fclose($out);exit;
+ }
+ ?><!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>مدیریت آکادمی نویسا</title><style>body{font:16px/1.8 Tahoma,Arial;background:#f2f6f4;color:#17332e;margin:24px}main{max-width:1200px;margin:auto;background:white;padding:24px;border-radius:12px}input,button{font:inherit;padding:8px;margin:5px}button{background:#08765e;color:white;border:0;border-radius:6px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:right}.scroll{overflow:auto}.error{color:#9b271d}label{display:block}</style><main><h1>مدیریت خصوصی آکادمی نویسا</h1>
+ <?php if(!$adminOK):?><p>ورود فقط برای مدیر مجاز است.</p><?php if($adminError):?><p class="error"><?=e($adminError)?></p><?php endif;?><form method="post"><?=csrf()?><label>رمز مستقل مدیریت<input type="password" name="admin_password" required autocomplete="current-password"></label><button name="action" value="admin-login">ورود مدیر</button></form>
+ <?php else:
+ $total=(int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn();
+ $active=$db->prepare('SELECT COUNT(*) FROM users WHERE last_seen>=?');$active->execute([time()-7*86400]);
+ $done=$db->prepare('SELECT COUNT(*) FROM (SELECT user_id FROM progress WHERE revision=? AND passed=1 GROUP BY user_id HAVING COUNT(*)>=?)');$done->execute([$v,count($lessons)]);
+ $q=$db->prepare($sql);$q->execute([$v]);
+ $search=is_string($_GET['q']??null)?trim($_GET['q']):'';$page=max(1,min(1000000,(int)($_GET['page']??1)));$skip=($page-1)*100;$matched=0;$rows=[];
+ while($r=$q->fetch(PDO::FETCH_ASSOC)){
+  if($search!==''&&!str_contains($r['first_name'].' '.$r['last_name'].' '.$r['username'].' '.$r['phone'],$search))continue;
+  if($matched>=$skip&&count($rows)<100)$rows[]=$r;$matched++;
+ }
+ ?><p>کل اعضا: <?=e($total)?> | فعال در هفت روز اخیر: <?=e($active->fetchColumn())?> | پایان دوره: <?=e($done->fetchColumn())?></p><form method="get"><input type="hidden" name="view" value="admin"><label>جست‌وجوی نام یا شماره<input name="q" value="<?=e($search)?>"></label><button>جست‌وجو</button></form><form method="post"><?=csrf()?><button name="action" value="admin-export">دریافت همه اعضا (CSV قابل بازکردن در اکسل)</button><button name="action" value="admin-logout">خروج مدیر</button></form><p>شماره‌های همراه هنوز تأیید پیامکی نشده‌اند. داده‌های اعضای قبلی در صورت ثبت‌نشدن، نامشخص نمایش داده می‌شوند.</p><div class="scroll"><table><thead><tr><th>نام</th><th>نام کاربری</th><th>شماره همراه</th><th>رضایت پیام</th><th>عضویت</th><th>آخرین فعالیت</th><th>جلسات</th><th>امتیاز</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['first_name'].' '.$r['last_name'])?></td><td><?=e($r['username'])?></td><td><bdi><?=e($r['phone']??'ثبت نشده')?></bdi></td><td><?=$r['notify_optin']?'بله':'خیر'?></td><td><?=e(adminDate($r['created_at']))?></td><td><?=e(adminDate($r['last_seen']))?></td><td><?=e($r['completed'])?></td><td><?=e($r['points'])?></td></tr><?php endforeach;?></tbody></table></div><p>نتایج: <?=e($matched)?> | صفحه <?=e($page)?> <?php if($page>1):?><a href="?view=admin&amp;page=<?=e($page-1)?>&amp;q=<?=e(rawurlencode($search))?>">قبلی</a> <?php endif;?><?php if($matched>$page*100):?><a href="?view=admin&amp;page=<?=e($page+1)?>&amp;q=<?=e(rawurlencode($search))?>">بعدی</a><?php endif;?></p><?php endif;?></main></html><?php exit;
+}
 $index=filter_var($_GET['lesson']??'0',FILTER_VALIDATE_INT,['options'=>['min_range'=>0,'max_range'=>count($lessons)-1]]);
 if($index===false)fail(404,'درس موجود نیست.');
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -92,12 +156,13 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   elseif($action==='register'){
    $first=is_string($_POST['first_name']??null)?trim($_POST['first_name']):'';$last=is_string($_POST['last_name']??null)?trim($_POST['last_name']):'';
    if(!preg_match('/^[\p{L}\p{M}\p{Zs}\x{200C}\-]{1,80}$/uD',$first)||!preg_match('/^[\p{L}\p{M}\p{Zs}\x{200C}\-]{1,80}$/uD',$last))$error='نام و نام خانوادگی معتبر وارد کنید.';
-   else{try{$q=$db->prepare('INSERT INTO users(username,first_name,last_name,password_hash) VALUES(?,?,?,?)');$q->execute([$name,$first,$last,password_hash($pw,PASSWORD_DEFAULT)]);$uid=(int)$db->lastInsertId();}catch(PDOException $e){$error='عضویت انجام نشد؛ نام کاربری دیگری انتخاب کنید.';}}
+   elseif(!($phone=phone_normalize($_POST['phone']??null)))$error='شماره همراه معتبر ۱۱ رقمی وارد کنید.';
+   else{try{$q=$db->prepare('INSERT INTO users(username,first_name,last_name,password_hash,phone,notify_optin,created_at,last_seen) VALUES(?,?,?,?,?,?,?,?)');$q->execute([$name,$first,$last,password_hash($pw,PASSWORD_DEFAULT),$phone,(int)(($_POST['notify_optin']??'')==='yes'),time(),time()]);$uid=(int)$db->lastInsertId();}catch(PDOException $e){$error=($e->errorInfo[1]??0)===19?'نام کاربری قبلاً ثبت شده است.':'عضویت انجام نشد؛ دوباره تلاش کنید.';}}
   }else{$q=$db->prepare('SELECT id,password_hash FROM users WHERE username=?');$q->execute([$name]);$row=$q->fetch(PDO::FETCH_ASSOC);$hash=$row['password_hash']??'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';if(password_verify($pw,$hash)&&$row)$uid=(int)$row['id'];else $error='نام کاربری یا رمز عبور درست نیست.';}
   if($uid){session_regenerate_id(true);$q=$db->prepare('SELECT auth_epoch FROM users WHERE id=?');$q->execute([$uid]);$_SESSION=['uid'=>$uid,'epoch'=>(int)$q->fetchColumn(),'last'=>time(),'csrf'=>bin2hex(random_bytes(32))];go();}
  }elseif(!$uid)fail(403,'ابتدا وارد حساب کاربری شوید.');
  elseif($action==='logout'){$_SESSION=[];session_destroy();go();}
- elseif(in_array($action,['recovery-code','change-password','edit-profile','delete-account'],true)){
+ elseif(in_array($action,['recovery-code','change-password','edit-profile','edit-contact','delete-account'],true)){
   limit($db,'settings:'.$uid,12,900);
   $current=is_string($_POST['current_password']??null)?$_POST['current_password']:'';
   $q=$db->prepare('SELECT password_hash FROM users WHERE id=?');$q->execute([$uid]);$hash=$q->fetchColumn();
@@ -108,6 +173,10 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    $new=is_string($_POST['new_password']??null)?$_POST['new_password']:'';
    if(strlen($new)<12||strlen($new)>72){$error='رمز جدید باید ۱۲ تا ۷۲ بایت باشد.';$view='settings';}
    else{$q=$db->prepare('UPDATE users SET password_hash=?,auth_epoch=auth_epoch+1,recovery_hash=NULL WHERE id=?');$q->execute([password_hash($new,PASSWORD_DEFAULT),$uid]);$_SESSION=[];session_regenerate_id(true);$_SESSION['notice']='رمز تغییر کرد. دوباره وارد شوید و کد بازیابی تازه بگیرید.';go();}
+  }elseif($action==='edit-contact'){
+   $phone=phone_normalize($_POST['phone']??null);
+   if(!$phone){$error='شماره همراه معتبر وارد کنید.';$view='settings';}
+   else{$q=$db->prepare('UPDATE users SET phone=?,notify_optin=? WHERE id=?');$q->execute([$phone,(int)(($_POST['notify_optin']??'')==='yes'),$uid]);go('?view=settings');}
   }elseif($action==='edit-profile'){
    $first=is_string($_POST['first_name']??null)?trim($_POST['first_name']):'';$last=is_string($_POST['last_name']??null)?trim($_POST['last_name']):'';
    if(!preg_match('/^[\p{L}\p{M}\p{Zs}\x{200C}\-]{1,80}$/uD',$first)||!preg_match('/^[\p{L}\p{M}\p{Zs}\x{200C}\-]{1,80}$/uD',$last)){$error='نام و نام خانوادگی معتبر وارد کنید.';$view='settings';}
@@ -135,7 +204,7 @@ if($uid&&!unlocked($p,$index))fail(403,'این درس هنوز قفل است.');
 $quiz=$uid&&!empty($_GET['quiz'])&&!empty($_SESSION['read'][$v][$index]);
 if($uid&&!empty($_GET['quiz'])&&!$quiz)fail(403,'ابتدا مطالعه درس را کامل کنید.');
 if($uid&&!empty($_GET['result'])){$feedback=$_SESSION['feedback']??null;if(($feedback['index']??-1)!==$index)$feedback=null;}
-$student=null;if($uid){$q=$db->prepare('SELECT first_name,last_name,username FROM users WHERE id=?');$q->execute([$uid]);$student=$q->fetch(PDO::FETCH_ASSOC);if(!$student){$_SESSION=[];go();}}
+$student=null;if($uid){$q=$db->prepare('SELECT first_name,last_name,username,phone,notify_optin FROM users WHERE id=?');$q->execute([$uid]);$student=$q->fetch(PDO::FETCH_ASSOC);if(!$student){$_SESSION=[];go();}}
 $notice=$_SESSION['notice']??'';unset($_SESSION['notice']);
 $recoveryCode=$uid&&$view==='settings'?($_SESSION['new_recovery_code']??''):'';
 if($recoveryCode!=='')unset($_SESSION['new_recovery_code']);
@@ -148,12 +217,13 @@ $points=array_sum(array_map(fn($r)=>(int)$r['best']*10,$p));$passed=count(array_
 :root{--green:#08765e;--ink:#17332e;--muted:#52685f;--paper:#f2f6f4;--border:#d9e4de}header{position:sticky;top:0;z-index:4;box-shadow:0 2px 12px #17332e0a}.brand{display:flex;gap:12px;align-items:center}.brandmark{display:grid;place-items:center;background:#e5f2e9;color:#07645a;border-radius:12px;width:44px;height:44px;font-size:23px}.brand small{display:block;color:var(--muted);font-size:.76rem}.workspace{grid-template-columns: minmax(150px,195px) minmax(220px,300px) minmax(0,1fr);max-width:1550px;gap:18px}.side-menu{position:sticky;top:90px;align-self:start;padding:14px}.side-menu a{display:block;padding:11px 12px;margin:6px 0;border-radius:8px;text-decoration:none;color:#25483e;min-height:44px}.side-menu a[aria-current="page"]{background:#e4f1e9;color:#075e4b;font-weight:bold}.sessions{top:90px;max-height:calc(100vh - 110px);overflow:auto;padding:16px}.step{font-size:.9rem;display:flex;gap:8px;align-items:center;justify-content:space-between}.step.locked{border-style:dashed}.step-status{font-size:.75rem;white-space:nowrap}.reading{width:100%;max-width:80ch;overflow-wrap:anywhere;margin:0 auto;padding:clamp(18px,3vw,40px)}.reading h2{margin-top:26px;border-inline-start:3px solid #08765e;padding-inline-start:12px}.reading p{line-height:2.1}.reading .primary-action{margin-top:24px;width:100%}.progress-summary{background:#edf5ef;padding:14px;border-radius:10px}.auth{margin-top:24px}.auth .panel{border-top:4px solid #08765e}.auth h1{margin-top:4px}.account form button{padding:6px 12px}.report-table{border-collapse:collapse;width:100%;font-size:.88rem}.report-table th,.report-table td{border-bottom:1px solid #d9e4de;padding:9px;text-align:right}.report-table th{background:#f0f5f2}.form-block{border-top:1px solid #d9e4de;padding-top:16px;margin-top:20px}.secret{font-family:monospace;direction:ltr;display:block;overflow-wrap:anywhere;background:#edf5ef;border:1px solid #b7c8bf;padding:12px;border-radius:8px;user-select:all}.danger{background:#9b271d}.alert{background:#e8f3eb;padding:10px 14px;border-radius:8px}.concept{margin:20px 0;padding:14px;background:#f0f6f1;border:1px solid #cddfd1;border-radius:12px}.concept-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.concept-row span{background:white;border:1px solid #b7c8bf;border-radius:8px;padding:8px 12px}.concept-row b{color:#07645a}.concept figcaption{font-size:.85rem;margin-top:10px;color:#465c53}.skip{position:absolute;top:-150px;right:10px;background:#fff;padding:10px}.skip:focus{top:8px;z-index:10}@media(max-width:1050px){.workspace{grid-template-columns:minmax(190px,260px) minmax(0,1fr)}.side-menu{grid-column:1/-1;position:static;display:flex;flex-wrap:wrap;gap:4px}.side-menu a{margin:0}.sessions{top:90px}}@media(max-width:700px){header{position:static}.workspace{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}.side-menu{padding:8px}.sessions{position:static;max-height:none}.sessions details{display:block}.reading{grid-row:2}.side-menu a{font-size:.86rem;padding:8px}.report-table{font-size:.78rem}.report-table td,.report-table th{padding:5px}.account{font-size:.85rem}}
 </style></head><body><?php if(!$dev||file_exists($gateFile)):?><div role="status" style="padding:8px 16px;background:#edf5ef;text-align:center">نسخه مخصوص ارزیابی مدیر؛ فقط با اطلاعات آزمایشی وارد شوید.</div><?php endif;?><a class="skip" href="#main-content">رفتن به محتوای اصلی</a><header><div class="brand"><span class="brandmark" aria-hidden="true">✦</span><div><strong>آموزشگاه نویسا</strong><small>از شناخت تا رویش</small></div></div><?php if($uid):?><div class="account"><?=e($student['first_name'].' '.$student['last_name'])?> | <?=e($points)?> امتیاز<form method="post"><?=csrf()?><button class="secondary" name="action" value="logout">خروج</button></form></div><?php endif;?></header>
 <?php if(!$uid&&$view==='recover'):?><main class="auth" id="main-content"><section class="panel"><h1>بازیابی رمز عبور</h1><?php if($error):?><p class="error" role="alert"><?=e($error)?></p><?php endif;?><form method="post"><?=csrf()?><label>نام کاربری<input name="username" required autocomplete="username" dir="ltr"></label><label>کد بازیابی<input name="recovery_code" required maxlength="32" autocomplete="off" dir="ltr"></label><label>رمز عبور جدید<input name="new_password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><button name="action" value="recover">تغییر رمز عبور</button></form><p><a href="?">بازگشت به ورود</a></p><p class="note">کد بازیابی را باید پیش‌تر در تنظیمات حساب دریافت کرده باشید.</p></section></main>
-<?php elseif(!$uid):?><main class="auth" id="main-content"><section class="panel"><h1>عضویت رایگان</h1><p>دوره رشد؛ علی صفایی حائری</p><?php if($error):?><p class="error" role="alert"><?=e($error)?></p><?php endif;?><form method="post"><?=csrf()?><label>نام<input name="first_name" required maxlength="80" autocomplete="given-name"></label><label>نام خانوادگی<input name="last_name" required maxlength="80" autocomplete="family-name"></label><label>نام کاربری<input name="username" required pattern="[a-zA-Z0-9_]{3,40}" autocomplete="username" dir="ltr"></label><label>رمز عبور<input type="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><p class="note">با عضویت، حساب و پیشرفت آموزشی شما ثبت می‌شود. دوره رایگان است. پس از ورود، کد بازیابی خود را از تنظیمات دریافت و در جای امن نگهداری کنید.</p><button name="action" value="register">عضویت</button></form></section><section class="panel"><h2>ورود به حساب کاربری</h2><?php if($notice):?><p class="alert" role="status"><?=e($notice)?></p><?php endif;?><form method="post"><?=csrf()?><label>نام کاربری<input name="username" required autocomplete="username" dir="ltr"></label><label>رمز عبور<input type="password" name="password" required autocomplete="current-password"></label><button name="action" value="login">ورود</button></form><p><a href="?view=recover">رمز عبور را فراموش کرده‌ام</a></p></section></main>
+<?php elseif(!$uid):?><main class="auth" id="main-content"><section class="panel"><h1>عضویت رایگان</h1><p>دوره رشد؛ علی صفایی حائری</p><?php if($error):?><p class="error" role="alert"><?=e($error)?></p><?php endif;?><form method="post"><?=csrf()?><label>نام<input name="first_name" required maxlength="80" autocomplete="given-name"></label><label>نام خانوادگی<input name="last_name" required maxlength="80" autocomplete="family-name"></label><label>شماره همراه<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="09xxxxxxxxx"></label><label>نام کاربری<input name="username" required minlength="3" maxlength="40" autocomplete="username" dir="ltr"><small class="note">۳ تا ۴۰ حرف انگلیسی، عدد یا زیرخط؛ بدون @ و فاصله</small></label><label>رمز عبور<input type="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><p class="note">با عضویت، نام، شماره همراه و پیشرفت آموزشی شما در فضای خصوصی آموزشگاه ثبت می‌شود. شماره هنوز تأیید پیامکی نمی‌شود. دوره رایگان است. پس از ورود، کد بازیابی خود را از تنظیمات دریافت و در جای امن نگهداری کنید.</p><label><input type="checkbox" name="notify_optin" value="yes"> مایلم پیام‌های آموزشی و یادآوری دوره را دریافت کنم (اختیاری؛ قابل لغو در تنظیمات حساب).</label><button name="action" value="register">عضویت</button></form></section><section class="panel"><h2>ورود به حساب کاربری</h2><?php if($notice):?><p class="alert" role="status"><?=e($notice)?></p><?php endif;?><form method="post"><?=csrf()?><label>نام کاربری<input name="username" required autocomplete="username" dir="ltr"></label><label>رمز عبور<input type="password" name="password" required autocomplete="current-password"></label><button name="action" value="login">ورود</button></form><p><a href="?view=recover">رمز عبور را فراموش کرده‌ام</a></p></section></main>
 <?php else:?><main class="workspace" id="main-content"><nav class="panel side-menu" aria-label="منوی آموزشگاه"><a href="?lesson=<?=$nextIndex?>" <?=$view==='lesson'?'aria-current="page"':''?>>دوره و جلسات</a><a href="?view=report" <?=$view==='report'?'aria-current="page"':''?>>کارنامه</a><a href="?view=profile" <?=$view==='profile'?'aria-current="page"':''?>>پروفایل</a><a href="?view=settings" <?=$view==='settings'?'aria-current="page"':''?>>تنظیمات حساب</a><a href="/">سایت نویسا</a></nav><aside class="panel sessions"><h2>دوره رشد</h2><div class="progress-summary"><p><?=e($passed)?> از <?=e(count($course['roadmap']))?> جلسه تکمیل شده</p><progress value="<?=e($passed)?>" max="<?=e(count($course['roadmap']))?>"></progress><p class="note"><?=e($points)?> از <?=e($maxPoints)?> امتیاز</p></div><details open><summary>فهرست جلسات</summary><?php foreach($course['roadmap'] as $i=>$title):if($i<count($lessons)&&unlocked($p,$i)):?><a class="step <?=$i===$index?'active':''?>" href="?lesson=<?=$i?>"><?=e($i+1)?>. <?=e($title)?> <span class="step-status"><?=!empty($p[$i]['passed'])?'✓ تکمیل':'فعال'?></span></a><?php else:?><span class="step locked" aria-disabled="true"><?=e($i+1)?>. <?=e($title)?> <span class="step-status">🔒 قفل</span></span><?php endif;endforeach;?></details></aside><section class="panel reading">
 <?php if($view==='report'):?><h1>کارنامه آموزشی</h1><p>امتیاز کل: <?=e($points)?> از <?=e($maxPoints)?></p><p>مراحل تکمیل‌شده: <?=e($passed)?> از <?=e(count($lessons))?></p><table class="report-table"><thead><tr><th scope="col">جلسه</th><th scope="col">امتیاز</th><th scope="col">وضعیت</th></tr></thead><tbody><?php foreach($lessons as $i=>$l):?><tr><td><?=e($l['title'])?></td><td><?=isset($p[$i])?e($p[$i]['best']*10):'—'?></td><td><?=!empty($p[$i]['passed'])?'قبول':(isset($p[$i])?'نیازمند مرور':(unlocked($p,$i)?'آماده مطالعه':'قفل'))?></td></tr><?php endforeach;?></tbody></table><p><a class="btn" href="?lesson=<?=$nextIndex?>">ادامه یادگیری</a></p>
 <?php elseif($view==='profile'):?><h1>پروفایل آموزشی</h1><p><strong>نام:</strong> <?=e($student['first_name'].' '.$student['last_name'])?></p><p><strong>نام کاربری:</strong> <bdi><?=e($student['username'])?></bdi></p><p><strong>امتیاز:</strong> <?=e($points)?></p><a class="btn" href="?view=settings">ویرایش اطلاعات حساب</a>
 <?php elseif($view==='settings'):?><h1>تنظیمات حساب</h1><?php if($error):?><p class="error" role="alert"><?=e($error)?></p><?php endif;?>
 <section class="form-block"><h2>ویرایش نام و نام خانوادگی</h2><form method="post"><?=csrf()?><label>نام<input name="first_name" value="<?=e($student['first_name'])?>" required maxlength="80"></label><label>نام خانوادگی<input name="last_name" value="<?=e($student['last_name'])?>" required maxlength="80"></label><label>رمز فعلی<input name="current_password" type="password" required autocomplete="current-password"></label><button name="action" value="edit-profile">ذخیره تغییرات</button></form></section>
+<section class="form-block"><h2>شماره همراه و اطلاع‌رسانی</h2><form method="post"><?=csrf()?><label>شماره همراه<input type="tel" name="phone" required value="<?=e($student['phone']??'')?>" dir="ltr" maxlength="20" autocomplete="tel"></label><label><input type="checkbox" name="notify_optin" value="yes" <?=$student['notify_optin']?'checked':''?>> دریافت پیام‌های آموزشی و یادآوری (اختیاری)</label><label>رمز فعلی<input name="current_password" type="password" required autocomplete="current-password"></label><button name="action" value="edit-contact">ذخیره اطلاعات تماس</button></form></section>
 <section class="form-block"><h2>تغییر رمز عبور</h2><form method="post"><?=csrf()?><label>رمز فعلی<input name="current_password" type="password" required autocomplete="current-password"></label><label>رمز جدید<input name="new_password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><button name="action" value="change-password">تغییر رمز</button></form></section>
 <section class="form-block"><h2>کد بازیابی حساب</h2><p>کد بازیابی یک‌بارمصرف است؛ آن را خارج از سایت و در جای امن نگهداری کنید. ساخت کد تازه، کد قبلی را نامعتبر می‌کند.</p><?php if($recoveryCode):?><p role="status">کد فقط همین بار نمایش داده می‌شود.</p><code class="secret"><?=e($recoveryCode)?></code><?php endif;?><form method="post"><?=csrf()?><label>رمز فعلی<input name="current_password" type="password" required autocomplete="current-password"></label><button name="action" value="recovery-code">دریافت کد بازیابی</button></form></section>
 <section class="form-block"><h2>حذف حساب</h2><p>با حذف حساب، کارنامه و پیشرفت آموزشی شما نیز حذف می‌شود.</p><form method="post"><?=csrf()?><label>رمز فعلی<input name="current_password" type="password" required autocomplete="current-password"></label><label><input type="checkbox" name="confirm_delete" value="yes" required> حذف دائمی حساب را تأیید می‌کنم.</label><button class="danger" name="action" value="delete-account">حذف حساب</button></form></section>
