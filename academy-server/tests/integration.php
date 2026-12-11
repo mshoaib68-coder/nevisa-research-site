@@ -17,7 +17,7 @@ $d=json_decode(file_get_contents(__DIR__.'/../private/curriculum.json'),true,512
 [$s]=req($base,['csrf'=>$t,'action'=>'quiz','answers'=>[0,0,0,1,0]],$c);check($s===303,'failed quiz submit');
 [$s]=req($base.'?lesson=1',null,$c);check($s===403,'failed quiz unlock');
 [$s]=req($base,['csrf'=>$t,'action'=>'quiz','answers'=>[1,2,3,0,1]],$c);check($s===303,'pass quiz submit');
-[$s,$b]=req($base.'?lesson=1',null,$c);check($s===200&&str_contains($b,'بحران و از دست رفتن معیارها'),'pass unlock');
+[$s,$b]=req($base.'?lesson=1',null,$c);check($s===200&&str_contains($b,htmlspecialchars(substr($d['lessons'][1]['body'][0],3),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')),'pass unlock');
 [$s,$b,$c]=req($base,null,$c);check(str_contains($b,'50 امتیاز'),'score');
 [$s]=req($base,['csrf'=>$t,'action'=>'logout'],$c);check($s===303,'logout');
 [$s,$b,$c]=req($base);[$s,$b,$c]=req($base,['csrf'=>token($b),'action'=>'register','first_name'=>'آزمون','last_name'=>'دوم','username'=>'testother','password'=>'only-test-password-456'],$c);check($s===303,'second registration');[$s]=req($base.'?lesson=1',null,$c);check($s===403,'account isolation');
