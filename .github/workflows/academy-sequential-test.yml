@@ -25,3 +25,37 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
           for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/academy.php >/dev/null && break; sleep 1; done
           php academy-server/tests/integration.php
+
+      - name: Check protected owner preview and package
+        run: |
+          set -eu
+          php -l academy-server/tools/prepare-preview.php
+          root="$(mktemp -d)"
+          trap 'rm -rf "$root"' EXIT
+          mkdir "$root/public"
+          cp academy-server/public/academy.php "$root/public/academy.php"
+          cp academy-server/private/curriculum.json "$root/curriculum.json"
+          output="$(php academy-server/tools/prepare-preview.php "$root/private" "$root/public" "$root/curriculum.json")"
+          token="$(printf '%s\n' "$output" | sed -n 's/^Preview password (save privately, shown once): //p')"
+          test "${#token}" = 64
+          if php academy-server/tools/prepare-preview.php "$root/private" "$root/public" "$root/curriculum.json" >/dev/null 2>&1; then exit 1; fi
+          if php academy-server/tools/prepare-preview.php "$root/public/unsafe" "$root/public" "$root/curriculum.json" >/dev/null 2>&1; then exit 1; fi
+          NEVISA_ACADEMY_TEST=1 NEVISA_ACADEMY_PRIVATE_DIR="$root/private" php -S 127.0.0.1:8766 -t "$root/public" > /tmp/nevisa-owner-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$root"' EXIT
+          for i in 1 2 3 4 5; do code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8766/academy.php || true)"; [ "$code" = 401 ] && break; sleep 1; done
+          php academy-server/tests/preview-gate.php "$root/private" "$token"
+          mkdir -p "$root/package/public" "$root/package/private" "$root/package/tools"
+          cp academy-server/public/academy.php "$root/package/public/"
+          cp academy-server/private/curriculum.json "$root/package/private/"
+          cp academy-server/tools/prepare-preview.php "$root/package/tools/"
+          cp docs/academy-owner-preview-host-fa.md "$root/package/README-fa.md"
+          (cd "$root/package" && sha256sum public/academy.php private/curriculum.json tools/prepare-preview.php README-fa.md > SHA256SUMS)
+          mkdir -p academy-owner-preview-package
+          (cd "$root/package" && zip -q -r "$GITHUB_WORKSPACE/academy-owner-preview-package/nevisa-growth-owner-preview.zip" public private tools README-fa.md SHA256SUMS)
+      - name: Store private owner preview installation package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nevisa-growth-owner-preview
+          path: academy-owner-preview-package/nevisa-growth-owner-preview.zip
+          retention-days: 7
