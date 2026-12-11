@@ -1,0 +1,46 @@
+name: Repair generated library pages on academy preview
+on:
+  push:
+    branches: ['daneshban-free-academy-20261211']
+    paths: ['.github/workflows/academy-reconcile-once.yml']
+permissions:
+  contents: read
+concurrency:
+  group: academy-reconcile-preview
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/daneshban-free-academy-20261211'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate only public derived library files
+        run: |
+          set -eu
+          node .github/scripts/render-library.cjs
+          node .github/scripts/render-library-seo.cjs --check
+          node .github/scripts/audit-site.cjs
+          git diff --name-only > /tmp/nevisa-derived.txt
+          python3 - <<'PY'
+          import pathlib,re
+          paths=pathlib.Path('/tmp/nevisa-derived.txt').read_text().splitlines()
+          assert paths, 'Nothing to reconcile'
+          assert all(p in ('index.html','library.html','sitemap.xml') or re.fullmatch(r'library-[a-z0-9-]+\.html',p) for p in paths), 'Unexpected generated change'
+          print('Verified derived files:',len(paths))
+          PY
+          git add -- index.html library.html sitemap.xml 'library-*.html'
+          git -c user.name='Nevisa quality bot' -c user.email='actions@users.noreply.github.com' commit -m 'Reconcile generated library files with existing catalog'
+          node .github/scripts/render-library.cjs
+          git diff --exit-code -- index.html library.html sitemap.xml 'library-*.html'
+          node .github/scripts/render-library-seo.cjs --check
+          node .github/scripts/audit-site.cjs
+          git push origin HEAD:refs/heads/daneshban-free-academy-20261211
+          git rev-parse HEAD
