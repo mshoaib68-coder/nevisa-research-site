@@ -466,7 +466,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال و عنوان",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/68",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-21",
@@ -478,7 +479,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال و صفحه عنوان",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/69",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-22",
@@ -490,7 +492,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال و متن",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/70",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-23",
@@ -502,7 +505,8 @@ window.NEVISA_CONTENT = {
       "basis": "رکورد کتاب‌شناختی؛ https://elmnet.ir/doc/30953760-57111",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/71",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-24",
