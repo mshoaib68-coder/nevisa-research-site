@@ -39,3 +39,23 @@ foreach($d['lessons'] as $i=>$l){
 [$s,$b,$c]=req($base);[$s,$b,$c]=req($base,['csrf'=>token($b),'action'=>'login','username'=>'testother','password'=>'only-test-password-456'],$c);check($s===303,'login');
 [$s,$b]=req($base.'?lesson=14',null,$c);check($s===200&&str_contains($b,'820 امتیاز'),'persistent final access and score');
 echo "All 15 stages, prerequisite locks, completion and persistent login passed.\n";
+
+// Account settings and recovery: separate current session, no external email/SMS.
+[$s,$b,$c]=req($base.'?view=report',null,$c);check($s===200&&str_contains($b,'کارنامه آموزشی')&&str_contains($b,'820'),'report');
+[$s,$b,$c]=req($base.'?view=settings',null,$c);$t=token($b);check($s===200&&str_contains($b,'کد بازیابی حساب'),'settings');
+[$s]=req($base.'?view=settings',['csrf'=>$t,'action'=>'recovery-code','current_password'=>'wrong'],$c);check($s===200,'bad password denied');
+[$s]=req($base.'?view=settings',['csrf'=>$t,'action'=>'recovery-code','current_password'=>'only-test-password-456'],$c);check($s===303,'recovery generation');
+[$s,$b]=req($base.'?view=settings',null,$c);preg_match('/<code class="secret">([a-f0-9]{32})<\/code>/',$b,$m);$code=$m[1]??'';check(strlen($code)===32,'recovery code shown');
+[$s,$b]=req($base.'?view=settings',null,$c);check(!str_contains($b,$code),'one-time display');
+[$s,$b]=req($base.'?view=settings',null,$c);$t=token($b);
+[$s]=req($base.'?view=settings',['csrf'=>$t,'action'=>'edit-profile','first_name'=>'نمونه','last_name'=>'جدید','current_password'=>'only-test-password-456'],$c);check($s===303,'edit profile');
+[$s,$b]=req($base.'?view=profile',null,$c);check(str_contains($b,'نمونه جدید'),'profile persisted');
+$oldCookie=$c;[$s,$b,$guest]=req($base.'?view=recover');$gt=token($b);
+[$s]=req($base.'?view=recover',['csrf'=>$gt,'action'=>'recover','username'=>'testother','recovery_code'=>$code,'new_password'=>'recovered-password-789'],$guest);check($s===303,'recover password');
+[$s]=req($base.'?lesson=14',null,$oldCookie);check($s===303,'old session revoked');
+[$s,$b,$guest]=req($base.'?view=recover',null,$guest);[$s]=req($base.'?view=recover',['csrf'=>token($b),'action'=>'recover','username'=>'testother','recovery_code'=>$code,'new_password'=>'another-password-999'],$guest);check($s===200,'recovery reuse rejected');
+[$s,$b,$guest]=req($base,null,$guest);[$s,$b,$guest]=req($base,['csrf'=>token($b),'action'=>'login','username'=>'testother','password'=>'recovered-password-789'],$guest);check($s===303,'new password login');
+[$s,$b]=req($base.'?view=report',null,$guest);check(str_contains($b,'820'),'score survives password recovery');
+[$s,$b]=req($base.'?view=settings',null,$guest);[$s]=req($base.'?view=settings',['csrf'=>token($b),'action'=>'delete-account','current_password'=>'recovered-password-789','confirm_delete'=>'yes'],$guest);check($s===303,'delete account');
+[$s,$b]=req($base,null,$guest);check(!str_contains($b,'820 امتیاز'),'deleted account signed out');
+echo "Account profile, report, recovery single-use, session revocation and deletion passed.\n";
