@@ -21,3 +21,21 @@ function token($s){preg_match('/name="csrf" value="([^"]+)"/',$s,$m);return $m[1
 [$s]=req($base,['csrf'=>$t,'action'=>'logout'],$c);check($s===303,'logout');
 [$s,$b,$c]=req($base);[$s,$b,$c]=req($base,['csrf'=>token($b),'action'=>'register','first_name'=>'آزمون','last_name'=>'دوم','username'=>'testother','password'=>'only-test-password-456'],$c);check($s===303,'second registration');[$s]=req($base.'?lesson=1',null,$c);check($s===403,'account isolation');
 echo "Sequential academy integration passed\n";
+
+
+// Walk all 15 stages in a separate account and verify the server enforces every prerequisite.
+$d=json_decode(file_get_contents(__DIR__.'/../private/curriculum.json'),true,512,JSON_THROW_ON_ERROR);
+[$s]=req($base.'?lesson=14',null,$c);check($s===403,'final exam locked for second account');
+foreach($d['lessons'] as $i=>$l){
+ [$s,$b,$c]=req($base.'?lesson='.$i,null,$c);check($s===200,'current lesson '.$i);$t=token($b);check(!str_contains($b,$l['questions'][0]['prompt']),'quiz must not appear in lesson '.$i);
+ if($i<14){[$s]=req($base.'?lesson='.($i+1),null,$c);check($s===403,'future lesson locked '.$i);}
+ [$s]=req($base.'?lesson='.$i.'&quiz=1',null,$c);check($s===403,'quiz locked before reading '.$i);
+ [$s]=req($base.'?lesson='.$i,['csrf'=>$t,'action'=>'read'],$c);check($s===303,'read '.$i);
+ [$s,$b,$c]=req($base.'?lesson='.$i.'&quiz=1',null,$c);check($s===200&&str_contains($b,$l['questions'][0]['prompt']),'quiz stage '.$i);
+ $a=array_column($l['questions'],'correct');[$s]=req($base.'?lesson='.$i,['csrf'=>$t,'action'=>'quiz','answers'=>$a],$c);check($s===303,'pass stage '.$i);
+}
+[$s,$b,$c]=req($base.'?lesson=14&result=1',null,$c);check($s===200&&str_contains($b,'820 امتیاز')&&str_contains($b,'دوره را با موفقیت به پایان رساندید'),'completion score');
+[$s]=req($base,['csrf'=>token($b),'action'=>'logout'],$c);check($s===303,'logout after completion');
+[$s,$b,$c]=req($base);[$s,$b,$c]=req($base,['csrf'=>token($b),'action'=>'login','username'=>'testother','password'=>'only-test-password-456'],$c);check($s===303,'login');
+[$s,$b]=req($base.'?lesson=14',null,$c);check($s===200&&str_contains($b,'820 امتیاز'),'persistent final access and score');
+echo "All 15 stages, prerequisite locks, completion and persistent login passed.\n";
