@@ -1,0 +1,26 @@
+name: Sequential academy isolated test
+on:
+  push:
+    branches: ['daneshban-academy-sequential-v2']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check PHP and run private account and access-control integration
+        run: |
+          set -eu
+          php -l academy-server/public/academy.php
+          php -m | grep -qi pdo_sqlite
+          private="$(mktemp -d)"
+          cp academy-server/private/curriculum.json "$private/curriculum.json"
+          NEVISA_ACADEMY_TEST=1 NEVISA_ACADEMY_PRIVATE_DIR="$private" php -S 127.0.0.1:8765 -t academy-server/public > /tmp/nevisa-academy-test.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/academy.php >/dev/null && break; sleep 1; done
+          php academy-server/tests/integration.php
