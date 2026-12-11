@@ -11,13 +11,13 @@ const server=http.createServer((req,res)=>{if(req.url==='/academy.html'){res.wri
 const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:'+server.address().port+'/academy.html');
 assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
-assert.equal(await page.locator('form[data-lesson]').count(),5);
-assert.equal(await page.locator('fieldset').count(),15);
-assert.equal(await page.locator('#progress').getAttribute('max'),'150');
-for(const id of ['growth-01','growth-02','parent-01','critical-01','grief-01'])assert.equal(await page.locator('a[href="#'+id+'"]').count(),1);
+const curriculum=JSON.parse(fs.readFileSync(path.join(root,'data/academy-curriculum.json'),'utf8'));assert.equal(await page.locator('form[data-lesson]').count(),curriculum.lessons.length);
+const totalQuestions=curriculum.lessons.reduce((n,l)=>n+l.questions.length,0);assert.equal(await page.locator('fieldset').count(),totalQuestions);
+assert.equal(await page.locator('#progress').getAttribute('max'),String(totalQuestions*10));
+for(const id of curriculum.lessons.map(l=>l.id))assert.equal(await page.locator('a[href="#'+id+'"]').count(),1);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 assert.equal(await page.locator('input[type=password],input[type=email]').count(),0);
-assert.equal(await page.locator('.learning-objective').count(),5);
+assert.equal(await page.locator('.learning-objective').count(),curriculum.lessons.length);
 assert.equal(await page.locator('.skip-link').getAttribute('href'),'#academy-main');
 for(const width of [320,390,768,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);}
 await page.setViewportSize({width:390,height:844});
@@ -31,5 +31,5 @@ await test('growth-01',[1,2,3]);assert.equal(await page.locator('#progress').get
 await test('critical-01',[0,1,2]);await test('grief-01',[2,3,0]);assert.equal(await page.locator('#progress').getAttribute('value'),'90');
 await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'90');
 await test('growth-01',[0,0,0]);assert.equal(await page.locator('#progress').getAttribute('value'),'90');
-page.once('dialog',d=>d.accept());await page.locator('#clear-progress').click();await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'0');assert.deepEqual(errors,[]);console.log('Academy independent test passed: 5 lessons, 15 questions, four learning paths, mobile RTL, grading, persistence, no duplicate points, reset, no credential collection.');
+page.once('dialog',d=>d.accept());await page.locator('#clear-progress').click();await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'0');assert.deepEqual(errors,[]);console.log('Academy independent test passed: dynamic lessons and questions, four learning paths, mobile RTL, grading, persistence, no duplicate points, reset, no credential collection.');
 }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

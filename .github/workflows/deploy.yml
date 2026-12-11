@@ -25,6 +25,7 @@ jobs:
           node .github/scripts/render-library.cjs
           node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
+          node .github/scripts/academy-curriculum-test.cjs
       - name: Verify scoped FTP account and publish allowlisted site files
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}

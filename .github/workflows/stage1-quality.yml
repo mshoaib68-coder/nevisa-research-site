@@ -23,6 +23,7 @@ jobs:
           git diff --exit-code -- library.html index.html sitemap.xml 'library-*.html'
           node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
+          if [ -f data/academy-curriculum.json ]; then node .github/scripts/academy-curriculum-test.cjs; fi
       - name: Verify the new library routes in public Telegram previews
         if: github.ref_name == 'daneshban-library-wave-reconciled-20261208' || github.ref_name == 'daneshban-library-reconcile-20261209'
         run: |
