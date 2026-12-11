@@ -23,6 +23,7 @@ function token($s){preg_match('/name="csrf" value="([^"]+)"/',$s,$m);return $m[1
 echo "Sequential academy integration passed\n";
 
 
+
 // Walk all 15 stages in a separate account and verify the server enforces every prerequisite.
 $d=json_decode(file_get_contents(__DIR__.'/../private/curriculum.json'),true,512,JSON_THROW_ON_ERROR);
 [$s]=req($base.'?lesson=14',null,$c);check($s===403,'final exam locked for second account');
@@ -59,3 +60,11 @@ $oldCookie=$c;[$s,$b,$guest]=req($base.'?view=recover');$gt=token($b);
 [$s,$b]=req($base.'?view=settings',null,$guest);[$s]=req($base.'?view=settings',['csrf'=>token($b),'action'=>'delete-account','current_password'=>'recovered-password-789','confirm_delete'=>'yes'],$guest);check($s===303,'delete account');
 [$s,$b]=req($base,null,$guest);check(!str_contains($b,'820 امتیاز'),'deleted account signed out');
 echo "Account profile, report, recovery single-use, session revocation and deletion passed.\n";
+
+// Explicit pass threshold: four of five passes, three of five does not. Final needs ten of twelve.
+[$s,$b,$c]=req($base);[$s,$b,$c]=req($base,['csrf'=>token($b),'action'=>'register','first_name'=>'مرز','last_name'=>'قبولی','username'=>'thresholdtest','password'=>'threshold-password-123'],$c);check($s===303,'threshold account');
+[$s,$b,$c]=req($base,null,$c);$t=token($b);[$s]=req($base,['csrf'=>$t,'action'=>'read'],$c);check($s===303,'threshold reading');
+[$s]=req($base,['csrf'=>$t,'action'=>'quiz','answers'=>[1,2,3,1,0]],$c);check($s===303,'60 percent submission');[$s]=req($base.'?lesson=1',null,$c);check($s===403,'60 percent remains locked');
+[$s]=req($base,['csrf'=>$t,'action'=>'quiz','answers'=>[1,2,3,0,0]],$c);check($s===303,'80 percent submission');[$s,$b]=req($base.'?lesson=1',null,$c);check($s===200&&str_contains($b,'40 امتیاز'),'80 percent unlock');
+[$s]=req($base,['csrf'=>$t,'action'=>'quiz','answers'=>[0,0,0,1,0]],$c);check($s===303,'failed retake');[$s,$b]=req($base.'?lesson=1',null,$c);check($s===200&&str_contains($b,'40 امتیاز'),'best score and unlock preserved');
+echo "Exact lesson passing threshold and retake invariants passed.\n";
