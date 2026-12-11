@@ -25,6 +25,7 @@ jobs:
           node .github/scripts/render-library.cjs
           node .github/scripts/render-library-seo.cjs --check
           node .github/scripts/audit-site.cjs
+          node .github/scripts/academy-curriculum-test.cjs
       - name: Verify scoped FTP account and publish allowlisted site files
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -43,7 +44,7 @@ jobs:
               'samples/book-symphony-of-the-dead-cover.jpg',
               'samples/book-shohar-e-ahu-khanom-preview.pdf',
               'samples/book-shohar-e-ahu-khanom-cover.jpg',
-              'library.html', 'publications.html', 'research-training.html', 'translation-editing.html',
+              'academy.html', 'library.html', 'publications.html', 'research-training.html', 'translation-editing.html',
               'research-support.html', 'educational-products.html', 'arabic-research-iraq.html',
               'robots.txt', 'sitemap.xml', 'book-do-qarn-sokut.html', 'book-symphony-of-the-dead.html', 'book-shohar-e-ahu-khanom.html', 'book-one-hundred-years-of-solitude.html', 'book-constitutional-history-iran-1.html', 'book-constitutional-history-iran-2.html', 'index.html'
           ]
@@ -130,7 +131,7 @@ jobs:
           python3 <<'PY'
           import urllib.request, pathlib, os, time, sys, json
           base='https://nevisaresearch.ir/'
-          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html']
+          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','academy.html','library.html','publications.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html']
           targets += ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']
           for attempt in range(3):
               missing=[]
@@ -153,7 +154,7 @@ jobs:
           python3 <<'PY'
           import hashlib, pathlib, urllib.request, time, sys, json
           base='https://nevisaresearch.ir/'
-          targets={'':'index.html','library.html':'library.html','publications.html':'publications.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html':'book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html':'book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html':'book-constitutional-history-iran-2.html'}
+          targets={'':'index.html','academy.html':'academy.html','library.html':'library.html','publications.html':'publications.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html':'book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html':'book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html':'book-constitutional-history-iran-2.html'}
           for p in ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']:
               targets[p]=p
           for p in ('data/content.js','data/shop.js','data/discovery.js'):
