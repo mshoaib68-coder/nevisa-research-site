@@ -4,24 +4,33 @@ CREATE TABLE academy_users (
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
  first_name VARCHAR(80) NOT NULL,
  last_name VARCHAR(80) NOT NULL,
- phone_e164 VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
- phone_verified_at DATETIME NOT NULL,
+ email VARCHAR(254) NOT NULL UNIQUE,
+ email_verified_at DATETIME NOT NULL,
+ phone_e164 VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL UNIQUE,
+ phone_verified_at DATETIME NULL,
  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  disabled_at DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
--- Short-lived verification challenge; keyed MAC with server-only key, never plain code.
-CREATE TABLE academy_phone_challenges (
- challenge_id BINARY(16) NOT NULL PRIMARY KEY,
- phone_e164 VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
- code_mac BINARY(32) NOT NULL,
- purpose ENUM('register','login','reauth') NOT NULL,
+-- Provider-independent account identity; never auto-link by unverified email.
+CREATE TABLE academy_identities (
+ user_id BIGINT UNSIGNED NOT NULL,
+ provider VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ provider_subject VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(provider, provider_subject),
+ FOREIGN KEY(user_id) REFERENCES academy_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+-- Email one-time link: random 256-bit token; store SHA-256 digest only.
+CREATE TABLE academy_email_challenges (
+ token_hash BINARY(32) NOT NULL PRIMARY KEY,
+ email VARCHAR(254) NOT NULL,
+ purpose ENUM('register','login','reauth','link') NOT NULL,
  expires_at DATETIME NOT NULL,
- failed_attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0,
  consumed_at DATETIME NULL,
  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
- INDEX (phone_e164, created_at),
+ INDEX (email, created_at),
  INDEX (expires_at)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE academy_lessons (
  id VARCHAR(64) CHARACTER SET ascii NOT NULL PRIMARY KEY,
  course_id VARCHAR(64) CHARACTER SET ascii NOT NULL,
@@ -42,7 +51,8 @@ CREATE TABLE academy_progress (
 ) ENGINE=InnoDB;
 CREATE TABLE academy_notice_consent (
  user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
- opted_in BOOLEAN NOT NULL DEFAULT FALSE,
+ email_opted_in BOOLEAN NOT NULL DEFAULT FALSE,
+ sms_opted_in BOOLEAN NOT NULL DEFAULT FALSE,
  consent_version VARCHAR(24) NOT NULL,
  changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  FOREIGN KEY(user_id) REFERENCES academy_users(id) ON DELETE CASCADE
