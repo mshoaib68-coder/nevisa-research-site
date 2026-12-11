@@ -25,9 +25,9 @@
 body{background:#F7F6F2;color:#1F2937;line-height:1.85;margin:0;font-weight:400}
 a{color:#0D6E66}
 header{position:sticky;top:0;background:rgba(247,246,242,.97);border-bottom:1px solid #E4E2DD;z-index:20}
-.head{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.head{max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-weight:900;color:#183152;font-size:22px;text-decoration:none;cursor:pointer}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px 80px}
 .view{display:none;margin-top:48px}
 .view.active{display:block}
 .hero{background:#fff;border:1px solid #E4E2DD;border-radius:20px;padding:40px 32px;text-align:center}
@@ -77,6 +77,10 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 .sale-price .old-price{color:#4b5563;text-decoration-line:line-through;text-decoration-color:#c62828;text-decoration-thickness:2px;font-size:16px;font-weight:600}.sale-price .discount-amount{font-size:24px;color:#0d6e66;font-weight:900}.sale-price .final-price-label{font-weight:700;color:#183152}.sale-price .discount-label{display:inline-block;background:#e8f3f1;color:#0d6e66;border:1px solid #b5c9c4;border-radius:8px;padding:3px 9px;font-weight:800}.sale-price .saving-amount{color:#0d6e66;font-size:13px}.sale-price .reference-price{font-size:14px}
 .sale-price .base-note{font-size:12px;color:#4b5563;line-height:1.7}
 .header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}.shop-icon{flex:none;vertical-align:middle}.header-shop,.menu .shop-menu-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#0D6E66;color:#fff;border:1px solid #0D6E66;border-radius:999px;font-weight:800;text-decoration:none;min-height:44px;padding:8px 15px;white-space:nowrap}.shop-menu-link:hover,.header-shop:hover,.shop-spotlight-link:hover{background:#09534d;color:#fff}.shop-spotlight{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:start;margin:24px 0 0;padding:18px 20px;background:#fff8e8;border:1px solid #d9b56e;border-radius:16px}.shop-spotlight-copy{min-width:0}.shop-spotlight h2{font-size:20px;margin:0 0 4px;color:#183152}.hero .shop-spotlight p{font-size:15px;margin:0;color:#4b5563}.shop-spotlight-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0D6E66;color:#fff;border-radius:12px;font-weight:800;text-decoration:none;min-height:48px;padding:10px 16px;flex-shrink:0}.header-shop:focus-visible,.shop-spotlight-link:focus-visible,.shop-menu-link:focus-visible{outline:3px solid #ad7416;outline-offset:3px}@media(max-width:600px){.head{gap:8px;padding:8px 12px;flex-wrap:wrap}.head .logo{font-size:19px}.header-actions{gap:4px}.header-actions .small-btn{padding:6px 8px;font-size:12px}.header-shop{padding:7px 10px;font-size:13px}.shop-spotlight{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.shop-spotlight-link{width:100%;box-sizing:border-box}}
+/* Responsive homepage and expandable course catalogue */
+.hero-actions{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:10px;margin-top:20px}.hero-actions .btn{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px}.hero-actions button{background:#fff}.hero-actions .course-entry{background:#e8f3f1;color:#075c55;border:1.5px solid #0d6e66}.course-icon{flex:none}.menu{align-items:center;gap:12px 22px}.menu a{min-height:44px;display:inline-flex;align-items:center}.menu .course-menu{gap:6px;color:#0d6e66}.home-spotlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.home-spotlights .shop-spotlight{margin:0;height:100%}.course-spotlight{background:#edf6f3;border-color:#b6d4ca}.home-spotlights .shop-spotlight p{max-width:none}.course-catalog{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;margin-top:24px}.course-feature{border-inline-start:4px solid #0d6e66}.course-feature p,.course-catalog p{margin-inline:0;max-width:66ch}.course-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.course-meta span{background:#e8f3f1;color:#075c55;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}.course-catalog .btn{margin-inline:0}.home-resources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}.home-resources>.panel{margin-top:0!important;text-align:start!important}.home-reading-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:start}.home-reading-groups>div{padding:16px;background:#f8faf9;border:1px solid #e4e2dd;border-radius:12px}.home-reading-groups ul{padding-inline-start:22px}.home-reading-groups a{overflow-wrap:anywhere}.hero a:focus-visible,.course-catalog a:focus-visible{outline:3px solid #ad7416;outline-offset:3px}
+@media(max-width:1050px){.home-spotlights .shop-spotlight{flex-direction:column;align-items:stretch}.home-spotlights .shop-spotlight-link{width:100%}.home-reading-groups{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.wrap{padding-inline:12px}.view{margin-top:20px}.hero{padding:22px 14px}.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero-actions .btn{font-size:14px!important;padding:10px 8px;white-space:normal}.hero-actions .btn:first-child{grid-column:1/-1}.home-spotlights,.home-resources,.home-reading-groups,.course-catalog{grid-template-columns:1fr}.menu{gap:6px 16px;padding-top:16px;margin-top:20px}.menu a{font-size:14px}.course-catalog .panel{padding:18px}.home-spotlights{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -91,39 +95,48 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <div class="hero">
 <h1 id="heroTitle">نویسا پژوهش؛ از یک پرسش خوب تا پژوهشی خواندنی</h1>
 <p id="heroP1">انتخاب موضوع، یافتن منابع و نوشتن متن علمی گاهی از خود پژوهش دشوارتر به نظر می‌رسد. نویسا کمک می‌کند این مسیر را روشن‌تر و سنجیده‌تر طی کنید.</p><p id="heroP2" style="font-size:16px">هر پرسش، آغاز یک مسیر تازه است. در میان آموزش‌ها، کتاب‌ها و تجربه‌های پژوهشی بگردید؛ از همان جایی شروع کنید که امروز به آن نیاز دارید.</p>
-<a class="btn btn-teal" onclick="showView('roadmap')" href="#roadmap" id="heroStart">مسیر پژوهش من</a>
+<div class="hero-actions"><a class="btn btn-teal" onclick="showView('roadmap')" href="#roadmap" id="heroStart">مسیر پژوهش من</a>
 <a class="btn btn-line" onclick="showView('books')" href="#books" id="heroLibrary">گنجینه کتاب‌ها</a>
+<a class="btn course-entry" onclick="showView('courses')" href="#courses"><svg class="course-icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg><span id="heroCourses">دوره‌های آموزشی</span></a>
 <a class="btn btn-line" onclick="showView('services')" href="#services" id="heroServices">همراهی تخصصی در پژوهش</a>
-<button class="btn btn-line" style="font-size:16px;cursor:pointer" onclick="openJoinModal()" id="heroJoin">عضویت در کانال</button>
-<section class="shop-spotlight" aria-labelledby="shopSpotlightTitle"><div class="shop-spotlight-copy"><h2 id="shopSpotlightTitle">فروشگاه نویسا؛ کتاب و محصولات آموزشی</h2><p id="shopSpotlightText">کتاب‌ها با قیمت ویژه، درس‌نامه‌ها و پاورپوینت‌های آموزشی را در یک جا ببینید.</p></div><a class="shop-spotlight-link" href="#shop" id="heroShop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="heroShopLabel">ورود به فروشگاه</span></a></section>
+<button class="btn btn-line" style="font-size:16px;cursor:pointer" onclick="openJoinModal()" id="heroJoin">عضویت در کانال</button></div>
+<div class="home-spotlights"><section class="shop-spotlight" aria-labelledby="shopSpotlightTitle"><div class="shop-spotlight-copy"><h2 id="shopSpotlightTitle">فروشگاه نویسا؛ کتاب و محصولات آموزشی</h2><p id="shopSpotlightText">کتاب‌ها با قیمت ویژه، درس‌نامه‌ها و پاورپوینت‌های آموزشی را در یک جا ببینید.</p></div><a class="shop-spotlight-link" href="#shop" id="heroShop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="heroShopLabel">ورود به فروشگاه</span></a></section>
+<section class="shop-spotlight course-spotlight" aria-labelledby="courseSpotTitle"><div class="shop-spotlight-copy"><h2 id="courseSpotTitle">یادگیری در آموزشگاه نویسا</h2><p id="courseSpotText">دوره رشد بر اساس کتاب علی صفایی حائری؛ مطالعه مرحله‌به‌مرحله، آزمون و کارنامه شخصی.</p></div><a class="shop-spotlight-link" href="#courses" onclick="showView('courses')"><svg class="course-icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg><span id="courseSpotLink">مشاهده دوره‌ها</span></a></section></div>
 <div class="menu">
 <a onclick="showView('roadmap')" href="#roadmap" id="menu-roadmap">نقشهٔ راه</a>
 <a onclick="showView('archive')" href="#archive" id="menu-archive">آرشیو</a>
 <a onclick="showView('books')" href="#books" id="menu-books">کتابخانه</a>
+<a class="course-menu" onclick="showView('courses')" href="#courses"><svg class="course-icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg><span id="menu-academy">دوره‌های آموزشی</span></a>
 <a onclick="showView('faq')" href="#faq" id="menu-faq">پرسش‌های پرتکرار</a>
 <a onclick="showView('services')" href="#services" id="menu-services">خدمات پژوهشی</a>
 <a class="shop-menu-link" onclick="showView('shop')" href="#shop" id="menu-shop"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="menu-shop-label">فروشگاه</span></a>
 <a onclick="showView('about')" href="#about" id="menu-about">مدیران و ارتباط با ما</a>
-<a href="https://nevisaresearch.ir/academy.php" id="menu-academy">آموزشگاه رایگان</a>
 <a href="publications.html" id="menu-publications">آثار علمی</a>
 </div>
-<section class="panel" style="margin-top:20px;text-align:start"><h2 id="homeTeamTitle">با مدیران نویسا آشنا شوید</h2><p id="homeTeamText">میثم شعیب و رضا ملازاده یامچی؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.</p><a class="btn btn-teal" id="homeContact" onclick="showView('about')" href="#about">معرفی مدیران و ارتباط با ما</a> <a class="btn btn-line" id="homePapers" href="publications.html">مشاهده آثار علمی</a></section>
+<div class="home-resources"><section class="panel" style="margin-top:20px;text-align:start"><h2 id="homeTeamTitle">با مدیران نویسا آشنا شوید</h2><p id="homeTeamText">میثم شعیب و رضا ملازاده یامچی؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.</p><a class="btn btn-teal" id="homeContact" onclick="showView('about')" href="#about">معرفی مدیران و ارتباط با ما</a> <a class="btn btn-line" id="homePapers" href="publications.html">مشاهده آثار علمی</a></section>
 <div class="panel" style="margin-top:24px;text-align:right">
 <h2 id="seoResourcesTitle">راهنمای خدمات و منابع نویسا</h2>
 <ul><li><a href="research-training.html" id="seoTraining">آموزش روش تحقیق و مقاله‌نویسی</a></li><li><a href="translation-editing.html" id="seoTranslation">ترجمه تخصصی و ویراستاری علمی</a></li><li><a href="research-support.html" id="seoSupport">مشاوره و دستیار پژوهشی</a></li><li><a href="educational-products.html" id="seoProducts">درس‌نامه و طراحی پاورپوینت آموزشی</a></li><li><a href="library.html" id="seoLibrary">معرفی کتاب‌ها و منابع پژوهشی</a></li><li><a href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener" id="seoBaleLibrary">کانال کتابخانه نویسا در بله</a></li><li><a href="arabic-research-iraq.html" id="seoIraq" lang="ar">دليل منهجية البحث لطلبة الدراسات العليا في العراق</a></li></ul>
-</div>
+</div></div>
 <!-- home-reading-pilot:2026-12-10 -->
 <section class="panel" style="margin-top:24px;text-align:start" aria-labelledby="homeReadingPilotTitle">
 <h2 id="homeReadingPilotTitle">مسیرهای مطالعاتی منتخب کتابخانه نویسا</h2>
 <p id="homeReadingPilotIntro">برای شروع مطالعه یا انتخاب موضوع پژوهش، معرفی آثار و راهنمای خواندن آن‌ها را در سه مسیر زیر دنبال کنید. معرفی‌های پیوندشده به زبان فارسی‌اند.</p>
-<div><h3 id="homeReadingGroup0">ادبیات داستانی و خواندن انتقادی</h3><ul><li><a href="library-kalagh-ha-nader-ebrahimi.html" lang="fa">کلاغ‌ها — نادر ابراهیمی</a></li><li><a href="library-yek-asheghaneh-aram-nader-ebrahimi.html" lang="fa">یک عاشقانه آرام — نادر ابراهیمی</a></li><li><a href="library-ghorur-va-taassob-jane-austen.html" lang="fa">غرور و تعصب — جین آستن</a></li><li><a href="library-ghaleh-heyvanat-george-orwell.html" lang="fa">قلعه حیوانات (مزرعه حیوانات) — جورج اورول</a></li><li><a href="library-pirmard-va-darya-hemingway.html" lang="fa">پیرمرد و دریا — ارنست همینگوی</a></li></ul></div>
+<div class="home-reading-groups"><div><h3 id="homeReadingGroup0">ادبیات داستانی و خواندن انتقادی</h3><ul><li><a href="library-kalagh-ha-nader-ebrahimi.html" lang="fa">کلاغ‌ها — نادر ابراهیمی</a></li><li><a href="library-yek-asheghaneh-aram-nader-ebrahimi.html" lang="fa">یک عاشقانه آرام — نادر ابراهیمی</a></li><li><a href="library-ghorur-va-taassob-jane-austen.html" lang="fa">غرور و تعصب — جین آستن</a></li><li><a href="library-ghaleh-heyvanat-george-orwell.html" lang="fa">قلعه حیوانات (مزرعه حیوانات) — جورج اورول</a></li><li><a href="library-pirmard-va-darya-hemingway.html" lang="fa">پیرمرد و دریا — ارنست همینگوی</a></li></ul></div>
 <div><h3 id="homeReadingGroup1">حدیث، فلسفه و مطالعات اسلامی</h3><ul><li><a href="library-dorous-elm-rejal-shobeiri-zanjani.html" lang="fa">دروس علم رجال آیت‌الله شبیری زنجانی — آیت‌الله شبیری زنجانی</a></li><li><a href="library-maktubat-hadithi-aemme-mehrizi.html" lang="fa">مکتوبات حدیثی ائمه علیهم‌السلام ـ بخش اول — مهدی مهریزی</a></li><li><a href="library-semantic-study-taamoq-hadith.html" lang="fa">معناشناسی تعمق در روایات — مجید معارف، عبدالهادی فقهی‌زاده، مصطفی آذرخشی</a></li><li><a href="library-sharh-bedaye-al-hekma-fayazi.html" lang="fa">شرح بدایة الحکمة؛ درس‌گفتارهای استاد فیاضی — استاد فیاضی</a></li></ul></div>
 <div><h3 id="homeReadingGroup2">روش تحقیق و تاریخ اندیشه علمی</h3><ul><li><a href="library-rahnamaye-pajoohesh-elmi.html" lang="fa">راهنمای پژوهش علمی به زبان ساده — مجید حیدری (تألیف و تدوین)</a></li><li><a href="library-avicenna-genius-east-george-koch.html" lang="fa">ابن سینا: نابغه‌ای از شرق — جرج بی. کوچ</a></li><li><a href="library-darwinism-evolution-mahmoud-behzad.html" lang="fa">داروینیسم و تکامل — محمود بهزاد</a></li></ul></div>
-<a class="btn btn-line" href="library.html" id="homeReadingPilotAll">مشاهده همه کتاب‌ها و منابع</a>
+</div><a class="btn btn-line" href="library.html" id="homeReadingPilotAll">مشاهده همه کتاب‌ها و منابع</a>
 </section>
 </div>
 </div>
 
+<div class="view" id="view-courses">
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
+<section class="hero"><h1 id="coursesTitle">دوره‌های آموزشی نویسا</h1><p id="coursesIntro">از شناخت و رشد فردی تا مهارت‌های علمی و پژوهشی؛ دوره‌های رایگان و تخصصی نویسا را در اینجا دنبال کنید.</p></section>
+<div class="course-catalog">
+<article class="panel course-feature"><div class="course-meta"><span id="courseFree">رایگان</span><span id="courseAvailable">ثبت‌نام فعال</span></div><h2 id="growthTitle">رشد؛ علی صفایی حائری</h2><p id="growthDesc">فرصتی برای شناخت بهتر خود و تأمل در مسیر رشد انسان، با درسنامه‌های مرحله‌به‌مرحله، آزمون‌های آموزشی و امکان مشاهده پیشرفت در کارنامه شخصی.</p><a class="btn btn-teal" href="https://nevisaresearch.ir/academy.php" id="growthStart">ثبت‌نام و ورود به دوره رشد</a><p class="sub" id="growthLanguage">زبان دوره: فارسی</p></article>
+<section class="panel"><h2 id="courseLearningTitle">از مطالعه تا یادگیری</h2><p id="courseLearningText">درس‌ها را به ترتیب مطالعه کنید، آموخته‌هایتان را در آزمون بسنجید و مسیر پیشرفت خود را دنبال کنید.</p><h3 id="courseMoreTitle">آموزش‌های پژوهشی</h3><p id="courseMoreText">برای تقویت مهارت‌های پژوهشی، راهنمای روش تحقیق و مقاله‌نویسی نویسا را نیز مطالعه کنید.</p><a class="btn btn-line" href="research-training.html" id="courseMoreLink">مشاهده راهنمای پژوهش</a></section>
+</div></div>
 <div class="view" id="view-services">
 <button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="servicesTitle">خدمات تخصصی نویسا پژوهش</h2>
@@ -461,7 +474,23 @@ function setLang(l){
   setText('heroShopLabel',ar?'تصفّح المتجر':'ورود به فروشگاه');
   setText('shopSpotlightTitle',ar?'متجر نویسا؛ كتب ومواد تعليمية':'فروشگاه نویسا؛ کتاب و محصولات آموزشی');
   setText('shopSpotlightText',ar?'تصفّح الكتب بأسعار خاصة والدروس والعروض التعليمية في مكان واحد.':'کتاب‌ها با قیمت ویژه، درس‌نامه‌ها و پاورپوینت‌های آموزشی را در یک جا ببینید.');
-  setText('menu-academy',ar?'التعليم المجاني (بالفارسية)':'آموزشگاه رایگان');
+  setText('menu-academy',ar?'الدورات التعليمية':'دوره‌های آموزشی');
+  setText('heroCourses',ar?'الدورات التعليمية':'دوره‌های آموزشی');
+  setText('courseSpotTitle',ar?'التعلّم في أكاديمية نویسا':'یادگیری در آموزشگاه نویسا');
+  setText('courseSpotText',ar?'دورة النمو المستندة إلى كتاب علي صفائي الحائري، باللغة الفارسية، مع دروس متتابعة واختبارات وسجلّ للتقدّم.':'دوره رشد بر اساس کتاب علی صفایی حائری؛ مطالعه مرحله‌به‌مرحله، آزمون و کارنامه شخصی.');
+  setText('courseSpotLink',ar?'عرض الدورات':'مشاهده دوره‌ها');
+  setText('coursesTitle',ar?'الدورات التعليمية في نویسا':'دوره‌های آموزشی نویسا');
+  setText('coursesIntro',ar?'من معرفة الذات والنمو الشخصي إلى المهارات العلمية والبحثية؛ تابع الدورات المجانية والتخصصية هنا.':'از شناخت و رشد فردی تا مهارت‌های علمی و پژوهشی؛ دوره‌های رایگان و تخصصی نویسا را در اینجا دنبال کنید.');
+  setText('courseFree',ar?'مجانية':'رایگان');setText('courseAvailable',ar?'التسجيل متاح':'ثبت‌نام فعال');
+  setText('growthTitle',ar?'النمو؛ علي صفائي الحائري':'رشد؛ علی صفایی حائری');
+  setText('growthDesc',ar?'فرصة للتعرّف على الذات والتأمل في نمو الإنسان من خلال دروس متتابعة واختبارات تعليمية وسجلّ شخصي للتقدّم.':'فرصتی برای شناخت بهتر خود و تأمل در مسیر رشد انسان، با درسنامه‌های مرحله‌به‌مرحله، آزمون‌های آموزشی و امکان مشاهده پیشرفت در کارنامه شخصی.');
+  setText('growthStart',ar?'التسجيل والدخول إلى دورة النمو':'ثبت‌نام و ورود به دوره رشد');
+  setText('growthLanguage',ar?'لغة الدورة: الفارسية':'زبان دوره: فارسی');
+  setText('courseLearningTitle',ar?'من القراءة إلى التعلّم':'از مطالعه تا یادگیری');
+  setText('courseLearningText',ar?'اقرأ الدروس بالترتيب، واختبر معارفك، وتابع تقدّمك.':'درس‌ها را به ترتیب مطالعه کنید، آموخته‌هایتان را در آزمون بسنجید و مسیر پیشرفت خود را دنبال کنید.');
+  setText('courseMoreTitle',ar?'التدريب البحثي':'آموزش‌های پژوهشی');
+  setText('courseMoreText',ar?'لتطوير مهاراتك البحثية، اطّلع أيضاً على دليل نویسا لمنهجية البحث وكتابة المقالات العلمية.':'برای تقویت مهارت‌های پژوهشی، راهنمای روش تحقیق و مقاله‌نویسی نویسا را نیز مطالعه کنید.');
+  setText('courseMoreLink',ar?'عرض دليل البحث':'مشاهده راهنمای پژوهش');
   setText('menu-publications',ar?'الأعمال العلمية':'آثار علمی');
   setText('homeTeamTitle',ar?'تعرّف على إدارة نویسا':'با مدیران نویسا آشنا شوید');
   setText('homeTeamText',ar?'ميثم شعيب ورضا ملازاده يامچي؛ للتعرف على مجالاتهما البحثية وأعمالهما العلمية راجع ملفات المؤلفين.':'میثم شعیب و رضا ملازاده یامچی؛ برای شناخت زمینه‌های پژوهشی و آثار علمی، به نمایه‌های معتبر نویسندگان مراجعه کنید.');
