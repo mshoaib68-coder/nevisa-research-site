@@ -1,0 +1,29 @@
+name: Academy v9 public isolation tests
+on:
+  push:
+    branches: [daneshban-academy-public-v9]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PHP syntax and isolated migration/access tests
+        run: |
+          set -eu
+          php -l academy-server/public/academy.php
+          php -m | grep -qi pdo_sqlite
+          private="$(mktemp -d)"
+          export NEVISA_ACADEMY_PRIVATE_DIR="$private"
+          cp academy-server/private/curriculum.json "$private/curriculum.json"
+          php -r '$d=new PDO("sqlite:".getenv("NEVISA_ACADEMY_PRIVATE_DIR")."/academy.sqlite");$d->exec("CREATE TABLE users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, first_name TEXT NOT NULL,last_name TEXT NOT NULL,password_hash TEXT NOT NULL);CREATE TABLE progress(user_id INTEGER NOT NULL,lesson INTEGER NOT NULL,revision INTEGER NOT NULL,best INTEGER NOT NULL,passed INTEGER NOT NULL,PRIMARY KEY(user_id,lesson,revision));");$q=$d->prepare("INSERT INTO users VALUES(1,?,?,?,?)");$q->execute(["legacy_test","Legacy","Test",password_hash("legacy-test-password",PASSWORD_DEFAULT)]);$d->exec("INSERT INTO progress VALUES(1,0,7,5,1)");'
+          export NEVISA_ACADEMY_ADMIN_HASH="$(php -r 'echo password_hash("isolated-admin-test-123",PASSWORD_DEFAULT);')"
+          NEVISA_ACADEMY_MODE=public NEVISA_ACADEMY_TEST=1 php -S 127.0.0.1:8765 -t academy-server/public > /tmp/nevisa-member-test.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
+          for i in 1 2 3 4 5; do curl -sS http://127.0.0.1:8765/academy.php >/dev/null && break; sleep 1; done
+          php academy-server/tests/public-isolation-v9.php || { cat /tmp/nevisa-member-test.log; exit 1; }
