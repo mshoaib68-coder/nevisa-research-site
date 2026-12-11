@@ -195,7 +195,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('form[data-lesson]').count(),JSON.parse(fs.readFileSync(path.join(root,'data/academy-curriculum.json'),'utf8')).lessons.length);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Academy mobile overflow');
   const form=page.locator('form[data-lesson="growth-01"]');
-  for(const [i,v] of [1,2,3].entries())await form.locator('input[name="growth-01-'+i+'"][value="'+v+'"]').check();
+  for(const [i,v] of [1,2,0].entries())await form.locator('input[name="growth-01-'+i+'"][value="'+v+'"]').check();
   await form.locator('button[type=submit]').click();
   assert.equal(await page.locator('#progress').getAttribute('value'),'30');
   await form.locator('button[type=submit]').click();assert.equal(await page.locator('#progress').getAttribute('value'),'30');

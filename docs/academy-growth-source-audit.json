@@ -1,0 +1,18 @@
+{
+  "book": "رشد",
+  "author": "علی صفایی حائری",
+  "edition": "چاپ دهم، تابستان ۱۳۸۸",
+  "isbn": "978-964-93098-5-9",
+  "sha256": "e526c5ecde0991ddca27cfb2c986a5c7209eaf6346fd46e6d56afbbe25a9e94b",
+  "physicalPdfPages": 33,
+  "renderedHalves": 66,
+  "blankHalves": 5,
+  "ocrAllHalves": true,
+  "fullHumanProofreading": false,
+  "sourceScope": "body printed pp 7–60; blank/divider and publisher lists separately inspected",
+  "review": "AI source-based draft; no claim of human or publisher approval",
+  "release": "preview for owner review; no verbatim corpus in site",
+  "lessonCount": 9,
+  "questionCount": 33,
+  "otherCourses": "saved only in draft archive; not rendered"
+}
