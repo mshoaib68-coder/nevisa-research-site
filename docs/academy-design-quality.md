@@ -1,0 +1,3 @@
+# Academy design and learning quality
+Native Daneshban skill pack: https://github.com/mshoaib68-coder/nevisa-daneshban/tree/daneshban-vault/docs/skills/nevisa-academy (revision 15cb02f2a753d406935206b2ab9d576d4d2a1ec8).
+Applied in this change: local color tokens, Persian reading width, course accents, keyboard skip link, 44px controls, reduced-motion rule, distinct learning objectives and multi-viewport/incomplete-quiz checks. Existing five lessons are introductory author-written exercises, not yet source-text scholarly courses. No credential collection, new dependencies, tracking or service costs. Full site and independent academy CI required. Not a certified accessibility audit.

@@ -17,6 +17,14 @@ assert.equal(await page.locator('#progress').getAttribute('max'),'150');
 for(const id of ['growth-01','growth-02','parent-01','critical-01','grief-01'])assert.equal(await page.locator('a[href="#'+id+'"]').count(),1);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 assert.equal(await page.locator('input[type=password],input[type=email]').count(),0);
+assert.equal(await page.locator('.learning-objective').count(),5);
+assert.equal(await page.locator('.skip-link').getAttribute('href'),'#academy-main');
+for(const width of [320,390,768,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow at '+width);}
+await page.setViewportSize({width:390,height:844});
+assert.ok(await page.locator('form button[type=submit]').first().evaluate(e=>e.getBoundingClientRect().height>=44));
+const unanswered=page.locator('form[data-lesson="growth-01"]');await unanswered.locator('button[type=submit]').click();assert.equal(await page.locator('#progress').getAttribute('value'),'0');assert.equal(await unanswered.locator('input:invalid').count()>0,true);
+await page.keyboard.press('Tab');
+
 const test=async(id,answers)=>{const f=page.locator('form[data-lesson="'+id+'"]');for(const [i,v] of answers.entries())await f.locator('input[name="'+id+'-'+i+'"][value="'+v+'"]').check();await f.locator('button[type=submit]').click();};
 await test('growth-01',[1,2,3]);assert.equal(await page.locator('#progress').getAttribute('value'),'30');
 await test('growth-01',[1,2,3]);assert.equal(await page.locator('#progress').getAttribute('value'),'30');
