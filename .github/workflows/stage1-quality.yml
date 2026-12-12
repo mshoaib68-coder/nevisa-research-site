@@ -51,6 +51,44 @@ jobs:
             if(unconfirmed.length){console.error('Unconfirmed IDs: '+unconfirmed.sort((a,b)=>a-b).join(','));process.exitCode=1;}
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
           JS
+      - name: Verify newly added library links against current production
+        if: startsWith(github.ref_name, 'daneshban-library-verified-')
+        run: |
+          git fetch --depth=1 origin main
+          node <<'JS'
+          const fs=require('node:fs');
+          const {execFileSync}=require('node:child_process');
+          const {parseContent}=require('./.github/scripts/import-reviewed.cjs');
+          const old=parseContent(execFileSync('git',['show','FETCH_HEAD:data/content.js'],{encoding:'utf8'}));
+          const next=parseContent(fs.readFileSync('data/content.js','utf8'));
+          const known=new Set(old.books.map(b=>b.link));
+          const added=next.books.filter(b=>!known.has(b.link));
+          if(!added.length||added.length>200||new Set(added.map(b=>b.link)).size!==added.length)throw Error('Invalid new library link batch');
+          async function verify(b){
+            const m=/^https:\/\/t\.me\/NevisaLibrary\/([1-9]\d*)$/.exec(b.link);
+            if(!m)throw Error('Invalid official library link');
+            const id=m[1];
+            for(let attempt=0;attempt<2;attempt++){
+              try{
+                const res=await fetch(b.link+'?embed=1&mode=tme',{redirect:'follow',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Mozilla/5.0 (compatible; Nevisa public link audit)'}});
+                if(!res.ok||new URL(res.url).hostname!=='t.me')throw Error('Unconfirmed response');
+                const body=await res.text();
+                const exact=new RegExp('data-post=["\x27]NevisaLibrary/'+id+'["\x27]','i');
+                if(!exact.test(body)||/tgme_widget_message_error|Message not found|This message is unavailable/i.test(body))throw Error('Unconfirmed exact message');
+                console.log('Verified public preview: '+id);return;
+              }catch(e){if(attempt===1)throw Error('Unconfirmed public preview: '+id);}
+            }
+          }
+          (async()=>{
+            const failed=[];
+            for(let i=0;i<added.length;i+=4){
+              const results=await Promise.allSettled(added.slice(i,i+4).map(verify));
+              for(const x of results)if(x.status==='rejected')failed.push(x.reason.message);
+            }
+            console.log('Verified '+(added.length-failed.length)+' of '+added.length+' new exact public previews');
+            if(failed.length)throw Error(failed.join('; '));
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          JS
       - name: Install isolated Chromium test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
