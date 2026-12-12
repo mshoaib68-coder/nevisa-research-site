@@ -609,7 +609,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/80",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-32",
@@ -621,7 +622,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/81",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-33",
@@ -633,7 +635,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/82",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-34",
@@ -709,7 +712,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/84",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-40",
@@ -721,7 +725,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/85",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-41",
@@ -733,7 +738,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/86",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-42",
@@ -745,7 +751,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/87",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-43",
@@ -757,7 +764,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/89",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-44",
@@ -769,7 +777,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/90",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-45",
@@ -794,7 +803,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/92",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-47",
@@ -806,7 +816,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/93",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-48",
@@ -830,7 +841,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/95",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-50",
@@ -842,7 +854,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/96",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-51",
@@ -854,7 +867,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/98",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-52",
@@ -2432,7 +2446,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی ناشر Penguin Random House: https://www.penguinrandomhouse.com/books/832361/the-trial-by-franz-kafka/",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/332"
+      "link": "https://t.me/NevisaLibrary/332",
+      "baleAvailable": true
     },
     {
       "id": "book-183",
@@ -2444,7 +2459,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/335; work-level description supported by https://nathanielbranden.com/product/the-psychology-of-self-esteem/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/335"
+      "link": "https://t.me/NevisaLibrary/335",
+      "baleAvailable": true
     },
     {
       "id": "book-184",
@@ -2456,7 +2472,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی ناشر New Directions: https://www.ndbooks.com/book/promise-at-dawn/",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/340"
+      "link": "https://t.me/NevisaLibrary/340",
+      "baleAvailable": true
     },
     {
       "id": "book-185",
@@ -2468,7 +2485,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی انجمن کامو: https://www.camus-society.com/the-fall",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/343"
+      "link": "https://t.me/NevisaLibrary/343",
+      "baleAvailable": true
     },
     {
       "id": "book-186",
@@ -2492,7 +2510,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی ناشر Pushkin Press: https://us.pushkinpress.com/book/the-suicide-shop/",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/355"
+      "link": "https://t.me/NevisaLibrary/355",
+      "baleAvailable": true
     },
     {
       "id": "book-188",
@@ -2529,7 +2548,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی ناشر Skyhorse: https://www.skyhorsepublishing.com/sky-pony-press/9781628728255/the-little-virtues/",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/371"
+      "link": "https://t.me/NevisaLibrary/371",
+      "baleAvailable": true
     },
     {
       "id": "book-191",
@@ -2631,7 +2651,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/341; work-level bibliographic evidence: https://www.ketabnak.com/book/103677/ ; https://iranianstudies.org/fa/2010/08/12/نگاهی-اجمالی-به-شروح-مثنوی-مولوی/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/341"
+      "link": "https://t.me/NevisaLibrary/341",
+      "baleAvailable": true
     },
     {
       "id": "book-199",
@@ -3052,7 +3073,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 97; corroboration: https://alfeker.net/b/2124/. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/97"
+      "link": "https://t.me/NevisaLibrary/97",
+      "baleAvailable": true
     },
     {
       "id": "book-232",
