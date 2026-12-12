@@ -56,6 +56,9 @@ SAMPLES = ["samples/book-do-qarn-sokut-preview.pdf", "samples/book-do-qarn-sokut
            "samples/book-symphony-of-the-dead-preview.pdf", "samples/book-symphony-of-the-dead-cover.jpg",
            "samples/book-shohar-e-ahu-khanom-preview.pdf", "samples/book-shohar-e-ahu-khanom-cover.jpg"]
 
+def asset_version(data):
+    return hashlib.sha1(("blob " + str(len(data))).encode() + bytes([0]) + data).hexdigest()[:12]
+
 def targets_for(mode):
     pages = VISITOR + seo_pages()
     if mode == "release":
@@ -69,7 +72,7 @@ def targets_for(mode):
         targets = {"": "index.html", **{p: p for p in pages}}
         for p in ASSETS:
             data = pathlib.Path(p).read_bytes()
-            version = hashlib.sha1(("blob " + str(len(data)) + "\\0").encode() + data).hexdigest()[:12]
+            version = asset_version(data)
             targets[p + "?v=" + version] = p
         return targets
     raise ValueError("Unknown mode")
@@ -95,6 +98,10 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_git_blob_version(self):
+        self.assertEqual(asset_version(b''), 'e69de29bb2d1')
+
+
     def test_retry_only_failures_and_no_silent_skip(self):
         calls = {}
         def check(route, path):
