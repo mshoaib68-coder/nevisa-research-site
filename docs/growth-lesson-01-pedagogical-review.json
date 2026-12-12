@@ -1,0 +1,41 @@
+{
+  "status": "pilot-owner-review",
+  "scope": "lesson 1 only",
+  "source": "13-رشد.PDF, printed pp 7–9, directly visually read",
+  "sourceCoverage": [
+    "عمق، گستردگی، پرباری",
+    "چهار مرتبه فهم و شوری ۵۲",
+    "چشمه و استخر، روش و راهنما",
+    "هماهنگی آیات، زیبایی و هدایت",
+    "طرح پنج دیدار و روابط و نظام‌ها"
+  ],
+  "changes": "Plain Persian, separate examples for each concept, review paragraph, 5 questions each mapped to an exact taught passage. Other lessons unchanged, not approved. Revision 6 intentionally restarts synthetic preview progress; no production accounts.",
+  "questions": [
+    {
+      "prompt": "در مثال درس، ابتدا معنای «خسر» را یاد می‌گیریم و سپس نمونه‌ای از هدر رفتن وقت و توانایی را بررسی می‌کنیم. کار دوم به کدام مرتبه تعلق دارد؟",
+      "evidenceAnchor": "تفسیر: می‌پرسیم زیان در زندگی انسان چه نمونه‌ای می‌تواند داشته باشد؟",
+      "sourcePages": "۷–۹"
+    },
+    {
+      "prompt": "اگر بپرسیم چرا پس از بیان زیان انسان، آیه از ایمان و عمل صالح سخن می‌گوید، در حال بررسی کدام مرتبه فهم هستیم؟",
+      "evidenceAnchor": "روح: می‌پرسیم چرا خداوند پس از بیان زیان انسان",
+      "sourcePages": "۷–۹"
+    },
+    {
+      "prompt": "در مثال چشمه و استخر، چرا آموختن روش فهم بر دریافت پاسخ آماده ترجیح دارد؟",
+      "evidenceAnchor": "دریافت برداشت‌های آماده مانند داشتن آبی ذخیره‌شده است",
+      "sourcePages": "۷–۹"
+    },
+    {
+      "prompt": "در مثال سوره عصر، کدام کار به فهم هماهنگی آیات کمک می‌کند؟",
+      "evidenceAnchor": "ابتدا به عصر سوگند یاد می‌شود",
+      "sourcePages": "۷–۹"
+    },
+    {
+      "prompt": "در درس گفته شد قرآن «پربار» است. مقصود صفایی حائری از این ویژگی چیست؟",
+      "evidenceAnchor": "پربار بودن یعنی برای این مسیر و این ابعاد، برنامه و راهنمایی دارد",
+      "sourcePages": "۷–۹"
+    }
+  ],
+  "release": "private only"
+}

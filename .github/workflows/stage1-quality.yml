@@ -57,6 +57,26 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Real browser bilingual and mobile smoke test
         run: node .github/scripts/browser-smoke.cjs
+      - name: Verify sequential academy in actual browser
+        if: github.ref_name == 'daneshban-academy-sequential-v2'
+        run: |
+          set -eu
+          php -m | grep -qi pdo_sqlite
+          private="$(mktemp -d)"
+          cp academy-server/private/curriculum.json "$private/curriculum.json"
+          NEVISA_ACADEMY_TEST=1 NEVISA_ACADEMY_PRIVATE_DIR="$private" php -S 127.0.0.1:8765 -t academy-server/public > /tmp/academy-visual.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/academy.php >/dev/null && break; sleep 1; done
+          node academy-server/tests/browser.cjs
+      - name: Save synthetic preview screenshots
+        if: github.ref_name == 'daneshban-academy-sequential-v2'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sequential-academy-preview
+          path: academy-preview-screens/
+          retention-days: 3
+
   academy-preview:
     if: startsWith(github.ref_name, 'daneshban-free-academy-')
     runs-on: ubuntu-24.04
