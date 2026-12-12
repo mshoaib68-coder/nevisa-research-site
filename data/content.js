@@ -557,7 +557,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/76",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-28",
@@ -569,7 +570,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان OCR",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/77",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-29",
@@ -581,7 +583,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/78",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-30",
@@ -593,7 +596,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/79",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-31",
@@ -2537,7 +2541,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/374; work-level bibliographic evidence: https://taaghche.com/book/20731/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/374"
+      "link": "https://t.me/NevisaLibrary/374",
+      "baleAvailable": true
     },
     {
       "id": "book-192",
@@ -2638,7 +2643,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/394; work-level content checked against https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/394"
+      "link": "https://t.me/NevisaLibrary/394",
+      "baleAvailable": true
     },
     {
       "id": "book-200",
@@ -2662,7 +2668,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/402; work-level description supported by https://catalogue.bnf.fr/ark%3A/12148/cb34030956n; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/402"
+      "link": "https://t.me/NevisaLibrary/402",
+      "baleAvailable": true
     },
     {
       "id": "book-202",
@@ -2932,7 +2939,8 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "basis": "Official library post https://t.me/NevisaLibrary/397; work-level bibliographic evidence: https://3danet.net/deduktion; exact PDF edition not independently verified.",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/397"
+      "link": "https://t.me/NevisaLibrary/397",
+      "baleAvailable": true
     },
     {
       "id": "book-223",
