@@ -518,7 +518,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه شناسنامه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/72",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-25",
@@ -530,7 +531,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/73",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-26",
@@ -542,7 +544,8 @@ window.NEVISA_CONTENT = {
       "basis": "صفحه عنوان و معرفی",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/74",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-27",
@@ -689,7 +692,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/75",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-39",
