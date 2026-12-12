@@ -3235,6 +3235,66 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/696"
+    },
+    {
+      "id": "book-245",
+      "title": "حرکت",
+      "author": "علی صفایی حائری",
+      "cat": "اخلاق",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "عنوان و پدیدآورنده در کپشن رسمی کتابخانه نویسا، پیام 681؛ تطبیق با فهرست فعلی.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/681"
+    },
+    {
+      "id": "book-246",
+      "title": "غم‌توشه",
+      "author": "علی صفایی حائری",
+      "cat": "اخلاق",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "عنوان و پدیدآورنده در کپشن رسمی کتابخانه نویسا، پیام 683؛ تطبیق با فهرست فعلی.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/683"
+    },
+    {
+      "id": "book-247",
+      "title": "روحانیت و حوزه؛ مشکلات و راهکارها",
+      "author": "علی صفایی حائری",
+      "cat": "علوم جدید",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "عنوان و پدیدآورنده در کپشن رسمی کتابخانه نویسا، پیام 686؛ تطبیق با فهرست فعلی.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/686"
+    },
+    {
+      "id": "book-248",
+      "title": "درآمدی بر علم اصول",
+      "author": "علی صفایی حائری",
+      "cat": "اصول فقه",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "عنوان و پدیدآورنده در کپشن رسمی کتابخانه نویسا، پیام 688؛ تطبیق با فهرست فعلی.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/688"
+    },
+    {
+      "id": "book-249",
+      "title": "تفسیر سوره توحید",
+      "author": "علی صفایی حائری",
+      "cat": "قرآنی",
+      "descriptionFa": "",
+      "descriptionAr": "",
+      "basis": "عنوان و پدیدآورنده در کپشن رسمی کتابخانه نویسا، پیام 689؛ تطبیق با فهرست فعلی.",
+      "editorialStatus": "metadata-only",
+      "access": "channel-free",
+      "link": "https://t.me/NevisaLibrary/689"
     }
   ],
   "roadmapAr": [
