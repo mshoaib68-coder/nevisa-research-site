@@ -1088,7 +1088,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://www.magiran.com/paper/2865701 ؛ https://parand.se/?p=49210",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/116",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-69",
@@ -1100,7 +1101,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://library.mawlana.edu.af/site/home/read/4071#page=192 ؛ https://mahdroo.ir/shop/product/book-1602294-k3y02m",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/117",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-70",
@@ -1112,7 +1114,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://mahdroo.ir/shop/product/book-158620-vcjubp",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/118",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-71",
@@ -1124,7 +1127,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://ketabkhanerabani.blogfa.com/post/78",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/119",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-72",
@@ -1136,7 +1140,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://mahdroo.ir/shop/product/book-602671-3cltdg",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/120",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-73",
@@ -1148,7 +1153,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/121",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-74",
@@ -1160,7 +1166,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/122",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-75",
@@ -1172,7 +1179,8 @@ window.NEVISA_CONTENT = {
       "basis": "بررسی منبع مستقل: https://mahdroo.ir/shop/product/book-305902-a0mr5v",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/123",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-76",
@@ -1184,7 +1192,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/124",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-77",
@@ -1196,7 +1205,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/125",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-78",
@@ -1208,7 +1218,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/126",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-79",
@@ -1220,7 +1231,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/127",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-80",
@@ -1232,7 +1244,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/128",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-81",
@@ -1244,7 +1257,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/129",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-82",
@@ -1256,7 +1270,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/130",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-83",
@@ -1268,7 +1283,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/131",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-84",
@@ -1280,7 +1296,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/132",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-85",
@@ -1292,7 +1309,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/133",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-86",
@@ -1316,7 +1334,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/135",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-88",
@@ -1328,7 +1347,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/136",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-89",
@@ -1340,7 +1360,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/137",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-90",
@@ -1352,7 +1373,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/138",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-91",
@@ -1364,7 +1386,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/139",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-92",
@@ -1376,7 +1399,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/140",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-93",
@@ -2220,7 +2244,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 260؛ https://link.springer.com/book/10.1007/978-1-349-01006-6؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/260"
+      "link": "https://t.me/NevisaLibrary/260",
+      "baleAvailable": true
     },
     {
       "id": "book-163",
@@ -2244,7 +2269,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 262؛ https://anthropologyandculture.com/کافکا،-آدورنو،-و-مترجم/ ؛ https://mahdroo.ir/shop/product/book-1485038-2j3ul3؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/262"
+      "link": "https://t.me/NevisaLibrary/262",
+      "baleAvailable": true
     },
     {
       "id": "book-165",
@@ -2256,7 +2282,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 263؛ https://library.knu.edu.af/opac/index.php?id=1482&lvl=author_see ؛ https://www.ketabnak.com/book/95358/نو-واقع‌-گرایی-نظریه‌-انتقادی-و-مکتب-برسازی؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/263"
+      "link": "https://t.me/NevisaLibrary/263",
+      "baleAvailable": true
     },
     {
       "id": "book-166",
@@ -2268,7 +2295,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 268؛ https://mahdroo.ir/shop/product/book-384977-ob0o89 ؛ https://www.naakojaaketab.com/product-page/زبان-و-تفکر؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/268"
+      "link": "https://t.me/NevisaLibrary/268",
+      "baleAvailable": true
     },
     {
       "id": "book-167",
@@ -2280,7 +2308,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و پدیدآورنده در کپشن پیام رسمی 269؛ بررسی اثر در https://www.penguinrandomhouse.com/books/77020/the-universe-in-a-nutshell-by-stephen-hawking/9780553802023/؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/269"
+      "link": "https://t.me/NevisaLibrary/269",
+      "baleAvailable": true
     },
     {
       "id": "book-168",
@@ -2292,7 +2321,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و پدیدآورنده در کپشن پیام رسمی 276؛ بررسی اثر در https://www.gutenberg.org/ebooks/5669؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/276"
+      "link": "https://t.me/NevisaLibrary/276",
+      "baleAvailable": true
     },
     {
       "id": "book-169",
@@ -2304,7 +2334,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و پدیدآورنده در کپشن پیام رسمی 281؛ بررسی اثر در https://fondationpaulocoelho.com/books/paulo-coelho-maktub/؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/281"
+      "link": "https://t.me/NevisaLibrary/281",
+      "baleAvailable": true
     },
     {
       "id": "book-170",
@@ -2316,7 +2347,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/289; work-level bibliographic evidence: https://taaghche.com/book/66956/; exact file edition not inspected.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/289"
+      "link": "https://t.me/NevisaLibrary/289",
+      "baleAvailable": true
     },
     {
       "id": "book-171",
@@ -3018,7 +3050,8 @@ window.NEVISA_CONTENT = {
       "basis": "Official library post https://t.me/NevisaLibrary/266; title and introduction grounded in channel caption; exact PDF edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/266"
+      "link": "https://t.me/NevisaLibrary/266",
+      "baleAvailable": true
     },
     {
       "id": "book-226",
