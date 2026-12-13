@@ -40,37 +40,74 @@ const topicRows=[
  ['bibliography','کتاب‌شناسی و منبع‌شناسی','الببليوغرافيا وحصر المصادر','bibliography',[13,14,42,60]],
  ['hadith','اعتبارسنجی حدیث و رجال','نقد الحديث وعلم الرجال','hadith criticism',[22,39,41,44,45,49,51,53]],
  ['jurisprudence','اجتهاد، اصول فقه و اخباری‌گری','الاجتهاد وأصول الفقه والأخبارية','principles of jurisprudence',[46,48,134,255]],
- ['interpretation','تفسیر و فهم قرآن','تفسير القرآن وفهمه','quranic interpretation',[52,57,133,138,242,256,257]],
+ ['interpretation','تفسیر و فهم قرآن','تفسير القرآن وفهمه','quranic interpretation',[52,57,59,133,138,242,256,257]],
  ['scripture','مطالعهٔ تطبیقی متون دینی','الدراسة المقارنة للنصوص الدينية','comparative scripture',[1,2,3,4,5,52]],
- ['movements','بابیه، شیخیه و بهائیت','البابية والشيخية والبهائية','religious movements',[7,8,12,14,47]],
+ ['movements','بابیه، شیخیه و بهائیت','البابية والشيخية والبهائية','religious movements',[7,8,11,12,13,14,47]],
  ['sufism','تاریخ و اصطلاحات تصوف','تاريخ التصوف ومصطلحاته','sufism',[18,19,126,171,228,244]],
- ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,156,160,196,202,221,223,224,247]],
+ ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,37,156,159,160,196,202,221,223,224,247]],
  ['history-method','نقد روایت تاریخی','نقد الرواية التاريخية','historiography',[40,161,192,193,194]],
  ['war','جنگ در تاریخ و روایت','الحرب في التاريخ والسرد','war and narrative',[74,180,213,218]],
  ['politics','قدرت و اندیشهٔ سیاسی','السلطة والفكر السياسي','political thought',[24,86,135,162,163,165,168,251]],
  ['knowledge','شناخت، عقل و ذهن','المعرفة والعقل والذهن','epistemology',[21,36,56,166,186,200,222]],
  ['philosophy','تاریخ و آموزش فلسفه','تاريخ الفلسفة وتعليمها','history of philosophy',[21,130,146,176,205,212]],
  ['language','زبان، معنا و ارتباط','اللغة والدلالة والتواصل','language and communication',[51,92,166,195,215,220]],
- ['poetics','زبان شعر و نقد ادبی','لغة الشعر والنقد الأدبي','literary criticism',[54,91,92,102,164,245]],
+ ['poetics','زبان شعر و نقد ادبی','لغة الشعر والنقد الأدبي','literary criticism',[54,88,91,92,102,164,227,235,245]],
  ['verse','شعر کلاسیک فارسی','الشعر الفارسي الكلاسيكي','classical persian poetry',[29,30,102,136,143,150,198]],
  ['rumi','آثار و زندگی مولوی','آثار جلال الدين الرومي وحياته','rumi',[29,30,142,143,198]],
- ['children-lit','ادبیات و تصویرگری کودک','أدب الأطفال ورسوم الكتب','children’s literature',[68,70,72,73,104,211]],
- ['family','روابط خانوادگی در داستان','العلاقات الأسرية في القصة','family in fiction',[25,26,114,230,236,237]],
- ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,206,207,223,224,233]],
+ ['children-lit','ادبیات و تصویرگری کودک','أدب الأطفال ورسوم الكتب','children’s literature',[68,69,70,71,72,73,104,211,217]],
+ ['family','روابط خانوادگی در داستان','العلاقات الأسرية في القصة','family in fiction',[25,26,114,187,230,236,237]],
+ ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,203,206,207,223,224,233]],
  ['letters','نامه و نامه‌نگاری','الرسائل والمراسلات','correspondence',[76,149,196,241]],
  ['memoir','خاطره و خودزندگی‌نامه','المذكرات والسيرة الذاتية','memoir',[103,128,129,184,213,214,232]],
  ['science','تاریخ علم و اندیشهٔ علمی','تاريخ العلم والفكر العلمي','science and ideas',[55,167,205]],
- ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[178,216,231,239,241]],
+ ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[172,178,216,231,239,241,254]],
  ['research','پژوهش، نگارش و ویرایش علمی','البحث والكتابة والتحرير الأكاديمي','academic writing',[170,177,189,229]],
  ['tests','منابع و آزمون‌های آموزشی','المراجع والاختبارات التعليمية','educational testing',[117,118,119,120,144,151,152,153,157]],
  ['psyche','انتخاب و رفتار فردی','الاختيار والسلوك الفردي','choice and behavior',[115,116,140,188,197,225]],
- ['psychology','هیجان و سلامت روان','الانفعالات والصحة النفسية','mental health',[116,140,173,183,188,226]],
+ ['psychology','هیجان و سلامت روان','الانفعالات والصحة النفسية','mental health',[116,140,172,173,183,188,226]],
  ['growth','خودشناسی و رشد اخلاقی','معرفة الذات والنمو الأخلاقي','self knowledge',[239,240,241,243,252,253]],
+ ['mahdi','مهدویت و مدعیان قائمیت','المهدوية ومدّعو القائمية','mahdism',[9,10,17]],
+ ['imamiyya','امامت و تاریخ تشیع','الإمامة وتاريخ التشيع','imamism and shia history',[17,32,39,40,41,45,50,238]],
+ ['prophecy','نبوت و وحی','النبوّة والوحي','revelation and prophethood',[52,57,139,141]],
+ ['divinity','خداشناسی و حدود معرفت','معرفة الله وحدود المعرفة','knowledge of god',[16,36,43,56,204,256]],
+ ['mysticism','نقد و بررسی جریان‌های عرفانی','دراسة التيارات العرفانية ونقدها','religious mysticism',[20,34,35,228,244]],
+ ['texts','روش فهم متون دینی','مناهج فهم النصوص الدينية','religious hermeneutics',[51,59,133,242,258]],
+ ['reference','دانشنامه‌ها و فرهنگ‌های تخصصی','الموسوعات والمعاجم المتخصصة','encyclopedias and dictionaries',[32,54,86,93,94,95,96,97,98,99,105,106,107,108,109,110,171]],
+ ['biography','زندگی‌نامه و سرگذشت‌نگاری','التراجم والسير','biography',[15,28,32,44,49,137,142,201,205,219]],
+ ['social-change','تحول اجتماعی و نقد تمدن','التحوّل الاجتماعي ونقد الحضارة','social change',[6,47,90,155,158]],
+ ['technology','علم، فناوری و آیندهٔ انسان','العلم والتقنية ومستقبل الإنسان','science and technology',[113,125,155,186]],
+ ['women','زنان و نقش‌های اجتماعی','المرأة والأدوار الاجتماعية','women and society',[25,26,154,174,218]],
+ ['fiction','داستان‌نویسی معاصر ایران','السرد الإيراني المعاصر','contemporary iranian fiction',[25,26,38,61,62,63,64,65,67,78,85,87,88,111,121,125,127,131,132]],
+ ['short','داستان کوتاه و حکایت','القصة القصيرة والحكاية','short stories',[33,63,85,131,169,209]],
+ ['drama','نمایشنامه و قصهٔ نمایشی','المسرح والحكاية الدرامية','drama',[66,181]],
+ ['justice','عدالت و داوری در داستان','العدالة والحكم الأخلاقي في السرد','justice in fiction',[67,181,182,185,236,237]],
+ ['institutions','فرد و نهادهای قدرت در ادبیات','الفرد ومؤسسات السلطة في الأدب','power in literature',[145,164,181,182]],
+ ['love','عشق و دلبستگی در ادبیات','الحب والتعلّق في الأدب','love in literature',[61,76,114,179,208,230]],
+ ['essay','جستار و نثر شخصی','المقالة الأدبية والنثر الذاتي','personal essays',[100,169,178,190]],
+ ['modern-verse','شعر معاصر فارسی','الشعر الفارسي الحديث','modern persian poetry',[91,102,104,235,245]],
+ ['narrator','صدا و زاویهٔ دید در داستان','صوت الراوي ووجهة النظر في القصة','narrative perspective',[132,148,182,185,199]],
+ ['resilience','پایداری و مواجهه با دشواری','الصمود ومواجهة الشدائد','perseverance',[75,199,213]],
+ ['selfhelp','عادت‌ها و خودیاری','العادات ومساعدة الذات','self help',[27,183,188,191,197,234]],
+ ['wisdom','اخلاق و حکمت عملی','الأخلاق والحكمة العملية','practical wisdom',[101,178,190,210]],
+ ['medical-texts','اصطلاحات و دیدگاه‌های طب سنتی','مصطلحات الطب التقليدي وآراؤه','traditional medicine texts',[246,248,249,250]],
+ ['imagery','تصویر و زبان در ادبیات فارسی','الصورة واللغة في الأدب الفارسي','imagery and language in persian literature',[63,89,92,102,104,235]],
+ ['portraits','بازآفرینی چهره‌های اسطوره‌ای و تاریخی','إعادة تصوير الشخصيات الأسطورية والتاريخية','historical and mythological figures in literature',[65,122,123,124,148,203,219]],
+ ['debates','نقد و مناقشه در اندیشهٔ دینی معاصر','النقد والجدل في الفكر الديني المعاصر','contemporary religious debates',[16,20,57,58,60]],
  ['business','زندگی حرفه‌ای و کارآفرینی','الحياة المهنية وريادة الأعمال','entrepreneurship',[31,112,128,129,147,175,214]]
 ];
 const az=new Intl.Collator('fa',{numeric:true});
 const keyFor=id=>'book-'+String(id).padStart(2,'0');
 const byTopic=new Map(topicRows.flatMap(([key,fa,ar,en,ids])=>[fa,ar,en].map(term=>[normalize(term),new Set(ids.map(keyFor))])));
+// Preserve all published fragment identifiers even if the next import changes row order.
+const legacyCategories=['ادیان و فرق','علوم عقلی','تاریخ و جغرافیا','عقاید','علوم حدیث','ادبیات','علوم جدید','سیره','قرآنی','معاجم','فقه','سیاسی','اخلاق','مجله‌ها','اصول فقه'];
+function categoryKey(label){
+ const i=legacyCategories.indexOf(label);
+ if(i!==-1)return 'category-'+(i+1);
+ // Stable numeric suffix for future labels. An actual collision fails the group check.
+ let hash=2166136261;
+ for(const c of label.normalize('NFC'))hash=Math.imul(hash^c.codePointAt(0),16777619);
+ return 'category-'+(1000+(hash>>>0));
+}
 function crossIndex(books){
  const records=new Map(books.map(b=>[b.id,b])),byBook=new Map(books.map(b=>[b.id,[]]));
  const topics=[],authors=[],categories=[],seen=new Set();
@@ -94,7 +131,7 @@ function crossIndex(books){
   const id=items.map(x=>x.id).sort((a,b)=>az.compare(a,b))[0];
   append(authors,'writer-'+id,name,name,items,'author');
  }
- for(const [cat,items] of cats)append(categories,'category-'+(categories.length+1),cat,cat,items,'category');
+ for(const [cat,items] of cats)append(categories,categoryKey(cat),cat,cat,items,'category');
  for(const groups of [topics,authors,...byBook.values()])groups.sort((a,b)=>az.compare(a.fa,b.fa));
  return {byBook,topics,authors,categories};
 }

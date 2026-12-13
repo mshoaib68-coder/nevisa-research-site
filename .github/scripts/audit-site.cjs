@@ -161,7 +161,15 @@ try{
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
  const graph=discovery.crossIndex(data.books),library=read('library.html');
  const pageIds=new Set([...library.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
- assert.ok(graph.topics.length>=30&&graph.byBook.size===data.books.length);
+ assert.ok(graph.topics.length>=57&&graph.byBook.size===data.books.length);
+ for(const item of data.books.filter(b=>Number(b.id.slice(5))<=258)){
+  assert.ok(graph.byBook.get(item.id).some(t=>t.kind==='topic'),'Lost curated topic for '+item.id);
+ }
+ const reversed=discovery.crossIndex([...data.books].reverse());
+ const identity=g=>[...g.categories,...g.authors,...g.topics].map(t=>[t.kind,t.fa,t.key]).sort();
+ assert.deepEqual(identity(reversed),identity(graph),'Book import order changed a public fragment');
+ const future=[...data.books,{id:'book-10001',cat:'نمونهٔ الف',author:'',title:'آزمون'},{id:'book-10002',cat:'نمونهٔ ب',author:'',title:'آزمون'}];
+ assert.deepEqual(identity(discovery.crossIndex(future)),identity(discovery.crossIndex([...future].reverse())));
  for(const g of [...graph.topics,...graph.authors,...graph.categories]){
   assert.ok(pageIds.has(g.key),'Missing public anchor '+g.key);
   assert.equal(new Set(g.items.map(b=>b.id)).size,g.items.length);
