@@ -96,6 +96,7 @@ const topicRows=[
  ['business','زندگی حرفه‌ای و کارآفرینی','الحياة المهنية وريادة الأعمال','entrepreneurship',[31,112,128,129,147,175,214]]
 ];
 const az=new Intl.Collator('fa',{numeric:true});
+const bookOrder=(a,b)=>az.compare(a.title,b.title)||az.compare(a.id,b.id);
 const keyFor=id=>'book-'+String(id).padStart(2,'0');
 const byTopic=new Map(topicRows.flatMap(([key,fa,ar,en,ids])=>[fa,ar,en].map(term=>[normalize(term),new Set(ids.map(keyFor))])));
 // Preserve all published fragment identifiers even if the next import changes row order.
@@ -115,7 +116,7 @@ function crossIndex(books){
   if(!items.length)return;
   if(seen.has(key)||new Set(items.map(b=>b.id)).size!==items.length)throw Error('Duplicate library group '+key);
   seen.add(key);
-  const group={key,fa,ar,kind,items:[...items].sort((a,b)=>az.compare(a.title,b.title)||a.id.localeCompare(b.id))};
+  const group={key,fa,ar,kind,items:[...items].sort(bookOrder)};
   out.push(group);for(const b of items)byBook.get(b.id).push(group);
  };
  for(const [key,fa,ar,,ids] of topicRows)append(topics,'topic-'+key,fa,ar,ids.map(n=>records.get(keyFor(n))).filter(Boolean),'topic');
@@ -142,7 +143,7 @@ function rank(books,query,category='همه'){
  let list=books.filter(b=>category==='همه'||b.cat===category);
  if(!q)return list;
  const facet=byTopic.get(q);
- if(facet)return list.filter(b=>facet.has(b.id)).sort((a,b)=>az.compare(a.title,b.title));
+ if(facet)return list.filter(b=>facet.has(b.id)).sort(bookOrder);
  // A specific title, author or multi-word title fragment beats partial token matches.
  // Preserve the expanded multilingual search when the literal phrase is absent.
  if(q.includes('علی صفایی حائری')){
@@ -171,5 +172,5 @@ function rank(books,query,category='همه'){
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.b);
 }
 // Disable ordered suggestions on previously cached copies of the home page.
-return {normalize,rank,crossIndex,related:()=>[]};
+return {normalize,rank,crossIndex,bookOrder,related:()=>[]};
 });

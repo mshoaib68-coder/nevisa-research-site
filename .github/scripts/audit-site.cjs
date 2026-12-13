@@ -174,7 +174,11 @@ try{
   assert.ok(pageIds.has(g.key),'Missing public anchor '+g.key);
   assert.equal(new Set(g.items.map(b=>b.id)).size,g.items.length);
   for(const b of g.items)assert.ok(graph.byBook.get(b.id).includes(g));
-  if(g.kind==='topic')assert.deepEqual(discovery.rank(data.books,g.ar).map(b=>b.id),g.items.map(b=>b.id));
+  if(g.kind==='topic'){
+   const ids=g.items.map(b=>b.id);
+   assert.deepEqual(discovery.rank(data.books,g.ar).map(b=>b.id),ids);
+   assert.deepEqual(discovery.rank([...data.books].reverse(),g.fa).map(b=>b.id),ids,'Search must use the same tie-breaker as the public index');
+  }
  }
  for(const b of data.books){
   const groups=graph.byBook.get(b.id);

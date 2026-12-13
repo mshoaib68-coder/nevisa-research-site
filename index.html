@@ -354,7 +354,7 @@ footer{margin-top:38px}
 </div>
 
 <script src="data/content.js?v=747c9a065d34"></script>
-<script src="data/discovery.js?v=129eac16bb99"></script>
+<script src="data/discovery.js?v=15f80a75bcc5"></script>
 <script src="data/shop.js?v=be89b0187a01"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -501,7 +501,7 @@ function renderBooks(more=false,refresh=false){
   const selected=books.filter(b=>scope==='bale'?baleBookAvailable(b):scope==='guide'?!!bookGuides[b.id]:scope==='saved'?savedBooks.has(b.id):true);
   bookResults=window.NEVISA_DISCOVERY.rank(selected,q,category);
   if(order==='new')bookResults.sort((a,b)=>Number(b.link.split('/').pop())-Number(a.link.split('/').pop()));
-  if(order==='az'){const collator=new Intl.Collator('fa',{numeric:true});bookResults.sort((a,b)=>collator.compare(a.title,b.title));}
+  if(order==='az')bookResults.sort(window.NEVISA_DISCOVERY.bookOrder);
  }
  const total=bookResults.length;
  booksShown=Math.min(total,more?previous+booksPageSize:refresh?Math.max(previous,booksPageSize):booksPageSize);
