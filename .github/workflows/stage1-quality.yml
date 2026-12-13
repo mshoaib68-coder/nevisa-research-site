@@ -51,6 +51,8 @@ jobs:
             if(unconfirmed.length){console.error('Unconfirmed IDs: '+unconfirmed.sort((a,b)=>a-b).join(','));process.exitCode=1;}
           })().catch(e=>{console.error(e.message);process.exitCode=1;});
           JS
+      - name: Test bounded public verification without network
+        run: python3 .github/scripts/verify-public-site.py --test
       - name: Install isolated Chromium test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1

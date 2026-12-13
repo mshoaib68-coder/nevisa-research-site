@@ -189,7 +189,14 @@ const server=http.createServer((req,res)=>{
   for(const e of seo.entries){const file='library-'+e.slug+'.html';assert.equal((await page.goto(origin+'/'+file)).status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/'+file);assert.equal(await page.locator('a[href="library.html#'+e.id+'"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'SEO mobile overflow '+file);}
   await page.goto(origin+'/library-author-nader-ebrahimi.html');assert.ok(await page.locator('a[href="library-kalagh-ha-nader-ebrahimi.html"]').count()>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log('Independent book SEO pages mobile and navigation test passed: '+seo.entries.length+' books plus author hub');
-  await page.goto(origin+'/');assert.equal(await page.locator('#menu-academy').getAttribute('href'),'academy.html');
+  // Production uses the course catalog and PHP registration, not the legacy static pilot.
+  await page.goto(origin+'/');
+  const menu=page.locator('a.course-menu:has(#menu-academy)');
+  assert.equal(await menu.getAttribute('href'),'#courses');
+  await menu.click();await page.waitForSelector('#view-courses.active');
+  assert.ok(await page.locator('#growthStart').isVisible());
+  assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
+  // Exercise the existing static pilot locally only; this does not verify PHP registration or access control.
   assert.equal((await page.goto(origin+'/academy.html')).status(),200);
   assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
   assert.equal(await page.locator('form[data-lesson]').count(),JSON.parse(fs.readFileSync(path.join(root,'data/academy-curriculum.json'),'utf8')).lessons.length);
@@ -205,7 +212,7 @@ const server=http.createServer((req,res)=>{
   await retry.locator('button[type=submit]').click();assert.equal(await page.locator('#progress').getAttribute('value'),'30');
   page.once('dialog',d=>d.accept());await page.locator('#clear-progress').click();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
   await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
-  console.log('Free academy: navigation, RTL/mobile, quiz grading, no double counting, best score persistence and reset verified');
+  console.log('Course catalog navigation and static pilot: RTL/mobile, quiz grading, no double counting, best score persistence and reset verified (PHP not exercised)');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}

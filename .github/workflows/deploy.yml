@@ -33,7 +33,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           python3 <<'PY'
-          import os, ssl, ftplib, io, hashlib, pathlib, sys, json, re
+          import os, ssl, ftplib, io, hashlib, pathlib, sys, json, re, time
           files = [
               'data/content.js', 'data/shop.js', 'data/discovery.js',
               'samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx',
@@ -95,11 +95,17 @@ jobs:
                   if retrieve(ftp,temp)!=data:raise ValueError('Temporary upload verification failed')
                   ftp.rename(temp,name)
                   if retrieve(ftp,name)!=data:raise ValueError('Remote file mismatch')
-              try:
-                  ftp=open_verified()
-              except (TimeoutError,ConnectionError,EOFError):
-                  print('Transient initial FTPS connection failure; reconnecting once with full verification.',flush=True)
-                  ftp=open_verified()
+              # Retry transport failures only; never retry certificate, identity or permanent FTP errors.
+              transient=(TimeoutError,ConnectionError,EOFError,ftplib.error_temp)
+              def connect_with_retry():
+                  for attempt in range(3):
+                      try:
+                          return open_verified()
+                      except transient:
+                          if attempt==2:raise
+                          print('Transient initial FTPS connection failure; verifying destination again.',flush=True)
+                          time.sleep(2**(attempt+1))
+              ftp=connect_with_retry()
               try:
                   stage='verify directories'
                   for dirname in ('data','samples'):
@@ -110,73 +116,27 @@ jobs:
                       finally: ftp.cwd('/')
                   for name,data in payloads.items():
                       stage='publish '+name
-                      try:
-                          publish_one(ftp,name,data)
-                      except (TimeoutError,ConnectionError,EOFError):
-                          print('Transient FTPS failure at '+name+'; reconnecting once, verifying destination before retry.',flush=True)
-                          ftp.close()
-                          ftp=open_verified()
-                          publish_one(ftp,name,data)
+                      for attempt in range(4):
+                          try:
+                              if ftp is None:ftp=open_verified()
+                              publish_one(ftp,name,data)
+                              break
+                          except transient:
+                              if ftp is not None:ftp.close()
+                              ftp=None
+                              if attempt==3:raise
+                              print('Transient FTPS failure at '+name+'; reconnecting with full destination verification, attempt '+str(attempt+2),flush=True)
+                              time.sleep(2**(attempt+1))
                       print('Verified: '+name,flush=True)
                   print('Publication complete: all allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
               finally:
-                  ftp.close()
+                  if ftp is not None:ftp.close()
           except Exception as exc:
               code=str(exc)[:3] if isinstance(exc,ftplib.Error) and str(exc)[:3].isdigit() else ''
               print('Deployment stopped at '+stage+': '+type(exc).__name__+' '+code,flush=True)
               sys.exit(1)
           PY
       - name: Verify public website over HTTPS
-        run: |
-          python3 <<'PY'
-          import urllib.request, pathlib, os, time, sys, json
-          base='https://nevisaresearch.ir/'
-          targets=['index.html','data/content.js','data/shop.js','data/discovery.js','academy.html','bookshop.html','library.html','publications.html','meisam-shoaib.html','reza-mollazadeh-yamchi.html','research-training.html','translation-editing.html','research-support.html','educational-products.html','arabic-research-iraq.html','sitemap.xml','samples/book-do-qarn-sokut-preview.pdf','samples/book-do-qarn-sokut-cover.jpg','samples/book-symphony-of-the-dead-preview.pdf','samples/book-symphony-of-the-dead-cover.jpg','book-do-qarn-sokut.html','book-symphony-of-the-dead.html','samples/book-shohar-e-ahu-khanom-preview.pdf','samples/book-shohar-e-ahu-khanom-cover.jpg','book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html']
-          targets += ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']
-          for attempt in range(3):
-              missing=[]
-              for p in targets:
-                  try:
-                      url=base+('' if p=='index.html' else p)+'?release='+os.environ['GITHUB_SHA']
-                      req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'Nevisa deployment verification'})
-                      with urllib.request.urlopen(req,timeout=12) as response:
-                          actual=response.read(16*1024*1024)
-                      if actual!=pathlib.Path(p).read_bytes():missing.append(p)
-                  except Exception:missing.append(p)
-              if not missing:
-                  print('Public HTTPS verification passed: site and authorized sample assets match release.');break
-              if attempt<2:time.sleep(5)
-          else:
-              print('Public verification incomplete: '+', '.join(missing));sys.exit(1)
-          PY
+        run: python3 .github/scripts/verify-public-site.py release
       - name: Verify ordinary visitor URLs and versioned assets
-        run: |
-          python3 <<'PY'
-          import hashlib, pathlib, urllib.request, time, sys, json
-          base='https://nevisaresearch.ir/'
-          targets={'':'index.html','academy.html':'academy.html','bookshop.html':'bookshop.html','library.html':'library.html','publications.html':'publications.html','meisam-shoaib.html':'meisam-shoaib.html','reza-mollazadeh-yamchi.html':'reza-mollazadeh-yamchi.html','arabic-research-iraq.html':'arabic-research-iraq.html','book-do-qarn-sokut.html':'book-do-qarn-sokut.html','book-symphony-of-the-dead.html':'book-symphony-of-the-dead.html','book-shohar-e-ahu-khanom.html':'book-shohar-e-ahu-khanom.html','book-one-hundred-years-of-solitude.html':'book-one-hundred-years-of-solitude.html','book-constitutional-history-iran-1.html':'book-constitutional-history-iran-1.html','book-constitutional-history-iran-2.html':'book-constitutional-history-iran-2.html'}
-          for p in ['library-'+e['slug']+'.html' for e in json.loads(pathlib.Path('data/library-seo.json').read_text())['entries']]+['library-author-nader-ebrahimi.html']:
-              targets[p]=p
-          for p in ('data/content.js','data/shop.js','data/discovery.js'):
-              b=pathlib.Path(p).read_bytes()
-              v=hashlib.sha1(('blob '+str(len(b))+'\0').encode()+b).hexdigest()[:12]
-              targets[p+'?v='+v]=p
-          for attempt in range(3):
-              stale=[]
-              for route,p in targets.items():
-                  try:
-                      req=urllib.request.Request(base+route,headers={'User-Agent':'Mozilla/5.0 (compatible; Nevisa visitor verification)'})
-                      with urllib.request.urlopen(req,timeout=12) as res:
-                          actual=res.read(4*1024*1024)
-                          if actual!=pathlib.Path(p).read_bytes():
-                              stale.append(route or '/')
-                              print('Ordinary URL stale:',route or '/', 'Age:',res.headers.get('Age','none'),'Cache-Control:',res.headers.get('Cache-Control','none'),flush=True)
-                  except Exception as e:
-                      stale.append(route or '/')
-                      print('Ordinary URL failed:',route or '/',type(e).__name__,flush=True)
-              if not stale:
-                  print('Ordinary visitor HTML and fingerprinted assets match release.');break
-              if attempt<2:time.sleep(5)
-          else:
-              print('Ordinary visitor verification failed: '+', '.join(stale));sys.exit(1)
-          PY
+        run: python3 .github/scripts/verify-public-site.py ordinary

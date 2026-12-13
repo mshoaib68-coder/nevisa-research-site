@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Bounded concurrent, byte-for-byte public release verification; no credentials."""
+import concurrent.futures
+import hashlib
+import json
+import os
+import pathlib
+import re
+import sys
+import threading
+import time
+import unittest
+import urllib.request
+
+BASE = "https://nevisaresearch.ir/"
+WORKERS = 3
+
+def verify_rounds(targets, check, *, workers=WORKERS, attempts=3, pause=time.sleep, report=print):
+    if not 1 <= workers <= WORKERS or not 1 <= attempts <= 3:
+        raise ValueError("Invalid bounded verification configuration")
+    pending = dict(targets)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for attempt in range(attempts):
+            failed = {}
+            def run(item):
+                route, path = item
+                try:
+                    return route, path, check(route, path)
+                except Exception as exc:
+                    return route, path, type(exc).__name__
+            for route, path, reason in pool.map(run, pending.items()):
+                if reason is not None:
+                    failed[route] = path
+                    report("Verification failed: " + (route or "/") + " " + str(reason))
+            if not failed:
+                return {}
+            pending = failed
+            if attempt + 1 < attempts:
+                pause(5)
+    return pending
+
+def seo_pages():
+    entries = json.loads(pathlib.Path("data/library-seo.json").read_text(encoding="utf-8"))["entries"]
+    slugs = [entry["slug"] for entry in entries]
+    if len(slugs) > 1000 or len(set(slugs)) != len(slugs) or not all(re.fullmatch(r"[a-z0-9-]+", s) for s in slugs):
+        raise ValueError("Invalid SEO page manifest")
+    return ["library-" + s + ".html" for s in slugs] + ["library-author-nader-ebrahimi.html"]
+
+BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
+         "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
+         "book-constitutional-history-iran-2.html"]
+VISITOR = ["academy.html", "bookshop.html", "library.html", "publications.html", "meisam-shoaib.html",
+           "reza-mollazadeh-yamchi.html", "arabic-research-iraq.html"] + BOOKS
+ASSETS = ["data/content.js", "data/shop.js", "data/discovery.js"]
+SAMPLES = ["samples/book-do-qarn-sokut-preview.pdf", "samples/book-do-qarn-sokut-cover.jpg",
+           "samples/book-symphony-of-the-dead-preview.pdf", "samples/book-symphony-of-the-dead-cover.jpg",
+           "samples/book-shohar-e-ahu-khanom-preview.pdf", "samples/book-shohar-e-ahu-khanom-cover.jpg"]
+
+def asset_version(data):
+    return hashlib.sha1(("blob " + str(len(data))).encode() + bytes([0]) + data).hexdigest()[:12]
+
+def targets_for(mode):
+    pages = VISITOR + seo_pages()
+    if mode == "release":
+        sha = os.environ["GITHUB_SHA"]
+        if not re.fullmatch(r"[a-f0-9]{40}", sha):
+            raise ValueError("Invalid release SHA")
+        paths = ["index.html"] + ASSETS + pages + ["research-training.html", "translation-editing.html",
+            "research-support.html", "educational-products.html", "sitemap.xml"] + SAMPLES
+        return {("" if p == "index.html" else p) + "?release=" + sha: p for p in paths}
+    if mode == "ordinary":
+        targets = {"": "index.html", **{p: p for p in pages}}
+        for p in ASSETS:
+            data = pathlib.Path(p).read_bytes()
+            version = asset_version(data)
+            targets[p + "?v=" + version] = p
+        return targets
+    raise ValueError("Unknown mode")
+
+def run(mode):
+    targets = targets_for(mode)
+    max_bytes = 16 * 1024 * 1024 if mode == "release" else 4 * 1024 * 1024
+    headers = {"Cache-Control": "no-cache", "User-Agent": "Nevisa deployment verification"} if mode == "release" else {
+        "User-Agent": "Mozilla/5.0 (compatible; Nevisa visitor verification)"}
+    def check(route, path):
+        expected = pathlib.Path(path).read_bytes()
+        req = urllib.request.Request(BASE + route, headers=headers)
+        with urllib.request.urlopen(req, timeout=12) as response:
+            actual = response.read(max_bytes + 1)
+            if len(actual) > max_bytes or actual != expected:
+                return "byte mismatch; Age=" + response.headers.get("Age", "none")
+        return None
+    failed = verify_rounds(targets, check, report=lambda message: print(message, flush=True))
+    if failed:
+        print("Public verification incomplete: " + ", ".join(failed), flush=True)
+        return 1
+    print("Verified " + str(len(targets)) + " " + mode + " URLs byte-for-byte.", flush=True)
+    return 0
+
+class VerificationTests(unittest.TestCase):
+    def test_git_blob_version(self):
+        self.assertEqual(asset_version(b''), 'e69de29bb2d1')
+
+
+    def test_retry_only_failures_and_no_silent_skip(self):
+        calls = {}
+        def check(route, path):
+            calls[route] = calls.get(route, 0) + 1
+            if route == "permanent" or (route == "temporary" and calls[route] == 1):
+                return "byte mismatch"
+        failed = verify_rounds({"ok":"a", "temporary":"b", "permanent":"c"}, check,
+                               pause=lambda n: None, report=lambda n: None)
+        self.assertEqual(calls, {"ok":1, "temporary":2, "permanent":3})
+        self.assertEqual(failed, {"permanent":"c"})
+
+    def test_exception_stays_failed(self):
+        def check(route, path):
+            raise TimeoutError()
+        self.assertEqual(verify_rounds({"x":"a"}, check, pause=lambda n: None,
+                                      report=lambda n: None), {"x":"a"})
+
+    def test_bounded_parallelism(self):
+        active = peak = 0
+        lock = threading.Lock()
+        def check(route, path):
+            nonlocal active, peak
+            with lock:
+                active += 1
+                peak = max(peak, active)
+            time.sleep(0.01)
+            with lock:
+                active -= 1
+        self.assertEqual(verify_rounds({str(i):str(i) for i in range(12)}, check,
+                                      pause=lambda n: None, report=lambda n: None), {})
+        self.assertGreaterEqual(peak, 2)
+        self.assertLessEqual(peak, WORKERS)
+        with self.assertRaises(ValueError):
+            verify_rounds({}, check, workers=4)
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--test"]:
+        unittest.main(argv=[sys.argv[0]])
+    elif len(sys.argv) == 2:
+        sys.exit(run(sys.argv[1]))
+    else:
+        sys.exit("Usage: verify-public-site.py release|ordinary|--test")
