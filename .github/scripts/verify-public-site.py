@@ -44,7 +44,7 @@ def seo_pages():
     slugs = [entry["slug"] for entry in entries]
     if len(slugs) > 1000 or len(set(slugs)) != len(slugs) or not all(re.fullmatch(r"[a-z0-9-]+", s) for s in slugs):
         raise ValueError("Invalid SEO page manifest")
-    return ["library-" + s + ".html" for s in slugs] + ["library-author-nader-ebrahimi.html"]
+    return ["library-" + s + ".html" for s in slugs] + ["library-author-nader-ebrahimi.html", "library-author-ali-safaei-haeri.html"]
 
 BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",

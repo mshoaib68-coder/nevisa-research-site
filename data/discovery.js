@@ -35,11 +35,16 @@ const fieldCache=new WeakMap();
 const fields=b=>{if(!fieldCache.has(b)){const f={title:normalize(b.title),author:normalize(b.author),body:normalize([b.descriptionFa,b.descriptionAr].join(' ')),cat:normalize(b.cat)};f.concepts=new Set(groups.filter(g=>groupHits(f,g)));f.titleWords=new Set(words(b.title));fieldCache.set(b,f);}return fieldCache.get(b);};
 const groupHits=(f,g)=>g.some(t=>contains(f.title,t)||contains(f.body,t)||contains(f.cat,t));
 function rank(books,query,category='همه'){
- const q=normalize(query),terms=[...new Set(words(query))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
+ const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفائی حائری|علی صفایی حایری|علی صفائی حایری|علی صفایی حائری|صفائی حائری)(?= |$)/gu,'$1علی صفایی حائری');
+ const terms=[...new Set(words(q))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
  let list=books.filter(b=>category==='همه'||b.cat===category);
  if(!q)return list;
  // A specific title, author or multi-word title fragment beats partial token matches.
  // Preserve the expanded multilingual search when the literal phrase is absent.
+ if(q.includes('علی صفایی حائری')){
+  const fragment=q.replace('علی صفایی حائری','').trim();
+  list=list.filter(b=>fields(b).author==='علی صفایی حائری'&&(!fragment||fields(b).title.includes(fragment)));
+ }
  const specific=list.filter(b=>{
   const f=fields(b);
   return f.title===q||f.author===q||(terms.length>=2&&(contains(f.title,q)||contains(f.author,q)));

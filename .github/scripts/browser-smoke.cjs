@@ -239,6 +239,28 @@ const server=http.createServer((req,res)=>{
   for(const e of seo.entries){const file='library-'+e.slug+'.html';assert.equal((await page.goto(origin+'/'+file)).status(),200);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://nevisaresearch.ir/'+file);assert.equal(await page.locator('a[href="library.html#'+e.id+'"]').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'SEO mobile overflow '+file);}
   await page.goto(origin+'/library-author-nader-ebrahimi.html');assert.ok(await page.locator('a[href="library-kalagh-ha-nader-ebrahimi.html"]').count()>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log('Independent book SEO pages mobile and navigation test passed: '+seo.entries.length+' books plus author hub');
+  await page.goto(origin+'/library-author-ali-safaei-haeri.html');
+  assert.equal(await page.locator('.author-paths section').count(),4);
+  assert.ok(new Set(await page.locator('.author-paths ol a').evaluateAll(as=>as.map(a=>a.href))).size>=13);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Author page mobile overflow');
+  await page.goto(origin+'/');
+  await page.locator('#homeFindInput').fill('عین صاد');
+  await page.locator('#homeFindGo').click();
+  await page.waitForSelector('#view-books.active');
+  const items=page.locator('#booksGrid article');
+  const authorCount=await page.evaluate(()=>window.NEVISA_CONTENT.books.filter(b=>b.author==='علی صفایی حائری').length);
+  assert.ok(authorCount>=13);assert.equal(await items.count(),Math.min(authorCount,24));
+  const savedID=await items.first().getAttribute('data-book');
+  const savedBook=page.locator('#booksGrid button[data-save-book="'+savedID+'"]');
+  await savedBook.click();assert.equal(await savedBook.getAttribute('aria-pressed'),'true');
+  await page.reload();await page.locator('#showShelf').click();assert.equal(await items.count(),1);
+  await page.evaluate(()=>setLang('ar'));assert.equal(await page.locator('#booksScope').inputValue(),'saved');
+  await savedBook.click();assert.equal(await items.count(),0);assert.ok(await page.locator('#booksEmpty').isVisible());
+  await page.evaluate(()=>setLang('fa'));await page.goto(origin+'/');await page.locator('#homeNewest').click();
+  const latestID=await page.evaluate(()=>[...window.NEVISA_CONTENT.books].sort((a,b)=>+b.link.split('/').pop()-a.link.split('/').pop())[0].id);
+  assert.equal(await items.first().getAttribute('data-book'),latestID);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Newest books mobile overflow');
+  console.log('Mobile home search, author alias and paths, newest and local reading list in both languages passed');
   // Production uses the course catalog and PHP registration, not the legacy static pilot.
   await page.goto(origin+'/');
   const menu=page.locator('a.course-menu:has(#menu-academy)');
