@@ -24,10 +24,37 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#headerShop svg').count(),1);
   assert.ok(await page.locator('#headerShop').evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=44&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}));
   await page.locator('#headerShop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
-  await page.evaluate(()=>{showView('home');setLang('ar')});assert.equal(await page.locator('#headerShopLabel').innerText(),'المتجر');assert.equal(await page.locator('#heroShopLabel').innerText(),'تصفّح المتجر');
-  await page.locator('#heroShop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
-  await page.evaluate(()=>{showView('home');setLang('fa')});assert.equal(await page.locator('#menu-shop svg').count(),1);
-  await page.locator('#menu-shop').click();assert.equal(await page.locator('#view-shop').isVisible(),true);
+  for(const lang of ['ar','fa']){
+   await page.evaluate(l=>{showView('home');setLang(l)},lang);
+   assert.equal(await page.locator('#headerShopLabel').innerText(),lang==='ar'?'المتجر':'فروشگاه');
+   for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home overflow '+lang+' '+width);
+    assert.equal(await page.locator('a[href="#shop"]:visible,a[href="bookshop.html"]:visible').count(),1);
+    assert.equal(await page.locator('a[href="#courses"]:visible').count(),1);
+    const collisions=await page.evaluate(()=>{
+     const controls=[...document.querySelectorAll('header a,header button,#view-home a,#view-home button,#homeFindInput,footer a,footer button')].filter(el=>el.getClientRects().length);
+     const boxes=controls.map(el=>el.getBoundingClientRect());
+     return controls.filter((el,i)=>boxes.some((b,j)=>i<j&&Math.min(b.right,boxes[i].right)-Math.max(b.left,boxes[i].left)>1&&Math.min(b.bottom,boxes[i].bottom)-Math.max(b.top,boxes[i].top)>1)).map(el=>el.id||el.innerText);
+    });
+    assert.deepEqual(collisions,[],'Control overlap at '+lang+' '+width+': '+collisions.join(','));
+   }
+   await page.setViewportSize({width:390,height:844});
+   await page.locator('#headerShop').click();assert.ok(await page.locator('#view-shop').isVisible());
+  }
+  await page.goto(origin+'/');
+  await page.locator('#homeTopics').click();
+  assert.ok(await page.locator('#topics').isVisible());
+  assert.ok(await page.locator('#topics details[id^="topic-"]').count()>=30);
+  await page.locator('#topic-research summary').click();
+  assert.ok(await page.locator('#topic-research li a').first().isVisible());
+  await page.goto(origin+'/library-roshd-ali-safaei.html');
+  await page.locator('a[href="library.html#topic-growth"]').click();
+  await page.waitForSelector('#topic-growth[open]');
+  assert.ok(await page.locator('#topic-growth a[href="library-roshd-ali-safaei.html"]').isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Catalog overflow');
+  console.log('Single shop, distinct navigation, collision checks at four widths in FA/AR and two-way subject links passed');
+  await page.goto(origin+'/');
   await page.evaluate(()=>showView('home'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator('#headerContact').click();
@@ -240,8 +267,8 @@ const server=http.createServer((req,res)=>{
   await page.goto(origin+'/library-author-nader-ebrahimi.html');assert.ok(await page.locator('a[href="library-kalagh-ha-nader-ebrahimi.html"]').count()>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log('Independent book SEO pages mobile and navigation test passed: '+seo.entries.length+' books plus author hub');
   await page.goto(origin+'/library-author-ali-safaei-haeri.html');
-  assert.equal(await page.locator('.author-paths section').count(),4);
-  assert.ok(new Set(await page.locator('.author-paths ol a').evaluateAll(as=>as.map(a=>a.href))).size>=13);
+  assert.equal(await page.locator('.author-paths,ol').count(),0);
+  assert.ok(new Set(await page.locator('.author-catalog a').evaluateAll(as=>as.map(a=>a.href))).size>=13);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Author page mobile overflow');
   await page.goto(origin+'/');
   await page.locator('#homeFindInput').fill('عین صاد');
@@ -260,7 +287,7 @@ const server=http.createServer((req,res)=>{
   const latestID=await page.evaluate(()=>[...window.NEVISA_CONTENT.books].sort((a,b)=>+b.link.split('/').pop()-a.link.split('/').pop())[0].id);
   assert.equal(await items.first().getAttribute('data-book'),latestID);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Newest books mobile overflow');
-  console.log('Mobile home search, author alias and paths, newest and local reading list in both languages passed');
+  console.log('Mobile home search, author alias and alphabetical catalog, newest and local reading list in both languages passed');
   // Production uses the course catalog and PHP registration, not the legacy static pilot.
   await page.goto(origin+'/');
   const menu=page.locator('a.course-menu:has(#menu-academy)');

@@ -118,20 +118,49 @@ jobs:
                           ftp.cwd('/')
                           ftp.mkd(dirname)
                       finally: ftp.cwd('/')
-                  for name,data in payloads.items():
+                  # Independent guide files only. Never share an FTP connection between threads.
+                  # The main thread publishes navigation and index.html after both groups have verified.
+                  import concurrent.futures
+                  guides=[p for p in extra if p in payloads]
+                  def batch(client,names):
+                      try:
+                          for name in names:
+                              for attempt in range(4):
+                                  try:
+                                      if client is None:client=open_verified()
+                                      publish_one(client,name,payloads[name])
+                                      break
+                                  except transient:
+                                      if client is not None:client.close()
+                                      client=None
+                                      if attempt==3:raise
+                                      print('Transient FTPS failure at '+name+'; rechecking destination before retry',flush=True)
+                                      time.sleep(2**(attempt+1))
+                              print('Verified: '+name,flush=True)
+                          return client
+                      except BaseException:
+                          if client is not None:client.close()
+                          raise
+                  def second_batch(client,names):
+                      client=batch(client,names)
+                      if client is not None:client.close()
+                  stage='publish library guides'
+                  second=None
+                  if len(guides)>40:
+                      try: second=open_verified()
+                      except transient:
+                          print('Second session unavailable; keeping a single verified transfer stream.',flush=True)
+                  if second is None:
+                      ftp=batch(ftp,guides)
+                  else:
+                      with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                          other=pool.submit(second_batch,second,guides[1::2])
+                          ftp=batch(ftp,guides[::2])
+                          other.result()
+                  for name in payloads:
+                      if name in extra:continue
                       stage='publish '+name
-                      for attempt in range(4):
-                          try:
-                              if ftp is None:ftp=open_verified()
-                              publish_one(ftp,name,data)
-                              break
-                          except transient:
-                              if ftp is not None:ftp.close()
-                              ftp=None
-                              if attempt==3:raise
-                              print('Transient FTPS failure at '+name+'; reconnecting with full destination verification, attempt '+str(attempt+2),flush=True)
-                              time.sleep(2**(attempt+1))
-                      print('Verified: '+name,flush=True)
+                      ftp=batch(ftp,[name])
                   print('Publication complete: all allowlisted files verified byte-for-byte; no unrelated files deleted.',flush=True)
               finally:
                   if ftp is not None:ftp.close()

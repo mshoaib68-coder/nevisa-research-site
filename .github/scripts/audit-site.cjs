@@ -115,7 +115,7 @@ check((read('library.html').match(/<article id="book-/g)||[]).length===data.book
 check(read('library.html').includes('href="'+la.joinUrl+'"'),'static public channel');
 check(read('library.html').includes('id="library-item-list"'),'static ItemList metadata');
 check(read('library.html').includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
-check(html.includes('id="seoBaleLibrary"')&&html.includes('id="footerLibraryBale"'),'Bale library visible on homepage and footer');
+check(html.includes('id="footerLibraryBale"')&&html.includes('id="libraryBale"'),'Bale library in footer and books view');
 const seoManifest=JSON.parse(read('data/library-seo.json'));
 const renderedGuides=JSON.parse(html.split('/* guide-paths */')[1].split('/* end-guide-paths */')[0]);
 check(seoManifest.entries.length===Object.keys(renderedGuides).length,'complete book guide index');
@@ -159,12 +159,44 @@ try{
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
- for(const b of data.books){const related=discovery.related(data.books,b);assert.ok(related.length<=3&&related.every(r=>r.id!==b.id&&data.books.includes(r)));assert.equal(new Set(related.map(r=>r.id)).size,related.length);}
+ const graph=discovery.crossIndex(data.books),library=read('library.html');
+ const pageIds=new Set([...library.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
+ assert.ok(graph.topics.length>=30&&graph.byBook.size===data.books.length);
+ for(const g of [...graph.topics,...graph.authors,...graph.categories]){
+  assert.ok(pageIds.has(g.key),'Missing public anchor '+g.key);
+  assert.equal(new Set(g.items.map(b=>b.id)).size,g.items.length);
+  for(const b of g.items)assert.ok(graph.byBook.get(b.id).includes(g));
+  if(g.kind==='topic')assert.deepEqual(discovery.rank(data.books,g.ar).map(b=>b.id),g.items.map(b=>b.id));
+ }
+ for(const b of data.books){
+  const groups=graph.byBook.get(b.id);
+  assert.equal(groups.filter(t=>t.kind==='category').length,1);
+  assert.ok(groups.every(t=>t.items.includes(b)));
+  if(!renderedGuides[b.id])continue;
+  const page=read(renderedGuides[b.id]);
+  for(const facet of groups)assert.ok(page.includes('href="library.html#'+facet.key+'"'),'no return link for '+b.id);
+  const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const about=schema['@graph'].find(x=>x['@type']==='Book').about||[];
+  assert.deepEqual(about.map(t=>t.name),groups.filter(t=>t.kind==='topic').map(t=>t.fa));
+ }
+ // Preserve a descriptive index until the owner confirms the complete 10,000-book collection.
+ // No automatic enabling based on a raw post count, which includes duplicates.
+ for(const filename of ['index.html','library.html','library-author-ali-safaei-haeri.html','library-author-nader-ebrahimi.html',...Object.values(renderedGuides)]){
+  assert.ok(!/(?:سیر مطالعاتی|مسیر(?:های)? مطالع|مسارات (?:مختارة لل)?قراءة|author-paths|homeReadingPilot|برای ادامۀ مطالعه|کتاب‌های دیگر برای مطالعه)/u.test(read(filename)),'Reading sequence is paused: '+filename);
+ }
+ const visible=[html.match(/<header>([\s\S]*?)<\/header>/)[1],html.split('id="view-home"')[1].split('id="view-courses"')[0],html.match(/<footer>([\s\S]*?)<\/footer>/)[1]].join('');
+ const routes=[...visible.matchAll(/\bhref="([^"]+)"/g)].map(x=>x[1]);
+ assert.equal(routes.filter(u=>u==='#shop'||u==='bookshop.html').length,1);
+ assert.equal(new Set(routes).size,routes.length,'Repeated home destination');
+ assert.equal(routes.filter(u=>u==='#about').length,1);
+ assert.equal(routes.filter(u=>u==='#courses').length,1);
+ assert.ok(routes.includes('library.html#topics')&&routes.includes('https://ble.ir/nevisalibrary'));
+ console.log('Public index passed: '+graph.topics.length+' topics, '+graph.authors.length+' repeated authors, '+graph.categories.length+' catalog categories');
  check(!read('data/discovery.js').includes('daneshban-vault'),'public discovery does not access private vault');
  console.log('Discovery checks passed: multilingual query, empty result, valid related links');
 }catch(e){issues.push('Discovery checks: '+e.message)}
 const papers=read('publications.html');
-check(html.includes('id="headerContact"')&&html.includes('id="homeContact"')&&html.includes('id="teamProfiles"'),'prominent contact links');
+check(html.includes('id="headerContact"')&&html.includes('id="homePapers"')&&html.includes('id="teamProfiles"'),'prominent contact links');
 check(papers.includes('میثم شعیب')&&papers.includes('رضا ملازاده یامچی'),'both researcher profiles');
 const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
 for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}

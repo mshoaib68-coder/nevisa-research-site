@@ -34,11 +34,78 @@ const contains=(hay,needle)=>!!needle&&(' '+hay+' ').includes(' '+needle+' ');
 const fieldCache=new WeakMap();
 const fields=b=>{if(!fieldCache.has(b)){const f={title:normalize(b.title),author:normalize(b.author),body:normalize([b.descriptionFa,b.descriptionAr].join(' ')),cat:normalize(b.cat)};f.concepts=new Set(groups.filter(g=>groupHits(f,g)));f.titleWords=new Set(words(b.title));fieldCache.set(b,f);}return fieldCache.get(b);};
 const groupHits=(f,g)=>g.some(t=>contains(f.title,t)||contains(f.body,t)||contains(f.cat,t));
+// Cross-index of public works. Each inclusion is editorial and bound to a stable catalog id.
+// Terms describe subjects or literary forms, never prerequisites, rankings or citations.
+const topicRows=[
+ ['bibliography','کتاب‌شناسی و منبع‌شناسی','الببليوغرافيا وحصر المصادر','bibliography',[13,14,42,60]],
+ ['hadith','اعتبارسنجی حدیث و رجال','نقد الحديث وعلم الرجال','hadith criticism',[22,39,41,44,45,49,51,53]],
+ ['jurisprudence','اجتهاد، اصول فقه و اخباری‌گری','الاجتهاد وأصول الفقه والأخبارية','principles of jurisprudence',[46,48,134,255]],
+ ['interpretation','تفسیر و فهم قرآن','تفسير القرآن وفهمه','quranic interpretation',[52,57,133,138,242,256,257]],
+ ['scripture','مطالعهٔ تطبیقی متون دینی','الدراسة المقارنة للنصوص الدينية','comparative scripture',[1,2,3,4,5,52]],
+ ['movements','بابیه، شیخیه و بهائیت','البابية والشيخية والبهائية','religious movements',[7,8,12,14,47]],
+ ['sufism','تاریخ و اصطلاحات تصوف','تاريخ التصوف ومصطلحاته','sufism',[18,19,126,171,228,244]],
+ ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,156,160,196,202,221,223,224,247]],
+ ['history-method','نقد روایت تاریخی','نقد الرواية التاريخية','historiography',[40,161,192,193,194]],
+ ['war','جنگ در تاریخ و روایت','الحرب في التاريخ والسرد','war and narrative',[74,180,213,218]],
+ ['politics','قدرت و اندیشهٔ سیاسی','السلطة والفكر السياسي','political thought',[24,86,135,162,163,165,168,251]],
+ ['knowledge','شناخت، عقل و ذهن','المعرفة والعقل والذهن','epistemology',[21,36,56,166,186,200,222]],
+ ['philosophy','تاریخ و آموزش فلسفه','تاريخ الفلسفة وتعليمها','history of philosophy',[21,130,146,176,205,212]],
+ ['language','زبان، معنا و ارتباط','اللغة والدلالة والتواصل','language and communication',[51,92,166,195,215,220]],
+ ['poetics','زبان شعر و نقد ادبی','لغة الشعر والنقد الأدبي','literary criticism',[54,91,92,102,164,245]],
+ ['verse','شعر کلاسیک فارسی','الشعر الفارسي الكلاسيكي','classical persian poetry',[29,30,102,136,143,150,198]],
+ ['rumi','آثار و زندگی مولوی','آثار جلال الدين الرومي وحياته','rumi',[29,30,142,143,198]],
+ ['children-lit','ادبیات و تصویرگری کودک','أدب الأطفال ورسوم الكتب','children’s literature',[68,70,72,73,104,211]],
+ ['family','روابط خانوادگی در داستان','العلاقات الأسرية في القصة','family in fiction',[25,26,114,230,236,237]],
+ ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,206,207,223,224,233]],
+ ['letters','نامه و نامه‌نگاری','الرسائل والمراسلات','correspondence',[76,149,196,241]],
+ ['memoir','خاطره و خودزندگی‌نامه','المذكرات والسيرة الذاتية','memoir',[103,128,129,184,213,214,232]],
+ ['science','تاریخ علم و اندیشهٔ علمی','تاريخ العلم والفكر العلمي','science and ideas',[55,167,205]],
+ ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[178,216,231,239,241]],
+ ['research','پژوهش، نگارش و ویرایش علمی','البحث والكتابة والتحرير الأكاديمي','academic writing',[170,177,189,229]],
+ ['tests','منابع و آزمون‌های آموزشی','المراجع والاختبارات التعليمية','educational testing',[117,118,119,120,144,151,152,153,157]],
+ ['psyche','انتخاب و رفتار فردی','الاختيار والسلوك الفردي','choice and behavior',[115,116,140,188,197,225]],
+ ['psychology','هیجان و سلامت روان','الانفعالات والصحة النفسية','mental health',[116,140,173,183,188,226]],
+ ['growth','خودشناسی و رشد اخلاقی','معرفة الذات والنمو الأخلاقي','self knowledge',[239,240,241,243,252,253]],
+ ['business','زندگی حرفه‌ای و کارآفرینی','الحياة المهنية وريادة الأعمال','entrepreneurship',[31,112,128,129,147,175,214]]
+];
+const az=new Intl.Collator('fa',{numeric:true});
+const keyFor=id=>'book-'+String(id).padStart(2,'0');
+const byTopic=new Map(topicRows.flatMap(([key,fa,ar,en,ids])=>[fa,ar,en].map(term=>[normalize(term),new Set(ids.map(keyFor))])));
+function crossIndex(books){
+ const records=new Map(books.map(b=>[b.id,b])),byBook=new Map(books.map(b=>[b.id,[]]));
+ const topics=[],authors=[],categories=[],seen=new Set();
+ const append=(out,key,fa,ar,items,kind)=>{
+  if(!items.length)return;
+  if(seen.has(key)||new Set(items.map(b=>b.id)).size!==items.length)throw Error('Duplicate library group '+key);
+  seen.add(key);
+  const group={key,fa,ar,kind,items:[...items].sort((a,b)=>az.compare(a.title,b.title)||a.id.localeCompare(b.id))};
+  out.push(group);for(const b of items)byBook.get(b.id).push(group);
+ };
+ for(const [key,fa,ar,,ids] of topicRows)append(topics,'topic-'+key,fa,ar,ids.map(n=>records.get(keyFor(n))).filter(Boolean),'topic');
+ const writers=new Map(),cats=new Map();
+ for(const b of books){
+  if(!cats.has(b.cat))cats.set(b.cat,[]);
+  cats.get(b.cat).push(b);
+  if(!b.author?.trim()||b.author==='جمعی از نویسندگان')continue;
+  if(!writers.has(b.author))writers.set(b.author,[]);
+  writers.get(b.author).push(b);
+ }
+ for(const [name,items] of writers)if(items.length>1){
+  const id=items.map(x=>x.id).sort((a,b)=>az.compare(a,b))[0];
+  append(authors,'writer-'+id,name,name,items,'author');
+ }
+ for(const [cat,items] of cats)append(categories,'category-'+(categories.length+1),cat,cat,items,'category');
+ for(const groups of [topics,authors,...byBook.values()])groups.sort((a,b)=>az.compare(a.fa,b.fa));
+ return {byBook,topics,authors,categories};
+}
+
 function rank(books,query,category='همه'){
- const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفائی حائری|علی صفایی حایری|علی صفائی حایری|علی صفایی حائری|صفائی حائری)(?= |$)/gu,'$1علی صفایی حائری');
+ const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفا[یئ]ی (?:ال)?حا[یئ]ری|صفا[یئ]ی حا[یئ]ری)(?= |$)/gu,'$1علی صفایی حائری');
  const terms=[...new Set(words(q))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
  let list=books.filter(b=>category==='همه'||b.cat===category);
  if(!q)return list;
+ const facet=byTopic.get(q);
+ if(facet)return list.filter(b=>facet.has(b.id)).sort((a,b)=>az.compare(a.title,b.title));
  // A specific title, author or multi-word title fragment beats partial token matches.
  // Preserve the expanded multilingual search when the literal phrase is absent.
  if(q.includes('علی صفایی حائری')){
@@ -66,15 +133,6 @@ function rank(books,query,category='همه'){
   return {b,i,score};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.b);
 }
-function related(books,b,limit=3){
- const f=fields(b),terms=new Set(words(b.title+' '+b.descriptionFa+' '+b.descriptionAr)),matched=[...f.concepts];
- return books.filter(x=>x.id!==b.id&&x.link!==b.link).map(x=>{
-  const a=fields(x),shared=matched.filter(g=>a.concepts.has(g)).length;
-  const overlap=[...a.titleWords].filter(t=>terms.has(t)).length;
-  const author=!!f.author&&a.author===f.author;
-  const same=x.cat===b.cat;
-  return {b:x,score:shared*3+overlap*2+(author?5:0)+(same?1:0),strong:shared||overlap||author};
- }).filter(x=>x.strong&&x.score>=3).sort((a,b)=>b.score-a.score||a.b.id.localeCompare(b.b.id)).slice(0,limit).map(x=>x.b);
-}
-return {normalize,rank,related};
+// Disable ordered suggestions on previously cached copies of the home page.
+return {normalize,rank,crossIndex,related:()=>[]};
 });
