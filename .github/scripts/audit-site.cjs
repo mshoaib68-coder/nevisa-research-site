@@ -181,8 +181,8 @@ try{
  }
  // Preserve a descriptive index until the owner confirms the complete 10,000-book collection.
  // No automatic enabling based on a raw post count, which includes duplicates.
- for(const filename of ['index.html','library.html','library-author-ali-safaei-haeri.html','library-author-nader-ebrahimi.html',...Object.values(renderedGuides)]){
-  assert.ok(!/(?:سیر مطالعاتی|مسیر(?:های)? مطالع|مسارات (?:مختارة لل)?قراءة|author-paths|homeReadingPilot|برای ادامۀ مطالعه|کتاب‌های دیگر برای مطالعه)/u.test(read(filename)),'Reading sequence is paused: '+filename);
+ for(const filename of ['index.html','academy.html','library.html','library-author-ali-safaei-haeri.html','library-author-nader-ebrahimi.html',...Object.values(renderedGuides)]){
+  assert.ok(!/(?:سیر مطالعاتی|مسیر(?:های)? مطالع|مسارات (?:مختارة لل)?قراءة|author-paths|homeReadingPilot|برای ادام[هۀ]ٔ? مطالعه|کتاب‌های دیگر برای مطالعه)/u.test(read(filename)),'Reading sequence is paused: '+filename);
  }
  const visible=[html.match(/<header>([\s\S]*?)<\/header>/)[1],html.split('id="view-home"')[1].split('id="view-courses"')[0],html.match(/<footer>([\s\S]*?)<\/footer>/)[1]].join('');
  const routes=[...visible.matchAll(/\bhref="([^"]+)"/g)].map(x=>x[1]);
