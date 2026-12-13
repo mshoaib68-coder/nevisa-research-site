@@ -119,6 +119,30 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksSort').inputValue(),'best');
   await page.locator('#booksSearch').fill('انيس الاعلام جلد ٣');
   assert.equal(await page.locator('#booksGrid article').first().getAttribute('data-book'),'book-03');
+  assert.equal(await page.locator('#booksGrid article').count(),1);
+  // Real browser back, without BFCache. The native form and the rendered list
+  // must agree even if the user left a filtered result by following a guide.
+  await page.goto(origin+'/#books');
+  await page.locator('#booksSearch').fill('نگاهی به شعر اجتماعی');
+  assert.equal(await page.locator('#booksGrid article').count(),1);
+  await page.locator('#booksSearch').fill('رشد');
+  await page.locator('#booksScope').selectOption('guide');
+  await page.locator('#booksSort').selectOption('az');
+  await page.locator('#booksGrid h3 a[href="library-roshd-ali-safaei.html"]').click();
+  assert.ok((await page.locator('h1').innerText()).includes('علی صفایی حائری'));
+  await page.goBack();
+  await page.waitForFunction(()=>document.querySelector('#booksGrid article h3')?.textContent==='رشد');
+  assert.equal(await page.locator('#booksSearch').inputValue(),'رشد');
+  assert.equal(await page.locator('#booksScope').inputValue(),'guide');
+  assert.equal(await page.locator('#booksSort').inputValue(),'az');
+  assert.equal(await page.locator('#booksGrid article').count(),1);
+  assert.equal(page.url(),origin+'/#books');
+  await page.locator('#booksReset').click();
+  await page.locator('#booksMore').click();
+  await page.locator('#booksGrid article h3 a[href^="library-"]').first().click();
+  await page.goBack();
+  await page.waitForFunction(()=>document.querySelectorAll('#booksGrid article').length===48);
+  assert.equal(await page.locator('#booksSearch').inputValue(),'');
   await page.locator('#booksReset').click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await showAllBooks();

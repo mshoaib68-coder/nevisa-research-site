@@ -287,7 +287,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <script src="data/content.js?v=88e3646e1cd3"></script>
-<script src="data/discovery.js?v=23ab30350e0e"></script>
+<script src="data/discovery.js?v=0ae1507ef164"></script>
 <script src="data/shop.js?v=be89b0187a01"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -625,6 +625,35 @@ function setLang(l){
 }
 function renderBooksTabs2(){const cats = booksCats[curLang]; document.getElementById('booksTabs').innerHTML = cats.map(c=>`<button aria-pressed="${c===activeBookCat}" class="tab ${c===activeBookCat?'active':''}" onclick="setBookCat('${c}')">${c}</button>`).join('');}
 
+// Preserve each list in its own browser history entry. Queries never enter URLs,
+// analytics or local storage. Restore after native form recovery.
+function saveBookList(event){
+ if(window.location.hash!=='#books'||!event.target.closest('a[href^="library"]')||event.defaultPrevented||
+   event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const list={q:document.getElementById('booksSearch').value,scope:document.getElementById('booksScope').value,
+  sort:document.getElementById('booksSort').value,category:booksCats[curLang].indexOf(activeBookCat),
+  shown:booksShown,y:window.scrollY};
+ try{history.replaceState({...history.state,nevisaBooks:list},'')}catch{}
+}
+document.getElementById('booksGrid').addEventListener?.('click',saveBookList);
+function restoreBookList(){
+ if(window.location.hash!=='#books')return;
+ const saved=history.state?.nevisaBooks;
+ if(!saved||typeof saved.q!=='string'||!['all','guide','bale'].includes(saved.scope)||
+    !['best','new','az'].includes(saved.sort)||!Number.isInteger(saved.category)||
+    !booksCats[curLang][saved.category]||!Number.isSafeInteger(saved.shown)||saved.shown<0)return;
+ document.getElementById('booksSearch').value=saved.q;
+ document.getElementById('booksScope').value=saved.scope;
+ document.getElementById('booksSort').value=saved.sort;
+ activeBookCat=booksCats[curLang][saved.category];
+ booksShown=Math.min(books.length,saved.shown);
+ renderBooksTabs2();renderBooks(false,true);
+ if(Number.isFinite(saved.y))window.scrollTo({top:Math.max(0,saved.y),behavior:'instant'});
+ try{const state={...history.state};delete state.nevisaBooks;history.replaceState(state,'')}catch{}
+}
+window.addEventListener?.('pageshow',()=>{
+ if(window.location.hash==='#books')window.requestAnimationFrame(restoreBookList);
+});
 let initialLanguage='fa';
 try{initialLanguage=localStorage.getItem('nevisa-lang')||'fa';}catch{}
 setLang(initialLanguage);

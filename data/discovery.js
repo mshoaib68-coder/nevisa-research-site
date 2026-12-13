@@ -36,8 +36,15 @@ const fields=b=>{if(!fieldCache.has(b)){const f={title:normalize(b.title),author
 const groupHits=(f,g)=>g.some(t=>contains(f.title,t)||contains(f.body,t)||contains(f.cat,t));
 function rank(books,query,category='همه'){
  const q=normalize(query),terms=[...new Set(words(query))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
- const list=books.filter(b=>category==='همه'||b.cat===category);
+ let list=books.filter(b=>category==='همه'||b.cat===category);
  if(!q)return list;
+ // A specific title, author or multi-word title fragment beats partial token matches.
+ // Preserve the expanded multilingual search when the literal phrase is absent.
+ const specific=list.filter(b=>{
+  const f=fields(b);
+  return f.title===q||f.author===q||(terms.length>=2&&(contains(f.title,q)||contains(f.author,q)));
+ });
+ if(specific.length)list=specific;
  return list.map((b,i)=>{
   const f=fields(b);let score=0,exact=0;
   if(f.title===q)score+=80;
