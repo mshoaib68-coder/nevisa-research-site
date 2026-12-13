@@ -77,6 +77,32 @@ def targets_for(mode):
         return targets
     raise ValueError("Unknown mode")
 
+def preverified_guides(paths, sha, *, fetch=urllib.request.urlopen, budget=140):
+    """Avoid FTPS reads for guides already byte-matched over fresh HTTPS.
+    Any error, redirect, timeout, missing file or ambiguity falls back to FTPS.
+    Both full post-deploy passes still run independently.
+    """
+    if not re.fullmatch(r"[a-f0-9]{40}", sha):
+        raise ValueError("Invalid release SHA")
+    deadline = time.monotonic() + budget
+    def match(path):
+        if time.monotonic() >= deadline or not re.fullmatch(r"library-[a-z0-9-]+\.html",path):
+            return None
+        url = BASE + path + "?preflight=" + sha
+        request = urllib.request.Request(url, headers={"Cache-Control":"no-cache"})
+        try:
+            expected = pathlib.Path(path).read_bytes()
+            if not expected or len(expected) > 1024*1024:
+                return None
+            with fetch(request,timeout=7) as response:
+                if response.status==200 and response.url==url and response.read(len(expected)+1)==expected:
+                    return path
+        except Exception:
+            pass
+        return None
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        return {path for path in pool.map(match, paths) if path}
+
 def run(mode):
     targets = targets_for(mode)
     max_bytes = 16 * 1024 * 1024 if mode == "release" else 4 * 1024 * 1024
@@ -98,6 +124,21 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_preflight_fallbacks(self):
+        import io
+        from unittest.mock import patch
+        def fetch(req,timeout):
+            if 'error.html' in req.full_url:
+                raise TimeoutError()
+            r=io.BytesIO(b"right" if "wrong.html" not in req.full_url else b"right+")
+            r.status=200
+            r.url=req.full_url if 'redirect.html' not in req.full_url else BASE
+            return r
+        names=['library-'+name+'.html' for name in ['ok','error','wrong','redirect']]+['index.html','library-../test.html']
+        with patch.object(pathlib.Path,'read_bytes',return_value=b'right'):
+            self.assertEqual(preverified_guides(names,'1'*40,fetch=fetch),{'library-ok.html'})
+            self.assertFalse(preverified_guides(names,'1'*40,fetch=fetch,budget=0))
+
     def test_git_blob_version(self):
         self.assertEqual(asset_version(b''), 'e69de29bb2d1')
 

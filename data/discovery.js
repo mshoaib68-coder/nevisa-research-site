@@ -1,7 +1,7 @@
 /* Public catalog discovery only. No private corpus, credentials, network or tracking. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.NEVISA_DISCOVERY=api;})(typeof window==='object'?window:globalThis,function(){
 'use strict';
-const normalize=s=>String(s||'').normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f\u0670\u0640\u202a-\u202e\u2066-\u2069]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const normalize=s=>String(s||'').normalize('NFKC').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f\u0670\u0640\u202a-\u202e\u2066-\u2069]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const groups=[
  ['فقه','الفقه','فقهای','فقها','fiqh','islamic jurisprudence'],
  ['اصول فقه','أصول الفقه','usul al fiqh','principles of jurisprudence'],
@@ -40,8 +40,11 @@ function rank(books,query,category='همه'){
  if(!q)return list;
  return list.map((b,i)=>{
   const f=fields(b);let score=0,exact=0;
-  if(f.title.includes(q))score+=20;
+  if(f.title===q)score+=80;
+  else if(f.title.includes(q))score+=20;
+  else if(q.length>=3&&f.title.replaceAll(' ','').includes(q.replaceAll(' ','')))score+=18;
   if(f.author.includes(q))score+=16;
+  else if(q.length>=3&&f.author.replaceAll(' ','').includes(q.replaceAll(' ','')))score+=14;
   if(f.body.includes(q))score+=8;
   if(f.cat===q)score+=7;
   for(const t of terms){let hit=false;for(const [k,w] of [['title',5],['author',4],['body',2],['cat',2]])if(contains(f[k],t)){score+=w;hit=true;}if(hit)exact++;}

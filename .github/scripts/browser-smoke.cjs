@@ -79,6 +79,13 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksTabs .active').innerText(),'فقه');
   const expectedBooks=await page.evaluate(()=>window.NEVISA_CONTENT.books.length);
   await page.evaluate(()=>{setBookCat('همه');showView('books')});
+  assert.equal(await page.locator('#booksGrid article').count(),Math.min(24,expectedBooks));
+  async function showAllBooks(){
+   for(let n=0;n<Math.ceil(expectedBooks/24)&&await page.locator('#booksMore').isVisible();n++)await page.locator('#booksMore').click();
+   assert.equal(await page.locator('#booksMore').isVisible(),false);
+  }
+  await showAllBooks();
+  assert.equal(new Set(await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(row=>row.dataset.book))).size,expectedBooks);
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   assert.equal(await page.locator('#booksGrid article a[href^="https://t.me/"]').count(),expectedBooks);
   assert.ok((await page.locator('#libraryJoin').getAttribute('href')).startsWith('https://t.me/NevisaLibrary'));
@@ -96,6 +103,25 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksSearch').fill('zzunknownzz');assert.equal(await page.locator('#booksEmpty').isVisible(),true);
   await page.locator('#booksSearch').fill('');
   assert.ok(await page.locator('#booksGrid .related-books a').count()>0);
+  await page.locator('#booksScope').selectOption('bale');
+  assert.equal(await page.locator('#booksGrid a[data-bale-channel="true"]').count(),Math.min(expectedBale,24));
+  await page.evaluate(()=>setLang('ar'));
+  assert.equal(await page.locator('#booksScope').inputValue(),'bale');
+  await showAllBooks();
+  assert.equal(await page.locator('#booksGrid article').count(),expectedBale);
+  await page.locator('#booksScope').selectOption('guide');
+  assert.equal(await page.locator('#booksGrid article h3 a[href^="library-"]').count(),24);
+  await page.locator('#booksSort').selectOption('new');
+  const actual=await page.locator('#booksGrid article a[href^="https://t.me/"]').evaluateAll(links=>links.map(a=>Number(a.href.split('/').pop())));
+  assert.deepEqual(actual,[...actual].sort((a,b)=>b-a));
+  await page.locator('#booksReset').click();
+  assert.equal(await page.locator('#booksScope').inputValue(),'all');
+  assert.equal(await page.locator('#booksSort').inputValue(),'best');
+  await page.locator('#booksSearch').fill('انيس الاعلام جلد ٣');
+  assert.equal(await page.locator('#booksGrid article').first().getAttribute('data-book'),'book-03');
+  await page.locator('#booksReset').click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await showAllBooks();
   await page.evaluate(()=>setLang('ar'));
   assert.equal(await page.locator('#booksGrid article').count(),expectedBooks);
   assert.equal(await page.locator('#libraryBale').innerText(),'المكتبة على بله');

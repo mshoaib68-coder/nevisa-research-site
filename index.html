@@ -81,11 +81,36 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 .hero-actions{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:10px;margin-top:20px}.hero-actions .btn{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px}.hero-actions button{background:#fff}.hero-actions .course-entry{background:#e8f3f1;color:#075c55;border:1.5px solid #0d6e66}.course-icon{flex:none}.menu{align-items:center;gap:12px 22px}.menu a{min-height:44px;display:inline-flex;align-items:center}.menu .course-menu{gap:6px;color:#0d6e66}.home-spotlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.home-spotlights .shop-spotlight{margin:0;height:100%}.course-spotlight{background:#edf6f3;border-color:#b6d4ca}.home-spotlights .shop-spotlight p{max-width:none}.course-catalog{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;margin-top:24px}.course-feature{border-inline-start:4px solid #0d6e66}.course-feature p,.course-catalog p{margin-inline:0;max-width:66ch}.course-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.course-meta span{background:#e8f3f1;color:#075c55;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}.course-catalog .btn{margin-inline:0}.home-resources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}.home-resources>.panel{margin-top:0!important;text-align:start!important}.home-reading-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:start}.home-reading-groups>div{padding:16px;background:#f8faf9;border:1px solid #e4e2dd;border-radius:12px}.home-reading-groups ul{padding-inline-start:22px}.home-reading-groups a{overflow-wrap:anywhere}.hero a:focus-visible,.course-catalog a:focus-visible{outline:3px solid #ad7416;outline-offset:3px}
 @media(max-width:1050px){.home-spotlights .shop-spotlight{flex-direction:column;align-items:stretch}.home-spotlights .shop-spotlight-link{width:100%}.home-reading-groups{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.wrap{padding-inline:12px}.view{margin-top:20px}.hero{padding:22px 14px}.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero-actions .btn{font-size:14px!important;padding:10px 8px;white-space:normal}.hero-actions .btn:first-child{grid-column:1/-1}.home-spotlights,.home-resources,.home-reading-groups,.course-catalog{grid-template-columns:1fr}.menu{gap:6px 16px;padding-top:16px;margin-top:20px}.menu a{font-size:14px}.course-catalog .panel{padding:18px}.home-spotlights{margin-top:18px}}
+#view-books .book-tools{margin:14px 0 8px;padding:18px;border:1px solid #cde2df;border-radius:18px;background:#edf6f4}
+#view-books .controls{margin:0;align-items:center}
+#booksSearch{flex:3 1 260px;min-width:0;border-color:#9fbeba;min-height:48px}
+#view-books .controls select{flex:1 1 152px;min-width:0;min-height:48px;font-family:inherit}
+#booksReset,#booksMore{min-height:46px;font:inherit;font-weight:700;cursor:pointer}
+#booksReset{border:0;color:#075b56;background:transparent;text-decoration:underline;text-underline-offset:5px}
+#booksTabs{gap:7px;margin:16px 0 0}#booksTabs .tab{padding:6px 13px;min-height:40px;font-size:14px}
+#booksResultCount{font-weight:700;color:#183152;margin:16px 0 0}
+#view-books :focus-visible{outline:3px solid #b65a18;outline-offset:3px}
+#booksGrid .card{padding:20px;min-width:0;overflow-wrap:anywhere}
+#booksGrid h3{font-size:19px;line-height:1.75;margin:8px 0}
+#booksGrid h3 a{color:#153658;text-decoration-color:#82b7ad;text-underline-offset:5px}
+#booksGrid h3 a:hover{color:#075b56}
+#booksGrid .book-topic{color:#075b56;font-size:13px;font-weight:700}
+#booksGrid .book-author{color:#455970;margin:0 0 10px}
+#booksGrid .related-books{border-top:1px solid #e3ebe9;padding-top:10px}
+#booksGrid .related-books strong{display:block;color:#425970}
+#booksGrid .foot a{min-height:44px;display:inline-flex;align-items:center}
+#booksGrid .card p{color:#425265}
+#booksMore{display:block;margin:24px auto;border:0}#booksMore[hidden]{display:none}
+.book-channels{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:12px 0 16px;font-size:14px}
+.book-channels a{color:#075b56;font-weight:700;text-underline-offset:4px}
+#booksPolicy{font-size:14px;color:#435773}
+@media(max-width:600px){#view-books .book-tools{padding:12px}#booksSearch{flex-basis:100%}#view-books .controls select{width:100%;flex-basis:100%}#booksTabs{max-height:132px;overflow-y:auto;padding:4px}#booksReset{min-height:36px}#booksGrid .card{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="head">
-<span class="logo" onclick="showView('home')">نویسا پژوهش</span><div class="header-actions"><a class="header-shop" id="headerShop" href="#shop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="headerShopLabel">فروشگاه</span></a><a class="small-btn" id="headerContact" onclick="showView('about')" href="#about">ارتباط با ما</a> <button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
+<span class="logo" onclick="showView('home');location.hash='home'">نویسا پژوهش</span><div class="header-actions"><a class="header-shop" id="headerShop" href="#shop" onclick="showView('shop')"><svg class="shop-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="headerShopLabel">فروشگاه</span></a><a class="small-btn" id="headerContact" onclick="showView('about')" href="#about">ارتباط با ما</a> <button class="small-btn" onclick="setLang('fa')">فارسی</button> <button class="small-btn" onclick="setLang('ar')">العربية</button></div>
 </div></header>
 
 <div class="wrap">
@@ -138,7 +163,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 <section class="panel"><h2 id="courseLearningTitle">از مطالعه تا یادگیری</h2><p id="courseLearningText">درس‌ها را به ترتیب مطالعه کنید، آموخته‌هایتان را در آزمون بسنجید و مسیر پیشرفت خود را دنبال کنید.</p><h3 id="courseMoreTitle">آموزش‌های پژوهشی</h3><p id="courseMoreText">برای تقویت مهارت‌های پژوهشی، راهنمای روش تحقیق و مقاله‌نویسی نویسا را نیز مطالعه کنید.</p><a class="btn btn-line" href="research-training.html" id="courseMoreLink">مشاهده راهنمای پژوهش</a></section>
 </div></div>
 <div class="view" id="view-services">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="servicesTitle">خدمات تخصصی نویسا پژوهش</h2>
 <p class="sub" id="servicesIntro">خدمت موردنیاز را انتخاب کنید و برای بررسی جزئیات، هزینه و زمان تحویل با مدیر نویسا در ارتباط باشید.</p>
 <div class="grid" id="servicesGrid"></div>
@@ -151,7 +176,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <div class="view" id="view-roadmap">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="roadmapTitle">نقشهٔ راه</h2>
 <p class="sub" id="roadmapSub">چهار مرحله، به ترتیب. روی هر مرحله بزنید تا گرهٔ رایج آن، چک‌لیست سه‌گامی و پست‌های همان مرحله را ببینید.</p>
 <div class="tabs" id="tabs"></div>
@@ -159,7 +184,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <div class="view" id="view-archive">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="archiveTitle">آرشیو نکات</h2>
 <p class="sub" id="archiveSub">همهٔ نکته‌ها از پست‌های منتشرشدهٔ کانال‌ها هستند. جست‌وجو کنید، بر اساس موضوع یا زبان فیلتر کنید، پیش از رفتن به تلگرام، گام عملی هر نکته را بخوانید.</p>
 <div class="controls">
@@ -172,21 +197,27 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <div class="view" id="view-books">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="booksTitle">کتابخانه</h2>
-<div class="controls">
-<input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="جست‌وجو بر اساس عنوان، نویسنده یا موضوع…" oninput="renderBooks()">
+<div class="book-tools">
+<div class="controls" role="search">
+<input id="booksSearch" aria-label="جست‌وجوی کتاب" type="search" placeholder="عنوان، نویسنده یا موضوع" oninput="renderBooks()" aria-controls="booksGrid">
+<select id="booksScope" aria-label="دسترسی" onchange="renderBooks()"><option value="all">همۀ منابع</option><option value="bale">موجود در بله</option><option value="guide">دارای راهنمای مطالعه</option></select>
+<select id="booksSort" aria-label="ترتیب نمایش" onchange="renderBooks()"><option value="best">مرتبط‌ترین</option><option value="new">تازه‌های کانال</option><option value="az">الفبای عنوان</option></select>
+<button id="booksReset" type="button" onclick="clearBooks()">پاک کردن فیلترها</button>
 </div>
 <div class="tabs" id="booksTabs"></div>
-<p><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a></p>
-<p class="sub" id="booksPolicy">منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید. همه پیوندهای اصلی در تلگرام در دسترس‌اند؛ نسخه‌های منتقل‌شده را می‌توانید در کانال کتابخانه در بله نیز بیابید. عضویت اختیاری است.</p><p><a class="btn btn-teal" id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">کتابخانه در تلگرام</a> <a class="btn btn-line" id="libraryBale" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">کتابخانه در بله</a></p>
 <p id="booksResultCount" role="status" aria-live="polite"></p>
+</div>
+<div class="book-channels"><a id="libraryStaticLink" href="library.html">فهرست کامل معرفی منابع کتابخانه</a><a id="libraryJoin" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">کتابخانه در تلگرام</a><a id="libraryBale" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">کتابخانه در بله</a></div>
+<p id="booksPolicy">پیوند تلگرام، پیام کتاب را باز می‌کند. برای یافتن نسخهٔ بله، عنوان را در کانال کتابخانه جست‌وجو کنید.</p>
 <div class="grid" id="booksGrid"></div>
+<button type="button" class="btn btn-teal" id="booksMore" hidden onclick="renderBooks(true)" aria-controls="booksGrid">نمایش بیشتر</button>
 <p id="booksEmpty" role="status" style="display:none;color:#6B7280"></p>
 </div>
 
 <div class="view" id="view-about">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="aboutTitle">مدیران نویسا و ارتباط با ما</h2>
 <p id="aboutMission">نویسا پژوهش، آموزش روش تحقیق و نگارش علمی برای دانشجویان ارشد و دکتری و پژوهشگران فارسی و عرب‌زبان است.</p>
 <div class="grid" id="teamProfiles"><article class="card manager-card"><h3><a href="meisam-shoaib.html">میثم شعیب</a></h3><p id="teamBio1">پژوهشگر و مدرس دانشگاه</p><p class="profile-links"><a class="small-btn teal" data-profile="scholar" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=ar&amp;user=5bfZoDsAAAAJ" target="_blank" rel="noopener" lang="en" dir="ltr">Google Scholar</a> <a class="small-btn" data-profile="magiran" href="https://www.magiran.com/author/profile/457370/%D9%85%DB%8C%D8%AB%D9%85-%D8%B4%D8%B9%DB%8C%D8%A8" target="_blank" rel="noopener">مگیران</a> <a class="small-btn" data-profile="noormags" href="https://www.noormags.ir/view/fa/creator/250004/%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8" target="_blank" rel="noopener">نورمگز</a> <a class="small-btn" data-profile="civilica" href="https://civilica.com/search/paper/n-%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8/" target="_blank" rel="noopener">سیویلیکا</a> <a class="small-btn" data-profile="ensani" href="https://ensani.ir/fa/article/author/170297" target="_blank" rel="noopener">پرتال جامع علوم انسانی</a> <a class="small-btn" data-profile="orcid" href="https://orcid.org/0000-0003-2904-9601" target="_blank" rel="noopener" lang="en" dir="ltr">ORCID</a></p></article>
@@ -194,13 +225,13 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <div class="view" id="view-faq">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="faqTitle">پرسش‌های پرتکرار</h2>
 <div id="faqList"></div>
 </div>
 
 <div class="view" id="view-shop">
-<button class="back" onclick="showView('home')">← بازگشت به صفحهٔ اصلی</button>
+<button class="back" onclick="showView('home');location.hash='home'">← بازگشت به صفحهٔ اصلی</button>
 <h2 id="shopTitle">فروشگاه نویسا</h2>
 <p class="sub" id="shopIntro">درس‌نامه‌ها، کتاب‌ها و پاورپوینت‌های آموزشی؛ منابع رایگان و محصولات قابل سفارش.</p>
 <section class="panel" style="margin:16px 0"><h3 id="bookShopTitle">کتاب‌های تخصصی با قیمت ویژه نویسا</h3><p id="bookShopIntro">معرفی کتاب و قیمت ویژه نویسا، همراه با مشخصات نشر، جلد و نمونه مطالعه در صورت دسترسی؛ سفارش و تحویل با هماهنگی مستقیم مدیر.</p><p><button class="btn btn-teal" id="bookShopFilter" onclick="showSaleBooks()">مشاهده کتاب‌های عرضه‌شده برای فروش</button> <button class="btn btn-line" id="allShopFilter" onclick="showAllShop()">همه محصولات</button></p><!-- book-pages:start --><p class="book-page-links"><a class="small-btn" href="book-do-qarn-sokut.html">دو قرن سکوت</a> <a class="small-btn" href="book-symphony-of-the-dead.html">سمفونی مردگان</a> <a class="small-btn" href="book-shohar-e-ahu-khanom.html">شوهر آهو خانم</a> <a class="small-btn" href="book-one-hundred-years-of-solitude.html">صد سال تنهایی</a> <a class="small-btn" href="book-constitutional-history-iran-1.html">تاریخ مشروطه ایران — جلد اول</a> <a class="small-btn" href="book-constitutional-history-iran-2.html">تاریخ مشروطه ایران — جلد دوم</a></p><!-- book-pages:end --></section><p><a class="btn btn-line" id="staticBookshop" href="bookshop.html">فهرست مستقل کتاب‌های فروشی</a></p><div class="controls shop-controls">
@@ -256,7 +287,7 @@ footer{margin-top:80px;border-top:1px solid #E4E2DD;padding-top:20px;color:#6B72
 </div>
 
 <script src="data/content.js?v=16cca1036172"></script>
-<script src="data/discovery.js?v=001e77fbc14b"></script>
+<script src="data/discovery.js?v=23ab30350e0e"></script>
 <script src="data/shop.js?v=be89b0187a01"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -267,7 +298,8 @@ function showView(id){
 const target = document.getElementById('view-'+id); if(!target || !target.classList.contains('view')) return;
 document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
 target.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
+if(id==='books'&&!booksReady)renderBooks();
+window.scrollTo({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 const roadmap = window.NEVISA_CONTENT.roadmap;
 const library = window.NEVISA_CONTENT.library;
@@ -301,20 +333,63 @@ function setLibraryJoin(){const e=document.getElementById('libraryJoin');const u
 let activeBookCat = 'همه';
 function renderBooksTabs(){renderBooksTabs2();}
 function setBookCat(c){activeBookCat=c;renderBooksTabs();renderBooks();}
-function renderBooks(){
- const q=normalizeSearch(document.getElementById('booksSearch').value||'');
- const selectedCategory=booksCats.fa[booksCats[curLang].indexOf(activeBookCat)]||'همه';
- const list=window.NEVISA_DISCOVERY.rank(books,q,selectedCategory);
- const count=document.getElementById('booksResultCount');if(count)count.textContent=curLang==='ar'?list.length+' مصدر':list.length+' منبع';
- document.getElementById('booksGrid').innerHTML=list.map(b=>{
- const ar=curLang==='ar',name=b.author||'',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
- const related=window.NEVISA_DISCOVERY.related(books,b,3);
- const suggestions=related.length?'<p class="related-books"><strong>'+(ar?'مصادر ذات صلة':'منابع مرتبط از نظر موضوع یا نویسنده')+'</strong> '+related.map(r=>'<a href="library.html#'+escapeHtml(r.id)+'">'+escapeHtml(r.title)+'</a>').join(' · ')+'</p>':'';
- return '<article class="card"><div><h3>'+escapeHtml(b.title)+'</h3><p>'+escapeHtml(name?name+' — '+cat:cat)+'</p>'+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الملف من تلغرام':'دریافت فایل از تلگرام')+'</a>'+(baleBookAvailable(b)?' <a class="small-btn" data-bale-channel="true" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">'+(ar?'البحث عن الكتاب في قناة بله':'یافتن کتاب در کانال بله')+'</a>':' <a class="small-btn" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">'+(ar?'قناة المكتبة على بله (لم يُؤكَّد النقل)':'کتابخانه در بله (انتقال تأیید نشده)')+'</a>')+'</div></article>';
- }).join('');
- const empty=document.getElementById('booksEmpty');if(empty){empty.style.display=list.length?'none':'block';empty.textContent=curLang==='ar'?'لا توجد مصادر بهذا البحث.':'منبعی مطابق این جست‌وجو یافت نشد.';}
+const bookGuides=/* guide-paths */{"book-68":"library-kalagh-ha-nader-ebrahimi.html","book-61":"library-yek-asheghaneh-aram-nader-ebrahimi.html","book-76":"library-chehel-nameh-nader-ebrahimi.html","book-25":"library-cheragh-ha-zoya-pirzad.html","book-26":"library-adat-mikonim-zoya-pirzad.html","book-114":"library-ghorur-va-taassob-jane-austen.html","book-135":"library-ghaleh-heyvanat-george-orwell.html","book-182":"library-mohakemeh-franz-kafka.html","book-199":"library-pirmard-va-darya-hemingway.html","book-211":"library-shazdeh-koochooloo-saint-exupery.html","book-225":"library-theory-choice-william-glasser.html","book-229":"library-rahnamaye-pajoohesh-elmi.html","book-77":"library-atash-bedoon-dood-nader-ebrahimi-1.html","book-129":"library-ebn-mashghaleh-nader-ebrahimi.html","book-128":"library-abolmashaghel-nader-ebrahimi.html","book-130":"library-mardi-dar-tabid-abadi-nader-ebrahimi.html","book-73":"library-mosavarsazi-ketab-koodakan-nader-ebrahimi.html","book-30":"library-kolliyat-divan-shams-molana.html","book-169":"library-maktub-paulo-coelho.html","book-183":"library-ravanshenasi-ezzat-nafs-branden.html","book-134":"library-tarikh-feqh-va-foqaha-gorji.html","book-177":"library-rahnamaye-virayesh-dorostnevisi-zolfaghari.html","book-206":"library-sinuhe-mika-waltari-1.html","book-218":"library-jang-chehre-zanane-nadarad-alexievich.html","book-06":"library-mabani-nazari-tamaddon-gharb-davari.html","book-19":"library-sarcheshmeh-tasavvof-nafisi.html","book-23":"library-khandanha-hokoomatgar-iran-agheli.html","book-24":"library-michel-foucault-danesh-ghodrat-zeymaran.html","book-29":"library-tarjiat-molavi.html","book-33":"library-resaleh-delgosha-obeid-zakani.html","book-54":"library-vazhehnameh-honar-shaeri-mirsadeghi.html","book-56":"library-se-resaleh-falsafi-mollasadra.html","book-62":"library-ronevesht-bedoone-asl-nader-ebrahimi.html","book-63":"library-hekayat-ezhdeha-nader-ebrahimi.html","book-66":"library-vosat-manaye-entezar-nader-ebrahimi.html","book-67":"library-ensan-jenayat-ehtemal-nader-ebrahimi.html","book-69":"library-door-az-khaneh-nader-ebrahimi.html","book-70":"library-baran-aftab-ghesseh-kashi-nader-ebrahimi.html","book-71":"library-sahargahan-homafaran-nader-ebrahimi.html","book-72":"library-pedar-chera-tooye-khaneh-nader-ebrahimi.html","book-75":"library-yek-sood-bavarnakardani-nader-ebrahimi.html","book-85":"library-ghadam-bekheyr-yousef-alikhani.html","book-87":"library-adab-bigharari-yaghoub-yadali.html","book-88":"library-safar-shak-soal-dastan-kianoush.html","book-91":"library-parvin-etesami-mahmoud-kianoush.html","book-92":"library-sher-zaban-koodaki-ensan-kianoush.html","book-102":"library-ba-negahi-digar-robaiyat-kianoush.html","book-103":"library-baradar-inha-ra-benevis-kianoush.html","book-113":"library-heyvan-andishmand-robert-merle.html","book-116":"library-zendegi-khod-ra-dobareh-biafarinid-young-klosko.html","book-122":"library-bar-jadehaye-abi-sorkh-nader-ebrahimi.html","book-126":"library-sofiyaneha-arefaneha-nader-ebrahimi.html","book-131":"library-ghazal-dastanhaye-sal-bad-nader-ebrahimi.html","book-132":"library-cafe-piano-farhad-jafari.html","book-136":"library-nozhat-al-majales-rubaiyat.html","book-137":"library-zendegi-nezami-ganjavi.html","book-138":"library-mantegh-tafsir-quran-rezaei-esfahani.html","book-139":"library-payambari-az-negahi-digar-beheshti.html","book-141":"library-payambar-ommi-motahari.html","book-142":"library-ahval-zendegani-molana-forouzanfar.html","book-143":"library-gozideh-masnavi-estelami.html","book-145":"library-jedal-bihadaf-john-steinbeck.html","book-146":"library-ketab-koochak-falsafeh-bergman.html","book-147":"library-steve-jobs-walter-isaacson.html","book-148":"library-masiha-jebran-khalil-jebran.html","book-150":"library-divan-attar-nishaburi-forouzanfar.html","book-155":"library-ensan-khodagooneh-yuval-noah-harari.html","book-158":"library-tosee-mabani-tamaddon-gharb-avini.html","book-162":"library-ideology-john-plamenatz.html","book-163":"library-mafahim-kelidi-oloom-siasi-andrew-heywood.html","book-164":"library-yaddashtha-darbareh-kafka-adorno.html","book-166":"library-zaban-tafakor-bateni.html","book-167":"library-jahan-dar-poost-gerdoo-hawking.html","book-168":"library-hokoomat-entekhabi-john-stuart-mill.html","book-170":"library-osool-maharatha-payannameh-nevisi-eshaqi.html","book-173":"library-badan-hargez-dorogh-nemigoyad-alice-miller.html","book-176":"library-donyaye-sofi-jostein-gaarder.html","book-179":"library-ali-va-nino-kurban-said.html","book-180":"library-toophaye-mahe-august-barbara-tuchman.html","book-181":"library-rastan-albert-camus.html","book-184":"library-peyman-sepidedam-romain-gary.html","book-185":"library-soghoot-albert-camus.html","book-186":"library-zehn-mekaniki-tim-crane.html","book-187":"library-maghazeh-khodkoshi-jean-teule.html","book-189":"library-chegooneh-doctora-begirid-phillips-pugh.html","book-190":"library-fazilat-haye-nachiz-natalia-ginzburg.html","book-197":"library-adat-haye-atomi-james-clear.html","book-208":"library-ghazalhaye-shakespeare.html","book-210":"library-dar-babe-hekmat-zendegi-schopenhauer.html","book-212":"library-midanam-ke-hich-nemidanam-karl-popper.html","book-213":"library-ensan-dar-jostojoye-mana-viktor-frankl.html","book-214":"library-kafsh-baz-phil-knight.html","book-215":"library-zaban-badan-allan-pease.html","book-216":"library-kandokav-masael-tarbiyati-iran-samad-behrangi.html","book-217":"library-ghalb-johari-cornelia-funke.html","book-219":"library-rafigh-alaa-christian-bobin.html","book-222":"library-naghd-aghl-mahz-immanuel-kant.html","book-226":"library-afsordegi-nehofteh-margaret-rutherford.html","book-227":"library-sayeh-be-sayeh-najib-mayel-heravi.html","book-228":"library-dar-shabestan-erfan-najib-mayel-heravi.html","book-01":"library-anis-al-alam-fakhr-ol-eslam.html","book-07":"library-sheikhieh-babism-bahaism-rezaeinejad.html","book-08":"library-bahais-azarbaijan-documents-nikbakht.html","book-13":"library-bahai-text-versions-mohit-tabatabai.html","book-14":"library-bibliography-bahaism.html","book-15":"library-hasan-basri-aghababaei.html","book-16":"library-philosophy-quran-itrat-nasiri.html","book-18":"library-tarikh-sofi-sofigari-vol1.html","book-21":"library-sharh-bedaye-al-hekma-fayazi.html","book-22":"library-dorous-elm-rejal-shobeiri-zanjani.html","book-31":"library-go-pro-eric-worre.html","book-32":"library-imam-hasan-askari-pakatchi.html","book-41":"library-ziyarat-jamea-kabira-sanad-mohammad-sanad.html","book-42":"library-manbashenasi-rajat.html","book-45":"library-maktubat-hadithi-aemme-mehrizi.html","book-46":"library-akhbarigari-tarikh-aqayed-beheshti.html","book-48":"library-allameh-majlesi-osuli-akhbari-maleki.html","book-49":"library-mohammad-bin-senan-mahdavirad.html","book-50":"library-ghalian-safari-forushani.html","book-51":"library-semantic-study-taamoq-hadith.html","book-52":"library-abraham-quran-torah-gospel-pakatchi.html","book-53":"library-tavan-elm-rejal-ghenaatgar.html","book-55":"library-darwinism-evolution-mahmoud-behzad.html","book-59":"library-fath-al-bayan-ali-quran-tafsir.html","book-60":"library-critique-orientalists-hosseini-tabatabai.html","book-93":"library-great-islamic-encyclopedia-vol1.html","book-111":"library-jameh-be-khoonab-reza-jolaei.html","book-121":"library-dokhtar-daee-parvin-afghani.html","book-47":"library-sheykhi-babi-modaress-chahardehi.html","book-149":"library-love-letters-prophet-gibran-coelho.html","book-156":"library-woman-sasanian-law-bartholomae.html","book-160":"library-one-day-darius-ferdinand-justi.html","book-161":"library-sodagari-ba-tarikh-amini.html","book-165":"library-neorealism-critical-theory-constructivism-linklater.html","book-171":"library-dictionary-islamic-mysticism-persian-english.html","book-172":"library-ba-kafsh-man-rah-boro-kerten.html","book-174":"library-leadership-for-women-afkhami-eisenberg-vaziri.html","book-175":"library-business-21st-century-kiyosaki.html","book-178":"library-simone-weil-attention-study-love-god.html","book-195":"library-semantics-pragmatics-text-semiotics-umberto-eco.html","book-159":"library-iran-india-buddhist-art-zahra-hasani.html","book-201":"library-napoleon-saint-helena-octave-aubry.html","book-202":"library-iran-babur-william-erskine.html","book-203":"library-chenin-madar-chenin-pesar-dumas.html","book-204":"library-god-and-being-maeterlinck.html","book-205":"library-avicenna-genius-east-george-koch.html","book-209":"library-selected-stories-maxim-gorky.html","book-220":"library-persian-prepositions-autism-zare-nematzadeh.html","book-221":"library-az-tsar-ta-shah-tolouei.html","book-223":"library-khajeh-tajdar-vol1.html","book-09":"library-mahdi-haye-jaali-tebyan.html","book-10":"library-mahdaviyat-fergheh-khoshnevis.html","book-12":"library-naghd-bahaiyat-ghadami.html","book-20":"library-gholov-erfani-mehdi-nasiri.html","book-27":"library-asan-tarin-rah-mabel-katz.html","book-28":"library-navabegh-mashahir-mansur-borjian.html","book-35":"library-aftab-va-sayeh-ha-faali.html","book-39":"library-hazrat-mohsen-ahl-sonnat-labbaf.html","book-40":"library-tahrif-asnad-fatemieh-labbaf.html","book-57":"library-naghd-roya-haye-rasoulaneh-tabatabai.html","book-58":"library-salman-roshdi-naghd-tabatabai.html","book-64":"library-afsaneh-baran-nader-ebrahimi.html","book-65":"library-pasokh-napazir-arash-nader-ebrahimi.html","book-74":"library-sorudkhan-jang-nader-ebrahimi.html","book-78":"library-tazad-haye-daruni-nader-ebrahimi.html","book-79":"library-atash-bedoon-dood-nader-ebrahimi-2.html","book-80":"library-atash-bedoon-dood-nader-ebrahimi-3.html","book-81":"library-atash-bedoon-dood-nader-ebrahimi-4.html","book-82":"library-atash-bedoon-dood-nader-ebrahimi-5.html","book-83":"library-atash-bedoon-dood-nader-ebrahimi-6.html","book-84":"library-atash-bedoon-dood-nader-ebrahimi-7.html","book-89":"library-ab-haye-khasteh-mahmoud-kianoush.html","book-94":"library-great-islamic-encyclopedia-vol2.html","book-95":"library-great-islamic-encyclopedia-vol3.html","book-96":"library-great-islamic-encyclopedia-vol4.html","book-97":"library-great-islamic-encyclopedia-vol5.html","book-98":"library-great-islamic-encyclopedia-vol6.html","book-99":"library-great-islamic-encyclopedia-vol8.html","book-100":"library-esm-nemikhahad-mahmoud-kianoush.html","book-101":"library-nazm-fazilat-zibayi-kianoush.html","book-105":"library-great-islamic-encyclopedia-vol7.html","book-106":"library-great-islamic-encyclopedia-vol9.html","book-107":"library-great-islamic-encyclopedia-vol11.html","book-108":"library-great-islamic-encyclopedia-vol12.html","book-109":"library-great-islamic-encyclopedia-vol10.html","book-110":"library-great-islamic-encyclopedia-vol13.html","book-112":"library-tejarat-gharn-21-kiyosaki.html","book-117":"library-zaban-karshenasi-arshad-lazgi.html","book-123":"library-bar-jadehaye-abi-sorkh-nader-ebrahimi-vol3.html","book-124":"library-bar-jadehaye-abi-sorkh-nader-ebrahimi-vol2.html","book-125":"library-taksir-tasofangiz-pedarbozorg-nader-ebrahimi.html","book-127":"library-mosaba-royaye-gajarat-nader-ebrahimi.html","book-154":"library-falsafeh-vojudi-zan-khanjani.html","book-191":"library-eshgh-ra-bejuyid-barbara-de-angelis.html","book-192":"library-khianat-gozaresh-tarikh-tabatabai-vol1.html","book-193":"library-khianat-gozaresh-tarikh-tabatabai-vol2.html","book-194":"library-khianat-gozaresh-tarikh-tabatabai-vol3.html","book-207":"library-sinuhe-mika-waltari-vol2.html","book-224":"library-khajeh-tajdar-vol2.html","book-230":"library-ehsas-va-mantegh-sana-sahar-seddighi.html","book-115":"library-choice-theory-william-glasser.html","book-188":"library-reinventing-your-life-young-klosko.html","book-198":"library-selected-masnavi-estelami.html","book-200":"library-critique-of-pure-reason-kant-english.html","book-231":"library-munyat-al-murid-shahid-thani.html","book-232":"library-the-envoy-zalmay-khalilzad.html","book-233":"library-cleopatra-servant-michel-peyramaure.html","book-234":"library-magic-of-thinking-big-schwartz.html","book-235":"library-akhar-shahnameh-mehdi-akhavan-sales.html","book-236":"library-brothers-karamazov-volume-1.html","book-237":"library-brothers-karamazov-volume-2.html","book-238":"library-ashura-ali-safaei.html","book-239":"library-tarbiyat-koodak-ali-safaei.html","book-240":"library-ravesh-naqd-ali-safaei-1.html","book-241":"library-namehaye-bolugh-ali-safaei.html","book-242":"library-ravesh-bardasht-quran-ali-safaei.html","book-243":"library-roshd-ali-safaei.html","book-244":"library-qalandariyeh-dar-tarikh-shafiei-kadkani.html"}/* end-guide-paths */;
+const booksPageSize=24, relatedCache=new WeakMap();
+let booksShown=0,booksReady=false,bookResults=[];
+function clearBooks(){
+ document.getElementById('booksSearch').value='';
+ document.getElementById('booksScope').value='all';
+ document.getElementById('booksSort').value='best';
+ setBookCat(booksCats[curLang][0]);
+ document.getElementById('booksSearch').focus();
 }
-
+function bookGuide(b){return bookGuides[b.id]||'library.html#'+b.id}
+function renderBookCard(b){
+ const ar=curLang==='ar',cat=ar?(booksCats.ar[booksCats.fa.indexOf(b.cat)]||b.cat):b.cat;
+ if(!relatedCache.has(b))relatedCache.set(b,window.NEVISA_DISCOVERY.related(books,b,3));
+ const related=relatedCache.get(b);
+ const suggestions=related.length?'<p class="related-books"><strong>'+(ar?'قراءات ذات صلة':'برای ادامۀ مطالعه')+'</strong> '+related.map(r=>'<a href="'+escapeHtml(bookGuide(r))+'">'+escapeHtml(r.title)+'</a>').join(' · ')+'</p>':'';
+ const link='<a href="'+escapeHtml(bookGuide(b))+'">'+escapeHtml(b.title)+'</a>';
+ return '<article class="card" data-book="'+escapeHtml(b.id)+'"><div><span class="book-topic">'+escapeHtml(cat)+(bookGuides[b.id]?(ar?' · دليل قراءة بالفارسية':' · راهنمای مطالعه'):'')+'</span><h3>'+link+'</h3>'+
+ (b.author?'<p class="book-author">'+escapeHtml(b.author)+'</p>':'')+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الملف من تلغرام':'دریافت فایل از تلگرام')+'</a>'+
+ (baleBookAvailable(b)?' <a class="small-btn" data-bale-channel="true" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">'+(ar?'البحث عن الكتاب في قناة بله':'یافتن کتاب در کانال بله')+'</a>':'')+'</div></article>';
+}
+function renderBooks(more=false,refresh=false){
+ const el=id=>document.getElementById(id),ar=curLang==='ar',number=n=>n.toLocaleString(ar?'ar':'fa-IR');
+ const grid=el('booksGrid'),previous=booksShown;
+ if(!more){
+  const q=normalizeSearch(el('booksSearch').value||'');
+  const category=booksCats.fa[booksCats[curLang].indexOf(activeBookCat)]||'همه';
+  const scope=el('booksScope').value,order=el('booksSort').value;
+  const selected=books.filter(b=>scope==='bale'?baleBookAvailable(b):scope==='guide'?!!bookGuides[b.id]:true);
+  bookResults=window.NEVISA_DISCOVERY.rank(selected,q,category);
+  if(order==='new')bookResults.sort((a,b)=>Number(b.link.split('/').pop())-Number(a.link.split('/').pop()));
+  if(order==='az'){const collator=new Intl.Collator('fa',{numeric:true});bookResults.sort((a,b)=>collator.compare(a.title,b.title));}
+ }
+ const total=bookResults.length;
+ booksShown=Math.min(total,more?previous+booksPageSize:refresh?Math.max(previous,booksPageSize):booksPageSize);
+ const cards=bookResults.slice(more?previous:0,booksShown).map(renderBookCard).join('');
+ if(more){grid.insertAdjacentHTML('beforeend',cards);grid.children[previous]?.querySelector('h3 a')?.focus({preventScroll:true});}
+ else grid.innerHTML=cards;
+ booksReady=true;
+ el('booksResultCount').textContent=ar?'عرض '+number(booksShown)+' من '+number(total)+' نتيجة':'نمایش '+number(booksShown)+' از '+number(total)+' نتیجه';
+ el('booksMore').hidden=total<=booksShown;
+ el('booksMore').textContent=ar?'عرض المزيد ('+number(total-booksShown)+')':'نمایش بیشتر ('+number(total-booksShown)+' باقی‌مانده)';
+ el('booksEmpty').style.display=total?'none':'block';
+ el('booksEmpty').textContent=ar?'لم نجد نتيجة. جرّب كلمة أقصر أو أزل عوامل التصفية.':'نتیجه‌ای پیدا نشد. واژه‌ای کوتاه‌تر بنویسید یا فیلترها را پاک کنید.';
+}
+function localizeBookControls(ar){
+ const options=(id,label,items)=>{
+  const el=document.getElementById(id),v=el.value;el.setAttribute('aria-label',label);
+  el.innerHTML=items.map(([key,txt])=>'<option value="'+key+'">'+txt+'</option>').join('');
+  el.value=v||items[0][0];
+ };
+ const bale=books.filter(baleBookAvailable).length.toLocaleString(ar?'ar':'fa-IR');
+ options('booksScope',ar?'الإتاحة':'دسترسی',[['all',ar?'كل المصادر':'همۀ منابع'],['bale',(ar?'متاح على بله':'موجود در بله')+' ('+bale+')'],['guide',ar?'مع دليل قراءة':'دارای راهنمای مطالعه']]);
+ options('booksSort',ar?'ترتيب النتائج':'ترتیب نمایش',[['best',ar?'حسب الصلة':'مرتبط‌ترین'],['new',ar?'أحدث منشورات القناة':'تازه‌های کانال'],['az',ar?'حسب العنوان':'الفبای عنوان']]);
+ setText('booksReset',ar?'إزالة عوامل التصفية':'پاک کردن فیلترها');
+ setText('booksEmpty',ar?'لم نجد نتيجة.':'نتیجه‌ای پیدا نشد.');
+}
 const TOPIC_LABEL = {fa:{topic:'موضوع',method:'روش',writing:'نگارش',defense:'دفاع',ai:'هوش مصنوعی'}, ar:{topic:'الموضوع',method:'المنهج',writing:'الكتابة',defense:'المناقشة',ai:'الذكاء الاصطناعي'}};
 const roadmapAr = window.NEVISA_CONTENT.roadmapAr;
 const faqFa = window.NEVISA_CONTENT.faqFa;
@@ -457,7 +532,8 @@ function setLang(l){
   setText('orderEitaa',ar?'التواصل عبر إيتا':'ارتباط در ایتا');
   setText('homeBookshop',ar?'شراء الكتب الإلكترونية من متجر نویسا':'خرید کتاب الکترونیکی از فروشگاه نویسا');setText('staticBookshop',ar?'قائمة الكتب المعروضة للبيع':'فهرست مستقل کتاب‌های فروشی');
   setText('shopIntro',ar?'منتجات تعليمية قابلة للطلب ونماذج مجانية. تواصل مع المدير لمعرفة السعر والتوفر الحاليين.':'محصولات آموزشی قابل سفارش و نمونه‌های رایگان. برای اطلاع از قیمت و موجودی به‌روز با مدیر ارتباط بگیرید.');
-  setText('booksPolicy',ar?'ابحث عن المصادر بحسب الموضوع أو العنوان. تتاح الروابط الأصلية في تلغرام، ويمكن العثور على الكتب المنقولة في قناة المكتبة على بله أيضاً. الانضمام اختياري.':'منابع کتابخانه را بر اساس موضوع یا نام اثر پیدا کنید. همه پیوندهای اصلی در تلگرام در دسترس‌اند؛ نسخه‌های منتقل‌شده را می‌توانید در کانال کتابخانه در بله نیز بیابید. عضویت اختیاری است.');
+  setText('booksPolicy',ar?'يفتح رابط تلغرام منشور الكتاب مباشرة. للعثور على نسخته في بله، ابحث عن العنوان في قناة المكتبة.':'پیوند تلگرام، پیام کتاب را باز می‌کند. برای یافتن نسخهٔ بله، عنوان را در کانال کتابخانه جست‌وجو کنید.');
+  localizeBookControls(ar);
   setText('libraryJoin',ar?'المكتبة على تلغرام':'کتابخانه در تلگرام');setText('libraryBale',ar?'المكتبة على بله':'کتابخانه در بله');setLibraryJoin();
   setText('heroJoin', ar ? 'الانضمام إلى القناة' : 'عضویت در کانال');
   const menu = ar ? {services:'الخدمات البحثية',roadmap:'خارطة الطريق',archive:'الأرشيف',books:'المكتبة',faq:'الأسئلة المتكررة',shop:'المتجر',about:'الإدارة والتواصل'} : {services:'خدمات پژوهشی',roadmap:'نقشهٔ راه',archive:'آرشیو',books:'کتابخانه',faq:'پرسش‌های پرتکرار',shop:'فروشگاه',about:'مدیران و ارتباط با ما'};
@@ -545,12 +621,17 @@ function setLang(l){
   const lf = document.getElementById('langFilter'); if(lf){lf.setAttribute('aria-label',ar?'لغة المحتوى':'زبان محتوا');const opts = ar ? [['all','الفارسية والعربية'],['fa','الفارسية فقط'],['ar','العربية فقط']] : [['all','فارسی و عربی'],['fa','فقط فارسی'],['ar','فقط عربی']]; const v=lf.value; lf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); lf.value=v;}
   const em = document.getElementById('emptyMsg'); if(em) em.textContent = ar ? 'لم يُعثر على نتيجة بهذا الترشيح. خفّف عوامل التصفية.' : 'نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.';
   if(!booksCats[curLang].includes(activeBookCat)) activeBookCat = booksCats[curLang][0];
-  renderTabs2(); renderLibrary(); renderBooksTabs2(); renderBooks(); renderFaq(); renderServices();
+  renderTabs2(); renderLibrary(); renderBooksTabs2(); if(booksReady)renderBooks(false,true); renderFaq(); renderServices();
 }
-function renderBooksTabs2(){const cats = booksCats[curLang]; document.getElementById('booksTabs').innerHTML = cats.map(c=>`<button class="tab ${c===activeBookCat?'active':''}" onclick="setBookCat('${c}')">${c}</button>`).join('');}
+function renderBooksTabs2(){const cats = booksCats[curLang]; document.getElementById('booksTabs').innerHTML = cats.map(c=>`<button aria-pressed="${c===activeBookCat}" class="tab ${c===activeBookCat?'active':''}" onclick="setBookCat('${c}')">${c}</button>`).join('');}
 
-try{curLang = localStorage.getItem('nevisa-lang')||'fa';}catch(e){curLang='fa';}
-setLang(curLang);
+let initialLanguage='fa';
+try{initialLanguage=localStorage.getItem('nevisa-lang')||'fa';}catch{}
+setLang(initialLanguage);
+window.addEventListener?.('hashchange',()=>{
+ const id=window.location.hash.slice(1)||'home';
+ if(/^[a-z-]+$/.test(id)&&!document.getElementById('view-'+id)?.classList.contains('active'))showView(id);
+});
 if(window.location&&/^#[a-z-]+$/.test(window.location.hash))showView(window.location.hash.slice(1));
 
 </script>

@@ -53,6 +53,10 @@ jobs:
           if len(slugs)>1000 or len(slugs)!=len(set(slugs)) or not all(re.fullmatch(r'[a-z0-9-]+',s) for s in slugs): raise ValueError('Invalid SEO page manifest')
           extra=['library-'+s+'.html' for s in slugs]+['library-author-nader-ebrahimi.html']
           at=files.index('library.html');files[at:at]=extra
+          import runpy
+          match_guides=runpy.run_path('.github/scripts/verify-public-site.py')['preverified_guides']
+          verified=match_guides(extra,os.environ['GITHUB_SHA'])
+          print('Existing reading guides byte-matched via HTTPS:',len(verified),flush=True)
           stage = 'configuration'
           try:
               server=os.environ['FTP_SERVER'].strip()
@@ -60,7 +64,7 @@ jobs:
               password=os.environ['FTP_PASSWORD']
               if user.lower() != 'daneshban@nevisaresearch.ir' or not server or not password:
                   raise ValueError('Dedicated account configuration invalid')
-              payloads={p:pathlib.Path(p).read_bytes() for p in files}
+              payloads={p:pathlib.Path(p).read_bytes() for p in files if p not in verified}
               stage='TLS and authentication'
               def open_verified():
                   ftp=ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=25)

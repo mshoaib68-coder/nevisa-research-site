@@ -40,7 +40,7 @@ const baleAvailable=data.books.filter(b=>b.baleAvailable===true);
 check(data.books.every(b=>b.baleAvailable===undefined||b.baleAvailable===true),'valid Bale availability marker');
 const bookLinks=new Set();
 for(const r of data.books){check(r.access==='channel-free'&&r.link.startsWith(la.postBase+'/')&&/^[1-9]\d*$/.test(r.link.slice(la.postBase.length+1))&&!bookLinks.has(r.link),'library scoped link and unique post');bookLinks.add(r.link);}
-for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u.split(/[?#]/)[0])),'missing local resource: '+u)}
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const u=m[1];if(u.startsWith('#')||u.includes('\${')||u==="'+escapeHtml(publicDownload(x))+'"||u==="'+escapeHtml(dl)+'"||u==="'+escapeHtml(libraryPostLink(b))+'"||u==="'+escapeHtml(bookGuide(b))+'"||u==="'+escapeHtml(bookGuide(r))+'")continue;if(u.startsWith('https://'))link(u,'HTML');else if(!u.includes('\\')&&!u.includes(':'))check(fs.existsSync(path.join(root,u.split(/[?#]/)[0])),'missing local resource: '+u)}
 const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 try{new vm.Script(script)}catch(e){issues.push('JavaScript parse: '+e.message)}
 // Use a deliberately small DOM harness for actual application initialization and event functions.
@@ -117,6 +117,10 @@ check(read('library.html').includes('id="library-item-list"'),'static ItemList m
 check(read('library.html').includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
 check(html.includes('id="seoBaleLibrary"')&&html.includes('id="footerLibraryBale"'),'Bale library visible on homepage and footer');
 const seoManifest=JSON.parse(read('data/library-seo.json'));
+const renderedGuides=JSON.parse(html.split('/* guide-paths */')[1].split('/* end-guide-paths */')[0]);
+check(seoManifest.entries.length===Object.keys(renderedGuides).length,'complete book guide index');
+for(const {id,slug} of seoManifest.entries)check(renderedGuides[id]==='library-'+slug+'.html','wrong reading guide '+id);
+for(const b of data.books)check(vm.runInContext('bookGuide(books.find(b=>b.id==='+JSON.stringify(b.id)+'))',sandbox)===(renderedGuides[b.id]||'library.html#'+b.id),'invalid book route '+b.id);
 for(const e of seoManifest.entries){const b=data.books.find(b=>b.id===e.id),p=read('library-'+e.slug+'.html');check(!!b&&p.includes('href="'+b.link+'"')&&p.includes('href="'+la.baleChannelUrl+'"'),'both channel routes in independent library page '+e.id);check(p.includes('data-bale-channel="true"')===(b?.baleAvailable===true),'Bale receipt marker in independent page '+e.id);}
 
 check((read('library.html').match(/data-bale-channel="true"/g)||[]).length===baleAvailable.length,'Bale channel links only for delivered books');
@@ -148,6 +152,10 @@ try{
 }catch(e){issues.push('100-book burst test: '+e.message)}
 const discovery=require('../../data/discovery.js');
 try{
+ assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد ٢'));
+ assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد 2'));
+ assert.equal(discovery.rank(data.books,'انيس الاعلام جلد 3')[0].id,'book-03');
+ assert.equal(discovery.rank(data.books,'روانشناسی هیلگارد')[0].id,'book-140');
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);

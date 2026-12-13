@@ -13,7 +13,7 @@ if(a?.mode!=='channel-free'||a.joinUrl!=='https://t.me/NevisaLibrary'||a.postBas
 const ids=new Set(),links=new Set();
 for(const b of d.books){if(!/^book-[0-9]+$/.test(b.id)||ids.has(b.id)||links.has(b.link)||b.access!=='channel-free'||!b.link.startsWith(a.postBase+'/')||!/^[1-9]\d*$/.test(b.link.slice(a.postBase.length+1))||!b.basis)throw Error('Invalid library entry');validateEditorial(b);ids.add(b.id);links.add(b.link);}
 
-const render=(d,h)=>{const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const a=d.libraryAccess;const cats=[...new Set(d.books.map(b=>b.cat))];const intro='<p>کتابخانه نویسا، جایی برای کشف منابع تازه و ادامه مسیر مطالعه است. نام کتاب، نویسنده یا موضوع دلخواه را در فهرست پیدا کنید و برای دریافت فایل به پیام اصلی آن در کانال عمومی کتابخانه بروید. کتاب‌های منتقل‌شده را در کانال بله نیز می‌توانید بیابید. عضویت برای دنبال‌کردن تازه‌ها اختیاری است.</p><p><a class="cta" href="'+esc(a.joinUrl)+'" target="_blank" rel="noopener">کتابخانه در تلگرام</a> <a class="cta" href="'+esc(a.baleChannelUrl)+'" target="_blank" rel="noopener">کتابخانه در بله</a></p><p>تعداد منابع معرفی‌شده: '+d.books.length+'</p><nav aria-label="موضوعات کتابخانه">'+cats.map((cat,i)=>'<a href="#category-'+(i+1)+'">'+esc(cat)+'</a>').join('')+'</nav>';
+const render=(d,h)=>{const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const a=d.libraryAccess;const cats=[...new Set(d.books.map(b=>b.cat))];const intro='<p>کتابخانه نویسا، جایی برای کشف منابع تازه و ادامه مسیر مطالعه است. نام کتاب، نویسنده یا موضوع دلخواه را در فهرست پیدا کنید و برای دریافت فایل به پیام اصلی آن در کانال عمومی کتابخانه بروید. کتاب‌های منتقل‌شده را در کانال بله نیز می‌توانید بیابید. عضویت برای دنبال‌کردن تازه‌ها اختیاری است.</p><p><a class="cta" href="'+esc(a.joinUrl)+'" target="_blank" rel="noopener">کتابخانه در تلگرام</a> <a class="cta" href="'+esc(a.baleChannelUrl)+'" target="_blank" rel="noopener">کتابخانه در بله</a></p><p>تعداد منابع معرفی‌شده: '+d.books.length+' · <a href="./#books">جست‌وجو و پالایش کتاب‌ها</a></p><nav aria-label="موضوعات کتابخانه">'+cats.map((cat,i)=>'<a href="#category-'+(i+1)+'">'+esc(cat)+'</a>').join('')+'</nav>';
 const related=b=>{const items=discovery.related(d.books,b,3);return items.length?'<p><strong>منابع مرتبط از نظر موضوع یا نویسنده:</strong> '+items.map(r=>'<a href="#'+esc(r.id)+'">'+esc(r.title)+'</a>').join(' · ')+'</p>':'';};
 const articles=cats.map((cat,i)=>'<section id="category-'+(i+1)+'"><h2>'+esc(cat)+'</h2>'+d.books.filter(b=>b.cat===cat).map(b=>'<article id="'+esc(b.id)+'"><h3>'+esc(b.title)+'</h3>'+(b.author?'<p><strong>پدیدآورنده:</strong> '+esc(b.author)+'</p>':'')+(b.descriptionFa?'<p>'+esc(b.descriptionFa)+'</p>':'')+'<p><a class="cta" href="'+esc(b.link)+'" target="_blank" rel="noopener">دریافت فایل از تلگرام</a>'+(b.baleAvailable===true?' <a class="cta" data-bale-channel="true" href="'+esc(a.baleChannelUrl)+'" target="_blank" rel="noopener">یافتن کتاب در کانال بله</a>':' <a href="'+esc(a.baleChannelUrl)+'" target="_blank" rel="noopener">کتابخانه در بله (انتقال تأیید نشده)</a>')+'</p>'+related(b)+'</article>').join('')+'</section>').join('');
 h=h.replace(/(<main><h1>[\s\S]*?<\/h1>)[\s\S]*?(<section class="contact">)/,(_,a,b)=>a+intro+articles+b);
@@ -23,7 +23,16 @@ h=h.replace(/<script id="library-item-list" type="application\/ld\+json">[\s\S]*
 return require('./render-library-seo.cjs').applyLibrarySeo(h,d,JSON.parse(fs.readFileSync(path.join(root,'data/library-seo.json'),'utf8')));};
 const p=path.join(root,'library.html');const h=render(d,fs.readFileSync(p,'utf8'));if((h.match(/<article id="book-/g)||[]).length!==d.books.length)throw Error('Static library generation failed');fs.writeFileSync(p,h);console.log(JSON.stringify({staticLibrary:d.books.length}));
 
-const indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');for(const file of ['data/content.js','data/shop.js','data/discovery.js']){const re=new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?v=[a-f0-9]+)?"','g');if(!re.test(index))throw Error('Missing asset '+file);index=index.replace(re,'src="'+file+'?v='+assetVersion(file)+'"');}fs.writeFileSync(indexPath,index);
+const indexPath=path.join(root,'index.html');let index=fs.readFileSync(indexPath,'utf8');for(const file of ['data/content.js','data/shop.js','data/discovery.js']){const re=new RegExp('src="'+file.replaceAll('.','\\.')+'(?:\\?v=[a-f0-9]+)?"','g');if(!re.test(index))throw Error('Missing asset '+file);index=index.replace(re,'src="'+file+'?v='+assetVersion(file)+'"');}const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/library-seo.json'),'utf8'));
+const guides={};
+for(const e of manifest.entries){
+ if(!ids.has(e.id)||guides[e.id]||!/^[a-z0-9-]+$/.test(e.slug))throw Error('Invalid reading guide');
+ guides[e.id]='library-'+e.slug+'.html';
+}
+const pattern=/\/\* guide-paths \*\/[\s\S]*?\/\* end-guide-paths \*\//;
+if(!pattern.test(index))throw Error('Missing guide map');
+index=index.replace(pattern,'/* guide-paths */'+JSON.stringify(guides)+'/* end-guide-paths */');
+fs.writeFileSync(indexPath,index);
 
 // Keep independent reviewed library pages synchronized with the public catalog.
 require('./render-library-seo.cjs').run();
