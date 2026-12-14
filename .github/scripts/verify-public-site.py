@@ -2,6 +2,7 @@
 """Bounded concurrent, byte-for-byte public release verification; no credentials."""
 import concurrent.futures
 import hashlib
+import itertools
 import json
 import os
 import pathlib
@@ -14,6 +15,15 @@ import urllib.request
 
 BASE = "https://nevisaresearch.ir/"
 WORKERS = 3
+BATCH_SIZE = 128
+
+
+def batches(items, size=BATCH_SIZE):
+    if not 1 <= size <= BATCH_SIZE:
+        raise ValueError('Invalid batch size')
+    iterator = iter(items)
+    while chunk := list(itertools.islice(iterator, size)):
+        yield chunk
 
 def verify_rounds(targets, check, *, workers=WORKERS, attempts=3, pause=time.sleep, report=print):
     if not 1 <= workers <= WORKERS or not 1 <= attempts <= 3:
@@ -28,10 +38,11 @@ def verify_rounds(targets, check, *, workers=WORKERS, attempts=3, pause=time.sle
                     return route, path, check(route, path)
                 except Exception as exc:
                     return route, path, type(exc).__name__
-            for route, path, reason in pool.map(run, pending.items()):
-                if reason is not None:
-                    failed[route] = path
-                    report("Verification failed: " + (route or "/") + " " + str(reason))
+            for batch in batches(pending.items()):
+                for route, path, reason in pool.map(run, batch):
+                    if reason is not None:
+                        failed[route] = path
+                        report("Verification failed: " + (route or "/") + " " + str(reason))
             if not failed:
                 return {}
             pending = failed
@@ -39,12 +50,31 @@ def verify_rounds(targets, check, *, workers=WORKERS, attempts=3, pause=time.sle
                 pause(5)
     return pending
 
+AUTHOR_SLUGS = ("author-nader-ebrahimi", "author-ali-safaei-haeri")
+
+
+def seo_pages_from_entries(entries):
+    """Single allowlist for deployment and both public checks; reject conflicting routes."""
+    if not isinstance(entries, list):
+        raise ValueError("Invalid SEO page manifest")
+    ids, slugs, pages = set(), set(AUTHOR_SLUGS), []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("Invalid SEO page entry")
+        book_id, slug = entry.get("id"), entry.get("slug")
+        if (not isinstance(book_id, str) or not re.fullmatch(r"book-[0-9]+", book_id)
+                or book_id in ids or not isinstance(slug, str)
+                or not re.fullmatch(r"[a-z0-9-]+", slug) or slug in slugs):
+            raise ValueError("Invalid or conflicting SEO page entry")
+        ids.add(book_id)
+        slugs.add(slug)
+        pages.append("library-" + slug + ".html")
+    return pages + ["library-" + slug + ".html" for slug in AUTHOR_SLUGS]
+
+
 def seo_pages():
     entries = json.loads(pathlib.Path("data/library-seo.json").read_text(encoding="utf-8"))["entries"]
-    slugs = [entry["slug"] for entry in entries]
-    if len(slugs) > 1000 or len(set(slugs)) != len(slugs) or not all(re.fullmatch(r"[a-z0-9-]+", s) for s in slugs):
-        raise ValueError("Invalid SEO page manifest")
-    return ["library-" + s + ".html" for s in slugs] + ["library-author-nader-ebrahimi.html", "library-author-ali-safaei-haeri.html"]
+    return seo_pages_from_entries(entries)
 
 BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
@@ -100,8 +130,13 @@ def preverified_guides(paths, sha, *, fetch=urllib.request.urlopen, budget=140):
         except Exception:
             pass
         return None
+    matched = set()
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        return {path for path in pool.map(match, paths) if path}
+        for batch in batches(paths, size=WORKERS * 4):
+            if time.monotonic() >= deadline:
+                break
+            matched.update(path for path in pool.map(match, batch) if path)
+    return matched
 
 def identical_streams(expected, actual, chunk_size=64 * 1024):
     """Compare every byte, with constant memory and no arbitrary response-size cap."""
@@ -133,6 +168,30 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_ten_thousand_routes_with_no_silent_skip(self):
+        entries = [{"id": "book-" + str(i), "slug": "fixture-" + str(i)}
+                   for i in range(1, 10001)]
+        pages = seo_pages_from_entries(entries)
+        self.assertEqual(len(pages), 10002)
+        self.assertEqual(len(set(pages)), 10002)
+        self.assertEqual(pages[-2:], ["library-" + slug + ".html" for slug in AUTHOR_SLUGS])
+        seen = set()
+        def check(route, path):
+            seen.add(route)
+            return "mismatch" if route == pages[8000] else None
+        failed = verify_rounds({p: p for p in pages}, check, attempts=1, report=lambda _: None)
+        self.assertEqual(seen, set(pages))
+        self.assertEqual(failed, {pages[8000]: pages[8000]})
+        self.assertTrue(all(len(b) <= BATCH_SIZE for b in batches(pages)))
+        self.assertEqual(sum(len(b) for b in batches(pages)), len(pages))
+        for bad in [{"id": "book-1", "slug": "fresh"},
+                    {"id": "book-10001", "slug": "fixture-1"},
+                    {"id": "book-10001", "slug": AUTHOR_SLUGS[0]},
+                    {"id": "book-10001", "slug": "../index"},
+                    {"id": "invalid", "slug": "fresh"}]:
+            with self.assertRaises(ValueError):
+                seo_pages_from_entries(entries + [bad])
+
     def test_large_streams_and_exact_eof(self):
         import io
         payload = b"1234567890" * (18 * 1024 * 1024 // 10 + 1)

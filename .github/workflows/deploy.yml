@@ -48,13 +48,11 @@ jobs:
               'research-support.html', 'educational-products.html', 'arabic-research-iraq.html',
               'robots.txt', 'sitemap.xml', 'book-do-qarn-sokut.html', 'book-symphony-of-the-dead.html', 'book-shohar-e-ahu-khanom.html', 'book-one-hundred-years-of-solitude.html', 'book-constitutional-history-iran-1.html', 'book-constitutional-history-iran-2.html', 'index.html'
           ]
-          seo=json.loads(pathlib.Path('data/library-seo.json').read_text())
-          slugs=[e['slug'] for e in seo['entries']]
-          if len(slugs)>1000 or len(slugs)!=len(set(slugs)) or not all(re.fullmatch(r'[a-z0-9-]+',s) for s in slugs): raise ValueError('Invalid SEO page manifest')
-          extra=['library-'+s+'.html' for s in slugs]+['library-author-nader-ebrahimi.html', 'library-author-ali-safaei-haeri.html']
-          at=files.index('library.html');files[at:at]=extra
           import runpy
-          match_guides=runpy.run_path('.github/scripts/verify-public-site.py')['preverified_guides']
+          verification=runpy.run_path('.github/scripts/verify-public-site.py')
+          extra=verification['seo_pages']()
+          at=files.index('library.html');files[at:at]=extra
+          match_guides=verification['preverified_guides']
           verified=match_guides(extra,os.environ['GITHUB_SHA'])
           print('Existing reading guides byte-matched via HTTPS:',len(verified),flush=True)
           stage = 'configuration'
