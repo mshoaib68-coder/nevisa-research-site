@@ -16,6 +16,8 @@ import urllib.request
 BASE = "https://nevisaresearch.ir/"
 WORKERS = 3
 BATCH_SIZE = 128
+# Distinguish maintenance traffic from human visitors in the host access logs.
+MONITOR_AGENT = 'NevisaDaneshbanMonitor/1.0'
 
 
 def batches(items, size=BATCH_SIZE):
@@ -119,7 +121,7 @@ def preverified_guides(paths, sha, *, fetch=urllib.request.urlopen, budget=140):
         if time.monotonic() >= deadline or not re.fullmatch(r"library-[a-z0-9-]+\.html",path):
             return None
         url = BASE + path + "?preflight=" + sha
-        request = urllib.request.Request(url, headers={"Cache-Control":"no-cache"})
+        request = urllib.request.Request(url, headers={"Cache-Control":"no-cache","User-Agent":MONITOR_AGENT+" (preflight)"})
         try:
             expected = pathlib.Path(path).read_bytes()
             if not expected or len(expected) > 1024*1024:
@@ -152,8 +154,8 @@ def identical_streams(expected, actual, chunk_size=64 * 1024):
 
 def run(mode):
     targets = targets_for(mode)
-    headers = {"Cache-Control": "no-cache", "User-Agent": "Nevisa deployment verification"} if mode == "release" else {
-        "User-Agent": "Mozilla/5.0 (compatible; Nevisa visitor verification)"}
+    headers = {"Cache-Control": "no-cache", "User-Agent": MONITOR_AGENT+" (release)"} if mode == "release" else {
+        "User-Agent": MONITOR_AGENT+" (ordinary)"}
     def check(route, path):
         req = urllib.request.Request(BASE + route, headers=headers)
         with pathlib.Path(path).open("rb") as expected, urllib.request.urlopen(req, timeout=12) as response:
@@ -212,6 +214,7 @@ class VerificationTests(unittest.TestCase):
         import io
         from unittest.mock import patch
         def fetch(req,timeout):
+            self.assertEqual(req.get_header("User-agent"), MONITOR_AGENT+" (preflight)")
             if 'error.html' in req.full_url:
                 raise TimeoutError()
             r=io.BytesIO(b"right" if "wrong.html" not in req.full_url else b"right+")

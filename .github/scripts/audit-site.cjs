@@ -156,6 +156,27 @@ try{
  assert.equal(JSON.stringify(data),original);
  console.log('Burst intake regression: 100 authorized metadata listings imported without model; repeat is idempotent');
 }catch(e){issues.push('100-book burst test: '+e.message)}
+// Scale regression: 10,000 existing synthetic works and the authorized 200-record batch.
+try{
+ const sample=i=>({...bookFixture,title:'Scale fixture '+i,messageId:800000000+i,link:'https://t.me/NevisaLibrary/'+(800000000+i)});
+ const existing=Array.from({length:10000},(_,i)=>({...sample(i),id:'book-'+String(i+1).padStart(2,'0'),access:'channel-free'}));
+ const baseline={...data,books:existing},original=JSON.stringify(existing);
+ const batch=Array.from({length:200},(_,i)=>sample(10000+i));
+ const result=mergeApproved(baseline,batch);
+ assert.equal(result.stats.added,200);assert.equal(result.data.books.at(-1).id,'book-10200');
+ assert.equal(new Set(result.data.books.map(b=>b.id)).size,10200);
+ assert.equal(mergeApproved(result.data,batch).stats.unchanged,200);
+ assert.equal(JSON.stringify(existing),original);
+ const renamed={...sample(0),title:'Renamed fixture'};
+ const reused={...sample(20000),title:sample(0).title};
+ const changed=mergeApproved(baseline,[renamed,reused]);
+ assert.equal(changed.stats.updated,1);assert.equal(changed.stats.added,1);
+ assert.equal(changed.data.books[0].id,'book-01');
+ assert.throws(()=>mergeApproved(baseline,[reused]),/Possible duplicate/);
+ assert.throws(()=>mergeApproved(baseline,[sample(20000),{...sample(20001),title:sample(20000).title}]),/Possible duplicate/);
+ assert.throws(()=>mergeApproved(baseline,[{...sample(0),title:sample(1).title}]),/Possible duplicate/);
+ console.log('10,000-work intake index regression: 200 additions, idempotency, title updates and duplicate safeguards');
+}catch(e){issues.push('10,000-work intake index test: '+e.message)}
 const discovery=require('../../data/discovery.js');
 try{
  assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد ٢'));
