@@ -7,13 +7,18 @@ const crypto=require('node:crypto');
 function assetVersion(file){const bytes=fs.readFileSync(path.join(root,file));return crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,12);}
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),data=parseContent(read('data/content.js'));
+const libraryHtml=read('library.html'),sitemapHtml=read('sitemap.xml');
+const booksById=new Map(data.books.map(b=>[b.id,b]));
+function indexArticles(html){const result=new Map();for(const m of html.matchAll(/<article id="(book-[0-9]+)">([\s\S]*?)<\/article>/g)){if(result.has(m[1]))throw Error('Duplicate static book article '+m[1]);result.set(m[1],m[2]);}return result;}
+const articlesById=indexArticles(libraryHtml);
+{const fixture=Array.from({length:10000},(_,i)=>'<article id="book-'+(i+1)+'"><h3>Test</h3></article>').join('');assert.equal(indexArticles(fixture).size,10000);assert.throws(()=>indexArticles(fixture+'<article id="book-1">duplicate</article>'));}
 const shop=JSON.parse(read('data/shop.js').replace(/^window\.NEVISA_SHOP = /,'').replace(/;\s*$/,''));
 const issues=[],warnings=[];
 const arPage=read('arabic-research-iraq.html');
 function check(ok,msg){if(!ok)issues.push(msg)}
 check(/<html lang="ar" dir="rtl">/.test(arPage),'Arabic landing RTL');
 check((arPage.match(/<h1>/g)||[]).length===1&&arPage.includes('href="https://nevisaresearch.ir/arabic-research-iraq.html"'),'Arabic landing canonical/H1');
-check(html.includes('href="arabic-research-iraq.html"')&&read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/arabic-research-iraq.html</loc>'),'Arabic landing discoverable');
+check(html.includes('href="arabic-research-iraq.html"')&&sitemapHtml.includes('<loc>https://nevisaresearch.ir/arabic-research-iraq.html</loc>'),'Arabic landing discoverable');
 check(arPage.includes('https://t.me/Zad_alBahith')&&arPage.includes('https://t.me/Minimal_110')&&arPage.includes('لا نكتب الرسائل باسم الطلبة'),'Arabic contact and integrity');
 const urls=[];
 function link(u,where){try{const x=new URL(u);check(x.protocol==='https:'&&!x.username&&!x.password,where+': unsafe URL');check(!/^\/c\/|^\+|^\/joinchat/i.test(x.hostname==='t.me'?x.pathname:''),where+': private/invite URL');if(x.hostname==='t.me')check(!/^\/\+/.test(x.pathname),where+': invite URL');urls.push(x.href)}catch(e){issues.push(where+': malformed URL')}}
@@ -26,7 +31,7 @@ check(/<title>[^<]+<\/title>/.test(html),'title missing');
 const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];check(!!desc,'description missing');
 if(desc&&[...desc].length>170)warnings.push('Description length merits human review');
 check(read('robots.txt').includes('Sitemap: '+canonical+'sitemap.xml'),'robots sitemap mismatch');
-check(read('sitemap.xml').includes('<loc>'+canonical+'</loc>'),'sitemap canonical mismatch');
+check(sitemapHtml.includes('<loc>'+canonical+'</loc>'),'sitemap canonical mismatch');
 for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid JSON-LD')}}
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).filter(x=>!x.includes('$'));
 check(new Set(ids).size===ids.length,'duplicate HTML IDs');
@@ -110,28 +115,29 @@ try{mergeApproved(data,[fixture]);issues.push('Unapproved import accepted')}catc
 try{mergeApproved(data,[{...fixture,approvedForPublication:true,link:'https://t.me/c/123/1'}]);issues.push('Private link accepted')}catch(e){}
 const seoPages=['publications.html','library.html','research-training.html','translation-editing.html','research-support.html','educational-products.html',...shop.products.filter(p=>p.category==='book').map(p=>'book-'+p.id+'.html')];
 const seenTitles=new Set();
-for(const p of seoPages){const t=read(p);check(t.includes('href="https://nevisaresearch.ir/'+p+'"'),'missing page canonical '+p);check(read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/'+p+'</loc>'),'missing sitemap entry '+p);check(html.includes('href="'+p+'"'),'missing crawlable homepage link '+p);const title=t.match(/<title>([^<]+)<\/title>/)?.[1];check(!!title&&!seenTitles.has(title),'missing or duplicate page title '+p);seenTitles.add(title);check((t.match(/<h1>/g)||[]).length===1,'page H1 '+p);check(/<meta name="description" content="[^"]+"/.test(t),'page description '+p);check(t.includes('href="https://t.me/Minimal_110"'),'manager route '+p);for(const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid page schema '+p)}}}
-check((read('library.html').match(/<article id="book-/g)||[]).length===data.books.length,'static library count');
-check(read('library.html').includes('href="'+la.joinUrl+'"'),'static public channel');
-check(read('library.html').includes('id="library-item-list"'),'static ItemList metadata');
-check(read('library.html').includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
+for(const p of seoPages){const t=read(p);check(t.includes('href="https://nevisaresearch.ir/'+p+'"'),'missing page canonical '+p);check(sitemapHtml.includes('<loc>https://nevisaresearch.ir/'+p+'</loc>'),'missing sitemap entry '+p);check(html.includes('href="'+p+'"'),'missing crawlable homepage link '+p);const title=t.match(/<title>([^<]+)<\/title>/)?.[1];check(!!title&&!seenTitles.has(title),'missing or duplicate page title '+p);seenTitles.add(title);check((t.match(/<h1>/g)||[]).length===1,'page H1 '+p);check(/<meta name="description" content="[^"]+"/.test(t),'page description '+p);check(t.includes('href="https://t.me/Minimal_110"'),'manager route '+p);for(const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid page schema '+p)}}}
+check((libraryHtml.match(/<article id="book-/g)||[]).length===data.books.length,'static library count');
+check(libraryHtml.includes('href="'+la.joinUrl+'"'),'static public channel');
+check(libraryHtml.includes('id="library-item-list"'),'static ItemList metadata');
+check(libraryHtml.includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
 check(html.includes('id="footerLibraryBale"')&&html.includes('id="libraryBale"'),'Bale library in footer and books view');
 const seoManifest=JSON.parse(read('data/library-seo.json'));
 const renderedGuides=JSON.parse(html.split('/* guide-paths */')[1].split('/* end-guide-paths */')[0]);
 check(seoManifest.entries.length===Object.keys(renderedGuides).length,'complete book guide index');
 for(const {id,slug} of seoManifest.entries)check(renderedGuides[id]==='library-'+slug+'.html','wrong reading guide '+id);
-for(const b of data.books)check(vm.runInContext('bookGuide(books.find(b=>b.id==='+JSON.stringify(b.id)+'))',sandbox)===(renderedGuides[b.id]||'library.html#'+b.id),'invalid book route '+b.id);
-for(const e of seoManifest.entries){const b=data.books.find(b=>b.id===e.id),p=read('library-'+e.slug+'.html');check(!!b&&p.includes('href="'+b.link+'"')&&p.includes('href="'+la.baleChannelUrl+'"'),'both channel routes in independent library page '+e.id);check(p.includes('data-bale-channel="true"')===(b?.baleAvailable===true),'Bale receipt marker in independent page '+e.id);}
+const actualBookRoutes=new Map(vm.runInContext('books.map(b=>[b.id,bookGuide(b)])',sandbox));
+for(const b of data.books)check(actualBookRoutes.get(b.id)===(renderedGuides[b.id]||'library.html#'+b.id),'invalid book route '+b.id);
+for(const e of seoManifest.entries){const b=booksById.get(e.id),p=read('library-'+e.slug+'.html');check(!!b&&p.includes('href="'+b.link+'"')&&p.includes('href="'+la.baleChannelUrl+'"'),'both channel routes in independent library page '+e.id);check(p.includes('data-bale-channel="true"')===(b?.baleAvailable===true),'Bale receipt marker in independent page '+e.id);}
 
-check((read('library.html').match(/data-bale-channel="true"/g)||[]).length===baleAvailable.length,'Bale channel links only for delivered books');
-for(const b of data.books){const article=read('library.html').split('<article id="'+b.id+'">')[1]?.split('</article>')[0]||'';check(article.includes('href="'+la.baleChannelUrl+'"'),'Bale channel route in static article '+b.id);check(article.includes('data-bale-channel="true"')===(b.baleAvailable===true),'Bale availability matches static article '+b.id);}
+check((libraryHtml.match(/data-bale-channel="true"/g)||[]).length===baleAvailable.length,'Bale channel links only for delivered books');
+for(const b of data.books){const article=articlesById.get(b.id)||'';check(article.includes('href="'+la.baleChannelUrl+'"'),'Bale channel route in static article '+b.id);check(article.includes('data-bale-channel="true"')===(b.baleAvailable===true),'Bale availability matches static article '+b.id);}
 check(!html.includes('یک‌بار عضو کانال شوید'),'no membership requirement');
-for(const b of data.books)check(read('library.html').includes('href="'+b.link+'"'),'static book post link');
+for(const b of data.books)check((articlesById.get(b.id)||'').includes('href="'+b.link+'"'),'static book post link '+b.id);
 check(!html.includes('ابتدا آموزش‌های رایگان را ببینید')&&!html.includes('استعلام از مدیر'),'old sales and inquiry copy removed');
 try{assert.equal(vm.runInContext('libraryPostLink(books[0])',sandbox),data.books[0].link);assert.equal(vm.runInContext("libraryPostLink({...books[0],link:'https://evil.example/1'})",sandbox),'#');assert.equal(el('libraryJoin').href,la.joinUrl);assert.equal(vm.runInContext("baleBookAvailable({...books[0],baleAvailable:true})",sandbox),true);assert.equal(vm.runInContext("baleBookAvailable({...books[0],baleAvailable:false})",sandbox),false);}catch(e){issues.push('Library access test: '+e.message)}
 for(const b of data.books){check(b.access==='channel-free'&&bookLinks.has(b.link)&&!!b.basis,'bibliographic metadata guard');}
 for(const b of data.books){try{validateEditorial(b)}catch(e){issues.push(e.message)}}
-check(!forbidden.test(read('library.html').replace(/<script[\s\S]*?<\/script>/g,'')),'static library has no internal editorial notes');
+check(!forbidden.test(libraryHtml.replace(/<script[\s\S]*?<\/script>/g,'')),'static library has no internal editorial notes');
 try{validateEditorial({...data.books[0],descriptionFa:'معرفی اولیه بر اساس نام فایل'});issues.push('Draft-language gate failed')}catch(e){}
 
 // The administrator's verified library post authorizes listing, independently of copy completion.
@@ -159,7 +165,7 @@ try{
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
- const graph=discovery.crossIndex(data.books),library=read('library.html');
+ const graph=discovery.crossIndex(data.books),library=libraryHtml;
  const reviewed=JSON.parse(read('data/library-seo.json'));
  assert.ok(reviewed.comparisons.length>=16&&library.includes('id="comparisons"'));
  for(const edge of reviewed.comparisons){
@@ -228,7 +234,7 @@ const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1])
 for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}
 check((papers.match(/<article id="paper-[^"]+" data-publication-type="journal">/g)||[]).length===paperIds.length,'journal-only publication records');
 try{require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'render-book-pages.cjs'),'--check'],{stdio:'inherit'});}catch(e){issues.push('Book page generation check: '+e.message);}
-for(const [file,name] of [["meisam-shoaib.html","میثم شعیب"],["reza-mollazadeh-yamchi.html","رضا ملازاده یامچی"]]){const t=read(file);check(t.includes('<h1>'+name+'</h1>')&&t.includes('href="https://nevisaresearch.ir/'+file+'"'),'researcher identity '+file);check(html.includes('href="'+file+'"')&&papers.includes('href="'+file+'"')&&read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/'+file+'</loc>'),'researcher discoverability '+file);try{const j=JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);check(j['@type']==='ProfilePage'&&j.mainEntity.name===name&&j.mainEntity.sameAs.length>=5,'researcher schema '+file);}catch(e){issues.push('Researcher schema '+file+': '+e.message);}}
-const bookshop=read('bookshop.html');check(html.includes('href="bookshop.html"')&&read('sitemap.xml').includes('<loc>https://nevisaresearch.ir/bookshop.html</loc>'),'crawlable bookshop');for(const p of shop.products.filter(p=>p.category==='book'&&p.access==='paid'&&p.book?.saleAuthorized===true)){check(bookshop.includes('href="book-'+p.id+'.html"'),'bookshop listing '+p.id);}check(!bookshop.includes('telegramFileId'),'no private intake data in bookshop');
+for(const [file,name] of [["meisam-shoaib.html","میثم شعیب"],["reza-mollazadeh-yamchi.html","رضا ملازاده یامچی"]]){const t=read(file);check(t.includes('<h1>'+name+'</h1>')&&t.includes('href="https://nevisaresearch.ir/'+file+'"'),'researcher identity '+file);check(html.includes('href="'+file+'"')&&papers.includes('href="'+file+'"')&&sitemapHtml.includes('<loc>https://nevisaresearch.ir/'+file+'</loc>'),'researcher discoverability '+file);try{const j=JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);check(j['@type']==='ProfilePage'&&j.mainEntity.name===name&&j.mainEntity.sameAs.length>=5,'researcher schema '+file);}catch(e){issues.push('Researcher schema '+file+': '+e.message);}}
+const bookshop=read('bookshop.html');check(html.includes('href="bookshop.html"')&&sitemapHtml.includes('<loc>https://nevisaresearch.ir/bookshop.html</loc>'),'crawlable bookshop');for(const p of shop.products.filter(p=>p.category==='book'&&p.access==='paid'&&p.book?.saleAuthorized===true)){check(bookshop.includes('href="book-'+p.id+'.html"'),'bookshop listing '+p.id);}check(!bookshop.includes('telegramFileId'),'no private intake data in bookshop');
 const report={checks:'static+DOM harness',articles:data.library.length,books:data.books.length,shopProducts:shop.products.length,seoPages:seoPages.length+1,uniqueExternalLinks:new Set(urls).size,liveLinkAvailability:'not tested',issues,warnings};
 console.log(JSON.stringify(report,null,2));if(issues.length)process.exitCode=1;
