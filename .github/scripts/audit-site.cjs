@@ -160,9 +160,18 @@ try{
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
  const graph=discovery.crossIndex(data.books),library=read('library.html');
+ const reviewed=JSON.parse(read('data/library-seo.json'));
+ assert.ok(reviewed.comparisons.length>=16&&library.includes('id="comparisons"'));
+ for(const edge of reviewed.comparisons){
+  assert.ok(library.includes(edge.title)&&library.includes(edge.note));
+  for(const [a,b] of [[edge.a,edge.b],[edge.b,edge.a]]){
+   const page=read(renderedGuides[a]);
+   assert.ok(page.includes('href="'+renderedGuides[b]+'"')&&page.includes(edge.note),'Broken comparison '+a);
+  }
+ }
  const pageIds=new Set([...library.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
- assert.ok(graph.topics.length>=57&&graph.byBook.size===data.books.length);
- for(const item of data.books.filter(b=>Number(b.id.slice(5))<=258)){
+ assert.ok(graph.topics.length>=69&&graph.byBook.size===data.books.length);
+ for(const item of data.books.filter(b=>Number(b.id.slice(5))<=286)){
   assert.ok(graph.byBook.get(item.id).some(t=>t.kind==='topic'),'Lost curated topic for '+item.id);
  }
  const reversed=discovery.crossIndex([...data.books].reverse());
@@ -188,7 +197,12 @@ try{
   const page=read(renderedGuides[b.id]);
   for(const facet of groups)assert.ok(page.includes('href="library.html#'+facet.key+'"'),'no return link for '+b.id);
   const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const about=schema['@graph'].find(x=>x['@type']==='Book').about||[];
+  const work=schema['@graph'].find(x=>x['@id']?.endsWith('#work'));
+  assert.equal(work['@type'],b.workType||'Book');
+  if(Array.isArray(work.author))assert.ok(work.author.every(x=>x['@type']==='Person'&&b.author.includes(x.name)));
+  const expected=reviewed.comparisons.filter(x=>[x.a,x.b].includes(b.id)).map(x=>'https://nevisaresearch.ir/'+renderedGuides[x.a===b.id?x.b:x.a]);
+  assert.deepEqual(schema['@graph'][0].relatedLink||[],expected);
+  const about=work.about||[];
   assert.deepEqual(about.map(t=>t.name),groups.filter(t=>t.kind==='topic').map(t=>t.fa));
  }
  // Preserve a descriptive index until the owner confirms the complete 10,000-book collection.
