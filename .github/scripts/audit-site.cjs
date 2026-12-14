@@ -120,7 +120,7 @@ check((libraryHtml.match(/<article id="book-/g)||[]).length===data.books.length,
 check(libraryHtml.includes('href="'+la.joinUrl+'"'),'static public channel');
 check(libraryHtml.includes('id="library-item-list"'),'static ItemList metadata');
 check(libraryHtml.includes('href="'+la.baleChannelUrl+'"'),'static Bale channel');
-check(html.includes('id="footerLibraryBale"')&&html.includes('id="libraryBale"'),'Bale library in footer and books view');
+check(html.includes('id="homeFollowBale"')&&html.includes('id="libraryBale"')&&html.includes('id="homeFollowTelegram"')&&html.includes('id="libraryJoin"'),'Both library channels accessible on home and books views');
 const seoManifest=JSON.parse(read('data/library-seo.json'));
 const renderedGuides=JSON.parse(html.split('/* guide-paths */')[1].split('/* end-guide-paths */')[0]);
 check(seoManifest.entries.length===Object.keys(renderedGuides).length,'complete book guide index');
