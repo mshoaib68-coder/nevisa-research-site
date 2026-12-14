@@ -1709,7 +1709,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/166",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-118",
@@ -1721,7 +1722,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/167",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-119",
@@ -3414,7 +3416,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی جزوه در کانال آثار مؤلف و توضیح کتابخانه",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/702"
+      "link": "https://t.me/NevisaLibrary/702",
+      "baleAvailable": true
     },
     {
       "id": "book-254",
@@ -3569,7 +3572,8 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/703",
-      "workType": "ScholarlyArticle"
+      "workType": "ScholarlyArticle",
+      "baleAvailable": true
     },
     {
       "id": "book-266",
