@@ -124,6 +124,22 @@ check(html.includes('id="homeFollowBale"')&&html.includes('id="libraryBale"')&&h
 const seoManifest=JSON.parse(read('data/library-seo.json'));
 const renderedGuides=JSON.parse(html.split('/* guide-paths */')[1].split('/* end-guide-paths */')[0]);
 check(seoManifest.entries.length===Object.keys(renderedGuides).length,'complete book guide index');
+try{
+ const base='https://nevisaresearch.ir/';
+ const itemList=JSON.parse(libraryHtml.match(/<script id="library-item-list" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(itemList.numberOfItems,data.books.length);
+ assert.deepEqual(itemList.itemListElement.map(x=>x.url),data.books.map(b=>base+(renderedGuides[b.id]||'library.html#'+b.id)));
+ const authorHtml=read('library-author-nader-ebrahimi.html'),authorSchema=JSON.parse(authorHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const authorBooks=data.books.filter(b=>b.author==='نادر ابراهیمی');
+ const expected=authorBooks.map(b=>base+(renderedGuides[b.id]||'library.html#'+b.id)).sort();
+ assert.equal(authorSchema.about.name,'نادر ابراهیمی');
+ assert.equal(authorSchema.mainEntity.numberOfItems,authorBooks.length);
+ assert.deepEqual(authorSchema.mainEntity.itemListElement.map(x=>x.url).sort(),expected);
+ const authorMain=authorHtml.split('<main>')[1].split('</main>')[0];
+ for(const url of expected)assert.equal(authorMain.split('href="'+url.slice(base.length)+'"').length,2,'Missing or duplicate author work');
+ assert.ok(authorMain.includes('id="nader-volumes"')&&authorMain.includes('id="nader-titles"'));
+ console.log('Author catalog and canonical library ItemList: all routes preserved');
+}catch(e){issues.push('Hub catalog regression: '+e.message)}
 for(const {id,slug} of seoManifest.entries)check(renderedGuides[id]==='library-'+slug+'.html','wrong reading guide '+id);
 const actualBookRoutes=new Map(vm.runInContext('books.map(b=>[b.id,bookGuide(b)])',sandbox));
 for(const b of data.books)check(actualBookRoutes.get(b.id)===(renderedGuides[b.id]||'library.html#'+b.id),'invalid book route '+b.id);
