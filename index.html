@@ -102,6 +102,10 @@ html[lang=fa] .language[lang=fa],html[lang=ar] .language[lang=ar]{color:#08605d;
 .home-nav strong{display:block;font-size:19px}
 .home-nav small{display:block;color:#48576a;font-size:14px;margin-top:3px}
 .home-nav a:hover{border-color:#307c71;background:#fafefd}
+.home-follow{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:18px;border:1px solid #cde2df;border-radius:16px;background:#f2faf7;padding:16px 20px;color:#17364a}
+.home-follow-copy{flex:1 1 240px}.home-follow h2{font-size:17px;margin:0 0 4px}.home-follow p{margin:0;font-size:14px;line-height:1.8;color:#48576a}
+.home-follow-links{display:flex;flex-wrap:wrap;gap:10px}.home-follow-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:9px;background:#075b56;color:#fff;text-decoration:none;font-weight:700;font-size:14px}.home-follow-links a:last-child{background:white;color:#075b56;border:1px solid #075b56}
+@media(max-width:470px){.home-follow{padding:14px}.home-follow-links{width:100%}.home-follow-links a{flex:1 1 120px}}
 .home-directory{margin:34px 0 0;padding:0 22px;gap:24px}
 .home-directory section{text-align:start}
 .home-directory a{display:block;font-size:16px;text-decoration:none;padding:6px 0;color:#155f5c}
@@ -198,6 +202,10 @@ footer{margin-top:38px}
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h14v12H8l-5 4V3Zm6 5h3M11 18h6l4 3V8"/></svg>
 <span><strong id="heroServices">خدمات پژوهشی</strong><small id="navServices">بررسی درخواست و ثبت سفارش</small></span></a>
 </nav>
+<section class="home-follow" aria-labelledby="homeFollowTitle">
+<div class="home-follow-copy"><h2 id="homeFollowTitle">تازه‌های کتابخانه، در پیام‌رسان دلخواه شما</h2><p id="homeFollowText">منابع تازه را در کانال کتابخانه دنبال کنید و فایل‌های موجود را از پیام اصلی کتاب دریافت کنید.</p></div>
+<div class="home-follow-links"><a id="homeFollowTelegram" href="https://t.me/NevisaLibrary" target="_blank" rel="noopener">کتابخانه در تلگرام</a><a id="homeFollowBale" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">کتابخانه در بله</a></div>
+</section>
 <div class="home-directory">
 <section aria-labelledby="seoResourcesTitle"><h2 id="seoResourcesTitle">پژوهش و نگارش</h2>
 <a href="#roadmap" onclick="showView('roadmap')" id="menu-roadmap">مراحل انجام پژوهش</a>
@@ -328,8 +336,7 @@ footer{margin-top:38px}
 <footer>
 <div class="footer-links"><a onclick="showView('faq')" href="#faq" id="menu-faq">پرسش‌های پرتکرار</a><button type="button" onclick="openJoinModal()" id="heroJoin">کانال‌های آموزشی</button>
 <a href="https://ble.ir/nevisaresearch" target="_blank" rel="noopener" id="footerBale">نویسا در بله</a>
-<a href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener" id="footerLibraryBale">کتابخانه در بله</a>
-<a href="https://t.me/NevisaLibrary" target="_blank" rel="noopener" id="footerLibraryTelegram">کتابخانه در تلگرام</a></div>
+</div>
 <p id="footerContact"><a href="https://t.me/Minimal_110" target="_blank" rel="noopener" dir="ltr">@Minimal_110</a> · <span dir="ltr">09142353876</span></p></footer>
 </div>
 
@@ -655,6 +662,10 @@ function setLang(l){
   setText('heroServices',ar?'الخدمات البحثية':'خدمات پژوهشی');
   setText('menu-academy',ar?'الدورات التعليمية':'دوره‌های آموزشی');
   setText('navAcademy',ar?'دروس واختبارات وسجلّ للنتائج':'درس‌نامه، آزمون و کارنامه');
+  setText('homeFollowTitle',ar?'جديد المكتبة على تطبيق المراسلة الذي تفضّله':'تازه‌های کتابخانه، در پیام‌رسان دلخواه شما');
+  setText('homeFollowText',ar?'تابع المصادر الجديدة في قناة المكتبة وحمّل الملفات المتاحة من منشور الكتاب الأصلي.':'منابع تازه را در کانال کتابخانه دنبال کنید و فایل‌های موجود را از پیام اصلی کتاب دریافت کنید.');
+  setText('homeFollowTelegram',ar?'المكتبة على تلغرام':'کتابخانه در تلگرام');
+  setText('homeFollowBale',ar?'المكتبة على بله':'کتابخانه در بله');
   setText('menu-archive',ar?'أرشيف الإرشادات':'آرشیو نکته‌ها');
   setText('navArchive',ar?'دروس قصيرة بالعربية والفارسية':'آموزش‌های کوتاه فارسی و عربی');
   setText('navServices',ar?'مناقشة التفاصيل وتقديم الطلب':'بررسی درخواست و ثبت سفارش');
@@ -738,8 +749,6 @@ function setLang(l){
   setText('joinAr', ar ? 'القناة العربية في تيليغرام' : 'کانال عربی در تلگرام');
   setText('joinBale', ar ? 'قناة نویسا في بله' : 'کانال نویسا در بله');
   setText('footerBale', ar ? 'قناة نویسا البحثية في بله' : 'کانال نویسا پژوهش در بله');
-  setText('footerLibraryBale',ar?'مكتبة نویسا على بله':'کتابخانه نویسا در بله');
-  setText('footerLibraryTelegram',ar?'مكتبة نویسا على تلغرام':'کتابخانه نویسا در تلگرام');
   setText('joinEitaa', ar ? 'القناة في إيتا' : 'کانال در ایتا');
   setText('joinClose', ar ? 'إغلاق' : 'بستن');
   setText('modalLink', ar ? 'قراءة المنشور في تيليغرام' : 'خواندن پست در تلگرام');

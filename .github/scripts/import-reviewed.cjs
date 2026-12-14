@@ -18,34 +18,56 @@ function mergeApproved(data,batch){
  const publicBook=x=>{if(/^https:\/\/t\.me\//i.test(x))return publicPost(x);if(!/^https:\/\/[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+\/[^\s<>"'?#\\]*$/.test(x))throw Error("Expected a reviewed public HTTPS book URL without credentials or query");return x};
  const key=x=>/^https:\/\/t\.me\//i.test(x)?x.toLowerCase().replace(/\/$/,''):x;
  const stats={added:0,updated:0,unchanged:0};
- let nextId=Math.max(0,...out.library.map(x=>x.id))+1;
+ const norm=x=>x.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
+ const identity=x=>JSON.stringify([norm(x.title),norm(x.author)]);
+ const makeIndex=list=>{const m=new Map();list.forEach((x,i)=>{const k=key(x.link);if(!m.has(k))m.set(k,i)});return m};
+ const articleIndex=makeIndex(out.library),bookIndex=makeIndex(out.books),identities=new Map();
+ function recordIdentity(book,delta){
+  const signature=identity(book),url=key(book.link);
+  let routes=identities.get(signature);
+  if(!routes){routes=new Map();identities.set(signature,routes)}
+  const count=(routes.get(url)||0)+delta;
+  if(count>0)routes.set(url,count);else routes.delete(url);
+  if(!routes.size)identities.delete(signature);
+ }
+ for(const book of out.books)recordIdentity(book,1);
+ let nextId=out.library.reduce((n,x)=>Math.max(n,x.id),0)+1;
+ let nextBookId=out.books.reduce((n,x)=>Math.max(n,Number(x.id?.split('-')[1])||0),0)+1;
  for(const r of batch){
   if(!r)throw Error("Missing import record");
   if(r.kind!=='book'&&r.approvedForPublication!==true)throw Error("Article publication clearance is required");
-  let list,item;
+  let list,item,index;
   if(r.kind==='article'){
    const link=publicPost(str(r.link,'link',400));
    if(!/^https:\/\/t\.me\/nevisaresearch\//.test(link)&&!/^https:\/\/t\.me\/zad_albahith\//.test(link))throw Error("Article channel not allowlisted");
    if(!['fa','ar'].includes(r.lang)||!topics.includes(r.topic))throw Error("Invalid language or topic");
-   list=out.library;const previous=list.find(x=>key(x.link)===key(link));
+   list=out.library;index=articleIndex;const previous=list[index.get(key(link))];
    item={id:previous?previous.id:nextId++,lang:r.lang,topic:r.topic,title:str(r.title,'title',250),desc:str(r.desc,'desc',1500),step:str(r.step,'step',1500),link:previous?previous.link:link};
   }else if(r.kind==='book'){
    if(!categories.includes(r.cat))throw Error("Invalid book category");
-   list=out.books;
+   list=out.books;index=bookIndex;
    const supplied=publicPost(str(r.link,'link',400));
    if(!/^https:\/\/t\.me\/nevisalibrary\/[1-9]\d*$/.test(supplied))throw Error('Book source outside public Nevisa library');
    const link='https://t.me/NevisaLibrary/'+supplied.split('/').pop();
    if(r.channelPostVerified!==true||r.messageId!==Number(link.split('/').pop()))throw Error('Verified official library book post and matching message ID required');
-   const previous=list.find(x=>key(x.link)===key(link));
-   const nextBookId=Math.max(0,...list.map(x=>Number(x.id?.split('-')[1])||0))+1;
-   item={id:previous?.id||'book-'+String(nextBookId).padStart(2,'0'),title:str(r.title,'title',300),author:r.author?str(r.author,'author',250):'',cat:r.cat,descriptionFa:r.editorialStatus==='metadata-only'&&r.descriptionFa===''?'':str(r.descriptionFa,'descriptionFa',900),descriptionAr:r.editorialStatus==='metadata-only'&&r.descriptionAr===''?'':str(r.descriptionAr,'descriptionAr',900),basis:str(r.basis,'basis',1200),editorialStatus:r.editorialStatus,access:'channel-free',link};
+   const previous=list[index.get(key(link))];
+   item={id:previous?.id||'book-'+String(nextBookId++).padStart(2,'0'),title:str(r.title,'title',300),author:r.author?str(r.author,'author',250):'',cat:r.cat,descriptionFa:r.editorialStatus==='metadata-only'&&r.descriptionFa===''?'':str(r.descriptionFa,'descriptionFa',900),descriptionAr:r.editorialStatus==='metadata-only'&&r.descriptionAr===''?'':str(r.descriptionAr,'descriptionAr',900),basis:str(r.basis,'basis',1200),editorialStatus:r.editorialStatus,access:'channel-free',link};
    validateEditorial(item,{newEntry:true});
-   const norm=x=>x.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
-   const duplicate=list.find(x=>norm(x.title)===norm(item.title)&&norm(x.author)===norm(item.author)&&key(x.link)!==key(item.link));
-   if(duplicate)throw Error("Possible duplicate book: review manually");
+   const routes=identities.get(identity(item)),url=key(item.link);
+   if(routes&&routes.size>(routes.has(url)?1:0))throw Error("Possible duplicate book: review manually");
   }else throw Error("Unknown record kind");
-  const i=list.findIndex(x=>key(x.link)===key(item.link));
-  if(i<0){list.push(item);stats.added++}else if(Object.keys(item).every(k=>list[i][k]===item[k]))stats.unchanged++;else{list[i]={...list[i],...item};stats.updated++}
+  const k=key(item.link),i=index.get(k);
+  if(i===undefined){
+   index.set(k,list.length);list.push(item);
+   if(r.kind==='book')recordIdentity(item,1);
+   stats.added++;
+  }else if(Object.keys(item).every(k=>list[i][k]===item[k]))stats.unchanged++;
+  else{
+   if(r.kind==='book')recordIdentity(list[i],-1);
+   list[i]={...list[i],...item};
+   if(r.kind==='book')recordIdentity(list[i],1);
+   stats.updated++;
+  }
  }
  return {data:out,stats};
 }

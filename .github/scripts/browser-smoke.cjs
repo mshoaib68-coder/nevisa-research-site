@@ -79,6 +79,14 @@ const server=http.createServer((req,res)=>{
   await checkProfiles('article.manager-card');
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
+  assert.equal(await page.locator('#homeFollowTelegram').getAttribute('href'),'https://t.me/NevisaLibrary');
+  assert.equal(await page.locator('#homeFollowBale').getAttribute('href'),'https://ble.ir/nevisalibrary');
+  assert.equal(await page.locator('#homeFollowTelegram').isVisible(),true);
+  assert.equal(await page.locator('#homeFollowBale').isVisible(),true);
+  await page.evaluate(()=>setLang('ar'));
+  assert.equal(await page.locator('#homeFollowTitle').innerText(),'جديد المكتبة على تطبيق المراسلة الذي تفضّله');
+  assert.equal(await page.locator('#homeFollowTelegram').innerText(),'المكتبة على تلغرام');
+  await page.evaluate(()=>setLang('fa'));
   await page.locator('#heroServices').click();
   assert.equal(await page.locator('#view-services').isVisible(),true);
   assert.equal(await page.locator('#servicesGrid article').count(),6);
