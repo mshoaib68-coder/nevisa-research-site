@@ -341,7 +341,7 @@ footer{margin-top:38px}
 </div>
 
 <div class="modal-back" id="joinModalBack" onclick="if(event.target===this)closeJoinModal()">
-<div class="modal" style="text-align:center">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="joinTitle" style="text-align:center">
 <h3 id="joinTitle">عضویت در کانال</h3>
 <p id="joinChoose" style="color:#6B7280">خودتان انتخاب کنید:</p>
 <p><a class="small-btn teal" style="display:block;padding:12px;margin:10px 0" href="https://t.me/NevisaResearch" target="_blank" rel="noopener" id="joinFa">کانال فارسی در تلگرام</a></p>
@@ -353,7 +353,7 @@ footer{margin-top:38px}
 </div>
 
 <div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
-<div class="modal">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalStep">
 <h3 id="modalTitle"></h3>
 <p id="modalStep"></p>
 <a class="small-btn teal" id="modalLink" href="#" target="_blank" rel="noopener">خواندن پست در تلگرام</a>
@@ -394,10 +394,37 @@ const list = library.filter(it => (topic==='all' || it.topic===topic) && (lang==
 document.getElementById('libraryGrid').innerHTML = list.map(cardHtml).join('');
 document.getElementById('emptyMsg').style.display = list.length ? 'none' : 'block';
 }
-function openModal(id){const it = library.find(x=>x.id===id);if(!it)return;document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = safeLink(it.link);document.getElementById('modalBack').style.display='flex';}
-function closeModal(){document.getElementById('modalBack').style.display='none';}
-function openJoinModal(){document.getElementById('joinModalBack').style.display='flex';}
-function closeJoinModal(){document.getElementById('joinModalBack').style.display='none';}
+let activeDialog=null;
+function dismissDialog(id){
+ if(!activeDialog||activeDialog.back.id!==id)return;
+ const {back,opener,background}=activeDialog;activeDialog=null;
+ back.style.display='none';
+ for(const [el,wasInert] of background)el.inert=wasInert;
+ if(opener?.isConnected)opener.focus({preventScroll:true});
+}
+function presentDialog(id,closeId){
+ if(activeDialog)dismissDialog(activeDialog.back.id);
+ const back=document.getElementById(id),opener=document.activeElement;
+ const background=[document.querySelector('header'),document.querySelector('.wrap')].filter(Boolean).map(el=>[el,el.inert]);
+ activeDialog={back,opener,background};
+ back.style.display='flex';
+ document.getElementById(closeId).focus({preventScroll:true});
+ for(const [el] of background)el.inert=true;
+}
+window.addEventListener?.('keydown',event=>{
+ if(!activeDialog)return;
+ if(event.key==='Escape'){event.preventDefault();dismissDialog(activeDialog.back.id);return}
+ if(event.key!=='Tab')return;
+ const focusable=[...activeDialog.back.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.getClientRects().length);
+ if(!focusable.length)return;
+ const first=focusable[0],last=focusable[focusable.length-1],current=document.activeElement;
+ if(event.shiftKey&&(current===first||!focusable.includes(current))){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&(current===last||!focusable.includes(current))){event.preventDefault();first.focus()}
+});
+function openModal(id){const it = library.find(x=>x.id===id);if(!it)return;document.getElementById('modalTitle').textContent = it.title;document.getElementById('modalStep').textContent = it.step;document.getElementById('modalLink').href = safeLink(it.link);presentDialog('modalBack','modalClose');}
+function closeModal(){dismissDialog('modalBack');}
+function openJoinModal(){presentDialog('joinModalBack','joinClose');}
+function closeJoinModal(){dismissDialog('joinModalBack');}
 
 const booksCategories = ['همه','فقه','اصول فقه','قرآنی','علوم حدیث','اخلاق','عقاید','علوم عقلی','ادیان و فرق','سیره','تاریخ و جغرافیا','ادبیات','معاجم','سیاسی','علوم جدید','مجله‌ها'];
 const books = window.NEVISA_CONTENT.books;
