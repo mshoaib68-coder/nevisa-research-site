@@ -121,6 +121,19 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#booksGrid a[data-bale-channel="true"]').count(),expectedBale);
   for(const a of await page.locator('#booksGrid a[data-bale-channel="true"]').all()){assert.equal(await a.getAttribute('href'),'https://ble.ir/nevisalibrary');assert.equal(await a.innerText(),'یافتن کتاب در کانال بله');}
   assert.ok((await page.locator('#booksGrid article a[href^="https://t.me/"]').first().innerText()).includes('دریافت فایل'));
+  // A curated subject is an exact editorial facet, not a keyword guess or reading sequence.
+  const facet=await page.evaluate(()=>{const t=catalogGraph.topics.find(x=>x.items.length>1&&x.items.length<24);return {key:t.key,ids:t.items.map(b=>b.id).sort(),ar:t.ar}});
+  await page.locator('#booksTopic').selectOption(facet.key);
+  assert.deepEqual((await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(r=>r.dataset.book))).sort(),facet.ids);
+  await page.evaluate(()=>setLang('ar'));
+  assert.equal(await page.locator('#booksTopic').inputValue(),facet.key);
+  assert.ok((await page.locator('#booksTopic option:checked').innerText()).includes(facet.ar));
+  await page.locator('#booksScope').selectOption('bale');
+  assert.equal(await page.locator('#booksGrid article:not(:has(a[data-bale-channel="true"]))').count(),0);
+  await page.evaluate(()=>setLang('fa'));
+  await page.locator('#booksReset').click();
+  assert.equal(await page.locator('#booksTopic').inputValue(),'all');
+  assert.equal(await page.locator('#booksScope').inputValue(),'all');
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
   assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('۴۲')));
