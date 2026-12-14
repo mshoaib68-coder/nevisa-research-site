@@ -103,18 +103,27 @@ def preverified_guides(paths, sha, *, fetch=urllib.request.urlopen, budget=140):
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         return {path for path in pool.map(match, paths) if path}
 
+def identical_streams(expected, actual, chunk_size=64 * 1024):
+    """Compare every byte, with constant memory and no arbitrary response-size cap."""
+    if not 1 <= chunk_size <= 1024 * 1024:
+        raise ValueError("Invalid verification chunk size")
+    while True:
+        chunk = expected.read(chunk_size)
+        if not chunk:
+            return actual.read(1) == b""
+        if actual.read(len(chunk)) != chunk:
+            return False
+
+
 def run(mode):
     targets = targets_for(mode)
-    max_bytes = 16 * 1024 * 1024 if mode == "release" else 4 * 1024 * 1024
     headers = {"Cache-Control": "no-cache", "User-Agent": "Nevisa deployment verification"} if mode == "release" else {
         "User-Agent": "Mozilla/5.0 (compatible; Nevisa visitor verification)"}
     def check(route, path):
-        expected = pathlib.Path(path).read_bytes()
         req = urllib.request.Request(BASE + route, headers=headers)
-        with urllib.request.urlopen(req, timeout=12) as response:
-            actual = response.read(max_bytes + 1)
-            if len(actual) > max_bytes or actual != expected:
-                return "byte mismatch; Age=" + response.headers.get("Age", "none")
+        with pathlib.Path(path).open("rb") as expected, urllib.request.urlopen(req, timeout=12) as response:
+            if response.status != 200 or not identical_streams(expected, response):
+                return "status or byte mismatch; Age=" + response.headers.get("Age", "none")
         return None
     failed = verify_rounds(targets, check, report=lambda message: print(message, flush=True))
     if failed:
@@ -124,6 +133,22 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_large_streams_and_exact_eof(self):
+        import io
+        payload = b"1234567890" * (18 * 1024 * 1024 // 10 + 1)
+        class Bounded(io.BytesIO):
+            def read(self, size=-1):
+                if not 0 <= size <= 64 * 1024:
+                    raise AssertionError("unbounded read")
+                return super().read(size)
+        self.assertTrue(identical_streams(Bounded(payload), Bounded(payload)))
+        self.assertFalse(identical_streams(Bounded(payload), Bounded(payload[:-1])))
+        self.assertFalse(identical_streams(Bounded(payload), Bounded(payload+b"x")))
+        self.assertFalse(identical_streams(Bounded(payload), Bounded(payload[:-1]+b"x")))
+        self.assertFalse(identical_streams(Bounded(payload), Bounded(b"x"+payload[1:])))
+        self.assertTrue(identical_streams(Bounded(b""), Bounded(b"")))
+        self.assertFalse(identical_streams(Bounded(b""), Bounded(b"x")))
+
     def test_preflight_fallbacks(self):
         import io
         from unittest.mock import patch
