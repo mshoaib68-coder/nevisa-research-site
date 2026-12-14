@@ -1547,7 +1547,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/152",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-105",
@@ -1631,7 +1632,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/159",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-112",
@@ -1643,7 +1645,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/161",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-113",
@@ -1655,7 +1658,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 162؛ https://mahdroo.ir/shop/product/book-1047881-k450p0 ؛ https://www.bnfa.fr/livre?biblionumber=14796؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/162",
-      "editorialStatus": "evidence-reviewed"
+      "editorialStatus": "evidence-reviewed",
+      "baleAvailable": true
     },
     {
       "id": "book-114",
@@ -1667,7 +1671,8 @@ window.NEVISA_CONTENT = {
       "basis": "شناخت کتاب‌شناختی اثر؛ مترجم و چاپ نیازمند تطبیق",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/163",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-115",
@@ -1679,7 +1684,8 @@ window.NEVISA_CONTENT = {
       "basis": "شناخت کتاب‌شناختی اثر؛ چاپ نیازمند تطبیق",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/164",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-116",
@@ -1944,7 +1950,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 186؛ https://mahdroo.ir/shop/product/book-1247330-wx4aup؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/186"
+      "link": "https://t.me/NevisaLibrary/186",
+      "baleAvailable": true
     },
     {
       "id": "book-138",
@@ -3467,7 +3474,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی رسمی کتابخانه و مشخصات اثر در مجموعهٔ روش‌ها در طاقچه",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/714"
+      "link": "https://t.me/NevisaLibrary/714",
+      "baleAvailable": true
     }
   ],
   "roadmapAr": [
