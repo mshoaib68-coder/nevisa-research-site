@@ -1747,7 +1747,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/169",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-121",
@@ -1759,7 +1760,8 @@ window.NEVISA_CONTENT = {
       "basis": "معرفی کانال",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/170",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-122",
@@ -1771,7 +1773,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/171",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-123",
@@ -1783,7 +1786,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/172",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-124",
@@ -1795,7 +1799,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/173",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-125",
@@ -1807,7 +1812,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/174",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-126",
@@ -3165,7 +3171,8 @@ window.NEVISA_CONTENT = {
       "basis": "Work-level identity: Daneshban catalog message 403; corroboration: https://taaghche.com/book/84569/کنیز-ملکه-مصر. Telegram file and exact edition not independently verified.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/403"
+      "link": "https://t.me/NevisaLibrary/403",
+      "baleAvailable": true
     },
     {
       "id": "book-234",
