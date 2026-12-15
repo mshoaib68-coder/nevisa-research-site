@@ -52,7 +52,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
    assert.ok(await page.locator('#mindCourse').isVisible());
    assert.equal(await page.locator('#mindCourseTitle').innerText(),lang==='fa'?'معماری ذهن بیدار':'هندسة الذهن اليقظ');
-   assert.equal(await page.locator('#mindCourseStart').getAttribute('href'),'/paid-academy/');
+   assert.equal(await page.locator('#mindCourseStart').getAttribute('href'),'https://nevisaresearch.ir/paid-academy/');
    assert.ok((await page.locator('#mindCoursePrice').innerText()).includes(lang==='fa'?'۹۹٬۰۰۰':'٩٩٬٠٠٠'));
    for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:844});
