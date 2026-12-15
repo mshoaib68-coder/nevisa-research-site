@@ -51,6 +51,9 @@ const server=http.createServer((req,res)=>{
    assert.ok(await page.locator('#growthStart').isVisible());
    assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
    assert.ok(await page.locator('#mindCourse').isVisible());
+   assert.equal(await page.locator('#mindCourseHook').innerText(),lang==='fa'?"چند بار برای مطالعه نشسته‌اید، اما چند دقیقه بعد خودتان را در حال مرور گوشی دیده‌اید؟":"كم مرة جلست للدراسة، ثم وجدت نفسك بعد دقائق تتصفح هاتفك؟");
+   assert.equal(await page.locator('#mindCourse .course-benefits li').count(),3);
+   assert.ok(await page.locator('#mindCourseAudience').isVisible());
    assert.equal(await page.locator('#mindCourseTitle').innerText(),lang==='fa'?'معماری ذهن بیدار':'هندسة الذهن اليقظ');
    assert.equal(await page.locator('#mindCourseStart').getAttribute('href'),'https://nevisaresearch.ir/paid-academy/');
    assert.ok((await page.locator('#mindCoursePrice').innerText()).includes(lang==='fa'?'۹۹٬۰۰۰':'٩٩٬٠٠٠'));
