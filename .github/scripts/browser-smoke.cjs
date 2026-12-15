@@ -42,6 +42,27 @@ const server=http.createServer((req,res)=>{
    await page.setViewportSize({width:390,height:844});
    await page.locator('#headerShop').click();assert.ok(await page.locator('#view-shop').isVisible());
   }
+  for(const lang of ['fa','ar']){
+   await page.goto(origin+'/');
+   await page.evaluate(l=>{showView('home');setLang(l)},lang);
+   await page.locator('a[href="#courses"]').click();
+   assert.ok(await page.locator('#view-courses').isVisible());
+   assert.equal(await page.locator('#view-courses article.course-feature').count(),2);
+   assert.ok(await page.locator('#growthStart').isVisible());
+   assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
+   assert.ok(await page.locator('#mindCourse').isVisible());
+   assert.equal(await page.locator('#mindCourseTitle').innerText(),lang==='fa'?'معماری ذهن بیدار':'هندسة الذهن اليقظ');
+   assert.equal(await page.locator('#mindCourseStart').getAttribute('href'),'https://nevisaresearch.ir/paid-academy/');
+   assert.ok((await page.locator('#mindCoursePrice').innerText()).includes(lang==='fa'?'۹۹٬۰۰۰':'٩٩٬٠٠٠'));
+   for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course catalog overflow '+lang+' '+width);
+    assert.ok(await page.locator('#mindCourseStart').isVisible());
+   }
+  }
+  console.log('MAIN_COURSE_MENU_BOTH_COURSES_VISIBLE_FA_AR_MOBILE_PASS');
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>setLang('fa'));
   await page.goto(origin+'/');
   await page.locator('#homeTopics').click();
   assert.ok(await page.locator('#topics').isVisible());
