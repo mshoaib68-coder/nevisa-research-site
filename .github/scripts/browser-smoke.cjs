@@ -355,6 +355,19 @@ const server=http.createServer((req,res)=>{
   await menu.click();await page.waitForSelector('#view-courses.active');
   assert.ok(await page.locator('#growthStart').isVisible());
   assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
+  for(const lang of ['fa','ar']){
+    await page.evaluate(l=>setLang(l),lang);
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.locator('#mind-course-card').isVisible());
+      assert.equal(await page.locator('#mindStart').getAttribute('href'),'/paid-academy/');
+      assert.ok(await page.locator('#growthStart').isVisible());
+      assert.ok(await page.locator('#mindPrice').innerText().then(t=>t.includes(lang==='ar'?'٩٩٬٠٠٠':'۹۹٬۰۰۰')));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Paid course catalog overflow '+lang+' '+width);
+    }
+  }
+  await page.evaluate(()=>setLang('fa'));await page.setViewportSize({width:390,height:844});
+  console.log('Paid course visible from main menu in FA/AR at four widths; free Growth retained');
   // Exercise the existing static pilot locally only; this does not verify PHP registration or access control.
   assert.equal((await page.goto(origin+'/academy.html')).status(),200);
   assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
