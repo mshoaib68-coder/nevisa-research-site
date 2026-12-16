@@ -82,9 +82,13 @@ BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shoh
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
          "book-constitutional-history-iran-2.html"]
 VISITOR = ["academy.html", "bookshop.html", "library.html", "publications.html", "meisam-shoaib.html",
-           "reza-mollazadeh-yamchi.html", "arabic-research-iraq.html"] + BOOKS
+           "reza-mollazadeh-yamchi.html", "arabic-research-iraq.html",
+           "research-training.html", "translation-editing.html", "research-support.html",
+           "educational-products.html"] + BOOKS
+DISCOVERY_FILES = ["robots.txt", "sitemap.xml"]
 ASSETS = ["data/content.js", "data/shop.js", "data/discovery.js"]
-SAMPLES = ["samples/book-do-qarn-sokut-preview.pdf", "samples/book-do-qarn-sokut-cover.jpg",
+SAMPLES = ["samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx",
+           "samples/Bay-Lesson-01B-Ijab-Qabul.pptx", "samples/book-do-qarn-sokut-preview.pdf", "samples/book-do-qarn-sokut-cover.jpg",
            "samples/book-symphony-of-the-dead-preview.pdf", "samples/book-symphony-of-the-dead-cover.jpg",
            "samples/book-shohar-e-ahu-khanom-preview.pdf", "samples/book-shohar-e-ahu-khanom-cover.jpg"]
 
@@ -97,11 +101,10 @@ def targets_for(mode):
         sha = os.environ["GITHUB_SHA"]
         if not re.fullmatch(r"[a-f0-9]{40}", sha):
             raise ValueError("Invalid release SHA")
-        paths = ["index.html"] + ASSETS + pages + ["research-training.html", "translation-editing.html",
-            "research-support.html", "educational-products.html", "sitemap.xml"] + SAMPLES
+        paths = ["index.html"] + ASSETS + pages + DISCOVERY_FILES + SAMPLES
         return {("" if p == "index.html" else p) + "?release=" + sha: p for p in paths}
     if mode == "ordinary":
-        targets = {"": "index.html", **{p: p for p in pages}}
+        targets = {"": "index.html", **{p: p for p in pages + DISCOVERY_FILES}}
         for p in ASSETS:
             data = pathlib.Path(p).read_bytes()
             version = asset_version(data)
@@ -170,6 +173,24 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_release_and_ordinary_cover_published_service_and_discovery_files(self):
+        from unittest.mock import patch
+        sha = "a" * 40
+        required = {"research-training.html", "translation-editing.html",
+                    "research-support.html", "educational-products.html", "robots.txt", "sitemap.xml"}
+        decks = {"samples/Bay-Lesson-01A-Haqiqat-al-Bay-v4.pptx", "samples/Bay-Lesson-01B-Ijab-Qabul.pptx"}
+        with patch(__name__ + ".seo_pages", return_value=["library-fixture.html"]), \
+             patch.dict(os.environ, {"GITHUB_SHA": sha}), \
+             patch.object(pathlib.Path, "read_bytes", return_value=b"fixture"):
+            release = targets_for("release")
+            ordinary = targets_for("ordinary")
+        for p in required:
+            self.assertEqual(release[p + "?release=" + sha], p)
+            self.assertEqual(ordinary[p], p)
+        for p in decks:
+            self.assertEqual(release[p + "?release=" + sha], p)
+        self.assertEqual(len(release), len(set(release.values())))
+
     def test_ten_thousand_routes_with_no_silent_skip(self):
         entries = [{"id": "book-" + str(i), "slug": "fixture-" + str(i)}
                    for i in range(1, 10001)]
