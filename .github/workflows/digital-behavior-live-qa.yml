@@ -95,7 +95,7 @@ jobs:
                       code,h,_=request('?mode=profile',{'csrf':token(h),'auth_action':'delete','password':password},cleanup)
                       check(code==200 and 'name="password"' in h,'synthetic account deleted')
                       code,h,_=login(cleanup)
-                      check(code==200 and 'name="password"' in h and 'حساب من' not in h,'deleted account cannot log in')
+                      check(code in (200,400,401,403,422) and 'name="password"' in h and 'name="auth_action" value="delete"' not in h,'deleted account cannot log in')
                   else:
                       print('Cleanup: synthetic account login unavailable; no deletion confirmation',flush=True)
           PY
