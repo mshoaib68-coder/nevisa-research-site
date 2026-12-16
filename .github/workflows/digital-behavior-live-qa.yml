@@ -1,0 +1,98 @@
+name: Digital Behavior production acceptance
+on:
+  push:
+    branches: [qa/digital-behavior-live-20261216]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check public registration, access control, grading and remove synthetic account
+        shell: bash
+        run: |
+          python3 <<'PY'
+          import urllib.request as u, urllib.parse as p, urllib.error, http.cookiejar, secrets, re, os
+          base='https://nevisaresearch.ir/digital-behavior.php'
+          email='nevisa-qa-'+secrets.token_hex(8)+'@example.invalid'
+          password=secrets.token_urlsafe(28)
+          phone='+12025550100'
+          def browser():
+              return u.build_opener(u.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+          op=browser()
+          def request(q='',data=None,client=None):
+              req=u.Request(base+q,data=None if data is None else p.urlencode(data).encode(),headers={'User-Agent':'NevisaDaneshbanMonitor/1.0 (acceptance)','Cache-Control':'no-cache'})
+              try:
+                  with (client or op).open(req,timeout=15) as r: return r.status,r.read().decode(),r.headers
+              except urllib.error.HTTPError as r: return r.code,r.read().decode(),r.headers
+          def token(html):
+              m=re.search(r'name="csrf" value="([0-9a-f]{64})"',html)
+              assert m,'Missing CSRF token'
+              return m[1]
+          def check(x,label):
+              if not x: raise AssertionError(label)
+              print('PASS: '+label,flush=True)
+          def login(client):
+              code,h,_=request('?mode=login',client=client)
+              assert code==200
+              return request('?mode=login',{'csrf':token(h),'auth_action':'login','email':email,'password':password},client)
+          created=False
+          try:
+              with u.urlopen(u.Request('https://nevisaresearch.ir/academy.html',headers={'Cache-Control':'no-cache'}),timeout=15) as r:
+                  check(r.status==200 and 'digital-behavior.php?mode=register' in r.read().decode(),'academy listing and registration link')
+              code,h,headers=request('?mode=register')
+              check(code==200 and all('name="'+x+'"' in h for x in ['name','email','phone','password','privacy']),'required registration fields')
+              check('no-store' in headers.get('Cache-Control','') and 'HttpOnly' in headers.get('Set-Cookie','') and 'Secure' in headers.get('Set-Cookie',''),'private caching and secure session cookie')
+              check('فناوری اقناعی' not in h and 'Persuasive Technology' not in h,'no book name in registration page')
+              code,_,_=request('?mode=register',{'auth_action':'register','csrf':'invalid'})
+              check(code==403,'invalid CSRF rejected')
+              code,h,_=request('?lesson=2',client=browser())
+              check(code==200 and 'name="password"' in h and 'name="action" value="read"' not in h,'anonymous lesson access blocked')
+              code,h,_=request('?mode=register')
+              created=True
+              code,h,_=request('?mode=register',{'csrf':token(h),'auth_action':'register','name':'Nevisa QA','email':email,'phone':phone,'password':password,'privacy':'1'})
+              check(code==200 and 'حساب من' in h and 'name="auth_action" value="register"' not in h,'synthetic registration succeeds')
+              code,h,_=request('?mode=profile')
+              check(code==200 and email in h and phone in h,'contact details persisted')
+              check(not re.search(r'name="marketing"[^>]*checked',h),'marketing off by default')
+              code,h,_=request('?lesson=2')
+              check(code==403,'lesson two locked before passing first')
+              code,h,_=request('?lesson=13')
+              check(code==403,'final exam locked')
+              code,h,_=request('?lesson=1')
+              check(code==200 and 'value="read"' in h and 'name="answers[' not in h,'first lesson available, quiz gated')
+              code,h,_=request('?lesson=1',{'csrf':token(h),'action':'read'})
+              check(code==200 and 'name="answers[' in h,'quiz opens after reading')
+              code,_,_=request('?lesson=1',{'csrf':token(h),'action':'grade'})
+              check(code==422,'incomplete quiz rejected')
+              code,h,_=request('?lesson=1')
+              answers={}
+              for q,v in re.findall(r'name="answers\[([^"]+)\]" value="([^"]+)"',h):
+                  answers.setdefault('answers['+q+']',v)
+              check(len(answers)==4,'four question options rendered')
+              code,h,_=request('?lesson=1',dict(answers,csrf=token(h),action='grade'))
+              check(code==200 and 'پاسخ درست' in h,'server grading returns result')
+              code,h,_=request('?mode=profile')
+              code,h,_=request('?mode=profile',{'csrf':token(h),'auth_action':'logout'})
+              check(code==200 and 'name="password"' in h,'logout')
+              code,h,_=login(op)
+              check(code==200 and 'حساب من' in h,'login using saved password')
+              code,h,_=request('?lesson=1')
+              check(code==200 and 'پاسخ درست' in h,'quiz result persists across login')
+              code,h,_=request('?mode=forgot',client=browser())
+              check(code==200 and 'value="forgot"' in h,'recovery request form available; no email sent to synthetic address')
+              check('فناوری اقناعی' not in h,'no book name on recovery page')
+          finally:
+              if created:
+                  cleanup=browser()
+                  code,h,_=login(cleanup)
+                  if code==200 and 'حساب من' in h:
+                      code,h,_=request('?mode=profile',client=cleanup)
+                      code,h,_=request('?mode=profile',{'csrf':token(h),'auth_action':'delete','password':password},cleanup)
+                      check(code==200 and 'name="password"' in h,'synthetic account deleted')
+                      code,h,_=login(cleanup)
+                      check(code==200 and 'name="password"' in h and 'حساب من' not in h,'deleted account cannot log in')
+                  else:
+                      print('Cleanup: synthetic account login unavailable; no deletion confirmation',flush=True)
+          PY
