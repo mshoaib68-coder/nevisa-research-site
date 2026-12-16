@@ -64,6 +64,18 @@ try{
  assert.equal(sandbox.document.documentElement.lang,'fa');
  assert.equal(el('view-archive').classList.contains('active'),true);
  assert.ok(el('libraryGrid').innerHTML.includes(data.library[0].title));
+ assert.equal(vm.runInContext("archiveMatches(library.find(x=>x.id===1),'طرح نامه')",sandbox),true);
+ assert.equal(vm.runInContext("archiveMatches(library.find(x=>x.id===12),'النطاق عنوان')",sandbox),true);
+ assert.equal(vm.runInContext("archiveMatches(library.find(x=>x.id===13),'أختيار منهج')",sandbox),true);
+ assert.equal(vm.runInContext("archiveMatches(library[0],'zzunknownzz')",sandbox),false);
+ el('searchInput').value='النطاق عنوان';el('langFilter').value='ar';
+ vm.runInContext('renderLibrary()',sandbox);
+ assert.ok(el('libraryGrid').innerHTML.includes('عنوان البحث'));
+ assert.ok(!el('libraryGrid').innerHTML.includes(data.library[0].title));
+ assert.ok(el('archiveResultCount').textContent.startsWith('تعداد نتایج:'));
+ el('searchInput').value='zzunknownzz';vm.runInContext('renderLibrary()',sandbox);
+ assert.equal(el('emptyMsg').style.display,'block');
+ el('searchInput').value='';el('langFilter').value='all';vm.runInContext('renderLibrary()',sandbox);
  assert.ok(el('booksEmpty').textContent.length);
  assert.equal(vm.runInContext('shopProducts.filter(productValid).length',sandbox),shop.products.length);
  assert.equal(vm.runInContext("productValid({...shopProducts[0],download:'samples/paid.pdf'})",sandbox),false);
