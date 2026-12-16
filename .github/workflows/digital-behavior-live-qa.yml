@@ -43,7 +43,10 @@ jobs:
                   check(r.status==200 and 'digital-behavior.php?mode=register' in r.read().decode(),'academy listing and registration link')
               code,h,headers=request('?mode=register')
               check(code==200 and all('name="'+x+'"' in h for x in ['name','email','phone','password','privacy']),'required registration fields')
-              check('no-store' in headers.get('Cache-Control','') and 'HttpOnly' in headers.get('Set-Cookie','') and 'Secure' in headers.get('Set-Cookie',''),'private caching and secure session cookie')
+              cookies=[v.lower() for v in headers.get_all('Set-Cookie',[]) if v.lower().startswith('nevisa_dba=')]
+              cache=' '.join(headers.get_all('Cache-Control',[])).lower()
+              print('Privacy header checks: no-store='+str('no-store' in cache)+'; private='+str('private' in cache)+'; session cookie='+str(bool(cookies))+'; httponly='+str(any('httponly' in v for v in cookies))+'; secure='+str(any('secure' in v for v in cookies)),flush=True)
+              check('no-store' in cache and any('httponly' in v and 'secure' in v for v in cookies),'private caching and secure session cookie')
               check('فناوری اقناعی' not in h and 'Persuasive Technology' not in h,'no book name in registration page')
               code,_,_=request('?mode=register',{'auth_action':'register','csrf':'invalid'})
               check(code==403,'invalid CSRF rejected')
