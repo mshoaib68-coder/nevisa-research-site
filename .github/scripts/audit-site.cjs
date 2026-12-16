@@ -33,6 +33,9 @@ if(desc&&[...desc].length>170)warnings.push('Description length merits human rev
 check(read('robots.txt').includes('Sitemap: '+canonical+'sitemap.xml'),'robots sitemap mismatch');
 check(sitemapHtml.includes('<loc>'+canonical+'</loc>'),'sitemap canonical mismatch');
 for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid JSON-LD')}}
+const digitalCard=html.match(/<article class="panel course-feature" id="digitalCourse"[\s\S]*?<\/article>/)?.[0]||'';
+check(digitalCard.includes('https://nevisaresearch.ir/digital-behavior.php?mode=register')&&digitalCard.includes('رایگان')&&digitalCard.includes('معماری رفتار در دنیای دیجیتال'),'digital course discoverable in main courses catalog');
+check(!/فناوری اقناعی|Persuasive Technology/i.test(digitalCard),'digital course public title policy');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).filter(x=>!x.includes('$'));
 check(new Set(ids).size===ids.length,'duplicate HTML IDs');
 const articleIds=new Set(),articleUrls=new Set();
