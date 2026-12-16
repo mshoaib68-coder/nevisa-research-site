@@ -173,6 +173,12 @@ def run(mode):
     return 0
 
 class VerificationTests(unittest.TestCase):
+    def test_cpanel_fallback(self):
+        import subprocess
+        result = subprocess.run([sys.executable, ".github/scripts/cpanel-publish.py", "--test"],
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_release_and_ordinary_cover_published_service_and_discovery_files(self):
         from unittest.mock import patch
         sha = "a" * 40
