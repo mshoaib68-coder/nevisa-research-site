@@ -33,6 +33,7 @@ if(desc&&[...desc].length>170)warnings.push('Description length merits human rev
 check(read('robots.txt').includes('Sitemap: '+canonical+'sitemap.xml'),'robots sitemap mismatch');
 check(sitemapHtml.includes('<loc>'+canonical+'</loc>'),'sitemap canonical mismatch');
 for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1])}catch(e){issues.push('Invalid JSON-LD')}}
+check(html.indexOf('id="mindCourse"')>0&&html.indexOf('id="mindCourse"')<html.indexOf('id="digitalCourse"')&&html.indexOf('id="digitalCourse"')<html.indexOf('id="growthTitle"'),'paid and free flagship courses precede growth; paid offer first');
 const digitalCard=html.match(/<article class="panel course-feature" id="digitalCourse"[\s\S]*?<\/article>/)?.[0]||'';
 check(digitalCard.includes('https://nevisaresearch.ir/digital-behavior.php?mode=register')&&digitalCard.includes('رایگان')&&digitalCard.includes('معماری رفتار در دنیای دیجیتال'),'digital course discoverable in main courses catalog');
 check(!/فناوری اقناعی|Persuasive Technology/i.test(digitalCard),'digital course public title policy');
