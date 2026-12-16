@@ -1916,7 +1916,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/182",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-134",
@@ -1941,7 +1942,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و مشخصات در کپشن پیام رسمی 184؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/184"
+      "link": "https://t.me/NevisaLibrary/184",
+      "baleAvailable": true
     },
     {
       "id": "book-136",
@@ -1953,7 +1955,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و مشخصات در کپشن پیام رسمی 185؛ بررسی کتاب‌شناختی: https://ci.nii.ac.jp/ncid/BA67595134؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/185"
+      "link": "https://t.me/NevisaLibrary/185",
+      "baleAvailable": true
     },
     {
       "id": "book-137",
@@ -2003,7 +2006,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 202؛ https://fa.al-shia.org/کتاب-زمینه-روانشناسی-هیلگارد-ترجمه/ ؛ https://fa.al-shia.org/زمینه-روان-شناسی-اتکینسون-و-هیلگارد-جل/؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/202"
+      "link": "https://t.me/NevisaLibrary/202",
+      "baleAvailable": true
     },
     {
       "id": "book-141",
@@ -2015,7 +2019,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 205؛ https://library.knu.edu.af/opac/index.php?id=29&l_Doc_Type=&lvl=publisher_see&nbr_lines=52&page=1 ؛ https://mahdroo.ir/shop/product/book-137821-xwdzp2؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/205"
+      "link": "https://t.me/NevisaLibrary/205",
+      "baleAvailable": true
     },
     {
       "id": "book-142",
@@ -2063,7 +2068,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 211؛ https://www.ketabnak.com/book/32357/جدال-بی-هدف ؛ https://www.penguinrandomhouse.com/books/353816/in-dubious-battle-by-john-steinbeck-introduction-and-notes-by-warren-french/9780143039631/؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/211"
+      "link": "https://t.me/NevisaLibrary/211",
+      "baleAvailable": true
     },
     {
       "id": "book-146",
@@ -3303,7 +3309,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://taaghche.com/publisher/انتشارات-لیله-القدر؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/709"
+      "link": "https://t.me/NevisaLibrary/709",
+      "baleAvailable": true
     },
     {
       "id": "book-244",
@@ -3467,7 +3474,8 @@ window.NEVISA_CONTENT = {
       "basis": "توضیح کتابخانه و معرفی تفسیر سورهٔ توحید در کانال آثار مؤلف",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/708"
+      "link": "https://t.me/NevisaLibrary/708",
+      "baleAvailable": true
     },
     {
       "id": "book-257",
@@ -3479,7 +3487,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق معرفی کتابخانه با معرفی صراط در کتابخانهٔ عمومی شهدای امامه",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/712"
+      "link": "https://t.me/NevisaLibrary/712",
+      "baleAvailable": true
     },
     {
       "id": "book-258",
@@ -3518,7 +3527,8 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/564",
-      "workType": "ScholarlyArticle"
+      "workType": "ScholarlyArticle",
+      "baleAvailable": true
     },
     {
       "id": "book-261",
@@ -3531,7 +3541,8 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/565",
-      "workType": "ScholarlyArticle"
+      "workType": "ScholarlyArticle",
+      "baleAvailable": true
     },
     {
       "id": "book-262",
@@ -3914,7 +3925,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق نسخهٔ اصلی، پیام 848؛ جلد؛ تطبیق عنوان و نام نویسنده و مترجم. مجوز درج پیوند: پیام رسمی کتابخانه؛ بدون میزبانی فایل.",
       "editorialStatus": "metadata-only",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/848"
+      "link": "https://t.me/NevisaLibrary/848",
+      "baleAvailable": true
     },
     {
       "id": "book-292",
@@ -3926,7 +3938,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق نسخهٔ اصلی، پیام 852؛ جلد و صفحهٔ دوم؛ نقش پدیدآور با مأخذ کتاب‌شناختی تطبیق داده شد؛ مأخذ کتاب‌شناختی: https://www.naakojaaketab.com/product-page/%D8%AF%D8%B1-%D8%AC%D8%B3%D8%AA%D8%AC%D9%88%DB%8C-%D9%88%D8%A7%D9%82%D8%B9%DB%8C%D8%AA-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-%DB%B3%DB%B1-%D9%82%D8%B5%D9%87-%D9%88-%DB%B3%DB%B1-%D9%86%D9%88%DB%8C%D8%B3%D9%86%D8%AF%D9%87-%D9%85%D8%B9%D8%A7%D8%B5%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86. مجوز درج پیوند: پیام رسمی کتابخانه؛ بدون میزبانی فایل.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/852"
+      "link": "https://t.me/NevisaLibrary/852",
+      "baleAvailable": true
     },
     {
       "id": "book-293",
@@ -3938,7 +3951,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق نسخهٔ اصلی، پیام 857؛ جلد؛ نام نویسنده و مترجم؛ مأخذ کتاب‌شناختی: https://rabinbook.com/product/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%AA%DB%8C%D9%85%D9%88%D8%B1-%D9%84%D9%86%DA%AF-%D9%86%D8%B4%D8%B1-%D8%A2%D8%B2%D8%B1%D9%85%DB%8C%D8%AF%D8%AE%D8%AA/. مجوز درج پیوند: پیام رسمی کتابخانه؛ بدون میزبانی فایل.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/857"
+      "link": "https://t.me/NevisaLibrary/857",
+      "baleAvailable": true
     }
   ],
   "roadmapAr": [
