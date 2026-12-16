@@ -1825,7 +1825,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/175",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-127",
@@ -1837,7 +1838,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/176",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-128",
@@ -1849,7 +1851,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/177",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-129",
@@ -1861,7 +1864,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/178",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-130",
@@ -1873,7 +1877,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/179",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-131",
@@ -1885,7 +1890,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/180",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-132",
@@ -1897,7 +1903,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام فایل؛ معرفی اولیه",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/181",
-      "editorialStatus": "copyedited"
+      "editorialStatus": "copyedited",
+      "baleAvailable": true
     },
     {
       "id": "book-133",
@@ -3766,7 +3773,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 755 و مأخذ کتاب‌شناختی مدخل؛ نظریه‌های شخصیت",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/755"
+      "link": "https://t.me/NevisaLibrary/755",
+      "baleAvailable": true
     },
     {
       "id": "book-281",
@@ -3779,7 +3787,8 @@ window.NEVISA_CONTENT = {
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
       "link": "https://t.me/NevisaLibrary/757",
-      "workType": "ScholarlyArticle"
+      "workType": "ScholarlyArticle",
+      "baleAvailable": true
     },
     {
       "id": "book-282",
@@ -3791,7 +3800,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 760 و مأخذ کتاب‌شناختی مدخل؛ از شهر خدا تا شهر انسان",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/760"
+      "link": "https://t.me/NevisaLibrary/760",
+      "baleAvailable": true
     },
     {
       "id": "book-283",
@@ -3803,7 +3813,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 762 و مأخذ کتاب‌شناختی مدخل؛ پنجاه اندیشمند بزرگ روان‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/762"
+      "link": "https://t.me/NevisaLibrary/762",
+      "baleAvailable": true
     },
     {
       "id": "book-284",
@@ -3827,7 +3838,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 769 و مأخذ کتاب‌شناختی مدخل؛ الغارات، ترجمهٔ فارسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/769"
+      "link": "https://t.me/NevisaLibrary/769",
+      "baleAvailable": true
     },
     {
       "id": "book-286",
