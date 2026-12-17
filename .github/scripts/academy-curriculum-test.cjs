@@ -10,3 +10,8 @@ const academyHtml=render(d,t);
 assert.ok(academyHtml.includes('aria-label="انتخاب دوره"'));
 assert.ok(academyHtml.indexOf('href="#mind-architecture"') < academyHtml.indexOf('class="hero"'));
 assert.ok(!academyHtml.includes('سه دوره دیگر تا ارزیابی این نمونه عرضه نمی‌شوند'));
+
+assert.ok(academyHtml.includes('id="growth-enroll" href="https://nevisaresearch.ir/academy.php"'));
+assert.ok(academyHtml.includes('id="growth-account" href="https://nevisaresearch.ir/academy.php"'));
+assert.ok(!academyHtml.includes('ثبت‌نام هنوز فعال نیست'));
+assert.ok(academyHtml.includes('به کارنامه حساب آموزشی منتقل نمی‌شود'));
