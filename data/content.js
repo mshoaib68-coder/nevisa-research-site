@@ -2032,7 +2032,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و مشخصات در کپشن پیام رسمی 206؛ بررسی کتاب‌شناختی: https://chapakhsh.com/33025/ ؛ https://ci.nii.ac.jp/ncid/BA60443003؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/206"
+      "link": "https://t.me/NevisaLibrary/206",
+      "baleAvailable": true
     },
     {
       "id": "book-143",
@@ -2044,7 +2045,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 209؛ https://mahdroo.ir/shop/product/book-938593-i65xvd ؛ https://www.ketabnak.com/book/103677/گزیده-مثنوی؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/209"
+      "link": "https://t.me/NevisaLibrary/209",
+      "baleAvailable": true
     },
     {
       "id": "book-144",
@@ -2081,7 +2083,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 213؛ https://mahdroo.ir/shop/product/book-1009786-hq1kgk ؛ https://amehbook.blogfa.com/؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/213"
+      "link": "https://t.me/NevisaLibrary/213",
+      "baleAvailable": true
     },
     {
       "id": "book-147",
@@ -2093,7 +2096,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و پدیدآورنده در کپشن پیام رسمی 215؛ بررسی اثر در https://www.simonandschuster.com/books/Steve-Jobs/Walter-Isaacson/9781451648539؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/215"
+      "link": "https://t.me/NevisaLibrary/215",
+      "baleAvailable": true
     },
     {
       "id": "book-148",
@@ -2105,7 +2109,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 226؛ https://www.ketabnak.com/book/80264/مسیحا ؛ https://taaghche.com/book/202397/عیسی-پسر-انسان؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/226"
+      "link": "https://t.me/NevisaLibrary/226",
+      "baleAvailable": true
     },
     {
       "id": "book-149",
@@ -2129,7 +2134,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 231؛ https://fis-iran.org/wp-content/uploads/2021/12/Vol.-27-No.-3-Autumn-2015.pdf ؛ کپشن رسمی نام فروزانفر را ذکر کرده است؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/231"
+      "link": "https://t.me/NevisaLibrary/231",
+      "baleAvailable": true
     },
     {
       "id": "book-151",
@@ -2177,7 +2183,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 244؛ https://www.khanjanyaliakbar.com/product/woman-philosophy/؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/244"
+      "link": "https://t.me/NevisaLibrary/244",
+      "baleAvailable": true
     },
     {
       "id": "book-155",
@@ -2189,7 +2196,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و پدیدآورنده در کپشن پیام رسمی 250؛ بررسی اثر در https://www.ynharari.com/book/homo-deus/؛ بدون ادعای نسخه‌شناسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/250"
+      "link": "https://t.me/NevisaLibrary/250",
+      "baleAvailable": true
     },
     {
       "id": "book-156",
@@ -2201,7 +2209,8 @@ window.NEVISA_CONTENT = {
       "basis": "پیام رسمی 251؛ https://ci.nii.ac.jp/ncid/BD21611777 ؛ https://docibox.ir/book/2405867؛ بررسی در سطح اثر، بدون ادعای ویراست خاص",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/251"
+      "link": "https://t.me/NevisaLibrary/251",
+      "baleAvailable": true
     },
     {
       "id": "book-157",
