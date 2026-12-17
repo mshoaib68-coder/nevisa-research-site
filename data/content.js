@@ -3258,7 +3258,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://library.mawlana.edu.af/site/home/read/6816#page=52؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/697"
+      "link": "https://t.me/NevisaLibrary/697",
+      "baleAvailable": true
     },
     {
       "id": "book-239",
@@ -3270,7 +3271,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://mahdroo.ir/shop/product/book-479354-qwc6ef؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/698"
+      "link": "https://t.me/NevisaLibrary/698",
+      "baleAvailable": true
     },
     {
       "id": "book-240",
@@ -3282,7 +3284,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://taaghche.com/book/45478/روش-نقد؛-جلد-اول؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/699"
+      "link": "https://t.me/NevisaLibrary/699",
+      "baleAvailable": true
     },
     {
       "id": "book-241",
@@ -3294,7 +3297,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://taaghche.com/book/42895/نامه-های-بلوغ؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/704"
+      "link": "https://t.me/NevisaLibrary/704",
+      "baleAvailable": true
     },
     {
       "id": "book-242",
@@ -3306,7 +3310,8 @@ window.NEVISA_CONTENT = {
       "basis": "مدخل رسمی کتابخانه و تطبیق هویت اثر در سطح عنوان و پدیدآورنده با منبع کتاب‌شناختی https://mahdroo.ir/shop/product/book-1720858-8y9edx؛ مشخصات چاپ فایل احراز نشده است.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/706"
+      "link": "https://t.me/NevisaLibrary/706",
+      "baleAvailable": true
     },
     {
       "id": "book-243",
@@ -3434,7 +3439,8 @@ window.NEVISA_CONTENT = {
       "basis": "توضیح کانال، معرفی اثر در طاقچه و نمونهٔ متن حرکت",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/700"
+      "link": "https://t.me/NevisaLibrary/700",
+      "baleAvailable": true
     },
     {
       "id": "book-253",
@@ -3459,7 +3465,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان، زیرعنوان و پدیدآورنده در فهرست طاقچه و معرفی کتابخانه",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/705"
+      "link": "https://t.me/NevisaLibrary/705",
+      "baleAvailable": true
     },
     {
       "id": "book-255",
@@ -3471,7 +3478,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان کوتاه در معرفی عمومی کتابخانه و موضوع اثر در فهرست ناشر در طاقچه",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/707"
+      "link": "https://t.me/NevisaLibrary/707",
+      "baleAvailable": true
     },
     {
       "id": "book-256",
@@ -3685,7 +3693,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 743 و مأخذ کتاب‌شناختی مدخل؛ ملاحظاتی در تاریخ ایران",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/743"
+      "link": "https://t.me/NevisaLibrary/743",
+      "baleAvailable": true
     },
     {
       "id": "book-272",
@@ -3721,7 +3730,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 746 و مأخذ کتاب‌شناختی مدخل؛ کار عمیق",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/746"
+      "link": "https://t.me/NevisaLibrary/746",
+      "baleAvailable": true
     },
     {
       "id": "book-275",
@@ -3769,7 +3779,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 753 و مأخذ کتاب‌شناختی مدخل؛ رنج و سرمستی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/753"
+      "link": "https://t.me/NevisaLibrary/753",
+      "baleAvailable": true
     },
     {
       "id": "book-279",
@@ -3781,7 +3792,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 754 و مأخذ کتاب‌شناختی مدخل؛ حافظهٔ نامحدود",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/754"
+      "link": "https://t.me/NevisaLibrary/754",
+      "baleAvailable": true
     },
     {
       "id": "book-280",
@@ -3897,7 +3909,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق نسخهٔ اصلی، پیام 777؛ جلد؛ تحقیق آصف بن علی‌اصغر فیضی، دارالمعارف؛ مأخذ کتاب‌شناختی: https://ablibrary.net/book_content/b/2112/9?lang=ar. مجوز درج پیوند: پیام رسمی کتابخانه؛ بدون میزبانی فایل.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/777"
+      "link": "https://t.me/NevisaLibrary/777",
+      "baleAvailable": true
     },
     {
       "id": "book-289",
@@ -3922,7 +3935,8 @@ window.NEVISA_CONTENT = {
       "basis": "تطبیق نسخهٔ اصلی، پیام 781؛ صفحات ۱ و ۲؛ نام مترجم و جلد اول؛ مأخذ کتاب‌شناختی: https://www.afghanbookinstitute.com/anna-karenina/. مجوز درج پیوند: پیام رسمی کتابخانه؛ بدون میزبانی فایل.",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/781"
+      "link": "https://t.me/NevisaLibrary/781",
+      "baleAvailable": true
     },
     {
       "id": "book-291",
