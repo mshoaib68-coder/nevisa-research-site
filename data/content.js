@@ -3743,7 +3743,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 747 و مأخذ کتاب‌شناختی مدخل؛ مدیریت زمان",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/747"
+      "link": "https://t.me/NevisaLibrary/747",
+      "baleAvailable": true
     },
     {
       "id": "book-276",
@@ -3755,7 +3756,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 749 و مأخذ کتاب‌شناختی مدخل؛ برنامه‌ریزی به روش بولت ژورنال",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/749"
+      "link": "https://t.me/NevisaLibrary/749",
+      "baleAvailable": true
     },
     {
       "id": "book-277",
