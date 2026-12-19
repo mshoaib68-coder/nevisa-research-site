@@ -217,9 +217,12 @@ try{
  assert.equal(discovery.rank(data.books,'روانشناسی هیلگارد')[0].id,'book-140');
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
- for(const query of ['کلاغ ها نادر ابراهیمی','كلاغها نادر ابراهيمي','نادر ابراهیمی کلاغ‌ها']){
+ for(const query of ['کلاغ ها نادر ابراهیمی','كلاغها نادر ابراهيمي','نادر ابراهیمی کلاغ‌ها','کتاب کلاغ‌ها نادر ابراهیمی','کلاغ ها ابراهیمی','ابراهیمی کلاغها','کتاب کلاغها']){
   assert.deepEqual(discovery.rank(data.books,query).map(b=>b.id),['book-68']);
  }
+ const names=[{id:'a',title:'کلاغ‌ها',author:'نادر ابراهیمی',cat:'الف'},{id:'b',title:'کلاغ‌ها',author:'ادیب ابراهیمی',cat:'ب'},{id:'c',title:'کلاغ‌ها',author:'نادر ابراهیمیان',cat:'ب'}];
+ assert.deepEqual(discovery.rank(names,'کلاغها ابراهیمی').map(b=>b.id),['a','b']);
+ assert.deepEqual(discovery.rank(names,'کلاغها ابراهیمی','ب').map(b=>b.id),['b']);
  assert.deepEqual(discovery.rank(data.books,'جورج اورول ١٩٨٤').map(b=>b.id),['book-277']);
  assert.ok(!discovery.rank(data.books,'کلاغ‌ها نادر ابراهیمی','فقه').some(b=>b.id==='book-68'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
