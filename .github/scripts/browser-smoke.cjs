@@ -101,6 +101,11 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('article.card').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
   assert.equal(await page.locator('article.card').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
   await checkProfiles('article.manager-card');
+  await page.goto(origin+'/#contact');
+  const contactTitle=page.locator('#view-about.active #contactTitle');
+  await contactTitle.waitFor({state:'visible',timeout:4000});
+  assert.ok(await contactTitle.evaluate(e=>document.activeElement===e&&e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().bottom<=innerHeight));
+  assert.ok(await page.locator('#view-about a[href^="tel:"]').first().isVisible());
   await page.goto(origin+'/#about');assert.equal(await page.locator('#view-about').isVisible(),true);
   await page.evaluate(()=>{setLang('fa');showView('home')});
   assert.equal(await page.locator('#homeFollowTelegram').getAttribute('href'),'https://t.me/NevisaLibrary');
