@@ -47,7 +47,12 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(l=>{showView('home');setLang(l)},lang);
    await page.locator('a[href="#courses"]').click();
    assert.ok(await page.locator('#view-courses').isVisible());
-   assert.equal(await page.locator('#view-courses article.course-feature').count(),2);
+   const catalog=page.locator('#view-courses article.course-feature');
+   assert.deepEqual(await catalog.locator('h2').evaluateAll(nodes=>nodes.map(el=>el.id)),['mindCourseTitle','digitalCourseTitle','growthTitle']);
+   assert.equal(await page.locator('#digitalCourseTitle').innerText(),lang==='fa'?'معماری رفتار در دنیای دیجیتال':'هندسة السلوك في العالم الرقمي');
+   assert.equal(await page.locator('#digitalCourseStart').getAttribute('href'),'https://nevisaresearch.ir/digital-behavior.php?mode=register');
+   assert.equal(await page.locator('#growthTitle').innerText(),lang==='fa'?'رشد؛ علی صفایی حائری':'النمو؛ علي صفائي الحائري');
+   assert.equal(await page.locator('#digitalCourseFree').innerText(),lang==='fa'?'رایگان':'مجانية');
    assert.ok(await page.locator('#growthStart').isVisible());
    assert.equal(await page.locator('#growthStart').getAttribute('href'),'https://nevisaresearch.ir/academy.php');
    assert.ok(await page.locator('#mindCourse').isVisible());
@@ -60,10 +65,10 @@ const server=http.createServer((req,res)=>{
    for(const width of [320,390,768,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Course catalog overflow '+lang+' '+width);
-    assert.ok(await page.locator('#mindCourseStart').isVisible());
+    for(const id of ['mindCourseStart','digitalCourseStart','growthStart'])assert.ok(await page.locator('#'+id).isVisible());
    }
   }
-  console.log('MAIN_COURSE_MENU_BOTH_COURSES_VISIBLE_FA_AR_MOBILE_PASS');
+  console.log('ALL_THREE_COURSE_ROUTES_VISIBLE_FA_AR_MOBILE_PASS');
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(()=>setLang('fa'));
   await page.goto(origin+'/');
@@ -186,6 +191,8 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksReset').click();
   assert.equal(await page.locator('#booksTopic').inputValue(),'all');
   assert.equal(await page.locator('#booksScope').inputValue(),'all');
+  await page.locator('#booksSearch').fill('كلاغها نادر ابراهيمي');
+  assert.deepEqual(await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(r=>r.dataset.book)),['book-68']);
   await page.locator('#booksSearch').fill('شبیری');
   assert.ok(await page.locator('#booksGrid article').count()>=1);
   assert.ok((await page.locator('#booksGrid article').allTextContents()).some(t=>t.includes('۴۲')));
@@ -380,4 +387,4 @@ const server=http.createServer((req,res)=>{
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
-})().catch(e=>{console.error(e.message);server.close();process.exitCode=1});
+})().catch(e=>{console.error(e.stack||e.message);server.close();process.exitCode=1});
