@@ -217,6 +217,11 @@ try{
  assert.equal(discovery.rank(data.books,'روانشناسی هیلگارد')[0].id,'book-140');
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
+ for(const query of ['کلاغ ها نادر ابراهیمی','كلاغها نادر ابراهيمي','نادر ابراهیمی کلاغ‌ها']){
+  assert.deepEqual(discovery.rank(data.books,query).map(b=>b.id),['book-68']);
+ }
+ assert.deepEqual(discovery.rank(data.books,'جورج اورول ١٩٨٤').map(b=>b.id),['book-277']);
+ assert.ok(!discovery.rank(data.books,'کلاغ‌ها نادر ابراهیمی','فقه').some(b=>b.id==='book-68'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
  const graph=discovery.crossIndex(data.books),library=libraryHtml;
  const reviewed=JSON.parse(read('data/library-seo.json'));
