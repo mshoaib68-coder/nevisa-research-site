@@ -56,13 +56,13 @@ const topicRows=[
  ['rumi','آثار و زندگی مولوی','آثار جلال الدين الرومي وحياته','rumi',[29,30,142,143,198,307]],
  ['children-lit','ادبیات و تصویرگری کودک','أدب الأطفال ورسوم الكتب','children’s literature',[68,69,70,71,72,73,104,211,217]],
  ['family','روابط خانوادگی در داستان','العلاقات الأسرية في القصة','family in fiction',[25,26,114,187,230,236,237,290,294]],
- ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,203,206,207,223,224,233,278]],
+ ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,203,206,207,223,224,233,278,311]],
  ['letters','نامه و نامه‌نگاری','الرسائل والمراسلات','correspondence',[76,149,196,241]],
  ['memoir','خاطره و خودزندگی‌نامه','المذكرات والسيرة الذاتية','memoir',[103,128,129,184,213,214,232]],
  ['science','تاریخ علم و اندیشهٔ علمی','تاريخ العلم والفكر العلمي','science and ideas',[55,167,205,268,283]],
- ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[172,178,216,231,239,241,254,267,274,279]],
+ ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[172,178,216,231,239,241,254,267,274,279,309]],
  ['research','پژوهش، نگارش و ویرایش علمی','البحث والكتابة والتحرير الأكاديمي','academic writing',[170,177,189,229]],
- ['tests','منابع و آزمون‌های آموزشی','المراجع والاختبارات التعليمية','educational testing',[117,118,119,120,144,151,152,153,157]],
+ ['tests','منابع و آزمون‌های آموزشی','المراجع والاختبارات التعليمية','educational testing',[117,118,119,120,144,151,152,153,157,314]],
  ['psyche','انتخاب و رفتار فردی','الاختيار والسلوك الفردي','choice and behavior',[115,116,140,188,197,225,269,280,298]],
  ['psychology','هیجان و سلامت روان','الانفعالات والصحة النفسية','mental health',[116,140,172,173,183,188,226]],
  ['growth','خودشناسی و رشد اخلاقی','معرفة الذات والنمو الأخلاقي','self knowledge',[239,240,241,243,252,253]],
@@ -81,14 +81,14 @@ const topicRows=[
  ['short','داستان کوتاه و حکایت','القصة القصيرة والحكاية','short stories',[33,63,85,131,169,209,292]],
  ['drama','نمایشنامه و قصهٔ نمایشی','المسرح والحكاية الدرامية','drama',[66,181]],
  ['justice','عدالت و داوری در داستان','العدالة والحكم الأخلاقي في السرد','justice in fiction',[67,181,182,185,236,237,302]],
- ['institutions','فرد و نهادهای قدرت در ادبیات','الفرد ومؤسسات السلطة في الأدب','power in literature',[145,164,181,182,277]],
- ['love','عشق و دلبستگی در ادبیات','الحب والتعلّق في الأدب','love in literature',[61,76,114,179,208,230,290,294]],
+ ['institutions','فرد و نهادهای قدرت در ادبیات','الفرد ومؤسسات السلطة في الأدب','power in literature',[145,164,181,182,277,312]],
+ ['love','عشق و دلبستگی در ادبیات','الحب والتعلّق في الأدب','love in literature',[61,76,114,179,208,230,290,294,311]],
  ['essay','جستار و نثر شخصی','المقالة الأدبية والنثر الذاتي','personal essays',[100,169,178,190]],
  ['modern-verse','شعر معاصر فارسی','الشعر الفارسي الحديث','modern persian poetry',[91,102,104,235,245,284]],
  ['narrator','صدا و زاویهٔ دید در داستان','صوت الراوي ووجهة النظر في القصة','narrative perspective',[132,148,182,185,199,302,305]],
  ['resilience','پایداری و مواجهه با دشواری','الصمود ومواجهة الشدائد','perseverance',[75,199,213]],
- ['selfhelp','عادت‌ها و خودیاری','العادات ومساعدة الذات','self help',[27,183,188,191,197,234,269,270,273,274,275,276,279,291,306,308]],
- ['wisdom','اخلاق و حکمت عملی','الأخلاق والحكمة العملية','practical wisdom',[101,178,190,210]],
+ ['selfhelp','عادت‌ها و خودیاری','العادات ومساعدة الذات','self help',[27,183,188,191,197,234,269,270,273,274,275,276,279,291,306,308,310]],
+ ['wisdom','اخلاق و حکمت عملی','الأخلاق والحكمة العملية','practical wisdom',[101,178,190,210,313,315]],
  ['medical-texts','اصطلاحات و دیدگاه‌های طب سنتی','مصطلحات الطب التقليدي وآراؤه','traditional medicine texts',[246,248,249,250,262,263,264]],
  ['imagery','تصویر و زبان در ادبیات فارسی','الصورة واللغة في الأدب الفارسي','imagery and language in persian literature',[63,89,92,102,104,235,284]],
  ['portraits','بازآفرینی چهره‌های اسطوره‌ای و تاریخی','إعادة تصوير الشخصيات الأسطورية والتاريخية','historical and mythological figures in literature',[65,122,123,124,148,203,219,278]],
@@ -99,7 +99,7 @@ const topicRows=[
  ['conversation','تحلیل گفت‌وگو و برداشت مخاطب','تحليل الحوار وفهم المخاطب','conversation analysis',[266,272,284]],
  ['behavior','شخصیت و تبیین رفتار','الشخصية وتفسير السلوك','personality psychology',[266,280,283,298]],
  ['attention','توجه، حافظه و یادگیری','الانتباه والذاكرة والتعلّم','attention and memory',[274,279]],
- ['organization','برنامه‌ریزی و مدیریت زمان','التخطيط وإدارة الوقت','time management',[269,274,275,276]],
+ ['organization','برنامه‌ریزی و مدیریت زمان','التخطيط وإدارة الوقت','time management',[269,274,275,276,310]],
  ['health-culture','فرهنگ سلامت و باورهای عمومی','ثقافة الصحّة والمعتقدات الشائعة','health beliefs',[262,263,264,270]],
  ['archaeology','باستان‌شناسی و تحول انسان','علم الآثار وتطوّر الإنسان','human evolution',[268]],
  ['anatomy','کالبدشناسی و آموزش ورزشی','علم التشريح والتعليم الرياضي','sports anatomy',[267]],
@@ -159,13 +159,26 @@ function rank(books,query,category='همه'){
  // Keep title + author lookups independent of word order, spacing and ZWNJ.
  // Compare entire normalized components, never one common word in the blurb.
  const compact=q.replaceAll(' ','');
+ const lookup=q.replace(/^(?:کتاب|book) +/u,'').replaceAll(' ','');
+ const byName=(value,t,a)=>value===t+a||value===a+t;
  const pair=list.filter(b=>{
   const f=fields(b);
   if(!f.author||!f.title)return false;
   const t=f.title.replaceAll(' ',''),a=f.author.replaceAll(' ','');
-  return compact===t+a||compact===a+t;
+  if(byName(compact,t,a)||byName(lookup,t,a))return true;
+  // Accept the whole last name only alongside a complete title. Never
+  // promote a suffix of an unrelated author's name or a lone given name.
+  const surname=f.author.split(' ').at(-1);
+  return surname.length>=3&&surname!==a&&byName(lookup,t,surname);
  });
  if(pair.length)return pair.sort(bookOrder);
+ // A title may itself start with کتاب. Preserve literal title matches.
+ const literal=list.filter(b=>fields(b).title.replaceAll(' ','')===compact);
+ if(literal.length)return literal.sort(bookOrder);
+ if(lookup!==compact){
+  const named=list.filter(b=>fields(b).title.replaceAll(' ','')===lookup);
+  if(named.length)return named.sort(bookOrder);
+ }
  // A specific title, author or multi-word title fragment beats partial token matches.
  // Preserve the expanded multilingual search when the literal phrase is absent.
  if(q.includes('علی صفایی حائری')){
