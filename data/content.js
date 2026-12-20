@@ -3769,7 +3769,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد یا صفحات آغازین سند، پیام 750 و مأخذ کتاب‌شناختی مدخل؛ ۱۹۸۴",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/750"
+      "link": "https://t.me/NevisaLibrary/750",
+      "baleAvailable": true
     },
     {
       "id": "book-278",
@@ -4093,7 +4094,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام نویسنده و عنوان فارسی در آغاز کتاب و معرفی ناشر اثر اصلی، پنگوئن رندم هاوس",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/864"
+      "link": "https://t.me/NevisaLibrary/864",
+      "baleAvailable": true
     },
     {
       "id": "book-303",
@@ -4105,7 +4107,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد فارسی و معرفی کتاب جیمز وود در فهرست انتشارات دانشگاه شیکاگو",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/877"
+      "link": "https://t.me/NevisaLibrary/877",
+      "baleAvailable": true
     },
     {
       "id": "book-304",
@@ -4117,7 +4120,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان عربی و نام مؤلف، چاپ عالم الکتب و فهرست موضوعات دار الزمان",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/890"
+      "link": "https://t.me/NevisaLibrary/890",
+      "baleAvailable": true
     },
     {
       "id": "book-305",
@@ -4129,7 +4133,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام و عنوان در آغاز رمان، صحنهٔ نخست فصل اول و معرفی اثر در تحلیلک",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/894"
+      "link": "https://t.me/NevisaLibrary/894",
+      "baleAvailable": true
     },
     {
       "id": "book-306",
@@ -4141,7 +4146,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام نویسنده و مترجم و فهرست فصل‌های دوم و پنجم ترجمهٔ فارسی",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/904"
+      "link": "https://t.me/NevisaLibrary/904",
+      "baleAvailable": true
     },
     {
       "id": "book-307",
@@ -4153,7 +4159,8 @@ window.NEVISA_CONTENT = {
       "basis": "چاپ نگاه با تصحیح و حواشی بدیع‌الزمان فروزانفر، مطابق جلد و فهرست الفبا",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/936"
+      "link": "https://t.me/NevisaLibrary/936",
+      "baleAvailable": true
     },
     {
       "id": "book-308",
@@ -4165,7 +4172,8 @@ window.NEVISA_CONTENT = {
       "basis": "نام مؤلف و عنوان در برگ دوم، فهرست اثر و معرفی کتاب در ایلیا",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/957"
+      "link": "https://t.me/NevisaLibrary/957",
+      "baleAvailable": true
     },
     {
       "id": "book-309",
@@ -4177,7 +4185,8 @@ window.NEVISA_CONTENT = {
       "basis": "برگ نخست، جلد اول، سمت، تهران ۱۳۹۴ و فهرست کتاب‌شناختی علم‌نت",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/862"
+      "link": "https://t.me/NevisaLibrary/862",
+      "baleAvailable": true
     },
     {
       "id": "book-310",
@@ -4189,7 +4198,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و زیرعنوان جلد فارسی و معرفی اثر اصلی در پنگوئن رندم هاوس",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/871"
+      "link": "https://t.me/NevisaLibrary/871",
+      "baleAvailable": true
     },
     {
       "id": "book-311",
@@ -4201,7 +4211,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و مترجم در برگ اول نسخهٔ فارسی و معرفی ناشر انگلیسی اثر",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/912"
+      "link": "https://t.me/NevisaLibrary/912",
+      "baleAvailable": true
     },
     {
       "id": "book-312",
@@ -4213,7 +4224,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد و پشت جلد ترجمهٔ غلامحسین میرزاصالح، انتشارات مازیار و معرفی مک‌میلان",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/921"
+      "link": "https://t.me/NevisaLibrary/921",
+      "baleAvailable": true
     },
     {
       "id": "book-313",
@@ -4249,7 +4261,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان و نام نویسنده در جلد فارسی و روایت پائولو کوئیلو از دیدار سانتیاگو با پیرمرد در یادداشت ۱۰ اکتبر ۲۰۰۷",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/942"
+      "link": "https://t.me/NevisaLibrary/942",
+      "baleAvailable": true
     },
     {
       "id": "book-316",
@@ -4261,7 +4274,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد و یادداشت «دربارهٔ این نسخه» در برگ دوم، شمار صفحات سند و نمایهٔ مقالهٔ سوم در کیهان فرهنگی، شمارهٔ ۶۰",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/881"
+      "link": "https://t.me/NevisaLibrary/881",
+      "baleAvailable": true
     },
     {
       "id": "book-317",
