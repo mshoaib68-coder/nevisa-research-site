@@ -297,6 +297,16 @@ try{
  console.log('Discovery checks passed: multilingual query, empty result, valid related links');
 }catch(e){issues.push('Discovery checks: '+e.message)}
 const papers=read('publications.html');
+check(require('./render-publication-index.cjs').render(papers)===papers,'refresh the journal index with render-publication-index.cjs');
+for(const file of ['publications.html','bookshop.html','academy.html']){
+ const page=read(file);
+ for(const [field,value] of [['title',page.match(/<title>([^<]+)<\/title>/)?.[1]],['description',page.match(/<meta name="description" content="([^"]+)"/)?.[1]],['url','https://nevisaresearch.ir/'+file]]){
+  check(!!value&&page.includes('<meta property="og:'+field+'" content="'+value+'">'),'missing or stale sharing metadata '+file+' '+field);
+ }
+ const schema=JSON.parse(page.match(/<script type="application\/ld\+json"[^>]*>([^<]+)<\/script>/)?.[1]||'{}');
+ check(schema['@type']==='CollectionPage'&&schema.url==='https://nevisaresearch.ir/'+file&&schema.mainEntity?.itemListElement?.length>0,'collection markup '+file);
+}
+
 check(html.includes('id="headerContact"')&&html.includes('id="homePapers"')&&html.includes('id="teamProfiles"'),'prominent contact links');
 check(papers.includes('میثم شعیب')&&papers.includes('رضا ملازاده یامچی'),'both researcher profiles');
 const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
