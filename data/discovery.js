@@ -150,6 +150,14 @@ function crossIndex(books){
 }
 
 function rank(books,query,category='همه'){
+ // Resolve a public source locally. Do not load a pasted URL or treat an unrelated link as keywords.
+ const raw=String(query||'').trim().replace(/[\u200e\u200f\u2066-\u2069]/g,'').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16));
+ const post=raw.match(/^(?:(?:https?:\/\/)?t\.me\/(?:s\/)?)?@?nevisalibrary\/([1-9]\d*)\/?(?:[?#][^\s]*)?$/i);
+ if(post){
+  const source='https://t.me/NevisaLibrary/'+post[1];
+  return books.filter(b=>(category==='همه'||b.cat===category)&&b.link===source);
+ }
+ if(/^(?:https?:\/\/|t\.me\/|@?nevisalibrary\/)/i.test(raw))return [];
  const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفا[یئ]ی (?:ال)?حا[یئ]ری|صفا[یئ]ی حا[یئ]ری)(?= |$)/gu,'$1علی صفایی حائری');
  const terms=[...new Set(words(q))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
  let list=books.filter(b=>category==='همه'||b.cat===category);

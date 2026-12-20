@@ -226,6 +226,14 @@ try{
  assert.deepEqual(discovery.rank(data.books,'جورج اورول ١٩٨٤').map(b=>b.id),['book-277']);
  assert.ok(!discovery.rank(data.books,'کلاغ‌ها نادر ابراهیمی','فقه').some(b=>b.id==='book-68'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
+ for(const book of data.books){
+  assert.deepEqual(discovery.rank(data.books,book.link).map(b=>b.id),[book.id]);
+  assert.deepEqual(discovery.rank(data.books,book.link+'?single').map(b=>b.id),[book.id]);
+ }
+ for(const bad of ['https://t.me/OtherLibrary/835','https://example.org/NevisaLibrary/835','t.me/NevisaLibrary/835/123','t.me/NevisaLibrary/0'])assert.equal(discovery.rank(data.books,bad).length,0);
+ assert.deepEqual(discovery.rank(data.books,'t.me/s/NevisaLibrary/۸۳۵').map(b=>b.id),['book-317']);
+ assert.deepEqual(discovery.rank(data.books,'NevisaLibrary/٨٣٥').map(b=>b.id),['book-317']);
+ assert.equal(discovery.rank(data.books,'NevisaLibrary/835','فقه').length,0);
  const graph=discovery.crossIndex(data.books),library=libraryHtml;
  const reviewed=JSON.parse(read('data/library-seo.json'));
  assert.ok(reviewed.comparisons.length>=16&&library.includes('id="comparisons"'));

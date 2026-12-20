@@ -159,6 +159,11 @@ footer{margin-top:38px}
 #booksGrid .shelf-button{margin:0 0 4px;display:inline-flex;align-items:center;gap:6px}
 #booksGrid .shelf-button svg{width:17px;height:20px}
 #booksGrid .shelf-button[aria-pressed=true] svg{fill:currentColor}
+#booksGrid .copy-book{color:#155c58;min-height:44px;padding:6px 9px;border:0;background:transparent;cursor:pointer;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#booksGrid .copy-book:focus-visible{outline:3px solid #b77727;outline-offset:2px}
+#booksGrid .copy-help:not(:empty){display:block;padding:8px 10px;margin-top:5px;background:#edf7f5;color:#143e3b;border-radius:8px;font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+#booksGrid .copy-help bdi{user-select:all;-webkit-user-select:all}
+#booksGrid .copy-help input{width:100%;font:inherit;padding:6px;min-width:0;box-sizing:border-box}
 #shelfNote{font-size:14px;color:#425570;flex:1 1 190px}
 @media(max-width:600px){.catalog-entry{padding:14px;margin:16px auto}.catalog-entry label{font-size:15px}.catalog-entry .finder button{padding:8px 13px}.entry-links,.shelf-toolbar{gap:4px 14px}.catalog-entry input{padding:5px;font-size:16px}.catalog-entry .finder{gap:3px}}
 </style>
@@ -367,7 +372,7 @@ footer{margin-top:38px}
 </div>
 
 <script src="data/content.js?v=9383e69b4b1f"></script>
-<script src="data/discovery.js?v=5327509376df"></script>
+<script src="data/discovery.js?v=03f6e65b196c"></script>
 <script src="data/shop.js?v=be89b0187a01"></script>
 <script>
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -484,7 +489,7 @@ function updateLibraryLabels(ar){
  setText('homeShelf',shelf);setText('showShelf',shelf);
  setText('homeFindLabel',ar?'ابحث في مكتبة نویسا بين '+num(books.length)+' كتابًا':'جست‌وجو در '+num(books.length)+' عنوان کتابخانهٔ نویسا');
  setText('homeFindGo',ar?'بحث':'جست‌وجو');
- document.getElementById('homeFindInput').placeholder=ar?'كتاب، مؤلف أو موضوع':'نام کتاب، نویسنده یا موضوع';
+ document.getElementById('homeFindInput').placeholder=ar?'كتاب، مؤلف، موضوع أو رابط تلغرام':'عنوان، نویسنده، موضوع یا لینک تلگرام';
  setText('homeNewest',ar?'أحدث الكتب':'تازه‌های کتابخانه');
  setText('homeTopics',ar?'فهرس الموضوعات والمؤلفين':'نمایهٔ موضوعی و پدیدآورندگان');
  setText('librarySafaei',ar?'مؤلفات علي صفائي حائري':'آثار علی صفایی حائری');
@@ -521,6 +526,33 @@ document.getElementById('booksGrid').addEventListener?.('click',e=>{
   button.querySelector('span').textContent=label;
  }
 });
+function baleCopyButton(b,ar){
+ if(!baleBookAvailable(b)||libraryPostLink(b)==='#')return '';
+ const label=ar?'نسخ العنوان للبحث في بله':'کپی عنوان برای بله';
+ return ' <button type="button" class="copy-book" data-copy-book="'+escapeHtml(b.id)+'" aria-label="'+escapeHtml(label+'، '+b.title)+'">'+label+'</button><span role="status" class="copy-help" aria-live="polite"></span>';
+}
+document.getElementById('booksGrid').addEventListener?.('click',async e=>{
+ const btn=e.target.closest('button[data-copy-book]');
+ if(!btn||btn.disabled)return;
+ const book=books.find(b=>b.id===btn.dataset.copyBook);
+ if(!book||!baleBookAvailable(book)||libraryPostLink(book)==='#')return;
+ const ar=curLang==='ar',out=btn.nextElementSibling;
+ btn.disabled=true;
+ let copied=false;
+ try{await navigator.clipboard.writeText(book.title);copied=true}catch{}
+ btn.disabled=false;
+ if(!btn.isConnected)return;
+ out.textContent=copied?(ar?'تم نسخ العنوان. الصقه في بحث قناة بله.':'عنوان کپی شد. آن را در جست‌وجوی کانال بله بچسبانید.'):(ar?'انسخ العنوان يدويًا ثم ابحث عنه في قناة بله.':'عنوان را دستی کپی و در کانال بله جست‌وجو کنید.');
+ if(!copied){
+  const field=document.createElement('input');
+  field.readOnly=true;field.value=book.title;field.dir='auto';
+  field.setAttribute('aria-label',ar?'عنوان الكتاب للنسخ':'عنوان کتاب برای کپی');
+  out.append(field);field.focus({preventScroll:true});field.select();
+ }
+ out.append(ar?' إذا لم تجده، جرّب البحث عن ':' اگر پیدا نشد، این عبارت را هم جست‌وجو کنید ');
+ const key=document.createElement('bdi');
+ key.dir='ltr';key.textContent='NevisaLibrary/'+book.link.split('/').pop();out.append(key);
+});
 function syncLocalShelf(){
  if(!shelfLocal)return;
  savedBooks=readShelf();
@@ -548,7 +580,7 @@ function renderBookCard(b){
  }).join(' · ')+'</p>';
  const link='<a href="'+escapeHtml(bookGuide(b))+'">'+escapeHtml(b.title)+'</a>';
  return '<article class="card" data-book="'+escapeHtml(b.id)+'"><div><span class="book-topic">'+escapeHtml(cat)+(bookGuides[b.id]?(ar?' · دليل قراءة بالفارسية':' · راهنمای مطالعه'):'')+'</span><h3>'+link+'</h3>'+
- (b.author?'<p class="book-author">'+escapeHtml(b.author)+'</p>':'')+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div>'+shelfButton(b)+'<div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الملف من تلغرام':'دریافت فایل از تلگرام')+'</a>'+
+ (b.author?'<p class="book-author">'+escapeHtml(b.author)+'</p>':'')+(b.descriptionFa&&b.descriptionAr?'<p>'+escapeHtml(ar?b.descriptionAr:b.descriptionFa)+'</p>':'')+suggestions+'</div><div>'+shelfButton(b)+baleCopyButton(b,ar)+'<div class="foot"><a class="small-btn teal" href="'+escapeHtml(libraryPostLink(b))+'" target="_blank" rel="noopener">'+(ar?'تحميل الملف من تلغرام':'دریافت فایل از تلگرام')+'</a>'+
  (baleBookAvailable(b)?' <a class="small-btn" data-bale-channel="true" href="https://ble.ir/nevisalibrary" target="_blank" rel="noopener">'+(ar?'البحث عن الكتاب في قناة بله':'یافتن کتاب در کانال بله')+'</a>':'')+'</div></div></article>';
 }
 function renderBooks(more=false,refresh=false){
@@ -830,7 +862,7 @@ function setLang(l){
   setText('modalLink', ar ? 'قراءة المنشور في تيليغرام' : 'خواندن پست در تلگرام');
   setText('modalClose', ar ? 'إغلاق' : 'بستن');
   const si = document.getElementById('searchInput'); if(si){si.placeholder = ar ? 'ابحث في العنوان والوصف والخطوة العملية…' : 'جست‌وجو در عنوان، توضیح و گام عملی…';si.setAttribute('aria-label',ar?'البحث في المنشورات':'جست‌وجوی مطالب');}
-  const bs = document.getElementById('booksSearch'); if(bs){bs.placeholder = ar ? 'ابحث حسب العنوان أو المؤلف أو الموضوع…' : 'جست‌وجو بر اساس عنوان، نویسنده یا موضوع…';bs.setAttribute('aria-label',ar?'البحث في الكتب':'جست‌وجوی کتاب');}
+  const bs = document.getElementById('booksSearch'); if(bs){bs.placeholder = ar ? 'العنوان أو المؤلف أو الموضوع أو رابط تلغرام…' : 'عنوان، نویسنده، موضوع یا لینک تلگرام…';bs.setAttribute('aria-label',ar?'البحث في الكتب':'جست‌وجوی کتاب');}
   const tf = document.getElementById('topicFilter'); if(tf){tf.setAttribute('aria-label',ar?'الموضوع':'موضوع');const opts = ar ? [['all','كل الموضوعات'],['topic','الموضوع'],['method','المنهج'],['writing','الكتابة'],['defense','المناقشة'],['ai','الذكاء الاصطناعي']] : [['all','همهٔ موضوع‌ها'],['topic','موضوع'],['method','روش'],['writing','نگارش'],['defense','دفاع'],['ai','هوش مصنوعی']]; const v=tf.value; tf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); tf.value=v;}
   const lf = document.getElementById('langFilter'); if(lf){lf.setAttribute('aria-label',ar?'لغة المحتوى':'زبان محتوا');const opts = ar ? [['all','الفارسية والعربية'],['fa','الفارسية فقط'],['ar','العربية فقط']] : [['all','فارسی و عربی'],['fa','فقط فارسی'],['ar','فقط عربی']]; const v=lf.value; lf.innerHTML = opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); lf.value=v;}
   const em = document.getElementById('emptyMsg'); if(em) em.textContent = ar ? 'لم يُعثر على نتيجة بهذا الترشيح. خفّف عوامل التصفية.' : 'نکته‌ای با این فیلتر پیدا نشد. فیلترها را کمتر کنید.';

@@ -176,6 +176,8 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#libraryBale').getAttribute('href'),'https://ble.ir/nevisalibrary');
   const expectedBale=await page.evaluate(()=>window.NEVISA_CONTENT.books.filter(b=>b.baleAvailable===true).length);
   assert.equal(await page.locator('#booksGrid a[data-bale-channel="true"]').count(),expectedBale);
+  assert.equal(await page.locator('#booksGrid button[data-copy-book]').count(),expectedBale);
+  assert.equal(await page.locator('#booksGrid article:not(:has(a[data-bale-channel])) [data-copy-book]').count(),0);
   for(const a of await page.locator('#booksGrid a[data-bale-channel="true"]').all()){assert.equal(await a.getAttribute('href'),'https://ble.ir/nevisalibrary');assert.equal(await a.innerText(),'یافتن کتاب در کانال بله');}
   assert.ok((await page.locator('#booksGrid article a[href^="https://t.me/"]').first().innerText()).includes('دریافت فایل'));
   // A curated subject is an exact editorial facet, not a keyword guess or reading sequence.
@@ -191,6 +193,21 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksReset').click();
   assert.equal(await page.locator('#booksTopic').inputValue(),'all');
   assert.equal(await page.locator('#booksScope').inputValue(),'all');
+  await page.locator('#booksSearch').fill('https://t.me/NevisaLibrary/۸۳۵?single');
+  assert.equal(await page.locator('#booksGrid article').count(),1);
+  const exactCard=page.locator('#booksGrid article[data-book="book-317"]');
+  assert.equal(await exactCard.count(),1);
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedBook=text}}}));
+  await exactCard.locator('[data-copy-book]').click();
+  assert.equal(await page.evaluate(()=>window.copiedBook),await exactCard.locator('h3 a').innerText());
+  assert.equal(await exactCard.locator('.copy-help bdi').innerText(),'NevisaLibrary/835');
+  await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('Clipboard unavailable')};setLang('ar')});
+  await exactCard.locator('[data-copy-book]').click();
+  const manual=exactCard.locator('.copy-help input[readonly]');
+  assert.equal(await manual.inputValue(),await exactCard.locator('h3 a').innerText());
+  assert.ok((await exactCard.locator('.copy-help').innerText()).includes('يدويًا'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.evaluate(()=>{delete navigator.clipboard;delete window.copiedBook;setLang('fa')});
   await page.locator('#booksSearch').fill('كلاغها نادر ابراهيمي');
   assert.deepEqual(await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(r=>r.dataset.book)),['book-68']);
   await page.locator('#booksSearch').fill('شبیری');
