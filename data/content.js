@@ -4237,7 +4237,8 @@ window.NEVISA_CONTENT = {
       "basis": "عنوان کامل جلد و فهرست کتاب‌شناسی دانشگاهی ژاپن، رکورد BA24963429",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/932"
+      "link": "https://t.me/NevisaLibrary/932",
+      "baleAvailable": true
     },
     {
       "id": "book-314",
@@ -4249,7 +4250,8 @@ window.NEVISA_CONTENT = {
       "basis": "جلد کتاب دانش‌آموز، گلوبال ای‌ال‌تی و مقدمهٔ معرفی مهارت‌های آزمون",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/935"
+      "link": "https://t.me/NevisaLibrary/935",
+      "baleAvailable": true
     },
     {
       "id": "book-315",
@@ -4300,7 +4302,8 @@ window.NEVISA_CONTENT = {
       "basis": "سرصفحه‌های فارسی و نام مؤلف در مقدمهٔ مترجم، معرفی فارسی انسان‌شناسی و فرهنگ و معرفی اثر اصلی در انتشارات سایمون و شوستر",
       "editorialStatus": "evidence-reviewed",
       "access": "channel-free",
-      "link": "https://t.me/NevisaLibrary/929"
+      "link": "https://t.me/NevisaLibrary/929",
+      "baleAvailable": true
     }
   ],
   "roadmapAr": [
