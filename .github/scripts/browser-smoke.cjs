@@ -193,6 +193,12 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksReset').click();
   assert.equal(await page.locator('#booksTopic').inputValue(),'all');
   assert.equal(await page.locator('#booksScope').inputValue(),'all');
+  for(const query of ['سرچشمه حکمت خدایاری','خداياري سرچشمه حكمت']){
+   await page.locator('#booksSearch').fill(query);
+   assert.deepEqual(await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(r=>r.dataset.book)),['book-36']);
+   assert.ok(await page.locator('#booksGrid article h3 a').isVisible());
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
   await page.locator('#booksSearch').fill('https://t.me/NevisaLibrary/۸۳۵?single');
   assert.equal(await page.locator('#booksGrid article').count(),1);
   const exactCard=page.locator('#booksGrid article[data-book="book-317"]');

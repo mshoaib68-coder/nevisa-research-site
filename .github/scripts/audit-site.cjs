@@ -215,6 +215,11 @@ try{
  assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد 2'));
  assert.equal(discovery.rank(data.books,'انيس الاعلام جلد 3')[0].id,'book-03');
  assert.equal(discovery.rank(data.books,'روانشناسی هیلگارد')[0].id,'book-140');
+ for(const query of ['سرچشمه حکمت خدایاری','خداياري سرچشمه حكمت','کتاب سرچشمه حکمت رضا برنجکار','سرچشمهٔ حکمت','علی نقی خدایاری']){
+  assert.deepEqual(discovery.rank(data.books,query).map(b=>b.id),['book-36']);
+ }
+ assert.deepEqual(discovery.rank(data.books,'زبان چیزها کیانوش').map(b=>b.id),['book-104']);
+ assert.ok(!discovery.rank(data.books,'سرچشمه حکمت خدایاری','ادبیات').some(b=>b.id==='book-36'));
  assert.ok(discovery.rank(data.books,'Islamic jurisprudence').some(b=>b.cat==='فقه'));
  assert.ok(discovery.rank(data.books,'الفقه').some(b=>b.cat==='فقه'));
  for(const query of ['کلاغ ها نادر ابراهیمی','كلاغها نادر ابراهيمي','نادر ابراهیمی کلاغ‌ها','کتاب کلاغ‌ها نادر ابراهیمی','کلاغ ها ابراهیمی','ابراهیمی کلاغها','کتاب کلاغها']){
@@ -274,6 +279,11 @@ try{
   const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const work=schema['@graph'].find(x=>x['@id']?.endsWith('#work'));
   assert.equal(work['@type'],b.workType||'Book');
+  if(b.editor){
+   assert.deepEqual(work.editor,{'@type':'Person',name:b.editor});
+   assert.deepEqual(work.author.map(x=>x.name),b.contributors);
+   assert.ok(page.includes('به کوشش '+b.editor));
+  }
   if(Array.isArray(work.author))assert.ok(work.author.every(x=>x['@type']==='Person'&&b.author.includes(x.name)));
   const expected=reviewed.comparisons.filter(x=>[x.a,x.b].includes(b.id)).map(x=>'https://nevisaresearch.ir/'+renderedGuides[x.a===b.id?x.b:x.a]);
   assert.deepEqual(schema['@graph'][0].relatedLink||[],expected);
