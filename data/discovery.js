@@ -43,7 +43,7 @@ const topicRows=[
  ['interpretation','تفسیر و فهم قرآن','تفسير القرآن وفهمه','quranic interpretation',[52,57,59,133,138,242,256,257,304]],
  ['scripture','مطالعهٔ تطبیقی متون دینی','الدراسة المقارنة للنصوص الدينية','comparative scripture',[1,2,3,4,5,52]],
  ['movements','بابیه، شیخیه و بهائیت','البابية والشيخية والبهائية','religious movements',[7,8,11,12,13,14,47]],
- ['sufism','تاریخ و اصطلاحات تصوف','تاريخ التصوف ومصطلحاته','sufism',[18,19,126,171,228,244,307]],
+ ['sufism','تاریخ و اصطلاحات تصوف','تاريخ التصوف ومصطلحاته','sufism',[18,19,34,37,126,171,228,244,307]],
  ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,37,156,159,160,196,202,221,223,224,247,271,299]],
  ['history-method','نقد روایت تاریخی','نقد الرواية التاريخية','historiography',[40,161,192,193,194,247,259,265,271,285,286,293,295]],
  ['war','جنگ در تاریخ و روایت','الحرب في التاريخ والسرد','war and narrative',[74,180,213,218,265,285,286]],
@@ -51,7 +51,7 @@ const topicRows=[
  ['knowledge','شناخت، عقل و ذهن','المعرفة والعقل والذهن','epistemology',[21,36,56,166,186,200,222,268,272,279,287,316]],
  ['philosophy','تاریخ و آموزش فلسفه','تاريخ الفلسفة وتعليمها','history of philosophy',[21,130,146,176,205,212]],
  ['language','زبان، معنا و ارتباط','اللغة والدلالة والتواصل','language and communication',[51,92,166,195,215,220,266,273]],
- ['poetics','زبان شعر و نقد ادبی','لغة الشعر والنقد الأدبي','literary criticism',[54,88,91,92,102,164,227,235,245,282,284,303]],
+ ['poetics','زبان شعر و نقد ادبی','لغة الشعر والنقد الأدبي','literary criticism',[54,88,91,92,101,102,164,227,235,245,282,284,303]],
  ['verse','شعر کلاسیک فارسی','الشعر الفارسي الكلاسيكي','classical persian poetry',[29,30,102,136,143,150,198]],
  ['rumi','آثار و زندگی مولوی','آثار جلال الدين الرومي وحياته','rumi',[29,30,142,143,198,307]],
  ['children-lit','ادبیات و تصویرگری کودک','أدب الأطفال ورسوم الكتب','children’s literature',[68,69,70,71,72,73,104,211,217]],
@@ -84,7 +84,7 @@ const topicRows=[
  ['institutions','فرد و نهادهای قدرت در ادبیات','الفرد ومؤسسات السلطة في الأدب','power in literature',[145,164,181,182,277,312]],
  ['love','عشق و دلبستگی در ادبیات','الحب والتعلّق في الأدب','love in literature',[61,76,114,179,208,230,290,294,311,317]],
  ['essay','جستار و نثر شخصی','المقالة الأدبية والنثر الذاتي','personal essays',[100,169,178,190]],
- ['modern-verse','شعر معاصر فارسی','الشعر الفارسي الحديث','modern persian poetry',[91,102,104,235,245,284]],
+ ['modern-verse','شعر معاصر فارسی','الشعر الفارسي الحديث','modern persian poetry',[89,91,102,104,235,245,284]],
  ['narrator','صدا و زاویهٔ دید در داستان','صوت الراوي ووجهة النظر في القصة','narrative perspective',[132,148,182,185,199,302,305,317]],
  ['resilience','پایداری و مواجهه با دشواری','الصمود ومواجهة الشدائد','perseverance',[75,199,213]],
  ['selfhelp','عادت‌ها و خودیاری','العادات ومساعدة الذات','self help',[27,183,188,191,197,234,269,270,273,274,275,276,279,291,306,308,310]],
@@ -187,6 +187,23 @@ function rank(books,query,category='همه'){
   const named=list.filter(b=>fields(b).title.replaceAll(' ','')===lookup);
   if(named.length)return named.sort(bookOrder);
  }
+ // Use explicit bibliographic fields for edited works and subtitles. A
+ // contributor's role stays distinct from the byline and the author index.
+ const labels=list.filter(b=>{
+  const f=fields(b);
+  const main=normalize(b.title.split(/[؛:]/u,1)[0]).replaceAll(' ','');
+  const editor=normalize(b.editor);
+  if((main&&main===lookup)||(editor&&editor===q))return true;
+  if(!main||!lookup.includes(main))return false;
+  const people=[f.author,editor,...(b.contributors||[]).map(normalize)];
+  return people.some(name=>{
+   if(!name)return false;
+   const family=name.split(' ').at(-1);
+   return byName(lookup,main,name.replaceAll(' ',''))||
+    (family.length>=3&&byName(lookup,main,family));
+  });
+ });
+ if(labels.length)return labels.sort(bookOrder);
  // A specific title, author or multi-word title fragment beats partial token matches.
  // Preserve the expanded multilingual search when the literal phrase is absent.
  if(q.includes('علی صفایی حائری')){
