@@ -286,7 +286,12 @@ try{
   }
   if(Array.isArray(work.author))assert.ok(work.author.every(x=>x['@type']==='Person'&&b.author.includes(x.name)));
   const expected=reviewed.comparisons.filter(x=>[x.a,x.b].includes(b.id)).map(x=>'https://nevisaresearch.ir/'+renderedGuides[x.a===b.id?x.b:x.a]);
-  assert.deepEqual(schema['@graph'][0].relatedLink||[],expected);
+  const actualRelated=schema['@graph'][0].relatedLink||[];
+  // Enhanced pages (opt-in via library-seo.json) may add same-author/same-category related links;
+  // comparison links must always be present and every related link must be a real library page.
+  assert.ok(expected.every(u=>actualRelated.includes(u)),'Missing comparison relatedLink for '+b.id);
+  assert.ok(actualRelated.every(u=>Object.values(renderedGuides).some(f=>'https://nevisaresearch.ir/'+f===u)),'Invalid relatedLink for '+b.id);
+  if(!reviewed.entries.find(e=>e.id===b.id)?.enhanced)assert.deepEqual(actualRelated,expected);
   const about=work.about||[];
   assert.deepEqual(about.map(t=>t.name),groups.filter(t=>t.kind==='topic').map(t=>t.fa));
  }
