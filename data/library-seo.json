@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "selection": "editorial-priority-not-traffic-measured",
   "authorHub": "nader-ebrahimi",
   "entries": [
@@ -261,7 +261,9 @@
       "sources": [
         "https://ablibrary.net/book_content/b/6491/4?lang=ar",
         "https://ci.nii.ac.jp/ncid/BB09314075"
-      ]
+      ],
+      "enhanced": true,
+      "lastmod": "2026-12-24"
     },
     {
       "id": "book-177",
@@ -801,7 +803,8 @@
       "editorialBasis": "catalog-with-bibliographic-reference",
       "editionVerified": false,
       "priority": "editorial-not-traffic-measured",
-      "lastmod": "2026-12-21"
+      "lastmod": "2026-12-24",
+      "enhanced": true
     },
     {
       "id": "book-139",
@@ -815,7 +818,9 @@
       ],
       "editorialBasis": "catalog-with-bibliographic-reference",
       "editionVerified": false,
-      "priority": "editorial-not-traffic-measured"
+      "priority": "editorial-not-traffic-measured",
+      "enhanced": true,
+      "lastmod": "2026-12-24"
     },
     {
       "id": "book-141",
@@ -829,7 +834,9 @@
       ],
       "editorialBasis": "catalog-with-bibliographic-reference",
       "editionVerified": false,
-      "priority": "editorial-not-traffic-measured"
+      "priority": "editorial-not-traffic-measured",
+      "enhanced": true,
+      "lastmod": "2026-12-24"
     },
     {
       "id": "book-142",
@@ -1449,7 +1456,9 @@
       "context": "انیس الاعلام از نمونه‌های ادبیات مناظره و نقد دینی در زبان فارسی است. محمدصادق فخرالاسلام مسائل اعتقادی اسلام، مسیحیت و یهودیت را از موضع خود طرح می‌کند. ارزش پژوهشی این مجموعه، علاوه بر استدلال‌های کلامی آن، در شناخت زبان و شیوه مجادله دینی است. جلد اول مدخل ورود به مجموعه است و نباید دیدگاه مؤلف را گزارش بی‌طرفانه باورهای دیگر ادیان تلقی کرد.",
       "reading": "برای هر ادعای تطبیقی، عبارت منقول، منبع آن و تفسیر مؤلف را جداگانه ثبت کنید؛ سپس به متن مقدس و شرح‌های معتبر همان سنت مراجعه کنید. در ارجاع، شماره جلد را فراموش نکنید.",
       "audience": "دانشجویان ادیان، کلام تطبیقی و تاریخ مناظرات دینی",
-      "sources": []
+      "sources": [],
+      "enhanced": true,
+      "lastmod": "2026-12-24"
     },
     {
       "id": "book-07",
@@ -1538,7 +1547,9 @@
       "context": "این مجموعه درس، راهی برای آشنایی با علم رجال و پیوند آن با درایه و تراجم است. مطالعه رجالی در پژوهش حدیثی صرفاً تشخیص نام راوی نیست؛ تشخیص هویت، منابع ارزیابی و قرائن مربوط به نقل حدیث نیز در شکل‌گیری داوری اهمیت دارند.",
       "reading": "یک سند نمونه انتخاب کنید و نام راویان، منابع رجالی و ابهام‌های شناسایی آنان را جداگانه یادداشت کنید. نتیجه ارزیابی رجالی را با دیگر قرائن اعتبار روایت خلط نکنید.",
       "audience": "طلاب، دانشجویان علوم حدیث و پژوهشگران رجال امامیه",
-      "sources": []
+      "sources": [],
+      "enhanced": true,
+      "lastmod": "2026-12-24"
     },
     {
       "id": "book-31",
@@ -1611,7 +1622,8 @@
       ],
       "editorialBasis": "catalog-with-bibliographic-reference",
       "editionVerified": false,
-      "lastmod": "2026-12-21"
+      "lastmod": "2026-12-24",
+      "enhanced": true
     },
     {
       "id": "book-48",
@@ -1672,7 +1684,8 @@
       ],
       "editorialBasis": "catalog-with-bibliographic-reference",
       "editionVerified": false,
-      "lastmod": "2026-12-14"
+      "lastmod": "2026-12-24",
+      "enhanced": true
     },
     {
       "id": "book-53",
@@ -2854,7 +2867,8 @@
       "sources": [
         "https://taaghche.com/book/45105/درآمدی-بر-علم-اصول-و-جایگاه-فقه-و-شئون-فقیه"
       ],
-      "lastmod": "2026-12-13"
+      "lastmod": "2026-12-24",
+      "enhanced": true
     },
     {
       "id": "book-256",
@@ -3228,9 +3242,10 @@
       "sources": [
         "https://ablibrary.net/book_content/b/2112/9?lang=ar"
       ],
-      "lastmod": "2026-12-20",
+      "lastmod": "2026-12-24",
       "editorialBasis": "work-level",
-      "editionNote": "این مدخل به جلد نخست متن عربی دعائم الإسلام اختصاص دارد. ترجمهٔ فارسی عبدالله امیدوار مدخل جداگانه‌ای دارد. برای مقابلهٔ دو نسخه، نام کتاب و باب و آغاز روایت را یادداشت کنید."
+      "editionNote": "این مدخل به جلد نخست متن عربی دعائم الإسلام اختصاص دارد. ترجمهٔ فارسی عبدالله امیدوار مدخل جداگانه‌ای دارد. برای مقابلهٔ دو نسخه، نام کتاب و باب و آغاز روایت را یادداشت کنید.",
+      "enhanced": true
     },
     {
       "id": "book-289",
