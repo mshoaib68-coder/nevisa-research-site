@@ -464,8 +464,17 @@ const server=http.createServer((req,res)=>{
   await page.locator('#homeFindInput').fill('رضا ملازاده');
   await page.locator('#homeFindInput').press('Enter');
   await page.locator('#foundItems a[href="reza-mollazadeh-yamchi.html"]').waitFor();
+  const secondAuthorCount=journals.articles.filter(a=>a.authors.includes(journals.people[1].name)).length;
+  for(const query of ['رضا ملازاده یامچی','مقالات رضا ملازاده','Reza Mollazadeh Yamchi']){
+   await page.locator('#homeFindInput').fill(query);
+   await page.locator('#homeFindInput').press('Enter');
+   assert.equal(await page.locator('#foundItems a[href^="library-"]').count(),0);
+   assert.equal(await page.locator('#foundItems a[href="reza-mollazadeh-yamchi.html"]').count(),1);
+   assert.equal(await page.locator('#foundTypes button').filter({hasText:'مقالات'}).innerText(),'مقالات '+secondAuthorCount.toLocaleString('fa-IR'));
+  }
   await page.locator('#homeFindInput').fill('معماری ذهن بیدار');
   await page.locator('#homeFindGo').click();
+  assert.equal(await page.locator('#foundItems a').count(),1);
   await page.locator('#foundItems a[href="#courses"]').click();
   await page.waitForFunction(()=>document.activeElement.id==='mindCourseTitle');
   await page.goto(origin+'/');
