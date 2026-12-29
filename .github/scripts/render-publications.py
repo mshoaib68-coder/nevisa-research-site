@@ -53,7 +53,7 @@ def profile(i):
     name=NAMES[i]
     p=PEOPLE[name]
     return {**named(name),'alternateName':p['alternateName'],'jobTitle':p['jobTitle'],
-            'description':BIOS[i],'sameAs':list(p['profiles'].values()),
+            'description':BIOS[i],'sameAs':[u for u in p['profiles'].values() if '/search/' not in u],
             'worksFor':{'@type':'Organization','@id':BASE+'#organization','url':BASE,'name':'نویسا پژوهش'}}
 
 def authors(a):
@@ -76,6 +76,13 @@ def item(a,full=False):
             if u.startswith('https://doi.org/'):
                 obj['identifier']={'@type':'PropertyValue','propertyID':'DOI','value':u[16:]}
         pages=re.search(r'صص (\d+)–(\d+)',a['cite'])
+        number=re.search(r'(?:شمارهٔ |پیاپی )(\d+)',a['cite'])
+        volume=re.search(r'دورهٔ (\d+)',a['cite'])
+        if number:
+            issue={'@type':'PublicationIssue','issueNumber':str(int(number[1])),'isPartOf':obj['isPartOf']}
+            if volume:
+                issue['isPartOf']={'@type':'PublicationVolume','volumeNumber':str(int(volume[1])),'isPartOf':obj['isPartOf']}
+            obj['isPartOf']=issue
         if pages:
             obj.update(pageStart=str(int(pages[1])),pageEnd=str(int(pages[2])))
     return obj
@@ -86,6 +93,8 @@ def script(obj,attrs=''):
 
 def source(u):
     h=urlparse(u).hostname.removeprefix('www.')
+    if u.endswith('.pdf'):
+        return 'فایل نشریه (PDF)'
     return {'magiran.com':'مگیران','doi.org':'شناسه DOI','noormags.ir':'نورمگز','ensani.ir':'پرتال علوم انسانی',
             'civilica.com':'سیویلیکا','pmkt.ir':'فایل نشریه (PDF)'}.get(h,'وبگاه نشریه')
 
@@ -213,16 +222,20 @@ def article(a):
     name=' و '.join(n for n in NAMES if n in a['authors'])
     title=a['short']+' | '+name+' | نویسا پژوهش'
     desc=a['question']+' مقالهٔ '+'، '.join(a['authors'])+' در '+a['cite'].split(' — ')[0]+'.'
+    if len(desc)>165:
+        desc=a['question']+' پژوهش '+name+'.'
     journal,_,info=a['cite'].partition(' — ')
     doi=next((u for u in a['links'] if 'doi.org/' in u),'')
     identifier=link(doi,doi[16:],' dir="ltr" class="doi"') if doi else ''
-    citation='، '.join(a['authors'])+'. «'+a['title']+'». '+journal+('، '+info if info else '')+'.'
+    caption=a['title'] if a['lang']=='en' else '«'+a['title']+'»'
+    citation='، '.join(a['authors'])+'. '+caption+'. '+journal+('، '+info if info else '')+'.'
     if doi:
         citation+=' '+doi
     similar=''.join(f'''<a href="{slug}.html" class="t{RECORD[slug]['topic']}"><span class="tag">{TOPICS[RECORD[slug]['topic']]}</span><bdi lang="{RECORD[slug]['lang']}">{e(RECORD[slug]['title'])}</bdi></a>''' for slug in a['related'])
     body=f'''<article class="paper t{a['topic']}"><div class="hero"><div class="eyebrow">{TOPICS[a['topic']]}</div>
 <h1><bdi lang="{a['lang']}">{e(a['title'])}</bdi></h1>{authors(a)}</div>
 <div class="details"><div><section class="panel"><h2>پرسش پژوهش</h2><p class="question">{e(a['question'])}</p></section>
+<section class="panel reading"><h2>راهنمای مطالعه</h2><p>{e(a['reading'])}</p></section>
 <section class="panel"><h2>استناد به مقاله</h2><p class="citation" id="citation">{e(citation)}</p><div class="actions"><button id="copy" class="pill solid" hidden>کپی استناد</button><output id="notice" aria-live="polite"></output></div></section></div>
 <aside class="panel"><h2>نشریه و منابع</h2><p><bdi>{e(journal)}</bdi></p><p class="sub">{e(info)}</p><div class="actions">{sources(a)}</div>{identifier}
 <div class="actions">{link(INDEX+'#'+a['slug'],'جایگاه مقاله در فهرست ←')}</div></aside></div></article>
@@ -246,6 +259,7 @@ def main():
     ids=set()
     urls=set()
     titles=set()
+    notes=set()
     for a in ARTICLES:
         for uid in [a['slug']]+a.get('aliases',[]):
             if not re.fullmatch('paper-[a-z0-9-]+',uid) or uid in ids:
@@ -254,6 +268,9 @@ def main():
         if not set(a['authors']).intersection(PEOPLE) or not a['cite'] or a['short'] in titles:
             raise ValueError('Invalid metadata '+a['slug'])
         titles.add(a['short'])
+        if len(a['reading'])<65 or a['reading'] in notes:
+            raise ValueError('Missing or duplicated reading note '+a['slug'])
+        notes.add(a['reading'])
         if not a['links'] or set(a['links']) & urls or not all(u.startswith('https://') for u in a['links']):
             raise ValueError('Missing, duplicate or non-HTTPS source '+a['slug'])
         urls.update(a['links'])

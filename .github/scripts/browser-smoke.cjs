@@ -127,12 +127,21 @@ const server=http.createServer((req,res)=>{
   await visiblePapers.first().locator('.read').click();
   assert.ok(page.url().includes('/paper-'));
   assert.ok((await page.locator('#citation').innerText()).includes('انفال'));
+  assert.ok((await page.locator('section.reading p').innerText()).length>65);
+  await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+  await page.locator('#copy').click();
+  await page.waitForFunction(()=>document.getElementById('notice').innerText.includes('کپی شد'),null,{timeout:4000});
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await page.locator('#citation').innerText());
   await fits();
   await page.locator('.paper .authors a').first().click();
   assert.ok((await page.locator('h1').innerText()).includes('ملازاده'));
   await fits();
   await page.goto(origin+'/publications.html#paper-magiran-3050977-e69721');
   assert.ok(await page.locator('#paper-magiran-3050977').evaluate(n=>n.getBoundingClientRect().top<innerHeight && n.getBoundingClientRect().bottom>0));
+  await page.setViewportSize({width:320,height:690});
+  await page.goto(origin+'/paper-ee678a9c1b.html');
+  await fits();
+  assert.ok((await page.locator('#citation').innerText()).includes('ارجمندی'));
   await page.setViewportSize({width:1280,height:860});
   for(const p of journals.people){
    await page.goto(origin+'/'+p.file);
