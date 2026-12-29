@@ -159,7 +159,10 @@ function rank(books,query,category='همه'){
  }
  if(/^(?:https?:\/\/|t\.me\/|@?nevisalibrary\/)/i.test(raw))return [];
  const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفا[یئ]ی (?:ال)?حا[یئ]ری|صفا[یئ]ی حا[یئ]ری)(?= |$)/gu,'$1علی صفایی حائری');
- const terms=[...new Set(words(q))].slice(0,12),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
+ const terms=[...new Set(words(q))].slice(0,24),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
+ // An equivalent subject phrase can satisfy its own words only. For example
+ // "Islamic jurisprudence" matches فقه but a surname still needs a match.
+ const synonyms=terms.map(term=>expanded.filter(group=>group.some(alias=>contains(q,alias)&&contains(alias,term))));
  let list=books.filter(b=>category==='همه'||b.cat===category);
  if(!q)return list;
  const facet=byTopic.get(q);
@@ -225,8 +228,15 @@ function rank(books,query,category='همه'){
   if(f.body.includes(q))score+=8;
   if(f.cat===q)score+=7;
   for(const t of terms){let hit=false;for(const [k,w] of [['title',5],['author',4],['body',2],['cat',2]])if(contains(f[k],t)){score+=w;hit=true;}if(hit)exact++;}
-  // Do not let a single generic word dominate a multi-term query.
-  if(terms.length>1&&exact===1&&expanded.length===0)score*=0.35;
+  // Ranking alone cannot fix a false attribution. Discard partial hits when
+  // a multi-word query has unmatched words, preserving joined spellings.
+  if(score>0||expanded.length){
+   if(terms.length>1&&exact<terms.length){
+    const text=[f.title,f.author,f.body,f.cat].join(' ').replaceAll(' ','');
+    const complete=terms.every((t,k)=>text.includes(t)||synonyms[k].some(g=>f.concepts.has(g)));
+    if(!complete)return {b,i,score:0};
+   }
+  }
   for(const g of expanded)if(f.concepts.has(g))score+=4;
   return {b,i,score};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.b);

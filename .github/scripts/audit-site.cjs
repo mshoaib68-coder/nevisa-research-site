@@ -231,6 +231,12 @@ try{
  assert.deepEqual(discovery.rank(data.books,'جورج اورول ١٩٨٤').map(b=>b.id),['book-277']);
  assert.ok(!discovery.rank(data.books,'کلاغ‌ها نادر ابراهیمی','فقه').some(b=>b.id==='book-68'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);
+ const fixtureBooks=[{id:'b1',title:'ذهن',author:'رضا جولایی',cat:'داستان'},{id:'b2',title:'درس',author:'رضا داوری اردکانی',cat:'فقه'}];
+ for(const query of ['رضا ملازاده یامچی','معماری ذهن بیدار','Islamic jurisprudence نامرتبط']){
+  assert.deepEqual(discovery.rank(fixtureBooks,query),[],'Only a generic term matched '+query);
+ }
+ assert.deepEqual(discovery.rank(fixtureBooks,'Islamic jurisprudence داوری').map(b=>b.id),['b2']);
+ assert.deepEqual(discovery.rank(fixtureBooks,'ذهن جولایی').map(b=>b.id),['b1']);
  for(const book of data.books){
   assert.deepEqual(discovery.rank(data.books,book.link).map(b=>b.id),[book.id]);
   assert.deepEqual(discovery.rank(data.books,book.link+'?single').map(b=>b.id),[book.id]);
