@@ -324,8 +324,16 @@ for(const file of ['publications.html','bookshop.html','academy.html']){
 
 check(html.includes('id="headerContact"')&&html.includes('id="homePapers"')&&html.includes('id="teamProfiles"'),'prominent contact links');
 check(papers.includes('میثم شعیب')&&papers.includes('رضا ملازاده یامچی'),'both researcher profiles');
-const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
-for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/)/.test(u)),'missing direct bibliographic route '+m[1]);}
+const journalData=require('./publications.json').articles;
+for(const a of journalData){
+ const file=a.slug+'.html',detail=read(file),url=canonical+file;
+ const page=JSON.parse(detail.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ check(page.url===url && page.mainEntity['@type']==='ScholarlyArticle' && page.mainEntity.name===a.title && page.mainEntity.author.map(n=>n.name).join('، ')===a.authors.join('، '),'scholarly record '+file);
+ check(papers.includes('href="'+file+'"')&&detail.includes('rel="canonical" href="'+url+'"')&&sitemapHtml.includes('<loc>'+url+'</loc>'),'article discovery '+file);
+ for(const p of require('./publications.json').people) check(read(p.file).includes('id="'+a.slug+'"')===a.authors.includes(p.name),'article membership '+file);
+}
+const paperIds=[...papers.matchAll(/<article id="paper-([^"]+)"/g)].map(m=>m[1]);check(paperIds.length===journalData.length&&paperIds.length>=20&&new Set(paperIds).size===paperIds.length,'unique publication records');
+for(const m of papers.matchAll(/<article id="paper-([^"]+)" data-publication-type="journal">([\s\S]*?)<\/article>/g)){const urls=[...m[2].matchAll(/href="([^"]+)"/g)].map(x=>x[1]);check(urls.some(u=>/^https:\/\/(www\.)?(noormags\.ir\/view\/fa\/articlepage\/|magiran\.com\/paper\/|ensani\.ir\/fa\/article\/|civilica\.com\/doc\/|doi\.org\/10\.\d{4,9}\/\S+|pmkt\.ir\/article_\d+_[a-f0-9]+\.pdf$)/.test(u)),'missing direct bibliographic route '+m[1]);}
 check((papers.match(/<article id="paper-[^"]+" data-publication-type="journal">/g)||[]).length===paperIds.length,'journal-only publication records');
 try{require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'render-book-pages.cjs'),'--check'],{stdio:'inherit'});}catch(e){issues.push('Book page generation check: '+e.message);}
 for(const [file,name] of [["meisam-shoaib.html","میثم شعیب"],["reza-mollazadeh-yamchi.html","رضا ملازاده یامچی"]]){const t=read(file);check(t.includes('<h1>'+name+'</h1>')&&t.includes('href="https://nevisaresearch.ir/'+file+'"'),'researcher identity '+file);check(html.includes('href="'+file+'"')&&papers.includes('href="'+file+'"')&&sitemapHtml.includes('<loc>https://nevisaresearch.ir/'+file+'</loc>'),'researcher discoverability '+file);try{const j=JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);check(j['@type']==='ProfilePage'&&j.mainEntity.name===name&&j.mainEntity.sameAs.length>=5,'researcher schema '+file);}catch(e){issues.push('Researcher schema '+file+': '+e.message);}}
