@@ -301,7 +301,7 @@ try{
   assert.ok(!/(?:سیر مطالعاتی|مسیر(?:های)? مطالع|مسارات (?:مختارة لل)?قراءة|author-paths|homeReadingPilot|برای ادام[هۀ]ٔ? مطالعه|کتاب‌های دیگر برای مطالعه)/u.test(read(filename)),'Reading sequence is paused: '+filename);
  }
  const visible=[html.match(/<header>([\s\S]*?)<\/header>/)[1],html.split('id="view-home"')[1].split('id="view-courses"')[0],html.match(/<footer>([\s\S]*?)<\/footer>/)[1]].join('');
- const routes=[...visible.matchAll(/\bhref="([^"]+)"/g)].map(x=>x[1]);
+ const routes=[...visible.matchAll(/<a\b[^>]*?\bhref=["\x27]([^"\x27]+)["\x27]/gi)].map(x=>x[1]);
  assert.equal(routes.filter(u=>u==='#shop'||u==='bookshop.html').length,1);
  assert.equal(new Set(routes).size,routes.length,'Repeated home destination');
  assert.equal(routes.filter(u=>u==='#about').length,1);

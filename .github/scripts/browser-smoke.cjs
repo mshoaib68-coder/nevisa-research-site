@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{
  const files={'/academy.html':['academy.html','text/html; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
  if(/^\/(?:book|library|paper)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
- if(['/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(['/research-training.html','/research-support.html','/educational-products.html','/translation-editing.html','/bookshop.html','/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -451,6 +451,49 @@ const server=http.createServer((req,res)=>{
   page.once('dialog',d=>d.accept());await page.locator('#clear-progress').click();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
   await page.reload();assert.equal(await page.locator('#progress').getAttribute('value'),'0');
   console.log('Course catalog navigation and static pilot: RTL/mobile, quiz grading, no double counting, best score persistence and reset verified (PHP not exercised)');
+  await page.goto(origin+'/');
+  await page.evaluate(()=>setLang('fa'));
+  await page.locator('#homeFindInput').fill('ميثم شعيب');
+  await page.locator('#homeFindGo').click();
+  await page.locator('#foundItems a[href="meisam-shoaib.html"]').waitFor();
+  await page.locator('#foundTypes button').filter({hasText:'مقالات'}).click();
+  await page.locator('#foundMore').click();
+  assert.equal(await page.locator('#foundItems a[href^="paper-"]').count(),19);
+  await page.locator('#closeFound').click();
+  assert.equal(await page.locator('#found').isVisible(),false);
+  await page.locator('#homeFindInput').fill('رضا ملازاده');
+  await page.locator('#homeFindInput').press('Enter');
+  await page.locator('#foundItems a[href="reza-mollazadeh-yamchi.html"]').waitFor();
+  await page.locator('#homeFindInput').fill('معماری ذهن بیدار');
+  await page.locator('#homeFindGo').click();
+  await page.locator('#foundItems a[href="#courses"]').click();
+  await page.waitForFunction(()=>document.activeElement.id==='mindCourseTitle');
+  await page.goto(origin+'/');
+  await page.locator('#homeFindInput').fill('zz-not-a-title-82149');
+  await page.locator('#homeFindGo').click();
+  await page.locator('#foundItems button').click();
+  await page.locator('#view-books.active').waitFor();
+  await page.locator('#headerShop').click();
+  await page.locator('#freeShopFilter').click();
+  assert.equal(await page.locator('#shopGrid article').count(),counts.all-counts.paid);
+  await page.locator('#bookShopFilter').click();
+  assert.equal(await page.locator('#shopGrid article').count(),counts.books);
+  await page.locator('#shopSearch').fill('zz-not-in-shop-4917');
+  await page.locator('#recoverShop').click();
+  assert.equal(await page.locator('#shopGrid article').count(),counts.all);
+  await page.goto(origin+'/library.html');
+  await page.locator('#titleSearch').fill('كلاغ ها ابراهيمي');
+  await page.locator('#matches a[href="library-kalagh-ha-nader-ebrahimi.html"]').waitFor();
+  await page.locator('#lookupClear').click();
+  assert.equal(await page.locator('#matches a').count(),0);
+  for(const file of ['','library.html','arabic-research-iraq.html','research-training.html','research-support.html','educational-products.html','translation-editing.html','bookshop.html','academy.html']){
+    await page.goto(origin+'/'+file);
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:804});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow '+file+' '+width);
+    }
+  }
+  console.log('NEVISA_SEARCH_AUTHOR_JOURNAL_COURSE_SHOP_CATALOG_AND_LANDING_WIDTHS_PASS');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
