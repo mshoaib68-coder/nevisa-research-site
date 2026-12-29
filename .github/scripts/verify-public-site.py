@@ -76,7 +76,12 @@ def seo_pages_from_entries(entries):
 
 def seo_pages():
     entries = json.loads(pathlib.Path("data/library-seo.json").read_text(encoding="utf-8"))["entries"]
-    return seo_pages_from_entries(entries)
+    articles = json.loads(pathlib.Path(".github/scripts/publications.json").read_text(encoding="utf-8"))["articles"]
+    slugs = [item["slug"] for item in articles]
+    if (not slugs or any(not re.fullmatch(r"paper-[a-z0-9-]+", slug) for slug in slugs)
+            or len(set(slugs)) != len(slugs)):
+        raise ValueError("Invalid publication slugs")
+    return seo_pages_from_entries(entries) + [slug + ".html" for slug in slugs]
 
 BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
@@ -121,7 +126,7 @@ def preverified_guides(paths, sha, *, fetch=urllib.request.urlopen, budget=140):
         raise ValueError("Invalid release SHA")
     deadline = time.monotonic() + budget
     def match(path):
-        if time.monotonic() >= deadline or not re.fullmatch(r"library-[a-z0-9-]+\.html",path):
+        if time.monotonic() >= deadline or not re.fullmatch(r"(?:library|paper)-[a-z0-9-]+\.html",path):
             return None
         url = BASE + path + "?preflight=" + sha
         request = urllib.request.Request(url, headers={"Cache-Control":"no-cache","User-Agent":MONITOR_AGENT+" (preflight)"})

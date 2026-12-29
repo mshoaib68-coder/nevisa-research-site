@@ -5,8 +5,9 @@ const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  const files={'/academy.html':['academy.html','text/html; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
- if(/^\/(?:book|library)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(/^\/(?:book|library|paper)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
+ if(['/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -106,6 +107,40 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('article.card').nth(0).locator('a[href*="user=5bfZoDsAAAAJ"]').count(),1);
   assert.equal(await page.locator('article.card').nth(1).locator('a[href*="user=kJMKrlwAAAAJ"]').count(),1);
   await checkProfiles('article.manager-card');
+  const journals=require('./publications.json');
+  const visiblePapers=page.locator('article[data-publication-type]:visible');
+  const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),page.url());
+  await fits();
+  assert.equal(await visiblePapers.count(),journals.articles.length);
+  await page.locator('#paper-q').fill('ميثم شعيب');
+  assert.equal(await visiblePapers.count(),journals.articles.filter(a=>a.authors.includes('میثم شعیب')).length);
+  await page.locator('#author').selectOption('both');
+  assert.equal(await visiblePapers.count(),journals.articles.filter(a=>journals.people.every(p=>a.authors.includes(p.name))).length);
+  await page.locator('#paper-clear').click();
+  await page.locator('#topics button[data-topic="2"]').click();
+  assert.equal(await visiblePapers.count(),journals.articles.filter(a=>a.topic===2).length);
+  await page.locator('#paper-q').fill('xxxx-no-record');
+  assert.ok(await page.locator('#empty').isVisible());
+  await page.locator('#empty button').click();
+  await page.locator('#paper-q').fill('آیه ۲۴ سوره انفال');
+  assert.ok(await visiblePapers.count()>=1);
+  await visiblePapers.first().locator('.read').click();
+  assert.ok(page.url().includes('/paper-'));
+  assert.ok((await page.locator('#citation').innerText()).includes('انفال'));
+  await fits();
+  await page.locator('.paper .authors a').first().click();
+  assert.ok((await page.locator('h1').innerText()).includes('ملازاده'));
+  await fits();
+  await page.goto(origin+'/publications.html#paper-magiran-3050977-e69721');
+  assert.ok(await page.locator('#paper-magiran-3050977').evaluate(n=>n.getBoundingClientRect().top<innerHeight && n.getBoundingClientRect().bottom>0));
+  await page.setViewportSize({width:1280,height:860});
+  for(const p of journals.people){
+   await page.goto(origin+'/'+p.file);
+   assert.equal(await page.locator('h1').innerText(),p.name);
+   assert.equal(await visiblePapers.count(),journals.articles.filter(a=>a.authors.includes(p.name)).length);
+   await fits();
+  }
+  await page.setViewportSize({width:390,height:844});
   await page.goto(origin+'/#contact');
   const contactTitle=page.locator('#view-about.active #contactTitle');
   await contactTitle.waitFor({state:'visible',timeout:4000});

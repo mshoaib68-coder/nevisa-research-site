@@ -1,0 +1,276 @@
+"""Build the topic index, two author pages, article records and sitemap from one catalog."""
+import json
+import re
+import sys
+from html import escape as e
+from pathlib import Path
+from urllib.parse import urlparse
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+BASE = 'https://nevisaresearch.ir/'
+INDEX = 'publications.html'
+DATA = json.loads((HERE / 'publications.json').read_text(encoding='utf-8'))
+CSS = (HERE / 'publications.css').read_text(encoding='utf-8')
+JS = (HERE / 'publications.js').read_text(encoding='utf-8')
+PEOPLE = {p['name']: p for p in DATA['people']}
+NAMES = list(PEOPLE)
+TOPICS = {1:'تفسیر و معناشناسی', 2:'فقه و حقوق', 3:'کلام و حدیث', 4:'جامعه و حکمرانی', 5:'اخلاق و تربیت'}
+LABEL = dict(scholar='Google Scholar',magiran='مگیران',noormags='نورمگز',civilica='سیویلیکا',ensani='پرتال جامع علوم انسانی',orcid='ORCID')
+BIOS = [
+ 'میثم شعیب، پژوهشگر و مدرس دانشگاه و از مدیران نویسا پژوهش است. در پژوهش‌های او، اختلاف در معنای الفاظ قرآن به پرسش‌های فقهی درباره عبادات، خانواده، مالکیت و معاملات پیوند می‌خورد.',
+ 'رضا ملازاده یامچی، پژوهشگر و مدرس دانشگاه در حوزه علوم قرآن و حدیث و از مدیران نویسا پژوهش است. تاریخ تفسیر، مبانی کلامی مفسران و دلالت‌های اجتماعی آیات قرآن از محورهای پژوهش اوست.'
+]
+LANDING = [
+ 'برای آشنایی با روش تفسیری میثم شعیب، از پژوهش درباره {paper-2ff11bed4a} آغاز کنید. برای دنبال کردن مسئله عرف در معاملات، مطالعهٔ {paper-magiran-1954437} در کنار {paper-c9d1fb6f77} دو وجه مرتبط بحث را روشن می‌کند.',
+ 'برای دنبال کردن پژوهش‌های رضا ملازاده یامچی درباره تاریخ تفسیر، {paper-35caae8dbb} را کنار {paper-magiran-2971924} بخوانید. برای بررسی استدلال کلامی، از {paper-magiran-2928609} آغاز کنید.'
+]
+def order(a):
+    letters='ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
+    s=a['title'].translate(str.maketrans('آأإيىك','اااییک'))
+    return a['topic'],[letters.index(c) if c in letters else 40+ord(c) for c in s if c.isalnum()]
+
+ARTICLES = sorted(DATA['articles'],key=order)
+RECORD = {a['slug']: a for a in ARTICLES}
+
+def fa(n):
+    return str(n).translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
+
+def link(href,label,attrs=''):
+    return f'<a href="{e(href)}"{attrs}>{e(label)}</a>'
+
+def detail(a):
+    return a['slug']+'.html'
+
+def named(name):
+    person={'@type':'Person','name':name}
+    if name in PEOPLE:
+        url=BASE+PEOPLE[name]['file']
+        person.update(url=url,**{'@id':url+'#person'})
+    return person
+
+def profile(i):
+    name=NAMES[i]
+    p=PEOPLE[name]
+    return {**named(name),'alternateName':p['alternateName'],'jobTitle':p['jobTitle'],
+            'description':BIOS[i],'sameAs':list(p['profiles'].values()),
+            'worksFor':{'@type':'Organization','@id':BASE+'#organization','url':BASE,'name':'نویسا پژوهش'}}
+
+def authors(a):
+    parts=[]
+    for n in a['authors']:
+        if n in PEOPLE:
+            parts.append(link(PEOPLE[n]['file'],n,f' data-person="{NAMES.index(n)}"'))
+        else:
+            parts.append(e(n))
+    return '<p class="authors">'+'، '.join(parts)+'</p>'
+
+def item(a,full=False):
+    url=BASE+detail(a)
+    obj={'@type':'ScholarlyArticle','@id':url+'#article','url':url,'name':a['title'],
+         'author':[named(n) for n in a['authors']]}
+    if full:
+        obj.update(headline=a['title'],inLanguage=a['lang'],about=TOPICS[a['topic']],sameAs=a['links'],
+                   isPartOf={'@type':'Periodical','name':a['cite'].split(' — ')[0]})
+        for u in a['links']:
+            if u.startswith('https://doi.org/'):
+                obj['identifier']={'@type':'PropertyValue','propertyID':'DOI','value':u[16:]}
+        pages=re.search(r'صص (\d+)–(\d+)',a['cite'])
+        if pages:
+            obj.update(pageStart=str(int(pages[1])),pageEnd=str(int(pages[2])))
+    return obj
+
+def script(obj,attrs=''):
+    text=json.dumps({'@context':'https://schema.org',**obj},ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    return f'<script type="application/ld+json"{attrs}>{text}</script>'
+
+def source(u):
+    h=urlparse(u).hostname.removeprefix('www.')
+    return {'magiran.com':'مگیران','doi.org':'شناسه DOI','noormags.ir':'نورمگز','ensani.ir':'پرتال علوم انسانی',
+            'civilica.com':'سیویلیکا','pmkt.ir':'فایل نشریه (PDF)'}.get(h,'وبگاه نشریه')
+
+def sources(a,brief=False):
+    def valid(u):
+        return source(u) in ('مگیران','شناسه DOI','نورمگز','پرتال علوم انسانی','سیویلیکا','فایل نشریه (PDF)')
+    urls=[next(u for u in a['links'] if valid(u))] if brief else a['links']
+    return ' '.join(link(u,source(u),' rel="external"') for u in urls)
+
+MARK='<svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 27Q9 22 2 24V8Q10 7 16 12Q22 7 30 8V24Q22 22 16 27V12"/><path fill="#bd803c" stroke="none" d="M16 0L20 5 16 9 12 5Z"/></svg>'
+SEARCH='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
+PETALS=''.join(f'<path transform="rotate({n*30} 160 112)" d="M160 112Q130 83 160 29Q190 83 160 112Z"/>' for n in range(12))
+ART=f'''<svg class="art" viewBox="0 0 320 254" aria-hidden="true" fill="none" stroke="currentColor">
+<g opacity=".34"><circle cx="160" cy="112" r="106" stroke-dasharray="2 6"/><circle cx="160" cy="112" r="94"/>{PETALS}</g>
+<g stroke-width="1.7" stroke-linejoin="round"><path fill="#114359" d="M160 212Q107 189 53 201L64 144Q119 140 160 168Q202 140 256 144L267 201Q213 189 160 212Z"/>
+<path fill="#135057" d="M160 207Q126 173 70 189L80 128Q126 124 160 163Q194 124 240 128L250 189Q194 173 160 207V163"/>
+<path d="M160 206Q138 170 91 171L98 113Q142 124 160 163Q178 124 222 113L229 171Q182 170 160 206Z" fill="#116061"/>
+<path d="M160 206V163M170 159Q186 140 210 133M150 159Q134 140 110 133M173 169Q190 150 213 146M147 169Q130 150 107 146" opacity=".75"/>
+<path fill="currentColor" d="M160 64Q164 90 182 96Q164 99 160 128Q156 99 138 96Q156 90 160 64Z"/></g></svg>'''
+
+def layout(file,title,description,schema,body,crumb,extra='',kind='website'):
+    url=BASE+file
+    index=file==INDEX
+    trail=link('/','خانه')+('' if index else link(INDEX,'مقالات'))+f'<span aria-current="page">{e(crumb)}</span>'
+    crumbs=[('نویسا پژوهش',BASE)]+([] if index else [('مقالات',BASE+INDEX)])+[(crumb,url)]
+    bc={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':u} for i,(n,u) in enumerate(crumbs)]}
+    ld=script({'name':title,'url':url,'description':description,'inLanguage':'fa','isPartOf':{'@id':BASE+'#site'},**schema},' id="journal-index"' if index else '')
+    return f'''<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="{kind}"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="نویسا پژوهش">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#123b50">
+{extra}{ld}
+{script(bc)}
+<style>{CSS}</style></head>
+<body><a class="skip" href="#main">رفتن به محتوا</a>
+<header><div class="wrap bar"><a class="brand" href="/">{MARK} نویسا پژوهش</a><nav class="row" aria-label="بخش‌های سایت"><a href="publications.html">مقالات</a><a href="library.html">گنجینه کتاب</a><a href="academy.html">دوره‌های آموزشی</a><a href="/#about">درباره ما</a></nav></div></header>
+<main id="main" class="wrap"><nav class="trail" aria-label="مسیر صفحه">{trail}</nav>
+{body}
+</main><footer><div class="wrap bar"><a href="/">نویسا پژوهش</a><nav class="row" aria-label="ارتباط با نویسا"><a href="/#contact">ارتباط با ما</a><a href="https://t.me/Minimal_110">تلگرام</a><a href="https://eitaa.com/Minimal_110">ایتا</a><a href="#main">بالای صفحه ↑</a></nav></div></footer>
+<script>{JS}</script></body></html>
+'''
+
+def profiles(p):
+    return '<div class="profile-links">'+''.join(link(u,LABEL[k],f' data-profile="{k}" rel="external"') for k,u in p['profiles'].items())+'</div>'
+
+def manager(i):
+    name=NAMES[i]
+    p=PEOPLE[name]
+    count=fa(sum(name in a['authors'] for a in ARTICLES))
+    bio=p['jobTitle']+('' if i==0 else ' در علوم قرآن و حدیث')
+    return f'''<article class="card manager-card"><div class="row spread"><h2>{link(p['file'],name)}</h2>
+<a class="jump" href="{p['file']}">نمایه و {count} مقاله ←</a></div><p id="teamBio{1-i}">{bio}</p>{profiles(p)}</article>'''
+
+def catalog(items,who):
+    if who is None:
+        options=''.join(f'<option value="{i}">{n}</option>' for i,n in enumerate(NAMES))
+    else:
+        options=''
+    share=fa(sum(all(n in a['authors'] for n in NAMES) for a in items))
+    buttons=[]
+    groups=[]
+    for t,title in {0:'همه موضوع‌ها',**TOPICS}.items():
+        records=[a for a in items if not t or a['topic']==t]
+        if not records:
+            continue
+        buttons.append(f'<button type="button" data-topic="{t or "all"}" aria-pressed="{"false" if t else "true"}">{title} <small>{fa(len(records))}</small></button>')
+        if not t:
+            continue
+        cards=[]
+        for a in records:
+            anchors=''.join(f'<span class="alias" id="{alias}"></span>' for alias in a.get('aliases',[]))
+            more=' '.join(PEOPLE[n]['alternateName'][-1] for n in a['authors'] if n in PEOPLE)
+            search=' '.join([a['short'],a['question'],title,more,*[u for u in a['links'] if 'doi.org/' in u]])
+            cards.append(f'''<article id="{a['slug']}" data-publication-type="journal">{anchors}<span class="tag">{e(a['cite'].split(' — ')[0])}</span>
+<h3 lang="{a['lang']}" dir="auto">{link(detail(a),a['title'])}</h3>{authors(a)}
+<p class="meta">{e(a['cite'].split(' — ',1)[1]) if ' — ' in a['cite'] else ''}</p>
+<div class="actions"><a class="read" data-search="{e(search)}" href="{detail(a)}" aria-label="جزئیات {e(a['short'])}">مشاهده و استناد ←</a>{sources(a,True)}</div></article>''')
+        groups.append(f'<section class="group t{t}" data-topic="{t}"><h2>{title}</h2><div class="grid">'+''.join(cards)+'</div></section>')
+    return f'''<!-- publications:start --><section id="papers" class="catalog" aria-label="فهرست موضوعی مقالات">
+<div class="row spread"><h2>فهرست موضوعی مقالات</h2><output for="paper-q author" aria-live="polite" id="paper-count">{fa(len(items))} مقاله</output></div>
+<div class="tools" id="filters" hidden><label class="finder">{SEARCH}<input type="search" id="paper-q" aria-label="جست‌وجو در مقالات" placeholder="عنوان، نویسنده، نشریه یا کلیدواژه"></label>
+<select id="author" aria-label="انتخاب نویسنده"><option value="all">{'همه نویسندگان' if who is None else 'همه آثار این نویسنده'}</option>{options}<option value="both">مشترک دو مدیر ({share})</option></select>
+<button type="button" class="clear" id="paper-clear" data-reset>پاک کردن فیلترها</button></div>
+<div class="topics" id="topics" role="group" aria-label="موضوع مقاله" hidden>{''.join(buttons)}</div>
+<div id="empty" class="empty panel" hidden><h3>مقاله‌ای پیدا نشد</h3><p>عبارت کوتاه‌تری بنویسید یا موضوع دیگری را انتخاب کنید.</p><button class="pill solid" data-reset>نمایش همه مقالات</button></div>
+{''.join(groups)}</section><!-- publications:end -->'''
+
+def directory(who=None):
+    if who is None:
+        items=ARTICLES
+        title='مقالات میثم شعیب و رضا ملازاده یامچی | نویسا پژوهش'
+        description='جست‌وجوی موضوعی در مقالات میثم شعیب و رضا ملازاده یامچی در تفسیر قرآن، فقه، کلام، حکمرانی و اخلاق، همراه با مشخصات استناد و پیوند نشریه‌ها و نمایه‌های علمی.'
+        crumb='مقالات'
+        file=INDEX
+        top=f'''<div class="hero illustrated">{ART}<div class="eyebrow">پژوهش‌های قرآنی و علوم اسلامی</div><h1>مقالات علمی مدیران نویسا</h1>
+<p>آثار میثم شعیب و رضا ملازاده یامچی را در پنج حوزه بخوانید. هر مقاله یک پرسش پژوهشی، مشخصات استناد و پیوند منبع دارد.</p>
+<a class="jump" href="#papers">جست‌وجو در {fa(len(items))} مقاله ↓</a></div><div class="managers">{manager(0)}{manager(1)}</div>'''
+        schema={'@type':'CollectionPage','about':[named(n) for n in NAMES]}
+    else:
+        name=NAMES[who]
+        other=NAMES[1-who]
+        p=PEOPLE[name]
+        items=[a for a in ARTICLES if name in a['authors']]
+        file=p['file']
+        fields=['تفسیر تطبیقی و فقه','علوم قرآن و حدیث'][who]
+        title=f'{name} | مقالات {fields} | نویسا پژوهش'
+        description=f'{name} ({p["alternateName"][-1]})، پژوهشگر و مدرس دانشگاه و از مدیران نویسا پژوهش. مقالات {fields}، آثار مشترک، مشخصات نشریات و نمایه‌های علمی.'
+        crumb=name
+        guide=re.sub(r'\{([a-z0-9-]+)\}',lambda x:link(x[1]+'.html',RECORD[x[1]]['short']),LANDING[who])
+        top=f'''<div class="hero illustrated">{ART}<div class="eyebrow">مدیران نویسا پژوهش</div><div class="row"><h1>{name}</h1><span class="latin" lang="en" dir="ltr">{p['alternateName'][-1]}</span></div><p>{BIOS[who]}</p>
+<a class="jump" href="#papers">مرور {fa(len(items))} مقاله ↓</a>{profiles(p)}</div>
+<div class="panel guide"><h2>از کجا شروع کنیم؟</h2><p>{guide}</p><div class="actions">{link(INDEX,'فهرست همه مقالات')}{link(PEOPLE[other]['file'],'مقالات '+other)}</div></div>'''
+        schema={'@type':'ProfilePage','mainEntity':profile(who)}
+    listing={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'item':item(a)} for i,a in enumerate(items)]}
+    schema['mainEntity' if who is None else 'hasPart']=listing if who is None else {'@type':'CollectionPage','url':BASE+file+'#papers','mainEntity':listing}
+    return file,layout(file,title,description,schema,top+catalog(items,who),crumb,kind='website' if who is None else 'profile')
+
+def article(a):
+    name=' و '.join(n for n in NAMES if n in a['authors'])
+    title=a['short']+' | '+name+' | نویسا پژوهش'
+    desc=a['question']+' مقالهٔ '+'، '.join(a['authors'])+' در '+a['cite'].split(' — ')[0]+'.'
+    journal,_,info=a['cite'].partition(' — ')
+    doi=next((u for u in a['links'] if 'doi.org/' in u),'')
+    identifier=link(doi,doi[16:],' dir="ltr" class="doi"') if doi else ''
+    citation='، '.join(a['authors'])+'. «'+a['title']+'». '+journal+('، '+info if info else '')+'.'
+    if doi:
+        citation+=' '+doi
+    similar=''.join(f'''<a href="{slug}.html" class="t{RECORD[slug]['topic']}"><span class="tag">{TOPICS[RECORD[slug]['topic']]}</span><bdi lang="{RECORD[slug]['lang']}">{e(RECORD[slug]['title'])}</bdi></a>''' for slug in a['related'])
+    body=f'''<article class="paper t{a['topic']}"><div class="hero"><div class="eyebrow">{TOPICS[a['topic']]}</div>
+<h1><bdi lang="{a['lang']}">{e(a['title'])}</bdi></h1>{authors(a)}</div>
+<div class="details"><div><section class="panel"><h2>پرسش پژوهش</h2><p class="question">{e(a['question'])}</p></section>
+<section class="panel"><h2>استناد به مقاله</h2><p class="citation" id="citation">{e(citation)}</p><div class="actions"><button id="copy" class="pill solid" hidden>کپی استناد</button><output id="notice" aria-live="polite"></output></div></section></div>
+<aside class="panel"><h2>نشریه و منابع</h2><p><bdi>{e(journal)}</bdi></p><p class="sub">{e(info)}</p><div class="actions">{sources(a)}</div>{identifier}
+<div class="actions">{link(INDEX+'#'+a['slug'],'جایگاه مقاله در فهرست ←')}</div></aside></div></article>
+<h2 class="more">برای مطالعه در همین زمینه</h2><div class="further">{similar}</div>'''
+    schema={'@type':'WebPage','mainEntity':item(a,True),'relatedLink':[BASE+k+'.html' for k in a['related']]}
+    return layout(detail(a),title,desc,schema,body,a['short'],kind='article')
+
+def sitemap():
+    xml=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
+    xml=re.sub(r'  <url><loc>https://nevisaresearch\.ir/paper-[a-z0-9-]+\.html</loc><lastmod>[^<]+</lastmod></url>\n','',xml)
+    for file in [INDEX]+[p['file'] for p in PEOPLE.values()]:
+        prefix=f'<loc>{BASE}{file}</loc><lastmod>'
+        if xml.count(prefix)!=1:
+            raise ValueError('Missing sitemap record for '+file)
+        xml=re.sub(re.escape(prefix)+'[^<]+',prefix+DATA['updated'],xml)
+    start=xml.index('  <url><loc>'+BASE+'library-')
+    rows=''.join(f'  <url><loc>{BASE}{detail(a)}</loc><lastmod>{a.get("updated",DATA["updated"])}</lastmod></url>\n' for a in ARTICLES)
+    return xml[:start]+rows+xml[start:]
+
+def main():
+    ids=set()
+    urls=set()
+    titles=set()
+    for a in ARTICLES:
+        for uid in [a['slug']]+a.get('aliases',[]):
+            if not re.fullmatch('paper-[a-z0-9-]+',uid) or uid in ids:
+                raise ValueError('Invalid or repeated article ID '+uid)
+            ids.add(uid)
+        if not set(a['authors']).intersection(PEOPLE) or not a['cite'] or a['short'] in titles:
+            raise ValueError('Invalid metadata '+a['slug'])
+        titles.add(a['short'])
+        if not a['links'] or set(a['links']) & urls or not all(u.startswith('https://') for u in a['links']):
+            raise ValueError('Missing, duplicate or non-HTTPS source '+a['slug'])
+        urls.update(a['links'])
+        if len(set(a['related']))!=2 or a['slug'] in a['related'] or not set(a['related'])<=RECORD.keys():
+            raise ValueError('Invalid reading path '+a['slug'])
+    result=dict(directory(i) for i in (None,0,1))
+    result.update({detail(a):article(a) for a in ARTICLES})
+    result['sitemap.xml']=sitemap()
+    for file,content in result.items():
+        path=ROOT/file
+        if '--check' in sys.argv:
+            if not path.exists() or path.read_bytes()!=content.encode():
+                raise ValueError('Regenerate '+file)
+        else:
+            path.write_text(content,encoding='utf-8')
+    if {p.name for p in ROOT.glob('paper-*.html')}!={detail(a) for a in ARTICLES}:
+        raise ValueError('Article files disagree with catalog')
+    print('Publications:',len(ARTICLES),'articles,',len(ids)-len(ARTICLES),'legacy anchors, two author pages')
+if __name__=='__main__':
+    main()
