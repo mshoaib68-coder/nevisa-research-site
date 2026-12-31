@@ -17,14 +17,11 @@ PEOPLE = {p['name']: p for p in DATA['people']}
 NAMES = list(PEOPLE)
 TOPICS = {1:'تفسیر و معناشناسی', 2:'فقه و حقوق', 3:'کلام و حدیث', 4:'جامعه و حکمرانی', 5:'اخلاق و تربیت'}
 LABEL = dict(scholar='Google Scholar',magiran='مگیران',noormags='نورمگز',civilica='سیویلیکا',ensani='پرتال جامع علوم انسانی',orcid='ORCID')
-BIOS = [
- 'میثم شعیب، پژوهشگر و مدرس دانشگاه و از مدیران نویسا پژوهش است. در پژوهش‌های او، اختلاف در معنای الفاظ قرآن به پرسش‌های فقهی درباره عبادات، خانواده، مالکیت و معاملات پیوند می‌خورد.',
- 'رضا ملازاده یامچی، پژوهشگر و مدرس دانشگاه در حوزه علوم قرآن و حدیث و از مدیران نویسا پژوهش است. تاریخ تفسیر، مبانی کلامی مفسران و دلالت‌های اجتماعی آیات قرآن از محورهای پژوهش اوست.'
-]
-LANDING = [
- 'برای آشنایی با روش تفسیری میثم شعیب، از پژوهش درباره {paper-2ff11bed4a} آغاز کنید. برای دنبال کردن مسئله عرف در معاملات، مطالعهٔ {paper-magiran-1954437} در کنار {paper-c9d1fb6f77} دو وجه مرتبط بحث را روشن می‌کند.',
- 'برای دنبال کردن پژوهش‌های رضا ملازاده یامچی درباره تاریخ تفسیر، {paper-35caae8dbb} را کنار {paper-magiran-2971924} بخوانید. برای بررسی استدلال کلامی، از {paper-magiran-2928609} آغاز کنید.'
-]
+CURATION = json.loads((HERE / 'author-profiles.json').read_text(encoding='utf-8'))
+GUIDES = CURATION['profiles']
+INDEX_CSS = (HERE / 'research-directory.css').read_text(encoding='utf-8')
+INDEX_JS = (HERE / 'research-directory.js').read_text(encoding='utf-8')
+
 def order(a):
     letters='ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
     s=a['title'].translate(str.maketrans('آأإيىك','اااییک'))
@@ -53,7 +50,7 @@ def profile(i):
     name=NAMES[i]
     p=PEOPLE[name]
     return {**named(name),'alternateName':p['alternateName'],'jobTitle':p['jobTitle'],
-            'description':BIOS[i],'sameAs':[u for u in p['profiles'].values() if '/search/' not in u],
+            'description':GUIDES[i]['bio'],'knowsAbout':GUIDES[i]['meta'].split('، '),'sameAs':[u for u in p['profiles'].values() if '/search/' not in u],
             'worksFor':{'@type':'Organization','@id':BASE+'#organization','url':BASE,'name':'نویسا پژوهش'}}
 
 def authors(a):
@@ -134,13 +131,13 @@ def layout(file,title,description,schema,body,crumb,extra='',kind='website'):
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#123b50">
 {extra}{ld}
 {script(bc)}
-<style>{CSS}</style></head>
+<style>{CSS if kind=='article' else CSS+INDEX_CSS}</style></head>
 <body><a class="skip" href="#main">رفتن به محتوا</a>
 <header><div class="wrap bar"><a class="brand" href="/">{MARK} نویسا پژوهش</a><nav class="row" aria-label="بخش‌های سایت"><a href="publications.html">مقالات</a><a href="library.html">گنجینه کتاب</a><a href="academy.html">دوره‌های آموزشی</a><a href="/#about">درباره ما</a></nav></div></header>
 <main id="main" class="wrap"><nav class="trail" aria-label="مسیر صفحه">{trail}</nav>
 {body}
 </main><footer><div class="wrap bar"><a href="/">نویسا پژوهش</a><nav class="row" aria-label="ارتباط با نویسا"><a href="/#contact">ارتباط با ما</a><a href="https://t.me/Minimal_110">تلگرام</a><a href="https://eitaa.com/Minimal_110">ایتا</a><a href="#main">بالای صفحه ↑</a></nav></div></footer>
-<script>{JS}</script></body></html>
+<script>{JS if kind=='article' else JS+INDEX_JS}</script></body></html>
 '''
 
 def profiles(p):
@@ -152,7 +149,15 @@ def manager(i):
     count=fa(sum(name in a['authors'] for a in ARTICLES))
     bio=p['jobTitle']+('' if i==0 else ' در علوم قرآن و حدیث')
     return f'''<article class="card manager-card"><div class="row spread"><h2>{link(p['file'],name)}</h2>
-<a class="jump" href="{p['file']}">نمایه و {count} مقاله ←</a></div><p id="teamBio{1-i}">{bio}</p>{profiles(p)}</article>'''
+<a class="jump" href="{p['file']}">نمایه و {count} مقاله ←</a></div><p id="teamBio{1-i}">{bio}</p><p class="focus-line">{e(GUIDES[i]['card'])}</p>{profiles(p)}</article>'''
+
+def guide(who, topic):
+    if who is None:
+        return ''
+    focus=next(g for g in GUIDES[who]['topics'] if g['id']==topic)
+    readings=''.join(link(detail(RECORD[k]),RECORD[k]['short']) for k in focus['picks'])
+    return f'''<div class="focus"><p>{e(focus['lead'])}</p>
+    <div class="examples"><strong>نمونهٔ مقاله‌ها</strong>{readings}</div></div>'''
 
 def catalog(items,who):
     if who is None:
@@ -162,7 +167,9 @@ def catalog(items,who):
     share=fa(sum(all(n in a['authors'] for n in NAMES) for a in items))
     buttons=[]
     groups=[]
-    for t,title in {0:'همه موضوع‌ها',**TOPICS}.items():
+    sections=list(TOPICS) if who is None else [g['id'] for g in GUIDES[who]['topics']]
+    for t in [0,*sections]:
+        title=TOPICS.get(t,'همهٔ موضوع‌ها')
         records=[a for a in items if not t or a['topic']==t]
         if not records:
             continue
@@ -176,15 +183,16 @@ def catalog(items,who):
             search=' '.join([a['short'],a['question'],title,more,*[u for u in a['links'] if 'doi.org/' in u]])
             cards.append(f'''<article id="{a['slug']}" data-publication-type="journal">{anchors}<span class="tag">{e(a['cite'].split(' — ')[0])}</span>
 <h3 lang="{a['lang']}" dir="auto">{link(detail(a),a['title'])}</h3>{authors(a)}
+<p class="paper-question">{e(a['question'])}</p>
 <p class="meta">{e(a['cite'].split(' — ',1)[1]) if ' — ' in a['cite'] else ''}</p>
 <div class="actions"><a class="read" data-search="{e(search)}" href="{detail(a)}" aria-label="جزئیات {e(a['short'])}">مشاهده و استناد ←</a>{sources(a,True)}</div></article>''')
-        groups.append(f'<section class="group t{t}" data-topic="{t}"><h2>{title}</h2><div class="grid">'+''.join(cards)+'</div></section>')
+        groups.append(f'<section class="group t{t}" data-topic="{t}" id="subject-{t}"><h2>{title}</h2>{guide(who,t)}<div class="grid">'+''.join(cards)+'</div></section>')
     return f'''<!-- publications:start --><section id="papers" class="catalog" aria-label="فهرست موضوعی مقالات">
-<div class="row spread"><h2>فهرست موضوعی مقالات</h2><output for="paper-q author" aria-live="polite" id="paper-count">{fa(len(items))} مقاله</output></div>
+<span id="shared"></span><div class="row spread"><h2>فهرست موضوعی مقالات</h2><output for="paper-q author" aria-live="polite" id="paper-count">{fa(len(items))} مقاله</output></div>
 <div class="tools" id="filters" hidden><label class="finder">{SEARCH}<input type="search" id="paper-q" aria-label="جست‌وجو در مقالات" placeholder="عنوان، نویسنده، نشریه یا کلیدواژه"></label>
-<select id="author" aria-label="انتخاب نویسنده"><option value="all">{'همه نویسندگان' if who is None else 'همه آثار این نویسنده'}</option>{options}<option value="both">مشترک دو مدیر ({share})</option></select>
+<select id="author" aria-label="انتخاب نویسنده"><option value="all">{'همه نویسندگان' if who is None else 'همه آثار این نویسنده'}</option>{options}<option value="both">مشترک شعیب و ملازاده ({share})</option></select>
 <button type="button" class="clear" id="paper-clear" data-reset>پاک کردن فیلترها</button></div>
-<div class="topics" id="topics" role="group" aria-label="موضوع مقاله" hidden>{''.join(buttons)}</div>
+<div class="topics subject-tabs" id="topics" role="group" aria-label="موضوع مقاله" hidden>{''.join(buttons)}</div>
 <div id="empty" class="empty panel" hidden><h3>مقاله‌ای پیدا نشد</h3><p>عبارت کوتاه‌تری بنویسید یا موضوع دیگری را انتخاب کنید.</p><button class="pill solid" data-reset>نمایش همه مقالات</button></div>
 {''.join(groups)}</section><!-- publications:end -->'''
 
@@ -205,18 +213,21 @@ def directory(who=None):
         p=PEOPLE[name]
         items=[a for a in ARTICLES if name in a['authors']]
         file=p['file']
-        fields=['تفسیر تطبیقی و فقه','علوم قرآن و حدیث'][who]
-        title=f'{name} | مقالات {fields} | نویسا پژوهش'
-        description=f'{name} ({p["alternateName"][-1]})، پژوهشگر و مدرس دانشگاه و از مدیران نویسا پژوهش. مقالات {fields}، آثار مشترک، مشخصات نشریات و نمایه‌های علمی.'
+        intro=GUIDES[who]
+        title=f'{name} | {fa(len(items))} مقاله در علوم اسلامی | نویسا پژوهش'
+        description=f'مقالات {name} ({p["alternateName"][-1]}) در {intro["meta"]}، با پرسش هر پژوهش و پیوند منابع در نویسا پژوهش.'
         crumb=name
-        guide=re.sub(r'\{([a-z0-9-]+)\}',lambda x:link(x[1]+'.html',RECORD[x[1]]['short']),LANDING[who])
-        top=f'''<div class="hero illustrated">{ART}<div class="eyebrow">مدیران نویسا پژوهش</div><div class="row"><h1>{name}</h1><span class="latin" lang="en" dir="ltr">{p['alternateName'][-1]}</span></div><p>{BIOS[who]}</p>
-<a class="jump" href="#papers">مرور {fa(len(items))} مقاله ↓</a>{profiles(p)}</div>
-<div class="panel guide"><h2>از کجا شروع کنیم؟</h2><p>{guide}</p><div class="actions">{link(INDEX,'فهرست همه مقالات')}{link(PEOPLE[other]['file'],'مقالات '+other)}</div></div>'''
+        shared=sum(other in a['authors'] for a in items)
+        top=f'''<div class="hero illustrated researcher">{ART}<div class="eyebrow">پژوهشگر و مدرس دانشگاه · از مدیران نویسا پژوهش</div><div class="row"><h1>{e(name)}</h1><span class="latin" lang="en" dir="ltr">{e(p['alternateName'][-1])}</span></div><p>{e(intro['bio'])}</p>
+<div class="row"><a class="jump" href="#papers">مرور {fa(len(items))} مقاله در نویسا ↓</a><a class="joint" href="#shared">{fa(shared)} مقالهٔ مشترک با {other}</a></div>
+{profiles(p)}</div>'''
         schema={'@type':'ProfilePage','mainEntity':profile(who)}
+    if who is not None:
+        items=sorted(items,key=lambda a:next(i for i,g in enumerate(GUIDES[who]['topics']) if g['id']==a['topic']))
     listing={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i+1,'item':item(a)} for i,a in enumerate(items)]}
     schema['mainEntity' if who is None else 'hasPart']=listing if who is None else {'@type':'CollectionPage','url':BASE+file+'#papers','mainEntity':listing}
-    return file,layout(file,title,description,schema,top+catalog(items,who),crumb,kind='website' if who is None else 'profile')
+    bottom='' if who is None else '<nav class="actions end-nav" aria-label="دیگر مقاله‌ها">'+link(INDEX,'همهٔ مقالات نویسا')+link(PEOPLE[other]['file'],'مقالات '+other)+'</nav>'
+    return file,layout(file,title,description,schema,top+catalog(items,who)+bottom,crumb,kind='website' if who is None else 'profile')
 
 def article(a):
     name=' و '.join(n for n in NAMES if n in a['authors'])
@@ -250,7 +261,7 @@ def sitemap():
         prefix=f'<loc>{BASE}{file}</loc><lastmod>'
         if xml.count(prefix)!=1:
             raise ValueError('Missing sitemap record for '+file)
-        xml=re.sub(re.escape(prefix)+'[^<]+',prefix+DATA['updated'],xml)
+        xml=re.sub(re.escape(prefix)+'[^<]+',prefix+max(DATA['updated'],CURATION['updated']),xml)
     start=xml.index('  <url><loc>'+BASE+'library-')
     rows=''.join(f'  <url><loc>{BASE}{detail(a)}</loc><lastmod>{a.get("updated",DATA["updated"])}</lastmod></url>\n' for a in ARTICLES)
     return xml[:start]+rows+xml[start:]
@@ -276,6 +287,18 @@ def main():
         urls.update(a['links'])
         if len(set(a['related']))!=2 or a['slug'] in a['related'] or not set(a['related'])<=RECORD.keys():
             raise ValueError('Invalid reading path '+a['slug'])
+    for i,p in enumerate(GUIDES):
+        if p['file']!=PEOPLE[NAMES[i]]['file'] or sorted(g['id'] for g in p['topics'])!=sorted(TOPICS):
+            raise ValueError('Profile or research areas mismatch')
+        seen=set()
+        for section in p['topics']:
+            if len(section['picks'])<2:
+                raise ValueError('Add more than one example per area')
+            for key in section['picks']:
+                row=RECORD[key]
+                if key in seen or row['topic']!=section['id'] or NAMES[i] not in row['authors']:
+                    raise ValueError('Wrong author, topic or duplicate example '+key)
+                seen.add(key)
     result=dict(directory(i) for i in (None,0,1))
     result.update({detail(a):article(a) for a in ARTICLES})
     result['sitemap.xml']=sitemap()
