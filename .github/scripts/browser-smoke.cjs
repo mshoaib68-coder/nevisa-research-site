@@ -606,6 +606,16 @@ const server=http.createServer((req,res)=>{
   await page.locator('a[data-mode="english"]').click();
   await page.locator('#textQuery').fill('wisdom');
   await page.locator('#textMatches a[href^="https://www.gutenberg.org/"]').first().waitFor();
+  assert.equal(await page.locator('#textQuery').inputValue(),'wisdom');
+  assert.equal(await page.locator('#readModes [aria-current=true]').getAttribute('data-mode'),'english');
+  await page.goBack();
+  await page.locator('#readModes [data-mode=quran][aria-current=true]').waitFor();
+  await page.locator('#textQuery').fill('بقره ۲۵۵');
+  await page.locator('#textMatches a[href="https://tanzil.net/#2:255"]').waitFor();
+  await page.goForward();
+  await page.locator('#readModes [data-mode=english][aria-current=true]').waitFor();
+  await page.locator('#textQuery').fill('love');
+  await page.locator('#textMatches a[href^="https://www.gutenberg.org/"]').first().waitFor();
   await page.goto(origin+'/');
   await page.goto(origin+'/library.html#read-e10088');
   await page.locator('#read-e10088:first-child').waitFor();

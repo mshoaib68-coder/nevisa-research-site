@@ -656,6 +656,16 @@ body.readers-open #catalogTop[hidden]{display:none}
     else panel.querySelector('.portal-tools').scrollIntoView({block:'start'});
    });
  }
+ // Both text views share an input. Switch it before a quick keystroke can
+ // arrive in the previous mode while a hashchange is still queued.
+ modes.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-mode]');
+  if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+  e.preventDefault();
+  if(a.hash===location.hash)return;
+  history.pushState(history.state,'',a.hash);
+  route();
+ });
  topics.addEventListener('click',e=>{
   const a=e.target.closest('a');
   if(a&&a.hash===location.hash){e.preventDefault();route()}
