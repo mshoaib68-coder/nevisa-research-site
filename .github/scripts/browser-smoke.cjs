@@ -8,6 +8,7 @@ const server=http.createServer((req,res)=>{
  if(/^\/(?:book|library|paper)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(['/research-training.html','/research-support.html','/educational-products.html','/translation-editing.html','/bookshop.html','/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(['/data/catalog-e.json','/data/catalog-s.json','/data/catalog-m.json','/data/tanzil.txt','/data/concordance.json'].includes(p))files[p]=[p.slice(1),p.endsWith('.txt')?'text/plain; charset=utf-8':'application/json'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -519,7 +520,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#readerMore').click();
   assert.equal(await readers.count(),21);
   await page.locator('#readerQuery').fill('اصول فقه مظفر');
-  assert.equal(await readers.count(),1);
+  assert.equal(await readers.first().getAttribute('id'),'read-e13058');
   const savedReader=page.locator('#read-e13058 button[aria-pressed]');
   await savedReader.click();
   assert.equal(await savedReader.getAttribute('aria-pressed'),'true');
@@ -570,6 +571,62 @@ const server=http.createServer((req,res)=>{
    assert.match(await readers.first().locator('a').getAttribute('href'),/^https:\/\/www\.sistani\.org\/persian\/book\//);
   }
   console.log('NEVISA_DIRECT_READING_BILINGUAL_SEARCH_BOOKMARKS_FILTERS_DEEPLINKS_AND_WIDTHS_PASS');
+  await page.goto(origin+'/');
+  await page.locator('#homeFindInput').fill('جواهر الکلام');
+  await page.locator('#homeFindGo').click();
+  await page.locator('#foundItems a[href="https://lib.eshia.ir/10088"]').waitFor();
+  await page.locator('#foundItems .view-portal').click();
+  await page.locator('#online[data-ready="true"]').waitFor();
+  assert.equal(await page.locator('#readerQuery').inputValue(),'جواهر الکلام');
+  assert.equal(await readers.first().getAttribute('id'),'read-e10088');
+  for(const [term,key] of [['تفسیر نمونه','e27575'],['فقه تطبیقی','e27583'],['فقه مقارن','e27583'],['حقوق کودک','u1'],['حقوق تجارت','l1'],['مقاصد الشریعه','m47361'],['شرایع الاسلام','e10099']]){
+    await page.locator('#readerQuery').fill(term);
+    assert.equal(await readers.first().getAttribute('id'),'read-'+key,term);
+  }
+  await page.locator('#readerQuery').fill('مقاصد الشریعه');
+  await page.locator('#read-m47361 a[href="https://shamela.ws/book/17094"]').waitFor();
+  await page.locator('#read-m47361 summary').click();
+  await page.locator('#read-m47361 .neighbor-list a').first().waitFor();
+  await page.locator('#readerQuery').fill('فقه مقارن');
+  await page.locator('#read-e27583 summary').click();
+  await page.locator('#read-e27583 .neighbor-list a[href^="paper-"]').first().waitFor();
+  await page.locator('#readerReset').click();
+  await page.selectOption('#readerField','author');
+  await page.locator('#readerQuery').fill('مکارم شیرازی');
+  assert.ok(await readers.count()>=3);
+  await page.locator('#readerReset').click();
+  await page.selectOption('#readerSource','g');
+  assert.equal(await readers.count(),9);
+  await page.locator('a[data-mode="quran"]').click();
+  await page.locator('#textQuery').fill('۲:۲۵۵');
+  await page.locator('#textMatches a[href="https://tanzil.net/#2:255"]').waitFor();
+  assert.match(await page.locator('#textMatches p').innerText(),/الحي القيوم/);
+  await page.locator('#textQuery').fill('لا إكراه في الدين');
+  await page.locator('#textMatches a[href="https://tanzil.net/#2:256"]').waitFor();
+  await page.locator('a[data-mode="english"]').click();
+  await page.locator('#textQuery').fill('wisdom');
+  await page.locator('#textMatches a[href^="https://www.gutenberg.org/"]').first().waitFor();
+  assert.equal(await page.locator('#textQuery').inputValue(),'wisdom');
+  assert.equal(await page.locator('#readModes [aria-current=true]').getAttribute('data-mode'),'english');
+  await page.goBack();
+  await page.locator('#readModes [data-mode=quran][aria-current=true]').waitFor();
+  await page.locator('#textQuery').fill('بقره ۲۵۵');
+  await page.locator('#textMatches a[href="https://tanzil.net/#2:255"]').waitFor();
+  await page.goForward();
+  await page.locator('#readModes [data-mode=english][aria-current=true]').waitFor();
+  await page.locator('#textQuery').fill('love');
+  await page.locator('#textMatches a[href^="https://www.gutenberg.org/"]').first().waitFor();
+  await page.goto(origin+'/');
+  await page.goto(origin+'/library.html#read-e10088');
+  await page.locator('#read-e10088:first-child').waitFor();
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:804});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded reader overflow '+width);
+  }
+  await page.goto(origin+'/library.html#lookup');
+  await page.locator('#titleSearch').fill('جواهر الکلام');
+  await page.locator('#matches a[href="#read-e10088"]').waitFor();
+  console.log('NEVISA_MULTI_CATALOG_READER_SYNONYMS_VERSES_AND_CONCORDANCE_PASS');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}

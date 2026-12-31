@@ -74,6 +74,11 @@ def seo_pages_from_entries(entries):
     return pages + ["library-" + slug + ".html" for slug in AUTHOR_SLUGS]
 
 
+# Additional public, immutable-at-build metadata. Included in both HTTPS
+# comparisons and the same explicit list used for publication.
+RESEARCH = ['data/catalog-e.json', 'data/catalog-m.json', 'data/catalog-s.json',
+            'data/tanzil.txt', 'data/concordance.json']
+
 def seo_pages():
     entries = json.loads(pathlib.Path("data/library-seo.json").read_text(encoding="utf-8"))["entries"]
     articles = json.loads(pathlib.Path(".github/scripts/publications.json").read_text(encoding="utf-8"))["articles"]
@@ -81,7 +86,7 @@ def seo_pages():
     if (not slugs or any(not re.fullmatch(r"paper-[a-z0-9-]+", slug) for slug in slugs)
             or len(set(slugs)) != len(slugs)):
         raise ValueError("Invalid publication slugs")
-    return seo_pages_from_entries(entries) + [slug + ".html" for slug in slugs]
+    return seo_pages_from_entries(entries) + [slug + ".html" for slug in slugs] + RESEARCH
 
 BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
@@ -110,6 +115,9 @@ def targets_for(mode):
         return {("" if p == "index.html" else p) + "?release=" + sha: p for p in paths}
     if mode == "ordinary":
         targets = {"": "index.html", **{p: p for p in pages + DISCOVERY_FILES}}
+        for p in RESEARCH:
+            if p in pages:
+                targets[p + "?v=" + asset_version(pathlib.Path(p).read_bytes())] = p
         for p in ASSETS:
             data = pathlib.Path(p).read_bytes()
             version = asset_version(data)
