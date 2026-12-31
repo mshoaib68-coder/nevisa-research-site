@@ -1,12 +1,31 @@
 <section id="online" aria-labelledby="readerTitle" lang="fa">
 <div class="portal-head">
 <div><div class="portal-meta">کتابخانهٔ نویسا <span>·</span> @@count@@ مدخل در @@topics@@ موضوع</div>
-<h2 id="readerTitle">مطالعهٔ مستقیم علوم اسلامی</h2>
-<p>عنوان یا نویسنده را پیدا کنید. پیوند هر اثر، متن یا فهرست همان کتاب را در پایگاه مبدأ باز می‌کند. نیازی به تلگرام یا بله ندارید.</p></div>
+<h2 id="readerTitle">جست‌وجوی منابع علوم اسلامی</h2>
+<p>کتاب، نویسنده یا موضوع را در چند کتابخانه بیابید. برای مطالعه، پیوند همان اثر را در پایگاه مبدأ باز کنید. نیازی به پیام‌رسان ندارید.</p></div>
 @@art@@</div>
+<nav id="readModes" aria-label="نوع جست‌وجو">
+<a data-mode="catalog" href="#online" data-alt="دليل الكتب">فهرست منابع</a>
+<a data-mode="quran" href="#text-quran" data-alt="نص القرآن">متن قرآن</a>
+<a data-mode="english" href="#text-english" data-alt="نصّ كتابين بالإنجليزية">متن دو کتاب انگلیسی</a>
+</nav>
+<section id="textFinder" hidden>
+<label for="textQuery" id="textLabel">جست‌وجوی متن</label>
+<input id="textQuery" type="search" maxlength="160" autocomplete="off" aria-controls="textMatches">
+<div id="quranCredit">
+<button type="button" data-term="۲:۲۵۵" data-alt="آية الكرسي">آیةالکرسی</button>
+<button type="button" data-term="لا إكراه في الدين">لا إكراه في الدين</button>
+<p><span data-alt="النص العربي كما ورد في مشروع تنزيل، بالرسم الإملائي دون تشكيل.">متن عربیِ بدون اعراب، عین نسخهٔ سادهٔ</span> <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> · <a href="https://tanzil.net/docs/Text_License" target="_blank" rel="noopener noreferrer" data-alt="رخصة النص">مجوز متن</a></p></div>
+<div id="englishCredit">
+<button type="button" data-term="love">love</button><button type="button" data-term="wisdom">wisdom</button><button type="button" data-term="philosophy">philosophy</button>
+<p data-alt="يعرض البحث فصول تاريخ الفلسفة في الإسلام وصوفية الإسلام التي وردت فيها جميع الكلمات وعدد مرات ورود كل كلمة.">جست‌وجو در فصل‌های «تاریخ فلسفه در اسلام» و «عارفان اسلام» از گوتنبرگ. هر نتیجه فصل حاوی همهٔ واژه‌ها، تعداد تکرار هر واژه و پیوند همان فصل را نشان می‌دهد.</p></div>
+<output id="textCount" role="status"></output><ol id="textMatches"></ol><button type="button" id="textMore" hidden data-alt="المزيد">نمایش بیشتر</button>
+</section>
 <div class="portal-tools" hidden>
+<output id="indexState" role="status"></output><button type="button" id="retryCatalog" hidden data-alt="إعادة المحاولة">تلاش دوباره</button>
 <div class="portal-line">
 <label>جست‌وجو در منابع برخط<input id="readerQuery" type="search" maxlength="160" autocomplete="off" aria-controls="readerList" placeholder="مثلاً تفسیر المیزان، اصول فقه یا حقوق زن"></label>
+<label><span data-alt="مجال البحث">جست‌وجو در</span><select id="readerField"><option value="all" data-alt="كل الحقول">همهٔ مشخصات</option><option value="title" data-alt="العنوان">عنوان</option><option value="author" data-alt="المؤلف">پدیدآورنده</option></select></label>
 <label>پایگاه مبدأ<select id="readerSource"><option value="all">همهٔ پایگاه‌ها</option>@@providers@@</select></label>
 <button id="myReaders" type="button" aria-pressed="false">نشان‌شده‌ها</button>
 </div>
@@ -14,18 +33,19 @@
 <p id="readerNote"></p>
 <div class="result-bar"><output id="readerCount" role="status" aria-live="polite"></output><button id="readerReset" type="button">پاک کردن فیلترها</button></div>
 </div>
-<div id="readerEmpty" hidden><strong>اثری با این انتخاب پیدا نشد.</strong><p>بخشی از عنوان یا نام خانوادگی نویسنده را بنویسید و پایگاه را روی «همهٔ پایگاه‌ها» بگذارید.</p></div>
+<aside id="readerExternal" hidden></aside>
+<div id="readerEmpty"  hidden><strong>اثری با این انتخاب پیدا نشد.</strong><p>بخشی از عنوان یا نام خانوادگی نویسنده را بنویسید و پایگاه را روی «همهٔ پایگاه‌ها» بگذارید.</p></div>
 <ul id="readerList">@@list@@</ul>
 <div class="more-line"><button id="readerMore" type="button" hidden>نمایش بیشتر</button></div>
 <aside class="reader-help">
 <div><h3>جست‌وجو در متن و مجموعه‌های بزرگ‌تر</h3>
-<p>جست‌وجوی نویسا بر پایهٔ عنوان، پدیدآورنده و موضوع است. برای جست‌وجوی عبارت داخل کتاب، از امکانات پایگاه میزبان استفاده کنید.</p>
+<p>در فهرست، عنوان و پدیدآورنده را جست‌وجو کنید. برای جست‌وجو در متن کتاب‌های دیگر، عبارت خود را با پیوندهای بالای نتایج به کتابخانهٔ میزبان بفرستید.</p>
 <a href="https://lib.eshia.ir/advanced-search" target="_blank" rel="noopener noreferrer">جست‌وجوی پیشرفتهٔ مدرسهٔ فقاهت ↖</a>
 <a href="https://shamela.ws/search" target="_blank" rel="noopener noreferrer">جست‌وجوی متن در الشاملة ↖</a></div>
 <div><h3>معرفی اثر یا گزارش پیوند خراب</h3>
 <p>نام کتاب، نویسنده و نشانی صفحهٔ اثر را برای مدیر نویسا بفرستید. برای ارجاع علمی، چاپ، جلد و صفحه را در نسخهٔ مبدأ بررسی کنید.</p>
 <a href="/#contact">ارتباط با مدیر نویسا</a><a href="#lookup">بازگشت به فهرست کتابخانه</a></div>
 </aside>
-<p class="reader-fine">نشان‌های این بخش در همین مرورگر نگهداری می‌شوند. دسترسی و نمایش صفحات به پایگاه مبدأ وابسته است.</p>
+<p class="reader-fine">مدخل‌ها از فهرست‌های عمومی گردآوری شده‌اند. چاپ‌های یک اثر ممکن است جداگانه فهرست شوند. نشان‌های این بخش در همین مرورگر نگهداری می‌شوند. دسترسی و نمایش صفحات به پایگاه مبدأ وابسته است.</p>
 <div role="status" aria-live="polite" id="readerStatus"></div>
 </section>

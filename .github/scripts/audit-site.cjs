@@ -217,9 +217,29 @@ const discovery=require('../../data/discovery.js');
  check(libraryHtml.includes('src="data/discovery.js?v='+assetVersion('data/discovery.js')+'"'),'Reader engine cache key');
  check(libraryHtml.includes(require('./online-index.cjs').render()),'Static reader catalog is stale');
  for(const b of books){
-  check(/^https:\/\/(?:(?:lib\.eshia\.ir|shamela\.ws\/book)\/\d+|www\.sistani\.org\/persian\/book\/\d+\/)$/.test(b.href),'Unexpected reader '+b.key);
+  check((['u1','l1'].includes(b.key)||/^https:\/\/www\.gutenberg\.org\/ebooks\/\d+$/.test(b.href))||/^https:\/\/(?:(?:lib\.eshia\.ir|shamela\.ws\/book)\/\d+|www\.sistani\.org\/persian\/book\/\d+\/)$/.test(b.href),'Unexpected reader '+b.key);
   check(libraryHtml.includes('id="read-'+b.key+'"')&&libraryHtml.includes('href="'+b.href+'" target="_blank" rel="noopener noreferrer"'),'Missing static reader '+b.key);
  }
+ const api=discovery.online;
+ for(const id of ['e','m','s'])api.ingest(id,JSON.parse(read('data/catalog-'+id+'.json')));
+ check(api.total===books.length&&books.length>=15000,'Expanded catalog incomplete');
+ const keys=new Set();let parallel=0;
+ for(const b of books){
+  for(const key of [b.key,...b.alternates]){
+   check(!keys.has(key),'Duplicate reader '+key);keys.add(key);
+   check(['lib.eshia.ir','lib.efatwa.ir','shamela.ws','www.gutenberg.org','www.sistani.org','mehdigoudarzi.com','www.unicef.org'].includes(new URL(api.bookURL(key)).hostname),'Unexpected origin');
+  }
+  parallel+=b.alternates.length;
+ }
+ for(const [q,k] of [['فقه تطبیقی','e27583'],['فقه مقارن','e27583'],['تفسیر نمونه','e27575'],['جواهر الکلام','e10088'],['حقوق کودک','u1'],['حقوق تجارت','l1'],['شرایع الاسلام','e10099'],['الموافقات','s11435'],['مقاصد الشریعه','m47361']]){
+  check(rank(q)[0]?.key===k,'Missing reference '+q);
+ }
+ assert.deepEqual(rank('فقه مقارن').map(b=>b.key),rank('فقه تطبیقی').map(b=>b.key));
+ const verses=read('data/tanzil.txt');
+ assert.equal(crypto.createHash('sha256').update(verses).digest('hex'),'228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610');
+ assert.equal(verses.split('\n').filter(l=>/^\d+\|\d+\|/.test(l)).length,6236);
+ assert.equal(JSON.parse(read('data/concordance.json')).length,14);
+ console.log('Catalog checks',books.length,'alternate routes',parallel, 'verse records',6236);
  for(const [q,key] of [['تفسير الميزان','e12016'],['اصول فقه مظفر','e13058'],['تفسیر طبری','s7798'],['حقوق زن','e50013'],['الكافي','e11005']])check(rank(q)[0]?.key===key,'Reader result '+q);
  for(const name of Object.keys(topics))check(rank('',name).length>0&&rank('',name).every(b=>b.subject===name),'Reader topic '+name);
  check(!rank('https://t.me/NevisaLibrary/123').length&&!rank('zz-404-1234').length,'Unexpected online match');

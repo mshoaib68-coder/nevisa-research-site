@@ -63,6 +63,34 @@
       "فرق مذاهب اسلامی شیعه شناسی ادیان تطبیقی religions",
       "برای مطالعهٔ تطبیقی، سخن هر مکتب را با استناد به متن خود آن مکتب بازسازی کنید و سپس با گزارش نویسندگان دیگر بسنجید.",
       "استعرض رأي كل مذهب بالرجوع إلى نصوصه ثم قارنه بما أورده عنه مؤلفون آخرون."
+    ],
+    "ethics": [
+      "اخلاق و عرفان",
+      "الأخلاق والتصوف",
+      "عرفان تصوف آداب سلوک اخلاق اسلامی اخلاق mysticism sufism",
+      "برای پژوهش اخلاقی، میان متن موعظه، رسالهٔ سلوکی و بحث نظری تمایز بگذارید.",
+      "ميّز بين الموعظة ورسائل السلوك والبحث النظري في الأخلاق."
+    ],
+    "philosophy": [
+      "فلسفه و منطق",
+      "الفلسفة والمنطق",
+      "فلسفه اسلامی حکمت منطق فلسفة logic philosophy",
+      "اصطلاحات هر مکتب را در متن خود آن مکتب پیگیری کنید.",
+      "تتبّع مصطلحات المدرسة في نصوصها الأصلية."
+    ],
+    "biography": [
+      "تراجم و طبقات",
+      "التراجم والطبقات",
+      "رجال انساب راویان تراجم زندگینامه طبقات",
+      "برای تشخیص افراد هم‌نام، استادان، شاگردان و دورهٔ زندگی را تطبیق دهید.",
+      "قارن بين الشيوخ والتلاميذ والعصر عند تشابه الأسماء."
+    ],
+    "reference": [
+      "فرهنگ‌ها و فهرست‌ها",
+      "المعاجم والفهارس",
+      "معجم فرهنگ لغت کتابشناسی dictionary",
+      "برای یافتن مدخل‌های لغوی، صورت‌های مختلف ریشهٔ واژه را هم بررسی کنید.",
+      "ابحث عن صيغ الجذر المختلفة عند مراجعة المعاجم."
     ]
   },
   "hosts": {
@@ -83,6 +111,30 @@
       "مكتب السيد السيستاني",
       "https://www.sistani.org/persian/book/",
       "/"
+    ],
+    "m": [
+      "فقاهت اهل سنت",
+      "مكتبة أهل السنة",
+      "https://lib.efatwa.ir/",
+      ""
+    ],
+    "g": [
+      "گوتنبرگ",
+      "مشروع غوتنبرغ",
+      "https://www.gutenberg.org/ebooks/",
+      ""
+    ],
+    "u": [
+      "یونیسف ایران",
+      "يونيسف إيران",
+      "https://www.unicef.org/iran/",
+      ""
+    ],
+    "l": [
+      "دانشنامهٔ قوانین ایران",
+      "موسوعة القوانين الإيرانية",
+      "https://mehdigoudarzi.com/post/",
+      ""
     ]
   },
   "books": [
@@ -1226,6 +1278,266 @@
       "title": "ملحقات مناسک حج",
       "author": "دفتر آیت‌الله سید علی حسینی سیستانی",
       "keywords": "حج"
+    },
+    {
+      "key": "u1",
+      "subject": "law",
+      "title": "پیمان‌نامهٔ حقوق کودک و سه پروتکل الحاقی",
+      "author": "یونیسف ایران و مرجع ملی کنوانسیون حقوق کودک",
+      "keywords": "حقوق کودک حقوق کودکان کنوانسیون حقوق الطفل کودک و خانواده حقوق بین الملل"
+    },
+    {
+      "key": "l1",
+      "subject": "law",
+      "title": "قانون تجارت ایران (مصوب ۱۳۱۱)",
+      "author": "مجلس شورای ملی",
+      "keywords": "حقوق تجارت قانون تجارت اسناد تجاری شرکتها معاملات حقوق بازرگانی قانون تجاری ایران"
+    },
+    {
+      "key": "g10738",
+      "subject": "history",
+      "title": "Mahomet, Founder of Islam",
+      "author": "Draycott, Gladys M.",
+      "keywords": "سیره پیامبر انگلیسی english"
+    },
+    {
+      "key": "g11198",
+      "subject": "religions",
+      "title": "Christianity and Islam",
+      "author": "Becker, Carl Heinrich",
+      "keywords": "اسلام مسیحیت انگلیسی english"
+    },
+    {
+      "key": "g14064",
+      "subject": "history",
+      "title": "Mohammed, The Prophet of Islam",
+      "author": "Hayes, Herbert E. E. (Herbert Edward Elton)",
+      "keywords": "سیره پیامبر اسلام انگلیسی english"
+    },
+    {
+      "key": "g15262",
+      "subject": "history",
+      "title": "Christianity and Islam in Spain, A.D. 756-1031",
+      "author": "Haines, Charles Reginald",
+      "keywords": "اندلس اسلام مسیحیت انگلیسی english"
+    },
+    {
+      "key": "g17213",
+      "subject": "society",
+      "title": "The Future of Islam",
+      "author": "Blunt, Wilfrid Scawen",
+      "keywords": "آینده اسلام انگلیسی english"
+    },
+    {
+      "key": "g20660",
+      "subject": "religions",
+      "title": "The Faith of Islam",
+      "author": "Sell, Edward",
+      "keywords": "عقاید اسلام انگلیسی english"
+    },
+    {
+      "key": "g24314",
+      "subject": "ethics",
+      "title": "Mystics and Saints of Islam",
+      "author": "Field, Claud",
+      "keywords": "تصوف عرفان اسلامی انگلیسی english"
+    },
+    {
+      "key": "g25254",
+      "subject": "religions",
+      "title": "Notes on Islam",
+      "author": "Hussain, Ahmed, Sir",
+      "keywords": "اسلام پژوهی انگلیسی english"
+    },
+    {
+      "key": "g26473",
+      "subject": "history",
+      "title": "The Arts of Persia & Other Countries of Islam",
+      "author": "Kevorkian, Hagop K.",
+      "keywords": "تاریخ هنر اسلامی ایران انگلیسی english"
+    },
+    {
+      "key": "g58424",
+      "subject": "religions",
+      "title": "The Islam of Mohamed",
+      "author": "Khuda Bukhsh, S. (Salahuddin)",
+      "keywords": "اسلام پژوهی انگلیسی english"
+    },
+    {
+      "key": "g61526",
+      "subject": "reference",
+      "title": "A Dictionary of Islam",
+      "author": "Hughes, Thomas Patrick",
+      "keywords": "فرهنگ اسلام دانشنامه فرهنگ لغت هیوز انگلیسی english"
+    },
+    {
+      "key": "g66566",
+      "subject": "philosophy",
+      "title": "The History of Philosophy in Islam",
+      "author": "Boer, T. J. de (Tjitze J.)",
+      "keywords": "تاریخ فلسفه در اسلام فلسفه اسلامی دبوئر انگلیسی english"
+    },
+    {
+      "key": "g66960",
+      "subject": "history",
+      "title": "The Preaching of Islam",
+      "author": "Arnold, Thomas Walker, Sir",
+      "keywords": "تاریخ گسترش اسلام انگلیسی english"
+    },
+    {
+      "key": "g67388",
+      "subject": "ethics",
+      "title": "The Mystics of Islam",
+      "author": "Nicholson, Reynold Alleyne",
+      "keywords": "عارفان اسلام تصوف عرفان اسلامی نیکلسون انگلیسی english"
+    },
+    {
+      "key": "g70136",
+      "subject": "religions",
+      "title": "Islâm",
+      "author": "Ali, Syed Ameer",
+      "keywords": "اسلام پژوهی انگلیسی english"
+    },
+    {
+      "key": "g77789",
+      "subject": "religions",
+      "title": "Islam and the Divine comedy",
+      "author": "Asín Palacios, Miguel",
+      "keywords": "اسلام و کمدی الهی انگلیسی english"
+    },
+    {
+      "key": "g79978",
+      "subject": "religions",
+      "title": "The Bible and Islam",
+      "author": "Smith, Henry Preserved",
+      "keywords": "کتاب مقدس و اسلام انگلیسی english"
+    },
+    {
+      "key": "g16955",
+      "subject": "quran",
+      "title": "Three translations of the Koran (Al-Qur'an) side by side",
+      "author": "Abdullah Yusuf Ali · Marmaduke Pickthall · M. H. Shakir",
+      "keywords": "ترجمه انگلیسی قرآن مقایسه ترجمه های قرآن انگلیسی english"
     }
+  ],
+  "specific": {
+    "u1": "https://www.unicef.org/iran/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4%20%D9%87%D8%A7/%D9%BE%DB%8C%D9%85%D8%A7%D9%86%E2%80%8C%D9%86%D8%A7%D9%85%D9%87-%D8%AD%D9%82%D9%88%D9%82-%DA%A9%D9%88%D8%AF%DA%A9",
+    "l1": "https://mehdigoudarzi.com/post/%D9%85%D8%AA%D9%86-%DA%A9%D8%A7%D9%85%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA"
+  },
+  "chapters": [
+    "الفاتحة",
+    "البقرة",
+    "آل عمران",
+    "النساء",
+    "المائدة",
+    "الأنعام",
+    "الأعراف",
+    "الأنفال",
+    "التوبة",
+    "يونس",
+    "هود",
+    "يوسف",
+    "الرعد",
+    "ابراهيم",
+    "الحجر",
+    "النحل",
+    "الإسراء",
+    "الكهف",
+    "مريم",
+    "طه",
+    "الأنبياء",
+    "الحج",
+    "المؤمنون",
+    "النور",
+    "الفرقان",
+    "الشعراء",
+    "النمل",
+    "القصص",
+    "العنكبوت",
+    "الروم",
+    "لقمان",
+    "السجدة",
+    "الأحزاب",
+    "سبإ",
+    "فاطر",
+    "يس",
+    "الصافات",
+    "ص",
+    "الزمر",
+    "غافر",
+    "فصلت",
+    "الشورى",
+    "الزخرف",
+    "الدخان",
+    "الجاثية",
+    "الأحقاف",
+    "محمد",
+    "الفتح",
+    "الحجرات",
+    "ق",
+    "الذاريات",
+    "الطور",
+    "النجم",
+    "القمر",
+    "الرحمن",
+    "الواقعة",
+    "الحديد",
+    "المجادلة",
+    "الحشر",
+    "الممتحنة",
+    "الصف",
+    "الجمعة",
+    "المنافقون",
+    "التغابن",
+    "الطلاق",
+    "التحريم",
+    "الملك",
+    "القلم",
+    "الحاقة",
+    "المعارج",
+    "نوح",
+    "الجن",
+    "المزمل",
+    "المدثر",
+    "القيامة",
+    "الانسان",
+    "المرسلات",
+    "النبإ",
+    "النازعات",
+    "عبس",
+    "التكوير",
+    "الإنفطار",
+    "المطففين",
+    "الإنشقاق",
+    "البروج",
+    "الطارق",
+    "الأعلى",
+    "الغاشية",
+    "الفجر",
+    "البلد",
+    "الشمس",
+    "الليل",
+    "الضحى",
+    "الشرح",
+    "التين",
+    "العلق",
+    "القدر",
+    "البينة",
+    "الزلزلة",
+    "العاديات",
+    "القارعة",
+    "التكاثر",
+    "العصر",
+    "الهمزة",
+    "الفيل",
+    "قريش",
+    "الماعون",
+    "الكوثر",
+    "الكافرون",
+    "النصر",
+    "المسد",
+    "الإخلاص",
+    "الفلق",
+    "الناس"
   ]
 }
