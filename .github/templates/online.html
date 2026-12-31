@@ -1,0 +1,31 @@
+<section id="online" aria-labelledby="readerTitle" lang="fa">
+<div class="portal-head">
+<div><div class="portal-meta">کتابخانهٔ نویسا <span>·</span> @@count@@ مدخل در @@topics@@ موضوع</div>
+<h2 id="readerTitle">مطالعهٔ مستقیم علوم اسلامی</h2>
+<p>عنوان یا نویسنده را پیدا کنید. پیوند هر اثر، متن یا فهرست همان کتاب را در پایگاه مبدأ باز می‌کند. نیازی به تلگرام یا بله ندارید.</p></div>
+@@art@@</div>
+<div class="portal-tools" hidden>
+<div class="portal-line">
+<label>جست‌وجو در منابع برخط<input id="readerQuery" type="search" maxlength="160" autocomplete="off" aria-controls="readerList" placeholder="مثلاً تفسیر المیزان، اصول فقه یا حقوق زن"></label>
+<label>پایگاه مبدأ<select id="readerSource"><option value="all">همهٔ پایگاه‌ها</option>@@providers@@</select></label>
+<button id="myReaders" type="button" aria-pressed="false">نشان‌شده‌ها</button>
+</div>
+<nav id="readerFilters" aria-label="موضوع منابع برخط"><a href="#online" data-filter="all">همه <b>@@count@@</b></a>@@selector@@</nav>
+<p id="readerNote"></p>
+<div class="result-bar"><output id="readerCount" role="status" aria-live="polite"></output><button id="readerReset" type="button">پاک کردن فیلترها</button></div>
+</div>
+<div id="readerEmpty" hidden><strong>اثری با این انتخاب پیدا نشد.</strong><p>بخشی از عنوان یا نام خانوادگی نویسنده را بنویسید و پایگاه را روی «همهٔ پایگاه‌ها» بگذارید.</p></div>
+<ul id="readerList">@@list@@</ul>
+<div class="more-line"><button id="readerMore" type="button" hidden>نمایش بیشتر</button></div>
+<aside class="reader-help">
+<div><h3>جست‌وجو در متن و مجموعه‌های بزرگ‌تر</h3>
+<p>جست‌وجوی نویسا بر پایهٔ عنوان، پدیدآورنده و موضوع است. برای جست‌وجوی عبارت داخل کتاب، از امکانات پایگاه میزبان استفاده کنید.</p>
+<a href="https://lib.eshia.ir/advanced-search" target="_blank" rel="noopener noreferrer">جست‌وجوی پیشرفتهٔ مدرسهٔ فقاهت ↖</a>
+<a href="https://shamela.ws/search" target="_blank" rel="noopener noreferrer">جست‌وجوی متن در الشاملة ↖</a></div>
+<div><h3>معرفی اثر یا گزارش پیوند خراب</h3>
+<p>نام کتاب، نویسنده و نشانی صفحهٔ اثر را برای مدیر نویسا بفرستید. برای ارجاع علمی، چاپ، جلد و صفحه را در نسخهٔ مبدأ بررسی کنید.</p>
+<a href="/#contact">ارتباط با مدیر نویسا</a><a href="#lookup">بازگشت به فهرست کتابخانه</a></div>
+</aside>
+<p class="reader-fine">نشان‌های این بخش در همین مرورگر نگهداری می‌شوند. دسترسی و نمایش صفحات به پایگاه مبدأ وابسته است.</p>
+<div role="status" aria-live="polite" id="readerStatus"></div>
+</section>

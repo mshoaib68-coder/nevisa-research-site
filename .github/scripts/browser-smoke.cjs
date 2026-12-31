@@ -503,6 +503,60 @@ const server=http.createServer((req,res)=>{
     }
   }
   console.log('NEVISA_SEARCH_AUTHOR_JOURNAL_COURSE_SHOP_CATALOG_AND_LANDING_WIDTHS_PASS');
+  // Direct partner reading must work independently of channel search and login.
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(origin+'/');
+  await page.evaluate(()=>setLang('fa'));
+  await page.locator('#homeFindInput').fill('تفسير الميزان');
+  await page.locator('#homeFindGo').click();
+  const readerHit=page.locator('#foundItems a[href="https://lib.eshia.ir/12016"]');
+  await readerHit.waitFor();
+  assert.equal(await readerHit.getAttribute('target'),'_blank');
+  await page.locator('.online-banner a[href="library.html#online"]').click();
+  await page.locator('#online').waitFor();
+  const readers=page.locator('#readerList .reader');
+  assert.equal(await readers.count(),9);
+  await page.locator('#readerMore').click();
+  assert.equal(await readers.count(),21);
+  await page.locator('#readerQuery').fill('اصول فقه مظفر');
+  assert.equal(await readers.count(),1);
+  const savedReader=page.locator('#read-e13058 button[aria-pressed]');
+  await savedReader.click();
+  assert.equal(await savedReader.getAttribute('aria-pressed'),'true');
+  await page.reload();
+  await page.locator('#myReaders').click();
+  assert.equal(await readers.count(),1);
+  assert.equal(await readers.first().getAttribute('id'),'read-e13058');
+  await page.selectOption('#readerSource','f');
+  await page.locator('#readerEmpty').waitFor();
+  await page.locator('#readerReset').click();
+  await page.locator('#online-law').click();
+  await page.locator('#readerFilters [data-filter=law][aria-current=true]').waitFor();
+  assert.equal(await page.locator('#readerList [data-subject=law]').count(),9);
+  await page.locator('#readerQuery').fill('حقوق زن');
+  assert.equal(await readers.first().getAttribute('id'),'read-e50013');
+  await page.goto(origin+'/library.html#lookup');
+  await page.locator('#titleSearch').fill('تفسیر طبری');
+  await page.locator('#matches a[href="#read-s7798"]').click();
+  await page.locator('#read-s7798:first-child').waitFor();
+  assert.equal(await readers.first().locator('a').getAttribute('href'),'https://shamela.ws/book/7798');
+  await page.goto(origin+'/#books');
+  await page.locator('#booksSearch').fill('تفسير الميزان');
+  await page.locator('#readerSuggestions a[href="https://lib.eshia.ir/12016"]').waitFor();
+  for(const lang of ['ar','fa']){
+   await page.goto(origin+'/');
+   await page.evaluate(lang=>setLang(lang),lang);
+   await page.goto(origin+'/library.html#read-s7798');
+   await page.locator('#read-s7798:first-child').waitFor();
+   assert.equal(await page.locator('#online').getAttribute('lang'),lang);
+   for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:804});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Reader overflow '+lang+' '+width);
+   }
+   await page.selectOption('#readerSource','f');
+   assert.match(await readers.first().locator('a').getAttribute('href'),/^https:\/\/www\.sistani\.org\/persian\/book\//);
+  }
+  console.log('NEVISA_DIRECT_READING_BILINGUAL_SEARCH_BOOKMARKS_FILTERS_DEEPLINKS_AND_WIDTHS_PASS');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}

@@ -210,6 +210,21 @@ try{
  console.log('10,000-work intake index regression: 200 additions, idempotency, title updates and duplicate safeguards');
 }catch(e){issues.push('10,000-work intake index test: '+e.message)}
 const discovery=require('../../data/discovery.js');
+{
+ const {books,topics,rank}=discovery.online;
+ check(books.length>=163&&Object.keys(topics).length>=9,'Reviewed online catalog incomplete');
+ check(new Set(books.map(b=>b.href)).size===books.length,'Duplicate reader URL');
+ check(libraryHtml.includes('src="data/discovery.js?v='+assetVersion('data/discovery.js')+'"'),'Reader engine cache key');
+ check(libraryHtml.includes(require('./online-index.cjs').render()),'Static reader catalog is stale');
+ for(const b of books){
+  check(/^https:\/\/(?:(?:lib\.eshia\.ir|shamela\.ws\/book)\/\d+|www\.sistani\.org\/persian\/book\/\d+\/)$/.test(b.href),'Unexpected reader '+b.key);
+  check(libraryHtml.includes('id="read-'+b.key+'"')&&libraryHtml.includes('href="'+b.href+'" target="_blank" rel="noopener noreferrer"'),'Missing static reader '+b.key);
+ }
+ for(const [q,key] of [['تفسير الميزان','e12016'],['اصول فقه مظفر','e13058'],['تفسیر طبری','s7798'],['حقوق زن','e50013'],['الكافي','e11005']])check(rank(q)[0]?.key===key,'Reader result '+q);
+ for(const name of Object.keys(topics))check(rank('',name).length>0&&rank('',name).every(b=>b.subject===name),'Reader topic '+name);
+ check(!rank('https://t.me/NevisaLibrary/123').length&&!rank('zz-404-1234').length,'Unexpected online match');
+ console.log('Direct reading catalog verified',books.length,'entries',Object.keys(topics).length,'topics');
+}
 try{
  assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد ٢'));
  assert.equal(discovery.normalize('جلد ۲'),discovery.normalize('جلد 2'));
