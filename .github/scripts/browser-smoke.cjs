@@ -535,6 +535,17 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#readerList [data-subject=law]').count(),9);
   await page.locator('#readerQuery').fill('حقوق زن');
   assert.equal(await readers.first().getAttribute('id'),'read-e50013');
+  assert.match(await page.title(),/^حقوق/);
+  await page.locator('#readerReset').click();
+  assert.equal(await page.title(),'منابع برخط علوم اسلامی | نویسا پژوهش');
+  assert.equal(new URL(page.url()).hash,'#online');
+  await page.locator('#online-quran').click();
+  await page.locator('#readerFilters [data-filter=quran][aria-current=true]').waitFor();
+  await page.locator('#readerMore').click();
+  await page.locator('#catalogTop').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'readerQuery');
+  assert.equal(new URL(page.url()).hash,'#online-quran');
+  assert.equal(await readers.count(),21);
   await page.goto(origin+'/library.html#lookup');
   await page.locator('#titleSearch').fill('تفسیر طبری');
   await page.locator('#matches a[href="#read-s7798"]').click();
@@ -554,6 +565,8 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Reader overflow '+lang+' '+width);
    }
    await page.selectOption('#readerSource','f');
+   assert.equal(new URL(page.url()).hash,'#online');
+   assert.doesNotMatch(await page.title(),/الطبري/);
    assert.match(await readers.first().locator('a').getAttribute('href'),/^https:\/\/www\.sistani\.org\/persian\/book\//);
   }
   console.log('NEVISA_DIRECT_READING_BILINGUAL_SEARCH_BOOKMARKS_FILTERS_DEEPLINKS_AND_WIDTHS_PASS');
