@@ -86,7 +86,11 @@ def seo_pages():
     if (not slugs or any(not re.fullmatch(r"paper-[a-z0-9-]+", slug) for slug in slugs)
             or len(set(slugs)) != len(slugs)):
         raise ValueError("Invalid publication slugs")
-    return seo_pages_from_entries(entries) + [slug + ".html" for slug in slugs] + RESEARCH
+    topics = json.loads(pathlib.Path(".github/scripts/online-sources.json").read_text(encoding="utf-8"))["categories"]
+    if not isinstance(topics, dict) or not topics or not all(re.fullmatch(r"[a-z]{1,32}", key) for key in topics):
+        raise ValueError("Invalid subject page manifest")
+    guides = ["sources.html"] + ["sources-" + key + ".html" for key in topics]
+    return seo_pages_from_entries(entries) + [slug + ".html" for slug in slugs] + guides + RESEARCH
 
 BOOKS = ["book-do-qarn-sokut.html", "book-symphony-of-the-dead.html", "book-shohar-e-ahu-khanom.html",
          "book-one-hundred-years-of-solitude.html", "book-constitutional-history-iran-1.html",
