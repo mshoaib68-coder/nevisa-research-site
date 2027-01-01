@@ -217,21 +217,29 @@ const discovery=require('../../data/discovery.js');
  check(libraryHtml.includes('src="data/discovery.js?v='+assetVersion('data/discovery.js')+'"'),'Reader engine cache key');
  check(libraryHtml.includes(require('./online-index.cjs').render()),'Static reader catalog is stale');
  for(const b of books){
-  check((['u1','l1'].includes(b.key)||/^https:\/\/www\.gutenberg\.org\/ebooks\/\d+$/.test(b.href))||/^https:\/\/(?:(?:lib\.eshia\.ir|shamela\.ws\/book)\/\d+|www\.sistani\.org\/persian\/book\/\d+\/)$/.test(b.href),'Unexpected reader '+b.key);
+  check((['u1','l1'].includes(b.key)||b.key==='u2'&&b.href.startsWith('https://www.unicef.org/iran/')||/^x[1-4]$/.test(b.key)&&/^https:\/\/www\.ekhtebar\.ir\/[0-9a-z%-]+\/$/i.test(b.href)||/^https:\/\/www\.gutenberg\.org\/ebooks\/\d+$/.test(b.href))||/^https:\/\/(?:(?:lib\.eshia\.ir|shamela\.ws\/book)\/\d+|www\.sistani\.org\/persian\/book\/\d+\/)$/.test(b.href),'Unexpected reader '+b.key);
   check(libraryHtml.includes('id="read-'+b.key+'"')&&libraryHtml.includes('href="'+b.href+'" target="_blank" rel="noopener noreferrer"'),'Missing static reader '+b.key);
  }
  const api=discovery.online;
+ const bridges=require('./article-resources.json');
+ for(const {slug} of require('./publications.json').articles){
+  const detail=read(slug+'.html');
+  for(const key of bridges[slug]){
+   const book=api.byKey.get(key);
+   assert.ok(detail.includes('href="library.html#read-'+key+'"')&&api.peers(book).papers.some(p=>p.slug===slug),'Check article and book links '+slug);
+  }
+ }
  for(const id of ['e','m','s'])api.ingest(id,JSON.parse(read('data/catalog-'+id+'.json')));
  check(api.total===books.length&&books.length>=15000,'Expanded catalog incomplete');
  const keys=new Set();let parallel=0;
  for(const b of books){
   for(const key of [b.key,...b.alternates]){
    check(!keys.has(key),'Duplicate reader '+key);keys.add(key);
-   check(['lib.eshia.ir','lib.efatwa.ir','shamela.ws','www.gutenberg.org','www.sistani.org','mehdigoudarzi.com','www.unicef.org'].includes(new URL(api.bookURL(key)).hostname),'Unexpected origin');
+   check(['lib.eshia.ir','lib.efatwa.ir','shamela.ws','www.gutenberg.org','www.sistani.org','mehdigoudarzi.com','www.unicef.org','www.ekhtebar.ir'].includes(new URL(api.bookURL(key)).hostname),'Unexpected origin');
   }
   parallel+=b.alternates.length;
  }
- for(const [q,k] of [['فقه تطبیقی','e27583'],['فقه مقارن','e27583'],['تفسیر نمونه','e27575'],['جواهر الکلام','e10088'],['حقوق کودک','u1'],['حقوق تجارت','l1'],['شرایع الاسلام','e10099'],['الموافقات','s11435'],['مقاصد الشریعه','m47361']]){
+ for(const [q,k] of [['فقه تطبیقی','e27583'],['فقه مقارن','e27583'],['تفسیر نمونه','e27575'],['جواهر الکلام','e10088'],['حقوق کودک','u1'],['حقوق تجارت','l1'],['قانون مدنی','x1'],['آیین دادرسی کیفری','x3'],['قانون مجازات اسلامی','x4'],['آیین دادرسی مدنی','x2'],['حقوق کودکان و اصول کسب و کار','u2'],['شرایع الاسلام','e10099'],['الموافقات','s11435'],['مقاصد الشریعه','m47361']]){
   check(rank(q)[0]?.key===k,'Missing reference '+q);
  }
  assert.deepEqual(rank('فقه مقارن').map(b=>b.key),rank('فقه تطبیقی').map(b=>b.key));

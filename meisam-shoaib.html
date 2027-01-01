@@ -27,6 +27,12 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
 @media(max-width:520px){.bar{justify-content:center}.bar nav{width:100%;justify-content:space-around;gap:8px;font-size:.83rem}.bar{padding:5px 0}.hero{padding:20px;border-radius:18px}.hero p{line-height:1.9}.brand{font-size:1.12rem}.tools{gap:9px}.sub,.meta{font-size:.86rem}.profile-links a{min-height:40px}.profile-links{margin-top:8px;padding-top:6px}.actions{gap:5px 12px}.row{gap:4px 12px}.card h2{font-size:1.1rem}.art{display:none}.trail{font-size:.78rem;padding:5px 0}.topics button{flex-grow:1;justify-content:center}.card .jump{font-size:.82rem}.catalog h2{font-size:1.08rem}}
 @media print{header,footer,.art,.jump,.tools,.topics,.actions button,.skip,.further,.more,.trail{display:none!important}.hero,.hero *{background:white!important;color:#111!important}.hero,.panel{padding:8px;box-shadow:none}.grid,.details{display:block}.grid article,.panel{break-inside:avoid;box-shadow:none;margin:10px 0}.actions a[href^=http]:after{content:attr(href);direction:ltr;font-size:9pt}}
 
+.related-books{align-items:stretch;flex-direction:column;font-size:.94rem;gap:12px;padding-top:16px}
+.related-books p{border-inline-start:3px solid var(--accent);padding-inline-start:12px;line-height:1.8}
+.related-books p a{font-weight:650;min-height:30px}
+.related-books small{font-size:.85rem}
+.related-books h2{margin:0}
+
 .researcher .joint{color:#fff2d8;margin-top:16px;display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;text-decoration:underline;text-decoration-color:#d9b98594;text-underline-offset:5px}
 .researcher .profile-links{margin-top:12px}
 .manager-card .focus-line{color:#254359;margin-top:8px;font-size:.97rem;line-height:2}
@@ -59,6 +65,20 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
  .paper-question{font-size:.91rem}
 }
 @media print{.focus{break-inside:avoid}.researcher .joint{display:none}}
+
+.bylines,.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bylines a,.areas a{display:inline-flex;gap:10px;align-items:center;min-height:42px;border-radius:10px;padding:5px 12px;font-weight:650}
+.bylines a{color:#fff;border:1px solid #91c2c0;background:#09404c;font-size:.9rem}
+.areas a{font-size:.83rem;background:var(--pale);color:var(--accent)}
+.areas b{font-variant-numeric:tabular-nums}
+.active-bio{padding:15px 21px;background:#e4f3f0;border-inline-start:4px solid var(--sea);border-radius:14px;margin-top:14px}
+.active-bio p{max-width:95ch;font-size:.95rem}
+.active-bio h3 a:last-child{font-size:.85rem;color:var(--sea)}
+.search-note{font-size:.84rem;color:var(--muted);margin:7px 4px}
+.note-match{background:var(--pale);padding:12px 15px;border-radius:10px;margin:0 0 14px;font-size:.92rem}
+.note-match strong{display:block;color:var(--accent)}
+.catalog:focus{outline:none}
+@media(max-width:520px){.bylines{gap:5px}.bylines a{width:100%;justify-content:center}.areas a{padding:6px 10px}.areas{gap:6px}.active-bio{padding:12px 14px}}
 </style></head>
 <body><a class="skip" href="#main">رفتن به محتوا</a>
 <header><div class="wrap bar"><a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 27Q9 22 2 24V8Q10 7 16 12Q22 7 30 8V24Q22 22 16 27V12"/><path fill="#bd803c" stroke="none" d="M16 0L20 5 16 9 12 5Z"/></svg> نویسا پژوهش</a><nav class="row" aria-label="بخش‌های سایت"><a href="publications.html">مقالات</a><a href="library.html">گنجینه کتاب</a><a href="academy.html">دوره‌های آموزشی</a><a href="/#about">درباره ما</a></nav></div></header>
@@ -71,329 +91,356 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
 <path d="M160 206V163M170 159Q186 140 210 133M150 159Q134 140 110 133M173 169Q190 150 213 146M147 169Q130 150 107 146" opacity=".75"/>
 <path fill="currentColor" d="M160 64Q164 90 182 96Q164 99 160 128Q156 99 138 96Q156 90 160 64Z"/></g></svg><div class="eyebrow">پژوهشگر و مدرس دانشگاه · از مدیران نویسا پژوهش</div><div class="row"><h1>میثم شعیب</h1><span class="latin" lang="en" dir="ltr">Meisam Shoaib</span></div><p>میثم شعیب در پژوهش‌های فقهی خود به ارث، وقف، ربا و حقوق خانواده می‌پردازد. در تفسیر تطبیقی قرآن، نقش زبان و روایت را در اختلاف برداشت‌های مفسران بررسی می‌کند. او و همکارانش دربارهٔ اختیار انسان، حدود قدرت حاکم، گردش خبر در جامعه و اخلاق استفاده از هوش مصنوعی در پژوهش نیز نوشته‌اند.</p>
 <div class="row"><a class="jump" href="#papers">مرور ۴۷ مقاله در نویسا ↓</a><a class="joint" href="#shared">۳۶ مقالهٔ مشترک با رضا ملازاده یامچی</a></div>
-<div class="profile-links"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=ar&amp;user=5bfZoDsAAAAJ" data-profile="scholar" rel="external">Google Scholar</a><a href="https://www.magiran.com/author/profile/457370/%D9%85%DB%8C%D8%AB%D9%85-%D8%B4%D8%B9%DB%8C%D8%A8" data-profile="magiran" rel="external">مگیران</a><a href="https://www.noormags.ir/view/fa/creator/250004/%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8" data-profile="noormags" rel="external">نورمگز</a><a href="https://civilica.com/search/paper/n-%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8/" data-profile="civilica" rel="external">سیویلیکا</a><a href="https://ensani.ir/fa/article/author/170297" data-profile="ensani" rel="external">پرتال جامع علوم انسانی</a><a href="https://orcid.org/0000-0003-2904-9601" data-profile="orcid" rel="external">ORCID</a></div></div><!-- publications:start --><section id="papers" class="catalog" aria-label="فهرست موضوعی مقالات">
+<div class="profile-links"><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=ar&amp;user=5bfZoDsAAAAJ" data-profile="scholar" rel="external">Google Scholar</a><a href="https://www.magiran.com/author/profile/457370/%D9%85%DB%8C%D8%AB%D9%85-%D8%B4%D8%B9%DB%8C%D8%A8" data-profile="magiran" rel="external">مگیران</a><a href="https://www.noormags.ir/view/fa/creator/250004/%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8" data-profile="noormags" rel="external">نورمگز</a><a href="https://civilica.com/search/paper/n-%D9%85%DB%8C%D8%AB%D9%85_%D8%B4%D8%B9%DB%8C%D8%A8/" data-profile="civilica" rel="external">سیویلیکا</a><a href="https://ensani.ir/fa/article/author/170297" data-profile="ensani" rel="external">پرتال جامع علوم انسانی</a><a href="https://orcid.org/0000-0003-2904-9601" data-profile="orcid" rel="external">ORCID</a></div></div><!-- publications:start --><section id="papers" tabindex="-1" data-names="[[&quot;meisam-shoaib&quot;, &quot;میثم شعیب&quot;, &quot;ميثم شعيب&quot;, &quot;Meisam Shoaib&quot;], [&quot;reza-mollazadeh-yamchi&quot;, &quot;رضا ملازاده یامچی&quot;, &quot;رضا ملازاده يامچي&quot;, &quot;Reza Mollazadeh Yamchi&quot;, &quot;رضا ملازاده&quot;, &quot;Reza Mollazadeh&quot;]]" class="catalog" data-owner="0" aria-label="فهرست موضوعی مقالات">
 <span id="shared"></span><div class="row spread"><h2>فهرست موضوعی مقالات</h2><output for="paper-q author" aria-live="polite" id="paper-count">۴۷ مقاله</output></div>
-<div class="tools" id="filters" hidden><label class="finder"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="paper-q" aria-label="جست‌وجو در مقالات" placeholder="عنوان، نویسنده، نشریه یا کلیدواژه"></label>
+<div class="tools" id="filters" hidden><label class="finder"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="paper-q" aria-label="جست‌وجو در مقالات" placeholder="نام نویسنده، عنوان یا عبارتی از راهنمای مطالعه"></label>
 <select id="author" aria-label="انتخاب نویسنده"><option value="all">همه آثار این نویسنده</option><option value="both">مشترک شعیب و ملازاده (۳۶)</option></select>
 <button type="button" class="clear" id="paper-clear" data-reset>پاک کردن فیلترها</button></div>
+<p class="search-note">در عنوان، نام نویسنده، نشریه، پرسش پژوهش و متن راهنمای مطالعه جست‌وجو کنید.</p>
+
 <div class="topics subject-tabs" id="topics" role="group" aria-label="موضوع مقاله" hidden><button type="button" data-topic="all" aria-pressed="true">همهٔ موضوع‌ها <small>۴۷</small></button><button type="button" data-topic="2" aria-pressed="false">فقه و حقوق <small>۱۸</small></button><button type="button" data-topic="1" aria-pressed="false">تفسیر و معناشناسی <small>۷</small></button><button type="button" data-topic="4" aria-pressed="false">جامعه و حکمرانی <small>۱۰</small></button><button type="button" data-topic="3" aria-pressed="false">کلام و حدیث <small>۵</small></button><button type="button" data-topic="5" aria-pressed="false">اخلاق و تربیت <small>۷</small></button></div>
 <div id="empty" class="empty panel" hidden><h3>مقاله‌ای پیدا نشد</h3><p>عبارت کوتاه‌تری بنویسید یا موضوع دیگری را انتخاب کنید.</p><button class="pill solid" data-reset>نمایش همه مقالات</button></div>
 <section class="group t2" data-topic="2" id="subject-2"><h2>فقه و حقوق</h2><div class="focus"><p>اختلاف در معنای «کلاله» چه اثری بر تعیین سهم وارثان دارد؟ در بحث وقف، اعتبار وقف موقت محل اختلاف است و در نکاح، نقش انتظار مشترک زوجین دربارهٔ فرزندآوری. در معاملات نیز شیوهٔ سنجش کالا در تشخیص مصداق ربا اهمیت می‌یابد.</p>
     <div class="examples"><strong>نمونهٔ مقاله‌ها</strong><a href="paper-noormags-3336831.html">معنای کلاله و احکام ارث</a><a href="paper-1f683c4a5e.html">دوام در عقد وقف</a><a href="paper-f27d6d5b7f.html">فرزندآوری و شروط ضمنی نکاح</a><a href="paper-c9d1fb6f77.html">ربا در کالاهای شمارشی</a></div></div><div class="grid"><article id="paper-28b36832aa" data-publication-type="journal"><span class="tag">آموزه‌های فقه عبادی</span>
 <h3 lang="fa" dir="auto"><a href="paper-28b36832aa.html">از نگاه تفسیری تا بنیاد فقهی: تحلیل تطور آیه ۹۹ سوره توبه به‌مثابه شرطیت «قصد قربت»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">از توصیف انگیزه انفاق‌کنندگان در آیه، با چه استدلالی می‌توان به شرط بودن قصد قربت در عمل عبادی رسید؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>میان پسندیده بودن انگیزه انفاق‌کننده و وابسته بودن صحت عمل به همان انگیزه تفاوتی فقهی وجود دارد. استدلال‌های مقاله را با توجه به این فاصله دنبال کنید.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱۰، صص ۱۱۱–۱۳۴</p>
-<div class="actions"><a class="read" data-search="قصد قربت در آیه ۹۹ توبه از توصیف انگیزه انفاق‌کنندگان در آیه، با چه استدلالی می‌توان به شرط بودن قصد قربت در عمل عبادی رسید؟ فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/jwd.2025.7351.1233" href="paper-28b36832aa.html" aria-label="جزئیات قصد قربت در آیه ۹۹ توبه">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/jwd.2025.7351.1233" rel="external">شناسه DOI</a></div></article><article id="paper-65391eed4a" data-publication-type="journal"><span class="tag">فصلنامه علمی پژوهشی پژوهش‌های فقهی دانشگاه تهران</span>
+<div class="actions"><a class="read" data-search="قصد قربت در آیه ۹۹ توبه فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/jwd.2025.7351.1233" href="paper-28b36832aa.html" aria-label="جزئیات قصد قربت در آیه ۹۹ توبه">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/jwd.2025.7351.1233" rel="external">شناسه DOI</a></div></article><article id="paper-65391eed4a" data-publication-type="journal"><span class="tag">فصلنامه علمی پژوهشی پژوهش‌های فقهی دانشگاه تهران</span>
 <h3 lang="fa" dir="auto"><a href="paper-65391eed4a.html">امکان سنجی مالکیت شخص حقوقی نسبت به عین موقوفه با رویکردی به نظر امام خمینی (ره)</a></h3><p class="authors">سیدمحمدتقی قبولی درافشان، مسعود جهان دوست دالنجان، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">با پذیرش شخصیت حقوقی برای موقوفه، چگونه می‌توان مالک عین وقف را در چارچوب مبانی فقهی تعیین کرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مالکیت عین، اختیار اداره مال و حق بهره‌مندی از منافع را تفکیک کنید. این تمایز به‌ویژه در مقایسه جایگاه متولی، موقوف‌علیهم و خود موقوفه کاربرد دارد.</span></p>
 <p class="meta">۱۳۹۷، شمارهٔ ۴</p>
-<div class="actions"><a class="read" data-search="مالکیت مال موقوفه و شخصیت حقوقی با پذیرش شخصیت حقوقی برای موقوفه، چگونه می‌توان مالک عین وقف را در چارچوب مبانی فقهی تعیین کرد؟ فقه و حقوق Meisam Shoaib" href="paper-65391eed4a.html" aria-label="جزئیات مالکیت مال موقوفه و شخصیت حقوقی">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/390560" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-noormags-2473227" data-publication-type="journal"><span class="alias" id="paper-noormags-2473227-832685"></span><span class="tag">فصلنامه دین پژوهی و کارآمدی</span>
+<div class="actions"><a class="read" data-search="مالکیت مال موقوفه و شخصیت حقوقی فقه و حقوق Meisam Shoaib" href="paper-65391eed4a.html" aria-label="جزئیات مالکیت مال موقوفه و شخصیت حقوقی">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/390560" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-noormags-2473227" data-publication-type="journal"><span class="alias" id="paper-noormags-2473227-832685"></span><span class="tag">فصلنامه دین پژوهی و کارآمدی</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-2473227.html">بازخوانی مناقشه ابو ذر و حاکمیت بر سر آیه کنز به مثابه تلاقی دو الگوواره رقیب در فقه اقتصادی اسلام</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، روح الله افضلی</p>
 <p class="paper-question">در مناقشه ابوذر با حاکمیت، اختلاف بر سر مخاطبان آیه کنز چه پیامدی برای فهم مسئولیت صاحبان ثروت دارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای ورود به نزاع تاریخی، ابتدا دامنه خطاب آیه ۳۴ توبه را بررسی کنید. سپس مسئله مستقل دیگری را بسنجید که آیا پرداخت حق مالی به‌تنهایی عنوان کنز را از دارایی برمی‌دارد.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱۸، صص ۱۰۵–۱۲۲</p>
-<div class="actions"><a class="read" data-search="آیه کنز و فقه اقتصادی در مناقشه ابوذر با حاکمیت، اختلاف بر سر مخاطبان آیه کنز چه پیامدی برای فهم مسئولیت صاحبان ثروت دارد؟ فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-noormags-2473227.html" aria-label="جزئیات آیه کنز و فقه اقتصادی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2971229" rel="external">مگیران</a></div></article><article id="paper-mutah-nisa-24" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی</span>
+<div class="actions"><a class="read" data-search="آیه کنز و فقه اقتصادی فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-noormags-2473227.html" aria-label="جزئیات آیه کنز و فقه اقتصادی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2971229" rel="external">مگیران</a></div></article><article id="paper-mutah-nisa-24" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی</span>
 <h3 lang="fa" dir="auto"><a href="paper-mutah-nisa-24.html">بررسی حکم متعه با تأکید بر تبیین مناهج اجتهادی فریقین در تحلیل مفاد آیه ۲۴ نساء</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، علی محمدیان، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">تفاوت روش استنباط در فقه امامیه و اهل سنت چگونه به برداشت‌های متفاوت از «استمتعتم» در آیه ۲۴ نساء می‌انجامد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مسئله را در سه گام دنبال کنید. معنای واژه در سیاق آیه، نقش روایات در تعیین نوع عقد و شیوه جمع میان ادله، سه محل احتمالی اختلاف‌اند.</span></p>
 <p class="meta">۱۴۰۴</p>
-<div class="actions"><a class="read" data-search="حکم متعه در آیه ۲۴ نساء تفاوت روش استنباط در فقه امامیه و اهل سنت چگونه به برداشت‌های متفاوت از «استمتعتم» در آیه ۲۴ نساء می‌انجامد؟ فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/cjd.2025.7774.2137" href="paper-mutah-nisa-24.html" aria-label="جزئیات حکم متعه در آیه ۲۴ نساء">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/cjd.2025.7774.2137" rel="external">شناسه DOI</a></div></article><article id="paper-noormags-3339688" data-publication-type="journal"><span class="tag">مطالعات تطبیقی مذاهب فقهی</span>
+<div class="actions"><a class="read" data-search="حکم متعه در آیه ۲۴ نساء فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/cjd.2025.7774.2137" href="paper-mutah-nisa-24.html" aria-label="جزئیات حکم متعه در آیه ۲۴ نساء">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/cjd.2025.7774.2137" rel="external">شناسه DOI</a></div></article><article id="paper-noormags-3339688" data-publication-type="journal"><span class="tag">مطالعات تطبیقی مذاهب فقهی</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-3339688.html">بررسی شرطیت اشهاد و نقش کارکردهای اثباتی و پیشگیرانه آن در طلاق در پرتو مطالعه تطبیقی دیدگاه‌های امامیه و اهل سنت با تأکید بر استحکام خانواده</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، خاطره شاهین‌فرد</p>
 <p class="paper-question">در فقه امامیه و اهل سنت، حضور شاهد چه نقشی در اعتبار طلاق، اثبات وقوع آن و پیشگیری از اختلاف خانوادگی دارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>سه موقعیت را از هم جدا کنید. هنگام اجرای طلاق، در اختلاف بعدی درباره وقوع آن و در تلاش برای جلوگیری از گسست خانواده، شاهد ممکن است سه کارکرد متفاوت داشته باشد.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱۰، صص ۲۴۲–۲۶۸</p>
-<div class="actions"><a class="read" data-search="شهادت در طلاق و استحکام خانواده در فقه امامیه و اهل سنت، حضور شاهد چه نقشی در اعتبار طلاق، اثبات وقوع آن و پیشگیری از اختلاف خانوادگی دارد؟ فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-3339688.html" aria-label="جزئیات شهادت در طلاق و استحکام خانواده">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3027914" rel="external">مگیران</a></div></article><article id="paper-62eb95cb0d" data-publication-type="journal"><span class="alias" id="paper-a21e1a6ffa"></span><span class="tag">دوفصلنامه قرآن پژوهی روایی</span>
+<div class="actions"><a class="read" data-search="شهادت در طلاق و استحکام خانواده فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-3339688.html" aria-label="جزئیات شهادت در طلاق و استحکام خانواده">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3027914" rel="external">مگیران</a></div></article><article id="paper-62eb95cb0d" data-publication-type="journal"><span class="alias" id="paper-a21e1a6ffa"></span><span class="tag">دوفصلنامه قرآن پژوهی روایی</span>
 <h3 lang="fa" dir="auto"><a href="paper-62eb95cb0d.html">بررسی فقهی - روایی «سُحْت» در قرآن و روایات و انطباق آن با مسائل اقتصادی - اجتماعی معاصر</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">برای تشخیص مصداق‌های امروزی «سحت» چه نسبتی میان کاربرد قرآنی این واژه و نمونه‌های روایی آن باید برقرار کرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>نمونه‌های روایی درآمد ناروا را بر اساس علت منع دسته‌بندی کنید. این مقایسه راهی برای آزمودن تطبیق‌های معاصر است، به‌ویژه هنگامی که شکل قرارداد در گذشته سابقه نداشته است.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱، صص ۸۷–۱۰۵</p>
-<div class="actions"><a class="read" data-search="سحت و مصادیق درآمد نامشروع برای تشخیص مصداق‌های امروزی «سحت» چه نسبتی میان کاربرد قرآنی این واژه و نمونه‌های روایی آن باید برقرار کرد؟ فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-62eb95cb0d.html" aria-label="جزئیات سحت و مصادیق درآمد نامشروع">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2981441" rel="external">مگیران</a></div></article><article id="paper-1f683c4a5e" data-publication-type="journal"><span class="tag">فصلنامه تعالی حقوق</span>
+<div class="actions"><a class="read" data-search="سحت و مصادیق درآمد نامشروع فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-62eb95cb0d.html" aria-label="جزئیات سحت و مصادیق درآمد نامشروع">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2981441" rel="external">مگیران</a></div></article><article id="paper-1f683c4a5e" data-publication-type="journal"><span class="tag">فصلنامه تعالی حقوق</span>
 <h3 lang="fa" dir="auto"><a href="paper-1f683c4a5e.html">پژوهشی در شرطیت «دوام» در صحّت وقف</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، محمود اکبری، احمد امی</p>
 <p class="paper-question">اگر واقف برای وقف مدت معینی قرار دهد، بر پایه کدام دلیل فقهی می‌توان درباره صحت آن داوری کرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>فرض وقف یک ملک برای چند دهه را بررسی کنید. در این مثال باید میان اعتبار اصل وقف، سرنوشت منافع و بازگشت احتمالی عین مال فرق گذاشت.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۳، صص ۲۹۳–۳۲۰</p>
-<div class="actions"><a class="read" data-search="دوام در عقد وقف اگر واقف برای وقف مدت معینی قرار دهد، بر پایه کدام دلیل فقهی می‌توان درباره صحت آن داوری کرد؟ فقه و حقوق Meisam Shoaib" href="paper-1f683c4a5e.html" aria-label="جزئیات دوام در عقد وقف">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2965557" rel="external">مگیران</a></div></article><article id="paper-c9d1fb6f77" data-publication-type="journal"><span class="tag">فصلنامه علمی پژوهشی پژوهش‌های فقهی دانشگاه تهران</span>
+<div class="actions"><a class="read" data-search="دوام در عقد وقف فقه و حقوق Meisam Shoaib" href="paper-1f683c4a5e.html" aria-label="جزئیات دوام در عقد وقف">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2965557" rel="external">مگیران</a></div></article><article id="paper-c9d1fb6f77" data-publication-type="journal"><span class="tag">فصلنامه علمی پژوهشی پژوهش‌های فقهی دانشگاه تهران</span>
 <h3 lang="fa" dir="auto"><a href="paper-c9d1fb6f77.html">تأملی در انگاره عدم ربا در معدودات</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، سیدمحمدتقی قبولی درافشان، محمدحسن حائری</p>
 <p class="paper-question">آیا تفاوت میان سنجش کالا با شمارش، وزن یا پیمانه برای تعیین قلمرو ربای معاملاتی کافی است؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>دو صورت فروش یک کالای هم‌جنس را در نظر بگیرید. اگر مبنای معامله در یک بازار عدد و در بازار دیگر وزن باشد، نقش عرف در تشخیص موضوع حکم آشکارتر می‌شود.</span></p>
 <p class="meta">۱۴۰۰، شمارهٔ ۳، صص ۹۰۷–۹۳۷</p>
-<div class="actions"><a class="read" data-search="ربا در کالاهای شمارشی آیا تفاوت میان سنجش کالا با شمارش، وزن یا پیمانه برای تعیین قلمرو ربای معاملاتی کافی است؟ فقه و حقوق Meisam Shoaib https://doi.org/10.22059/jorr.2020.288687.1008594" href="paper-c9d1fb6f77.html" aria-label="جزئیات ربا در کالاهای شمارشی">مشاهده و استناد ←</a><a href="https://doi.org/10.22059/jorr.2020.288687.1008594" rel="external">شناسه DOI</a></div></article><article id="paper-magiran-3050977" data-publication-type="journal"><span class="alias" id="paper-magiran-3050977-e69721"></span><span class="tag">دو فصلنامه توسعه علوم انسانی</span>
+<div class="actions"><a class="read" data-search="ربا در کالاهای شمارشی فقه و حقوق Meisam Shoaib https://doi.org/10.22059/jorr.2020.288687.1008594" href="paper-c9d1fb6f77.html" aria-label="جزئیات ربا در کالاهای شمارشی">مشاهده و استناد ←</a><a href="https://doi.org/10.22059/jorr.2020.288687.1008594" rel="external">شناسه DOI</a></div></article><article id="paper-magiran-3050977" data-publication-type="journal"><span class="alias" id="paper-magiran-3050977-e69721"></span><span class="tag">دو فصلنامه توسعه علوم انسانی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-3050977.html">تحلیل تطبیقی مبانی تفسیر فقهی فریقین در استظهار معنای «الصلاة الوسطى»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">فقیهان امامیه و اهل سنت برای تعیین نماز میانه کدام قرائن زبانی و روایی را معتبر می‌دانند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای مقایسه دیدگاه‌ها، نخست مصداق پیشنهادی هر مفسر را در آیه ۲۳۸ بقره مشخص کنید. سپس ببینید انتخاب او بر معنای «وسطى»، ترتیب نمازها یا روایات تعیین‌کننده مصداق تکیه دارد.</span></p>
 <p class="meta">۱۴۰۵، شمارهٔ ۱۳، صص ۲۱۹–۲۳۵</p>
-<div class="actions"><a class="read" data-search="معنای صلاة وسطی در فقه تطبیقی فقیهان امامیه و اهل سنت برای تعیین نماز میانه کدام قرائن زبانی و روایی را معتبر می‌دانند؟ فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-3050977.html" aria-label="جزئیات معنای صلاة وسطی در فقه تطبیقی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3050977" rel="external">مگیران</a></div></article><article id="paper-6cad953cf3" data-publication-type="journal"><span class="tag">مطالعات تفسیری آلاء الرحمن</span>
+<div class="actions"><a class="read" data-search="معنای صلاة وسطی در فقه تطبیقی فقه و حقوق Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-3050977.html" aria-label="جزئیات معنای صلاة وسطی در فقه تطبیقی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3050977" rel="external">مگیران</a></div></article><article id="paper-6cad953cf3" data-publication-type="journal"><span class="tag">مطالعات تفسیری آلاء الرحمن</span>
 <h3 lang="fa" dir="auto"><a href="paper-6cad953cf3.html">تحلیل رهیافت های اقتصادی در آیات ۱۵۱–۱۵۳ سوره انعام (با تأکید بر منع فقر، مدیریت مال یتیم و عدالت در معاملات)</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">حمایت از مال یتیم و رعایت پیمانه و وزن در سیاق آیات ۱۵۱ تا ۱۵۳ سوره انعام چه نسبتی با نگرانی از فقر دارند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در فرمان‌های سوره انعام سه موقعیت اقتصادی را دنبال کنید. نگرانی خانواده از تنگدستی، اختیار سرپرست نسبت به دارایی یتیم و مسئولیت معامله‌گر در سنجش کالا، هر یک صورت متفاوتی از رابطه قدرت و انصاف است.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۹</p>
-<div class="actions"><a class="read" data-search="عدالت اقتصادی در وصایای سوره انعام حمایت از مال یتیم و رعایت پیمانه و وزن در سیاق آیات ۱۵۱ تا ۱۵۳ سوره انعام چه نسبتی با نگرانی از فقر دارند؟ فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-6cad953cf3.html" aria-label="جزئیات عدالت اقتصادی در وصایای سوره انعام">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/635604" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-006dd89740" data-publication-type="journal"><span class="alias" id="paper-e17d22cd55"></span><span class="tag">فقه و سیاست</span>
+<div class="actions"><a class="read" data-search="عدالت اقتصادی در وصایای سوره انعام فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-6cad953cf3.html" aria-label="جزئیات عدالت اقتصادی در وصایای سوره انعام">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/635604" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-006dd89740" data-publication-type="journal"><span class="alias" id="paper-e17d22cd55"></span><span class="tag">فقه و سیاست</span>
 <h3 lang="fa" dir="auto"><a href="paper-006dd89740.html">خوانش دوگانه «صغار» در آیه جزیه: واکاوی تقابل منطق ارشادی ـ روان‌شناختی و منطق انقیاد ـ حقوقی در سنت اسلامی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">آیا «صغار» در آیه جزیه ناظر به اثر روانی و ارشادی حکم است یا از وضعیت حقوقی پرداخت‌کننده خبر می‌دهد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در هر تفسیر از «صغار» به این نکته توجه کنید که چه بخشی از حکم ثابت فرض می‌شود و تعیین چه بخشی از شرایط به تشخیص حاکم و مصالح اجتماعی واگذار می‌شود.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۱، صص ۱۳۵–۱۶۲</p>
-<div class="actions"><a class="read" data-search="دو تفسیر از صغار در آیه جزیه آیا «صغار» در آیه جزیه ناظر به اثر روانی و ارشادی حکم است یا از وضعیت حقوقی پرداخت‌کننده خبر می‌دهد؟ فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/ijp.2025.72657.1089" href="paper-006dd89740.html" aria-label="جزئیات دو تفسیر از صغار در آیه جزیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2969187" rel="external">مگیران</a></div></article><article id="paper-magiran-1954437" data-publication-type="journal"><span class="tag">پژوهش‌نامه فقه اجتماعی</span>
+<div class="actions"><a class="read" data-search="دو تفسیر از صغار در آیه جزیه فقه و حقوق Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/ijp.2025.72657.1089" href="paper-006dd89740.html" aria-label="جزئیات دو تفسیر از صغار در آیه جزیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2969187" rel="external">مگیران</a></div></article><article id="paper-magiran-1954437" data-publication-type="journal"><span class="tag">پژوهش‌نامه فقه اجتماعی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-1954437.html">درنگی در ادله دیدگاه مشهور فقیهان در معیار مکیل و موزون</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، سیدمحمدتقی قبولی درافشان، محمدحسن حائری</p>
 <p class="paper-question">در تعیین کالای پیمانه‌ای و وزنی، کدام عرف و کدام زمان باید مبنای تشخیص قرار گیرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>تصور کنید شیوه عرضه کالایی در دو شهر متفاوت است. برای تعیین معیار فقهی باید روشن شود عرف محل معامله، عرف عمومی یا رویه یک دوره تاریخی چه وزنی دارد.</span></p>
 <p class="meta">۱۳۹۶، پیاپی ۱۰</p>
-<div class="actions"><a class="read" data-search="معیار مکیل و موزون در فقه در تعیین کالای پیمانه‌ای و وزنی، کدام عرف و کدام زمان باید مبنای تشخیص قرار گیرد؟ فقه و حقوق Meisam Shoaib" href="paper-magiran-1954437.html" aria-label="جزئیات معیار مکیل و موزون در فقه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1954437" rel="external">مگیران</a></div></article><article id="paper-e64831b4f2" data-publication-type="journal"><span class="tag">پژوهشنامه متین</span>
+<div class="actions"><a class="read" data-search="معیار مکیل و موزون در فقه فقه و حقوق Meisam Shoaib" href="paper-magiran-1954437.html" aria-label="جزئیات معیار مکیل و موزون در فقه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1954437" rel="external">مگیران</a></div></article><article id="paper-e64831b4f2" data-publication-type="journal"><span class="tag">پژوهشنامه متین</span>
 <h3 lang="fa" dir="auto"><a href="paper-e64831b4f2.html">درنگی در دلالت روایات «کلب الصید» با تکیه بر انگاره امام خمینی (ره)</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، سیدمحمدتقی قبولی درافشان، محمدحسن حائری</p>
 <p class="paper-question">در خوانش فقهی روایات سگ شکاری، چگونه می‌توان میان خصوصیت عنوان «کلب الصید» و ملاک حکم تمایز گذاشت؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مسئله را با مقایسه دو فرض دنبال کنید. یک بار توانایی شکار علت حکم در نظر گرفته می‌شود و بار دیگر عنوانی که در متن روایت آمده است. تفاوت این دو، قلمرو تعمیم حکم را تغییر می‌دهد.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۱۰۴، صص ۲۹–۵۷</p>
-<div class="actions"><a class="read" data-search="دلالت روایات کلب الصید در خوانش فقهی روایات سگ شکاری، چگونه می‌توان میان خصوصیت عنوان «کلب الصید» و ملاک حکم تمایز گذاشت؟ فقه و حقوق Meisam Shoaib https://doi.org/10.22034/matin.2024.189877.1431" href="paper-e64831b4f2.html" aria-label="جزئیات دلالت روایات کلب الصید">مشاهده و استناد ←</a><a href="https://doi.org/10.22034/matin.2024.189877.1431" rel="external">شناسه DOI</a></div></article><article id="paper-f27d6d5b7f" data-publication-type="journal"><span class="tag">آموزه‌های حقوق خصوصی دانشگاه قم</span>
+<div class="actions"><a class="read" data-search="دلالت روایات کلب الصید فقه و حقوق Meisam Shoaib https://doi.org/10.22034/matin.2024.189877.1431" href="paper-e64831b4f2.html" aria-label="جزئیات دلالت روایات کلب الصید">مشاهده و استناد ←</a><a href="https://doi.org/10.22034/matin.2024.189877.1431" rel="external">شناسه DOI</a></div></article><article id="paper-f27d6d5b7f" data-publication-type="journal"><span class="tag">آموزه‌های حقوق خصوصی دانشگاه قم</span>
 <h3 lang="fa" dir="auto"><a href="paper-f27d6d5b7f.html">شرط ارتکازی استیلاد در نکاح دائم: تحلیلی بر مبانی فقهی و آثار حقوقی آن</a></h3><p class="authors">محمود اکبری، احسان یاوری، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">اگر زوجین درباره فرزندآوری تصریحی نکرده باشند، عرف و انتظار مشترک آنان چه جایگاهی در تعیین تعهدات عقد دارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>شرط نانوشته را می‌توان با یک فرض ساده آزمود. اگر یکی از طرفین پیش از عقد از قصد دیگری برای نداشتن فرزند آگاه باشد، چه اثری بر ادعای وجود شرط ارتکازی می‌گذارد؟</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱</p>
-<div class="actions"><a class="read" data-search="فرزندآوری و شروط ضمنی نکاح اگر زوجین درباره فرزندآوری تصریحی نکرده باشند، عرف و انتظار مشترک آنان چه جایگاهی در تعیین تعهدات عقد دارد؟ فقه و حقوق Meisam Shoaib" href="paper-f27d6d5b7f.html" aria-label="جزئیات فرزندآوری و شروط ضمنی نکاح">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/628658" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-noormags-3336831" data-publication-type="journal"><span class="tag">پژوهش‌های تفسیر تطبیقی دانشگاه قم</span>
+<div class="actions"><a class="read" data-search="فرزندآوری و شروط ضمنی نکاح فقه و حقوق Meisam Shoaib" href="paper-f27d6d5b7f.html" aria-label="جزئیات فرزندآوری و شروط ضمنی نکاح">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/628658" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-noormags-3336831" data-publication-type="journal"><span class="tag">پژوهش‌های تفسیر تطبیقی دانشگاه قم</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-3336831.html">کلاله از منظر تفسیر تطبیقی: بازخوانی چالش‌های تعریفی و تاثیر آن بر واگرایی‌های فقهی در نظام ارث اسلامی</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">اختلاف مفسران در تشخیص مصداق «کلاله» چگونه بر تعیین وارث و سهم او اثر می‌گذارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>آیات ۱۲ و ۱۷۶ نساء را کنار هم بگذارید. تشخیص اینکه کلاله وصف چه کسی است، پیش از محاسبه سهم خواهران و برادران اهمیت پیدا می‌کند.</span></p>
 <p class="meta">۱۴۰۵، شمارهٔ ۱</p>
-<div class="actions"><a class="read" data-search="معنای کلاله و احکام ارث اختلاف مفسران در تشخیص مصداق «کلاله» چگونه بر تعیین وارث و سهم او اثر می‌گذارد؟ فقه و حقوق Meisam Shoaib" href="paper-noormags-3336831.html" aria-label="جزئیات معنای کلاله و احکام ارث">مشاهده و استناد ←</a><a href="https://www.noormags.ir/view/fa/articlepage/3336831" rel="external">نورمگز</a></div></article><article id="paper-magiran-2789182" data-publication-type="journal"><span class="tag">نشریه مطالعات فقه و حقوق فرهنگی</span>
+<div class="actions"><a class="read" data-search="معنای کلاله و احکام ارث فقه و حقوق Meisam Shoaib" href="paper-noormags-3336831.html" aria-label="جزئیات معنای کلاله و احکام ارث">مشاهده و استناد ←</a><a href="https://www.noormags.ir/view/fa/articlepage/3336831" rel="external">نورمگز</a></div></article><article id="paper-magiran-2789182" data-publication-type="journal"><span class="tag">نشریه مطالعات فقه و حقوق فرهنگی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2789182.html">مبانی فقهی فرهنگ سازی عبادی، اجتماعی و سیاسی «احسان»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، علی عبدالله زاده</p>
 <p class="paper-question">مبانی فقهی احسان چگونه از رفتار عبادی فرد به مسئولیت‌های اجتماعی و عرصه سیاست گسترش می‌یابند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>معنای احسان در مناسبات فردی را با کاربرد آن در طراحی یک رویه اجتماعی مقایسه کنید. نقطه حساس بحث، نوع دلیلی است که از ارزش اخلاقی به تکلیف فقهی راه می‌برد.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۲، صص ۹۷–۱۱۸</p>
-<div class="actions"><a class="read" data-search="احسان و مبانی فقهی فرهنگ‌سازی مبانی فقهی احسان چگونه از رفتار عبادی فرد به مسئولیت‌های اجتماعی و عرصه سیاست گسترش می‌یابند؟ فقه و حقوق Meisam Shoaib" href="paper-magiran-2789182.html" aria-label="جزئیات احسان و مبانی فقهی فرهنگ‌سازی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2789182" rel="external">مگیران</a></div></article><article id="paper-magiran-1870785" data-publication-type="journal"><span class="tag">پژوهش‌نامه فقه اجتماعی</span>
+<div class="actions"><a class="read" data-search="احسان و مبانی فقهی فرهنگ‌سازی فقه و حقوق Meisam Shoaib" href="paper-magiran-2789182.html" aria-label="جزئیات احسان و مبانی فقهی فرهنگ‌سازی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2789182" rel="external">مگیران</a></div></article><article id="paper-magiran-1870785" data-publication-type="journal"><span class="tag">پژوهش‌نامه فقه اجتماعی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-1870785.html">واکاوی ادله تکلیف کفار به فروعات در احکام شرعیه</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">برای اثبات یا رد شمول تکالیف فرعی شریعت نسبت به غیرمسلمانان به چه ادله‌ای می‌توان استناد کرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>میان اصل مخاطب بودن غیرمسلمان، امکان انجام تکلیف و مسئولیت او در صورت ترک عمل تمایز بگذارید. هر یک از این سه مسئله به استدلال جداگانه نیاز دارد.</span></p>
 <p class="meta">۱۳۹۵، شمارهٔ ۹، صص ۸۹–۱۱۵</p>
-<div class="actions"><a class="read" data-search="تکلیف غیرمسلمانان به فروع دین برای اثبات یا رد شمول تکالیف فرعی شریعت نسبت به غیرمسلمانان به چه ادله‌ای می‌توان استناد کرد؟ فقه و حقوق Meisam Shoaib" href="paper-magiran-1870785.html" aria-label="جزئیات تکلیف غیرمسلمانان به فروع دین">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1870785" rel="external">مگیران</a></div></article><article id="paper-magiran-1613778" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی- علمی پژوهشی</span>
+<div class="actions"><a class="read" data-search="تکلیف غیرمسلمانان به فروع دین فقه و حقوق Meisam Shoaib" href="paper-magiran-1870785.html" aria-label="جزئیات تکلیف غیرمسلمانان به فروع دین">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1870785" rel="external">مگیران</a></div></article><article id="paper-magiran-1613778" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی- علمی پژوهشی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-1613778.html">واکاوی موانع ترانزیت کالاهای حرام به کفار در فقه امامیه</a></h3><p class="authors">محمدتقی فخلعی، احسان علی اکبری بابوکانی، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">در عبور دادن کالای حرام برای مصرف غیرمسلمانان، نقش واسطه حمل‌ونقل با چه موانع فقهی روبه‌رو می‌شود؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مالک کالا، سفارش‌دهنده و متصدی حمل نقش یکسانی در معامله ندارند. هنگام بررسی ادله، انتساب هر فعل و میزان آگاهی هر طرف را جداگانه دنبال کنید.</span></p>
 <p class="meta">۱۳۹۵، شمارهٔ ۱۳</p>
-<div class="actions"><a class="read" data-search="حمل کالای حرام در فقه امامیه در عبور دادن کالای حرام برای مصرف غیرمسلمانان، نقش واسطه حمل‌ونقل با چه موانع فقهی روبه‌رو می‌شود؟ فقه و حقوق Meisam Shoaib" href="paper-magiran-1613778.html" aria-label="جزئیات حمل کالای حرام در فقه امامیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1613778" rel="external">مگیران</a></div></article></div></section><section class="group t1" data-topic="1" id="subject-1"><h2>تفسیر و معناشناسی</h2><div class="focus"><p>مفسران چگونه از دعوت قرآن به «سیر در زمین» به ضرورت مشاهده و تحقیق رسیده‌اند؟ دو مطالعهٔ دیگر به تحول معنای «ارض» و کاربرد دعاییِ عبارتی از داستان موسی می‌پردازند.</p>
+<div class="actions"><a class="read" data-search="حمل کالای حرام در فقه امامیه فقه و حقوق Meisam Shoaib" href="paper-magiran-1613778.html" aria-label="جزئیات حمل کالای حرام در فقه امامیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/1613778" rel="external">مگیران</a></div></article></div></section><section class="group t1" data-topic="1" id="subject-1"><h2>تفسیر و معناشناسی</h2><div class="focus"><p>مفسران چگونه از دعوت قرآن به «سیر در زمین» به ضرورت مشاهده و تحقیق رسیده‌اند؟ دو مطالعهٔ دیگر به تحول معنای «ارض» و کاربرد دعاییِ عبارتی از داستان موسی می‌پردازند.</p>
     <div class="examples"><strong>نمونهٔ مقاله‌ها</strong><a href="paper-travel-and-inquiry.html">سیر در زمین و تحقیق میدانی</a><a href="paper-9ebe33fab2.html">وراثت زمین در تاریخ تفسیر</a><a href="paper-noormags-3215911.html">از داستان موسی تا کاربرد دعایی آیه</a></div></div><div class="grid"><article id="paper-noormags-3215911" data-publication-type="journal"><span class="tag">دعاپژوهی</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-3215911.html">از متنی روایی تا کارکردی دعایی؛ تحلیل فرآیند تبدیل گزاره قرآنی «لا تخف نجوت من القوم الظّالمین» از زمینه داستانی به ابزاری حرزی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، علی محمدیان، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">عبارت اطمینان‌بخش «لا تخف» در داستان موسی چگونه از گفت‌وگویی در یک موقعیت خاص به متنی برای طلب ایمنی تبدیل می‌شود؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در آیه ۲۵ قصص، جمله اطمینان‌بخش پاسخی به شرح ماجرای موسی است. مقایسه این موقعیت با کاربرد حرزی نشان می‌دهد که با جدا شدن جمله از داستان، نقش کنش‌های شخصیت‌ها چگونه تغییر می‌کند.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۹، صص ۲۲۱–۲۳۷</p>
-<div class="actions"><a class="read" data-search="از داستان موسی تا کاربرد دعایی آیه عبارت اطمینان‌بخش «لا تخف» در داستان موسی چگونه از گفت‌وگویی در یک موقعیت خاص به متنی برای طلب ایمنی تبدیل می‌شود؟ تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22084/dua.2026.30862.1196" href="paper-noormags-3215911.html" aria-label="جزئیات از داستان موسی تا کاربرد دعایی آیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3001373" rel="external">مگیران</a></div></article><article id="paper-travel-and-inquiry" data-publication-type="journal"><span class="tag">روش‌شناسی علوم اسلامی (Methodology of Islamic Studies)</span>
+<div class="actions"><a class="read" data-search="از داستان موسی تا کاربرد دعایی آیه تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22084/dua.2026.30862.1196" href="paper-noormags-3215911.html" aria-label="جزئیات از داستان موسی تا کاربرد دعایی آیه">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3001373" rel="external">مگیران</a></div></article><article id="paper-travel-and-inquiry" data-publication-type="journal"><span class="tag">روش‌شناسی علوم اسلامی (Methodology of Islamic Studies)</span>
 <h3 lang="fa" dir="auto"><a href="paper-travel-and-inquiry.html">تبارشناسی مفهوم «سیر در ارض» در تفاسیر قرآن: گذار از «عبرت تاریخی» به «تحقیق میدانی»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">چگونه دعوت قرآن به دیدن سرگذشت گذشتگان در خوانش‌های تفسیری با مشاهده و مطالعه مستقیم پدیده‌ها پیوند می‌یابد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>هنگام بررسی یک نمونه از سفر در قرآن، میان مشاهده آثار گذشتگان و استنتاج از آن مشاهدات تمایز بگذارید. این فاصله برای بحث درباره نسبت سفر و روش تحقیق مهم است.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۱، شمارهٔ ۲، صص ۱۵۳–۱۷۳</p>
-<div class="actions"><a class="read" data-search="سیر در زمین و تحقیق میدانی چگونه دعوت قرآن به دیدن سرگذشت گذشتگان در خوانش‌های تفسیری با مشاهده و مطالعه مستقیم پدیده‌ها پیوند می‌یابد؟ تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.22081/mis.2026.72569.1069" href="paper-travel-and-inquiry.html" aria-label="جزئیات سیر در زمین و تحقیق میدانی">مشاهده و استناد ←</a><a href="https://doi.org/10.22081/mis.2026.72569.1069" rel="external">شناسه DOI</a></div></article><article id="paper-6b220b77a5" data-publication-type="journal"><span class="tag">پژوهشنامه تفسیر و زبان قرآن</span>
+<div class="actions"><a class="read" data-search="سیر در زمین و تحقیق میدانی تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.22081/mis.2026.72569.1069" href="paper-travel-and-inquiry.html" aria-label="جزئیات سیر در زمین و تحقیق میدانی">مشاهده و استناد ←</a><a href="https://doi.org/10.22081/mis.2026.72569.1069" rel="external">شناسه DOI</a></div></article><article id="paper-6b220b77a5" data-publication-type="journal"><span class="tag">پژوهشنامه تفسیر و زبان قرآن</span>
 <h3 lang="fa" dir="auto"><a href="paper-6b220b77a5.html">تدمیر عرش یا عریش: مطالعه تطبیقی رویکردهای لغوی کلامی به مفهوم یعرشون و دلالت آن بر تصویر تمدن فرعونی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">تفاوت میان برداشت‌های لغوی از «یعرشون» چگونه تصویر آنچه از ساخته‌های فرعونیان ویران شد را تغییر می‌دهد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>این مطالعه دو تصویر را هم‌زمان دنبال می‌کند. یکی بناهایی است که رفاه فرعونیان را نمایان می‌کنند و دیگری ساختار قدرتی است که به آن بناها معنای سیاسی می‌دهد.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۱۳، شمارهٔ ۲، صص ۹۹–۱۰۸</p>
-<div class="actions"><a class="read" data-search="معنای یعرشون و تمدن فرعونی تفاوت میان برداشت‌های لغوی از «یعرشون» چگونه تصویر آنچه از ساخته‌های فرعونیان ویران شد را تغییر می‌دهد؟ تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30473/quran.2025.75445.3475" href="paper-6b220b77a5.html" aria-label="جزئیات معنای یعرشون و تمدن فرعونی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2971106" rel="external">مگیران</a></div></article><article id="paper-9ebe33fab2" data-publication-type="journal"><span class="tag">پژوهش‌نامه نقد آراء تفسیری</span>
+<div class="actions"><a class="read" data-search="معنای یعرشون و تمدن فرعونی تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30473/quran.2025.75445.3475" href="paper-6b220b77a5.html" aria-label="جزئیات معنای یعرشون و تمدن فرعونی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2971106" rel="external">مگیران</a></div></article><article id="paper-9ebe33fab2" data-publication-type="journal"><span class="tag">پژوهش‌نامه نقد آراء تفسیری</span>
 <h3 lang="fa" dir="auto"><a href="paper-9ebe33fab2.html">تطور معنای وِراثَت ارض در تفاسیر؛ گذار از تبیین سرزمینی ـ اخروی به حاکمیت جهانی صالحان</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">مفسران کدام نشانه‌های متن را برای تفسیر «ارض» به سرزمینی معین، جهان آخرت یا عرصه حکومت صالحان به کار می‌گیرند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در آیه ۱۰۵ انبیاء، تعیین مصداق «زمین» و هویت «صالحان» به هم وابسته است. برای مقایسه تفاسیر، زمان تحقق وعده را هم در کنار این دو متغیر قرار دهید.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱، صص ۳۵–۵۰</p>
-<div class="actions"><a class="read" data-search="وراثت زمین در تاریخ تفسیر مفسران کدام نشانه‌های متن را برای تفسیر «ارض» به سرزمینی معین، جهان آخرت یا عرصه حکومت صالحان به کار می‌گیرند؟ تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22034/naghdeara.2025.529068.1309" href="paper-9ebe33fab2.html" aria-label="جزئیات وراثت زمین در تاریخ تفسیر">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2920635" rel="external">مگیران</a></div></article><article id="paper-4ac0441d10" data-publication-type="journal"><span class="tag">پژوهشنامه قرآن و حدیث</span>
+<div class="actions"><a class="read" data-search="وراثت زمین در تاریخ تفسیر تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22034/naghdeara.2025.529068.1309" href="paper-9ebe33fab2.html" aria-label="جزئیات وراثت زمین در تاریخ تفسیر">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2920635" rel="external">مگیران</a></div></article><article id="paper-4ac0441d10" data-publication-type="journal"><span class="tag">پژوهشنامه قرآن و حدیث</span>
 <h3 lang="fa" dir="auto"><a href="paper-4ac0441d10.html">رمزگشایی از تناقض ظاهری نفی تکذیب پیامبر و اثبات انکار آیات الهی در گفتمان تفسیری</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">چگونه می‌توان نفی تکذیب شخص پیامبر را با گزارش قرآن از انکار آیات الهی در یک سیاق خواند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>هنگام مقایسه دیدگاه‌ها، معنای تکذیب را از انگیزه انکار جدا کنید. خواندن ادامه آیه درباره جحود نشان می‌دهد چرا تعیین متعلق هر یک از این دو فعل مهم است.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۳۶، صص ۲۳۷–۲۶۱</p>
-<div class="actions"><a class="read" data-search="تکذیب پیامبر و انکار آیات چگونه می‌توان نفی تکذیب شخص پیامبر را با گزارش قرآن از انکار آیات الهی در یک سیاق خواند؟ تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-4ac0441d10.html" aria-label="جزئیات تکذیب پیامبر و انکار آیات">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2934818" rel="external">مگیران</a></div></article><article id="paper-c231695163" data-publication-type="journal"><span class="tag">پژوهشنامه فقه و علوم اسلامی</span>
+<div class="actions"><a class="read" data-search="تکذیب پیامبر و انکار آیات تفسیر و معناشناسی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-4ac0441d10.html" aria-label="جزئیات تکذیب پیامبر و انکار آیات">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2934818" rel="external">مگیران</a></div></article><article id="paper-c231695163" data-publication-type="journal"><span class="tag">پژوهشنامه فقه و علوم اسلامی</span>
 <h3 lang="fa" dir="auto"><a href="paper-c231695163.html">سیر تطور فهم مفسران از آیه ۲۸ سوره حج «لِیَشْهَدُوا مَنَافِعَ لَهُمْ» با تأکید بر بیانات حضرت آیت‌الله‌العظمی خامنه‌ای (مدظله‌العالی)</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">تفسیر «منافع» در آیه ۲۸ سوره حج چه دامنه‌ای از بهره‌های فردی و اجتماعی این آیین را در بر می‌گیرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مقاله از بهره‌های ملموس زائر، مانند تجارت، به دلالت‌های جمعی حج می‌رسد. برای ارزیابی این مسیر، ببینید افزودن هر لایه چه نسبتی با معنای قبلی «منافع» پیدا می‌کند.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱۳، صص ۷۱–۹۰</p>
-<div class="actions"><a class="read" data-search="منافع حج در تاریخ تفسیر تفسیر «منافع» در آیه ۲۸ سوره حج چه دامنه‌ای از بهره‌های فردی و اجتماعی این آیین را در بر می‌گیرد؟ تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.22034/rjfis.2025.505584.1146" href="paper-c231695163.html" aria-label="جزئیات منافع حج در تاریخ تفسیر">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2945742" rel="external">مگیران</a></div></article><article id="paper-2ff11bed4a" data-publication-type="journal"><span class="tag">آموزه‌های فقه عبادی</span>
+<div class="actions"><a class="read" data-search="منافع حج در تاریخ تفسیر تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.22034/rjfis.2025.505584.1146" href="paper-c231695163.html" aria-label="جزئیات منافع حج در تاریخ تفسیر">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2945742" rel="external">مگیران</a></div></article><article id="paper-2ff11bed4a" data-publication-type="journal"><span class="tag">آموزه‌های فقه عبادی</span>
 <h3 lang="fa" dir="auto"><a href="paper-2ff11bed4a.html">کثرت مبنا، تکثر معنا: تحلیل روش‌شناختی اختلاف در تفسیر «الصلاة الوسطی»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، خاطره شاهین‌فرد، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">چرا بررسی یک تعبیر واحد به مصادیق متفاوت نماز میانه می‌رسد؟ مسئله این پژوهش نقش روش تفسیر در این اختلاف است.</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای مقایسه روش‌ها، فهرستی از قرائن بسازید و ترتیب اهمیت آن‌ها را نزد هر مفسر بنویسید. تفاوت در اولویت دادن به متن، سیاق یا روایت گاه به اختلاف در تعیین مصداق می‌رسد.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۸، صص ۷۷–۹۶</p>
-<div class="actions"><a class="read" data-search="روش‌های تفسیر صلاة وسطی چرا بررسی یک تعبیر واحد به مصادیق متفاوت نماز میانه می‌رسد؟ مسئله این پژوهش نقش روش تفسیر در این اختلاف است. تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/jwd.2025.7337.1230" href="paper-2ff11bed4a.html" aria-label="جزئیات روش‌های تفسیر صلاة وسطی">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/jwd.2025.7337.1230" rel="external">شناسه DOI</a></div></article></div></section><section class="group t4" data-topic="4" id="subject-4"><h2>جامعه و حکمرانی</h2><div class="focus"><p>چه کسی اختیار ارزیابی و انتشار خبر را دارد؟ مقاله‌های این بخش حدود قدرت حاکم، مسئولیت متقابل مردم و نسبت هویت ملی با تعلق دینی را از منظر آیات قرآن بررسی می‌کنند.</p>
+<div class="actions"><a class="read" data-search="روش‌های تفسیر صلاة وسطی تفسیر و معناشناسی Meisam Shoaib Reza Mollazadeh Yamchi https://doi.org/10.30513/jwd.2025.7337.1230" href="paper-2ff11bed4a.html" aria-label="جزئیات روش‌های تفسیر صلاة وسطی">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/jwd.2025.7337.1230" rel="external">شناسه DOI</a></div></article></div></section><section class="group t4" data-topic="4" id="subject-4"><h2>جامعه و حکمرانی</h2><div class="focus"><p>چه کسی اختیار ارزیابی و انتشار خبر را دارد؟ مقاله‌های این بخش حدود قدرت حاکم، مسئولیت متقابل مردم و نسبت هویت ملی با تعلق دینی را از منظر آیات قرآن بررسی می‌کنند.</p>
     <div class="examples"><strong>نمونهٔ مقاله‌ها</strong><a href="paper-magiran-2822554.html">توحید و اصول حکمرانی</a><a href="paper-9b8c1c6051.html">گردش خبر در آیه ۸۳ نساء</a><a href="paper-mutual-responsibility.html">امر به معروف و ولایت متقابل</a><a href="paper-noormags-3213956.html">هویت ملی و امت اسلامی</a></div></div><div class="grid"><article id="paper-magiran-2942302" data-publication-type="journal"><span class="alias" id="paper-magiran-2942302-b78d07"></span><span class="tag">نشریه مطالعات اعتقادی سیاسی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2942302.html">از ابطال مفاخر نسبی تا برساختن دکترین وحدت: بازخوانی استراتژیک آیه کرامت (حجرات: ۱۳) در گفتمان سیاسی آیت الله خامنه ای «مدظله العالی»</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">وقتی برتری نسبی در آیه ۱۳ حجرات کنار گذاشته می‌شود، چه مبنایی برای همبستگی گروه‌های گوناگون باقی می‌ماند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای فهم استدلال سیاسی مقاله، میان نقد برتری‌جویی نسبی و پیشنهاد مبنایی برای وحدت فاصله بگذارید. مرحله دوم به توضیح نحوه گذار از ارزش فردی تقوا به روابط جمعی نیاز دارد.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۵، صص ۱۱۰–۱۲۷</p>
-<div class="actions"><a class="read" data-search="آیه کرامت و وحدت اجتماعی وقتی برتری نسبی در آیه ۱۳ حجرات کنار گذاشته می‌شود، چه مبنایی برای همبستگی گروه‌های گوناگون باقی می‌ماند؟ جامعه و حکمرانی Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-2942302.html" aria-label="جزئیات آیه کرامت و وحدت اجتماعی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2942302" rel="external">مگیران</a></div></article><article id="paper-defence-anfal" data-publication-type="journal"><span class="tag">الدراسات البینیة في القرآن والحدیث (Interdisciplinary Studies of Quran &amp; Hadith)</span>
+<div class="actions"><a class="read" data-search="آیه کرامت و وحدت اجتماعی جامعه و حکمرانی Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-2942302.html" aria-label="جزئیات آیه کرامت و وحدت اجتماعی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2942302" rel="external">مگیران</a></div></article><article id="paper-defence-anfal" data-publication-type="journal"><span class="tag">الدراسات البینیة في القرآن والحدیث (Interdisciplinary Studies of Quran &amp; Hadith)</span>
 <h3 lang="ar" dir="auto"><a href="paper-defence-anfal.html">التفسیر الدینامیکي لمبدأ «إعداد القوة»: تحوله المفاهیمي من «رباط الخیل» لیشمل التقنیات الدفاعیة الحدیثة ومقتضیات الأمن الشامل</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">چگونه می‌توان از مصداق تاریخی «رباط الخیل» به بحثی درباره فناوری دفاعی امروز و ابعاد مختلف امنیت رسید؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در کنار تعبیر عام «قوة»، به مصداقی که آیه از تجهیزات روزگار نزول می‌آورد توجه کنید. نسبت این دو تعبیر، کلید بررسی توسعه مفهوم آمادگی در گذر زمان است.</span></p>
 <p class="meta">۱۴۰۳، دورهٔ ۲، شمارهٔ ۲، صص ۲۲۵–۲۴۸</p>
-<div class="actions"><a class="read" data-search="آمادگی دفاعی در تفسیر آیه انفال چگونه می‌توان از مصداق تاریخی «رباط الخیل» به بحثی درباره فناوری دفاعی امروز و ابعاد مختلف امنیت رسید؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30497/isqh.2025.248393.1054" href="paper-defence-anfal.html" aria-label="جزئیات آمادگی دفاعی در تفسیر آیه انفال">مشاهده و استناد ←</a><a href="https://doi.org/10.30497/isqh.2025.248393.1054" rel="external">شناسه DOI</a></div></article><article id="paper-9b8c1c6051" data-publication-type="journal"><span class="tag">آیین حکمرانی</span>
+<div class="actions"><a class="read" data-search="آمادگی دفاعی در تفسیر آیه انفال جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30497/isqh.2025.248393.1054" href="paper-defence-anfal.html" aria-label="جزئیات آمادگی دفاعی در تفسیر آیه انفال">مشاهده و استناد ←</a><a href="https://doi.org/10.30497/isqh.2025.248393.1054" rel="external">شناسه DOI</a></div></article><article id="paper-9b8c1c6051" data-publication-type="journal"><span class="tag">آیین حکمرانی</span>
 <h3 lang="fa" dir="auto"><a href="paper-9b8c1c6051.html">تبارشناسی قدرت و معرفت در نظام اطلاعاتی قرآن؛ بازخوانی تفسیری آیه ۸۳ سوره نساء</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">چه کسی خبرهای مربوط به امنیت و ترس را ارزیابی می‌کند و اختیار انتشار این خبرها در چه نسبتی با دانش و قدرت قرار می‌گیرد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در آیه ۸۳ نساء، خبر پیش از آنکه به تصمیم جمعی برسد از چند مرحله می‌گذرد. نویسندگان مسئولیت دریافت‌کننده در سنجش خبر و نقش اهل استنباط در ارزیابی آن را در کنار هم می‌خوانند.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۳، شمارهٔ ۱، صص ۲۹۳–۳۲۰</p>
-<div class="actions"><a class="read" data-search="گردش خبر در آیه ۸۳ نساء چه کسی خبرهای مربوط به امنیت و ترس را ارزیابی می‌کند و اختیار انتشار این خبرها در چه نسبتی با دانش و قدرت قرار می‌گیرد؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-9b8c1c6051.html" aria-label="جزئیات گردش خبر در آیه ۸۳ نساء">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3015871" rel="external">مگیران</a></div></article><article id="paper-d5a67080fd" data-publication-type="journal"><span class="tag">الحوکمة في القرآن والسنة</span>
+<div class="actions"><a class="read" data-search="گردش خبر در آیه ۸۳ نساء جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-9b8c1c6051.html" aria-label="جزئیات گردش خبر در آیه ۸۳ نساء">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3015871" rel="external">مگیران</a></div></article><article id="paper-d5a67080fd" data-publication-type="journal"><span class="tag">الحوکمة في القرآن والسنة</span>
 <h3 lang="ar" dir="auto"><a href="paper-d5a67080fd.html">تطبيق مبادئ إدارة المعلومات القرآنية في الحوكمة الحديثة</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">اصول قرآنیِ دریافت، ارزیابی و انتقال خبر چگونه می‌توانند به مسئله تصمیم‌گیری در نهادهای امروزی مربوط شوند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>تفاوت میان اعتبار منبع و صلاحیت تصمیم‌گیرنده را در نظر بگیرید. ممکن است خبری درست باشد اما ارزیابی پیامدهای انتشار آن به دانشی فراتر از تأیید خبر نیاز داشته باشد.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۱، صص ۲۷–۵۲</p>
-<div class="actions"><a class="read" data-search="مدیریت اطلاعات در حکمرانی اصول قرآنیِ دریافت، ارزیابی و انتقال خبر چگونه می‌توانند به مسئله تصمیم‌گیری در نهادهای امروزی مربوط شوند؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/JGQ.2025.71437.1027" href="paper-d5a67080fd.html" aria-label="جزئیات مدیریت اطلاعات در حکمرانی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2927620" rel="external">مگیران</a></div></article><article id="paper-noormags-3213956" data-publication-type="journal"><span class="tag">دولت پژوهی ایران معاصر</span>
+<div class="actions"><a class="read" data-search="مدیریت اطلاعات در حکمرانی جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/JGQ.2025.71437.1027" href="paper-d5a67080fd.html" aria-label="جزئیات مدیریت اطلاعات در حکمرانی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2927620" rel="external">مگیران</a></div></article><article id="paper-noormags-3213956" data-publication-type="journal"><span class="tag">دولت پژوهی ایران معاصر</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-3213956.html">دیالکتیک «تَعارُف» و «اِعتصام» صورت‌بندی الگوی قرآنیِ هم‌گرایی هویت ملی و امت اسلامی در اندیشۀ آیت‌الله خامنه‌ای(مد ظله العالی)</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">دو مفهوم قرآنی «تعارف» و «اعتصام» چه راهی برای فهم هم‌زمان تمایز ملت‌ها و پیوند امت اسلامی می‌گشایند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>نقش «تعارف» در شناخت تفاوت گروه‌ها را کنار نقش «اعتصام» در پیوند جمعی بگذارید. پرسش محوری در این مقایسه، حفظ هویت ملی در عین عضویت در جامعه‌ای فراگیر است.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۲۹، صص ۷۱–۹۲</p>
-<div class="actions"><a class="read" data-search="هویت ملی و امت اسلامی دو مفهوم قرآنی «تعارف» و «اعتصام» چه راهی برای فهم هم‌زمان تمایز ملت‌ها و پیوند امت اسلامی می‌گشایند؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-3213956.html" aria-label="جزئیات هویت ملی و امت اسلامی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2976599" rel="external">مگیران</a></div></article><article id="paper-magiran-2900096" data-publication-type="journal"><span class="tag">فصلنامه گفتمان سیاسی انقلاب اسلامی</span>
+<div class="actions"><a class="read" data-search="هویت ملی و امت اسلامی جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-3213956.html" aria-label="جزئیات هویت ملی و امت اسلامی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2976599" rel="external">مگیران</a></div></article><article id="paper-magiran-2900096" data-publication-type="journal"><span class="tag">فصلنامه گفتمان سیاسی انقلاب اسلامی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2900096.html">دیالکتیک «فَلا تُطِعِ الْکافِرِینَ» و «وَ جاهِدْهُمْ بِهِ»: مبانی قرآنی مقاومت و عدم تبعیت از کافران در پرتو آیه ۵۲ سوره فرقان</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">هم‌نشینی فرمان نافرمانی از کافران و دستور جهاد در یک آیه چه تصویری از ابزار و شیوه مقاومت به دست می‌دهد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>مرجع ضمیر «به» در «جاهدهم به» برای تفسیر آیه تعیین‌کننده است. پیش از بررسی دلالت‌های سیاسی، به این نکته بپردازید که مفسر وسیله جهاد را چگونه شناسایی می‌کند.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۲، صص ۱۲۲–۱۴۴</p>
-<div class="actions"><a class="read" data-search="مقاومت در آیه ۵۲ فرقان هم‌نشینی فرمان نافرمانی از کافران و دستور جهاد در یک آیه چه تصویری از ابزار و شیوه مقاومت به دست می‌دهد؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.71723/dir.2025.1206683" href="paper-magiran-2900096.html" aria-label="جزئیات مقاومت در آیه ۵۲ فرقان">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2900096" rel="external">مگیران</a></div></article><article id="paper-mutual-responsibility" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی</span>
+<div class="actions"><a class="read" data-search="مقاومت در آیه ۵۲ فرقان جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.71723/dir.2025.1206683" href="paper-magiran-2900096.html" aria-label="جزئیات مقاومت در آیه ۵۲ فرقان">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2900096" rel="external">مگیران</a></div></article><article id="paper-mutual-responsibility" data-publication-type="journal"><span class="tag">آموزه‌های فقه مدنی</span>
 <h3 lang="fa" dir="auto"><a href="paper-mutual-responsibility.html">کارکردشناسی فریضه امر به معروف در تأسیس ولایت متقابل: مسئولیت عمومی و آزادی عمل فردی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، خاطره شاهین‌فرد، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">اگر امر به معروف مسئولیتی دوطرفه میان اعضای جامعه باشد، حدود مداخله در انتخاب‌های فردی چگونه تعیین می‌شود؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای سنجش مفهوم ولایت متقابل، موقعیت تذکردهنده و مخاطب را جابه‌جا کنید. امکان نقد صاحب قدرت از سوی شهروند نمونه‌ای برای ارزیابی دوسویه بودن این مسئولیت است.</span></p>
 <p class="meta">۱۴۰۴</p>
-<div class="actions"><a class="read" data-search="امر به معروف و ولایت متقابل اگر امر به معروف مسئولیتی دوطرفه میان اعضای جامعه باشد، حدود مداخله در انتخاب‌های فردی چگونه تعیین می‌شود؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30513/cjd.2025.7540.2112" href="paper-mutual-responsibility.html" aria-label="جزئیات امر به معروف و ولایت متقابل">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/cjd.2025.7540.2112" rel="external">شناسه DOI</a></div></article><article id="paper-magiran-2822554" data-publication-type="journal"><span class="tag">فصلنامه حکمرانی متعالی</span>
+<div class="actions"><a class="read" data-search="امر به معروف و ولایت متقابل جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.30513/cjd.2025.7540.2112" href="paper-mutual-responsibility.html" aria-label="جزئیات امر به معروف و ولایت متقابل">مشاهده و استناد ←</a><a href="https://doi.org/10.30513/cjd.2025.7540.2112" rel="external">شناسه DOI</a></div></article><article id="paper-magiran-2822554" data-publication-type="journal"><span class="tag">فصلنامه حکمرانی متعالی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2822554.html">مبانی و اصول حکمرانیِ توحیدی در قرآن کریم</a></h3><p class="authors">عباسعلی فرزندی، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">اصل توحید در قرآن چه نسبتی با منشأ اختیار، حدود قدرت و مسئولیت حاکم برقرار می‌کند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در هر شاهد قرآنی، به رابطه میان صاحب اختیار و کسی که باید پاسخ‌گو باشد دقت کنید. این دو جایگاه مسیر گذار از یک اصل اعتقادی به ضابطه اداره جامعه را مشخص می‌کنند.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۱۹، صص ۹–۳۲</p>
-<div class="actions"><a class="read" data-search="توحید و اصول حکمرانی اصل توحید در قرآن چه نسبتی با منشأ اختیار، حدود قدرت و مسئولیت حاکم برقرار می‌کند؟ جامعه و حکمرانی Meisam Shoaib" href="paper-magiran-2822554.html" aria-label="جزئیات توحید و اصول حکمرانی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2822554" rel="external">مگیران</a></div></article><article id="paper-magiran-2981797" data-publication-type="journal"><span class="tag">مطالعات اجتماعی قرآن</span>
+<div class="actions"><a class="read" data-search="توحید و اصول حکمرانی جامعه و حکمرانی Meisam Shoaib" href="paper-magiran-2822554.html" aria-label="جزئیات توحید و اصول حکمرانی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2822554" rel="external">مگیران</a></div></article><article id="paper-magiran-2981797" data-publication-type="journal"><span class="tag">مطالعات اجتماعی قرآن</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2981797.html">منشور تأسیس امت: تحلیل کارکرد اجتماعی «وصایای دهگانه» (انعام: ۱۵۱–۱۵۳) در گذار از عصبیت جاهلی به قرارداد اجتماعی توحیدی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">فرمان‌های دهگانه سوره انعام چگونه مبنای پیوند اجتماعی را از وابستگی قبیله‌ای به تعهدی توحیدی منتقل می‌کنند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در هر یک از وصایا مشخص کنید مسئولیت اخلاقی در برابر چه کسی شکل می‌گیرد. گسترش دایره تعهد از خویشاوندان به یتیم یا طرف معامله، نمونه‌ای برای سنجش فرضیه مقاله است.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۴، شمارهٔ ۱، صص ۶۸–۸۳</p>
-<div class="actions"><a class="read" data-search="وصایای سوره انعام و تشکیل امت فرمان‌های دهگانه سوره انعام چگونه مبنای پیوند اجتماعی را از وابستگی قبیله‌ای به تعهدی توحیدی منتقل می‌کنند؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2981797.html" aria-label="جزئیات وصایای سوره انعام و تشکیل امت">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2981797" rel="external">مگیران</a></div></article><article id="paper-magiran-2916262" data-publication-type="journal"><span class="alias" id="paper-magiran-2916262-c4eb6b"></span><span class="tag">مطالعات حکمرانی اسلامی</span>
+<div class="actions"><a class="read" data-search="وصایای سوره انعام و تشکیل امت جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2981797.html" aria-label="جزئیات وصایای سوره انعام و تشکیل امت">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2981797" rel="external">مگیران</a></div></article><article id="paper-magiran-2916262" data-publication-type="journal"><span class="alias" id="paper-magiran-2916262-c4eb6b"></span><span class="tag">مطالعات حکمرانی اسلامی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2916262.html">واکاوی رویکرد حکومت اسلامی به کثرت‌گرایی فرهنگی و زبانی در پرتو اصل قرآنی تعارف و احترام به تنوعات بشری به مثابه آیات الهی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">مفهوم «تعارف» و تعبیر قرآن از گوناگونی زبان‌ها به عنوان نشانه الهی، چه دلالتی برای رفتار حکومت با گروه‌های فرهنگی دارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>تعبیر «اختلاف ألسنتکم» در آیه ۲۲ روم را در کنار «لتعارفوا» در آیه ۱۳ حجرات بخوانید. این مقایسه راهی برای پیگیری نسبت میان توصیف تنوع و وظیفه حکومت در برابر آن است.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۲، صص ۱۳۹–۱۶۴</p>
-<div class="actions"><a class="read" data-search="تنوع زبانی و فرهنگی در قرآن مفهوم «تعارف» و تعبیر قرآن از گوناگونی زبان‌ها به عنوان نشانه الهی، چه دلالتی برای رفتار حکومت با گروه‌های فرهنگی دارد؟ جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/JISLAMICGO.2025.72557.1038" href="paper-magiran-2916262.html" aria-label="جزئیات تنوع زبانی و فرهنگی در قرآن">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2916262" rel="external">مگیران</a></div></article></div></section><section class="group t3" data-topic="3" id="subject-3"><h2>کلام و حدیث</h2><div class="focus"><p>دو مقاله دربارهٔ آیهٔ ۲۴ انفال، نسبت ارادهٔ خدا و اختیار انسان را بررسی می‌کنند. یکی بر تفسیر علامه طباطبایی تمرکز دارد و دیگری استدلال‌های طرفداران جبر و اختیار را می‌سنجد. در بحث چله‌نشینی، پرسش از اعتبار شواهد قرآنی و روایی است.</p>
+<div class="actions"><a class="read" data-search="تنوع زبانی و فرهنگی در قرآن جامعه و حکمرانی Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22081/JISLAMICGO.2025.72557.1038" href="paper-magiran-2916262.html" aria-label="جزئیات تنوع زبانی و فرهنگی در قرآن">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2916262" rel="external">مگیران</a></div></article></div></section><section class="group t3" data-topic="3" id="subject-3"><h2>کلام و حدیث</h2><div class="focus"><p>دو مقاله دربارهٔ آیهٔ ۲۴ انفال، نسبت ارادهٔ خدا و اختیار انسان را بررسی می‌کنند. یکی بر تفسیر علامه طباطبایی تمرکز دارد و دیگری استدلال‌های طرفداران جبر و اختیار را می‌سنجد. در بحث چله‌نشینی، پرسش از اعتبار شواهد قرآنی و روایی است.</p>
     <div class="examples"><strong>نمونهٔ مقاله‌ها</strong><a href="paper-magiran-2208972.html">آیه حیلولت در تفسیر علامه طباطبایی</a><a href="paper-magiran-3048131.html">اختیار انسان در آیه ۲۴ انفال</a><a href="paper-754c58bdff.html">مستندات دینی چله‌نشینی</a></div></div><div class="grid"><article id="paper-abraham-monotheism" data-publication-type="journal"><span class="tag">پژوهش‌نامه معارف کلامی تفسیری</span>
 <h3 lang="fa" dir="auto"><a href="paper-abraham-monotheism.html">الگوی ابراهیمیِ گذار از شرک به توحید در آیات ۷۴–۷۹ سوره انعام: تحلیل جامع ابعاد روایی، کلامی و عرفانی یک استدلال معرفت‌شناختی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">در داستان افول ستارگان، ماه و خورشید، نسبت میان مشاهده و استدلال در رسیدن به توحید چگونه تفسیر می‌شود؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در هر مرحله از استدلال ابراهیم، به نسبت میان مشاهده، افول و نتیجه‌گیری او دقت کنید. سپس توضیح مفسران درباره مخاطب این گفت‌وگو را با هم مقایسه کنید.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۱، شمارهٔ ۲، صص ۱۱۳–۱۳۲</p>
-<div class="actions"><a class="read" data-search="استدلال ابراهیم در سوره انعام در داستان افول ستارگان، ماه و خورشید، نسبت میان مشاهده و استدلال در رسیدن به توحید چگونه تفسیر می‌شود؟ کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-abraham-monotheism.html" aria-label="جزئیات استدلال ابراهیم در سوره انعام">مشاهده و استناد ←</a><a href="https://www.pmkt.ir/article_243972_bc5931030a8eaec3502b4cbcec7a19c5.pdf" rel="external">فایل نشریه (PDF)</a></div></article><article id="paper-7c60620d7b" data-publication-type="journal"><span class="tag">فرهنگ و سیره اهل بیت (علیهم السلام)</span>
+<div class="actions"><a class="read" data-search="استدلال ابراهیم در سوره انعام کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-abraham-monotheism.html" aria-label="جزئیات استدلال ابراهیم در سوره انعام">مشاهده و استناد ←</a><a href="https://www.pmkt.ir/article_243972_bc5931030a8eaec3502b4cbcec7a19c5.pdf" rel="external">فایل نشریه (PDF)</a></div></article><article id="paper-7c60620d7b" data-publication-type="journal"><span class="tag">فرهنگ و سیره اهل بیت (علیهم السلام)</span>
 <h3 lang="fa" dir="auto"><a href="paper-7c60620d7b.html">تبیین دلالت آیه «وَ مَا یُعَمَّرُ مِنْ مُعَمَّرٍ...» بر امکان طول عمر انسان با تأکید بر ابعاد کلامی حیات امام مهدی (عج)</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">آیه مربوط به کاستن یا افزودن عمر تا چه اندازه می‌تواند در بحث کلامی امکان حیات طولانی امام مهدی (عج) به کار آید؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>اثبات امکان طول عمر یک بحث است و شناسایی مصداق تاریخی آن بحثی دیگر. هنگام ارزیابی استناد به آیه ۱۱ فاطر، مشخص کنید هر دلیل تا کدام مرحله پیش می‌رود.</span></p>
 <p class="meta">۱۴۰۳، دورهٔ ۳، شمارهٔ ۴، صص ۹–۲۹</p>
-<div class="actions"><a class="read" data-search="طول عمر و حیات امام مهدی آیه مربوط به کاستن یا افزودن عمر تا چه اندازه می‌تواند در بحث کلامی امکان حیات طولانی امام مهدی (عج) به کار آید؟ کلام و حدیث Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-7c60620d7b.html" aria-label="جزئیات طول عمر و حیات امام مهدی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2932683" rel="external">مگیران</a></div></article><article id="paper-magiran-3048131" data-publication-type="journal"><span class="tag">پژوهش‌های نوین در مطالعات علوم انسانی اسلامی</span>
+<div class="actions"><a class="read" data-search="طول عمر و حیات امام مهدی کلام و حدیث Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-7c60620d7b.html" aria-label="جزئیات طول عمر و حیات امام مهدی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2932683" rel="external">مگیران</a></div></article><article id="paper-magiran-3048131" data-publication-type="journal"><span class="tag">پژوهش‌های نوین در مطالعات علوم انسانی اسلامی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-3048131.html">نقد تفاسیر جبری و اختیاری آیه ۲۴ سوره انفال: تبیین ارتباط انسان با خدا در متون تفسیری</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، مجید مجیدی</p>
 <p class="paper-question">طرفداران جبر و اختیار چگونه یک تعبیر قرآنی درباره رابطه خداوند و قلب انسان را به سود دو موضع متفاوت می‌خوانند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>آیه ۲۴ انفال هم از اجابت دعوت سخن می‌گوید و هم از حائل شدن خدا میان انسان و دلش. انسجام توضیح هر مفسر درباره این دو بخش را در کنار یکدیگر بسنجید.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۷</p>
-<div class="actions"><a class="read" data-search="اختیار انسان در آیه ۲۴ انفال طرفداران جبر و اختیار چگونه یک تعبیر قرآنی درباره رابطه خداوند و قلب انسان را به سود دو موضع متفاوت می‌خوانند؟ کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-3048131.html" aria-label="جزئیات اختیار انسان در آیه ۲۴ انفال">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3048131" rel="external">مگیران</a></div></article><article id="paper-754c58bdff" data-publication-type="journal"><span class="tag">مجله پژوهش‌نامه کلام جامعه المصطفی(ص)</span>
+<div class="actions"><a class="read" data-search="اختیار انسان در آیه ۲۴ انفال کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-3048131.html" aria-label="جزئیات اختیار انسان در آیه ۲۴ انفال">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3048131" rel="external">مگیران</a></div></article><article id="paper-754c58bdff" data-publication-type="journal"><span class="tag">مجله پژوهش‌نامه کلام جامعه المصطفی(ص)</span>
 <h3 lang="fa" dir="auto"><a href="paper-754c58bdff.html">نقد مستندات قرآنی و روایی چله نشینی</a></h3><p class="authors">عباس اسماعیلی‌زاده، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">آیا هر اشاره به عدد چهل در قرآن و حدیث می‌تواند دلیلی بر اعتبار آیین چله‌نشینی باشد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>برای سنجش هر شاهد، ابتدا زمینه رخداد چهل‌روزه را تعیین کنید. پس از آن، دلالت گزارش بر تکرارپذیری عمل و امکان توصیه عمومی آن را جداگانه بسنجید.</span></p>
 <p class="meta">۱۳۹۶</p>
-<div class="actions"><a class="read" data-search="مستندات دینی چله‌نشینی آیا هر اشاره به عدد چهل در قرآن و حدیث می‌تواند دلیلی بر اعتبار آیین چله‌نشینی باشد؟ کلام و حدیث Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-754c58bdff.html" aria-label="جزئیات مستندات دینی چله‌نشینی">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/499296" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-magiran-2208972" data-publication-type="journal"><span class="tag">نشریه الاهیات قرآنی</span>
+<div class="actions"><a class="read" data-search="مستندات دینی چله‌نشینی کلام و حدیث Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-754c58bdff.html" aria-label="جزئیات مستندات دینی چله‌نشینی">مشاهده و استناد ←</a><a href="https://ensani.ir/fa/article/499296" rel="external">پرتال علوم انسانی</a></div></article><article id="paper-magiran-2208972" data-publication-type="journal"><span class="tag">نشریه الاهیات قرآنی</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2208972.html">نقد و بررسی دلالت های آیه حیلولت با تاکید بر آراء علامه طباطبایی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">در تفسیر علامه طباطبایی، حائل شدن خداوند میان انسان و قلب او چه معنایی برای رابطه انسان با اراده الهی دارد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>عبارت مربوط به قلب را در پیوند با دعوت آغاز آیه به اجابت خدا و پیامبر بخوانید. این پیوند راهی برای سنجش نسبت تفسیر حیلولت با مسئولیت انسان فراهم می‌کند.</span></p>
 <p class="meta">۱۳۹۵، شمارهٔ ۶، صص ۷۵–۸۷</p>
-<div class="actions"><a class="read" data-search="آیه حیلولت در تفسیر علامه طباطبایی در تفسیر علامه طباطبایی، حائل شدن خداوند میان انسان و قلب او چه معنایی برای رابطه انسان با اراده الهی دارد؟ کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2208972.html" aria-label="جزئیات آیه حیلولت در تفسیر علامه طباطبایی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2208972" rel="external">مگیران</a></div></article></div></section><section class="group t5" data-topic="5" id="subject-5"><h2>اخلاق و تربیت</h2><div class="focus"><p>پژوهشگر تا کجا می‌تواند داوری علمی را به هوش مصنوعی بسپارد؟ در مقاله‌های دیگر، آداب پرسشگری، مقایسهٔ خود با دیگران و نسبت بیم و آرامش در یاد خدا بررسی می‌شود.</p>
+<div class="actions"><a class="read" data-search="آیه حیلولت در تفسیر علامه طباطبایی کلام و حدیث Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2208972.html" aria-label="جزئیات آیه حیلولت در تفسیر علامه طباطبایی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2208972" rel="external">مگیران</a></div></article></div></section><section class="group t5" data-topic="5" id="subject-5"><h2>اخلاق و تربیت</h2><div class="focus"><p>پژوهشگر تا کجا می‌تواند داوری علمی را به هوش مصنوعی بسپارد؟ در مقاله‌های دیگر، آداب پرسشگری، مقایسهٔ خود با دیگران و نسبت بیم و آرامش در یاد خدا بررسی می‌شود.</p>
     <div class="examples"><strong>نمونهٔ مقاله‌ها</strong><a href="paper-noormags-2873062.html">اخلاق پژوهش و هوش مصنوعی</a><a href="paper-magiran-2876754.html">اخلاق پرسشگری در آیه ۱۰۱ مائده</a><a href="paper-54ad442345.html">دلبستگی به دنیا و تربیت قرآنی</a><a href="paper-d94ca43107.html">خوف و آرامش در یاد خدا</a></div></div><div class="grid"><article id="paper-noormags-2873062" data-publication-type="journal"><span class="tag">علوم اسلامی و انسانی دیجیتال</span>
 <h3 lang="fa" dir="auto"><a href="paper-noormags-2873062.html">اخلاق و چالش‌های استفاده از هوش مصنوعی در مطالعات علوم اسلامی و انسانی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">در پژوهش‌های علوم انسانی و اسلامی، مرز میان کمک گرفتن از هوش مصنوعی و واگذاری داوری علمی به آن کجاست؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>یک ارجاع پیشنهادی ابزار هوشمند را تا متن اصلی دنبال کنید. این تمرین، مسئولیت پژوهشگر را در تشخیص منبع معتبر، صحت نقل و انتساب یک دیدگاه روشن می‌کند.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۲، صص ۷–۵۰</p>
-<div class="actions"><a class="read" data-search="اخلاق پژوهش و هوش مصنوعی در پژوهش‌های علوم انسانی و اسلامی، مرز میان کمک گرفتن از هوش مصنوعی و واگذاری داوری علمی به آن کجاست؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-2873062.html" aria-label="جزئیات اخلاق پژوهش و هوش مصنوعی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2984438" rel="external">مگیران</a></div></article><article id="paper-magiran-2935002" data-publication-type="journal"><span class="tag">مشکوة</span>
+<div class="actions"><a class="read" data-search="اخلاق پژوهش و هوش مصنوعی اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-noormags-2873062.html" aria-label="جزئیات اخلاق پژوهش و هوش مصنوعی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2984438" rel="external">مگیران</a></div></article><article id="paper-magiran-2935002" data-publication-type="journal"><span class="tag">مشکوة</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2935002.html">تبارشناسی یک متناقض نما؛ تحلیل حرص بر حیات به مثابه مکانیزم دفاعی در برابر معرفت</a></h3><p class="authors"><a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، <a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a></p>
 <p class="paper-question">در چه شرایطی دلبستگی شدید به زندگی می‌تواند واکنشی به آگاهی از واقعیتی ناخوشایند باشد؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در این خوانش، آرزوی زندگی طولانی می‌تواند راهی برای دوری از اضطرابِ آگاهی به پیامد عمل باشد. ادامه آیه ۹۶ بقره را با تمرکز بر این نکته بخوانید که افزایش عمر چه چیزی را تغییر نمی‌دهد.</span></p>
 <p class="meta">۱۴۰۴، پیاپی ۱۶۷، صص ۵۵–۶۹</p>
-<div class="actions"><a class="read" data-search="حرص بر زندگی و مواجهه با معرفت در چه شرایطی دلبستگی شدید به زندگی می‌تواند واکنشی به آگاهی از واقعیتی ناخوشایند باشد؟ اخلاق و تربیت Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-2935002.html" aria-label="جزئیات حرص بر زندگی و مواجهه با معرفت">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2935002" rel="external">مگیران</a></div></article><article id="paper-43df455781" data-publication-type="journal"><span class="alias" id="paper-fc323bdfd7"></span><span class="tag">تربیت اسلامی</span>
+<div class="actions"><a class="read" data-search="حرص بر زندگی و مواجهه با معرفت اخلاق و تربیت Meisam Shoaib Reza Mollazadeh Yamchi" href="paper-magiran-2935002.html" aria-label="جزئیات حرص بر زندگی و مواجهه با معرفت">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2935002" rel="external">مگیران</a></div></article><article id="paper-43df455781" data-publication-type="journal"><span class="alias" id="paper-fc323bdfd7"></span><span class="tag">تربیت اسلامی</span>
 <h3 lang="fa" dir="auto"><a href="paper-43df455781.html">تحلیل فرآیند ارتقای منتظران از سطح مهدی‌باوری به مرتبه مهدی‌یاوری بر اساس الگوی رضوی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">در سیره و آموزه‌های امام رضا (ع) چه پیوندی میان باور به ظهور و مسئولیت عملی منتظر برقرار است؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>تفاوت باور و یاری را در یک موقعیت تربیتی بسنجید. اگر یادگیرنده به ظهور باور دارد، کدام رفتار قابل مشاهده می‌تواند از آمادگی او برای یاری حکایت کند؟</span></p>
 <p class="meta">۱۴۰۵، شمارهٔ ۵۵، صص ۱۰۵–۱۳۱</p>
-<div class="actions"><a class="read" data-search="مهدی‌باوری و تربیت منتظران در سیره و آموزه‌های امام رضا (ع) چه پیوندی میان باور به ظهور و مسئولیت عملی منتظر برقرار است؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-43df455781.html" aria-label="جزئیات مهدی‌باوری و تربیت منتظران">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3000537" rel="external">مگیران</a></div></article><article id="paper-54ad442345" data-publication-type="journal"><span class="tag">معارج</span>
+<div class="actions"><a class="read" data-search="مهدی‌باوری و تربیت منتظران اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-43df455781.html" aria-label="جزئیات مهدی‌باوری و تربیت منتظران">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/3000537" rel="external">مگیران</a></div></article><article id="paper-54ad442345" data-publication-type="journal"><span class="tag">معارج</span>
 <h3 lang="fa" dir="auto"><a href="paper-54ad442345.html">چالش دلبستگی به دنیا و راهکار تربیت قرآنی با تأکید بر مفهوم «مدّ العینین» و «رزق ربّانی»</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">نهی از چشم دوختن به داشته‌های دیگران در کنار یادآوری رزق پروردگار چه شیوه‌ای برای مهار مقایسه اجتماعی پیشنهاد می‌کند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در خوانش تربیتی مقاله، مهار نگاه حسرت‌آمیز یک گام پیشگیرانه است. توجه به روزی پروردگار، بخش دیگری از بحث را درباره معیار ارزش‌گذاری داشته‌ها شکل می‌دهد.</span></p>
 <p class="meta">۱۴۰۴، دورهٔ ۵، شمارهٔ ۱، صص ۷۹–۱۰۰</p>
-<div class="actions"><a class="read" data-search="دلبستگی به دنیا و تربیت قرآنی نهی از چشم دوختن به داشته‌های دیگران در کنار یادآوری رزق پروردگار چه شیوه‌ای برای مهار مقایسه اجتماعی پیشنهاد می‌کند؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-54ad442345.html" aria-label="جزئیات دلبستگی به دنیا و تربیت قرآنی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2918046" rel="external">مگیران</a></div></article><article id="paper-magiran-2876754" data-publication-type="journal"><span class="tag">فصلنامه مشکاة</span>
+<div class="actions"><a class="read" data-search="دلبستگی به دنیا و تربیت قرآنی اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-54ad442345.html" aria-label="جزئیات دلبستگی به دنیا و تربیت قرآنی">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2918046" rel="external">مگیران</a></div></article><article id="paper-magiran-2876754" data-publication-type="journal"><span class="tag">فصلنامه مشکاة</span>
 <h3 lang="fa" dir="auto"><a href="paper-magiran-2876754.html">حکمت نهی از پرسش‌های بی‌مورد در قرآن: تحلیل اخلاقی، اجتماعی و فقهی آیه ۱۰۱ سوره مائده</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a>، عباس اسماعیلی‌زاده</p>
 <p class="paper-question">چه چیزی یک پرسش را ناموجه می‌کند و پیامدهای فردی و اجتماعی پرسیدن چگونه بر فهم نهی آیه اثر می‌گذارند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در آیه ۱۰۱ مائده، پیامد آشکار شدن پاسخ برای پرسشگر مطرح است. این قید به خواننده کمک می‌کند دامنه نهی را در نسبت با ارزش دانستن و مسئولیت پرسشگری بررسی کند.</span></p>
 <p class="meta">۱۴۰۳</p>
-<div class="actions"><a class="read" data-search="اخلاق پرسشگری در آیه ۱۰۱ مائده چه چیزی یک پرسش را ناموجه می‌کند و پیامدهای فردی و اجتماعی پرسیدن چگونه بر فهم نهی آیه اثر می‌گذارند؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2876754.html" aria-label="جزئیات اخلاق پرسشگری در آیه ۱۰۱ مائده">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2876754" rel="external">مگیران</a></div></article><article id="paper-12d75ec7cd" data-publication-type="journal"><span class="tag">دوفصلنامه دین و دنیای معاصر</span>
+<div class="actions"><a class="read" data-search="اخلاق پرسشگری در آیه ۱۰۱ مائده اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-magiran-2876754.html" aria-label="جزئیات اخلاق پرسشگری در آیه ۱۰۱ مائده">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2876754" rel="external">مگیران</a></div></article><article id="paper-12d75ec7cd" data-publication-type="journal"><span class="tag">دوفصلنامه دین و دنیای معاصر</span>
 <h3 lang="fa" dir="auto"><a href="paper-12d75ec7cd.html">قرائت تمدنی از وصایای عشر در مواجهه با فروپاشی نهادهای اخلاقی در جوامع مدرن</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">خوانش اجتماعی وصایای سوره انعام کدام پیوندها را میان مسئولیت شخصی و دوام نهادهای اخلاقی برجسته می‌کند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>در خوانش وصایای سوره انعام، هر فرمان را به یک رابطه اجتماعی پیوند دهید. وظیفه در برابر والدین، یتیم و طرف معامله نمونه‌هایی برای ارزیابی استدلال تمدنی مقاله‌اند.</span></p>
 <p class="meta">۱۴۰۳، شمارهٔ ۲</p>
-<div class="actions"><a class="read" data-search="وصایای دهگانه و نهادهای اخلاقی خوانش اجتماعی وصایای سوره انعام کدام پیوندها را میان مسئولیت شخصی و دوام نهادهای اخلاقی برجسته می‌کند؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22096/rc.2025.2057340.1250" href="paper-12d75ec7cd.html" aria-label="جزئیات وصایای دهگانه و نهادهای اخلاقی">مشاهده و استناد ←</a><a href="https://doi.org/10.22096/rc.2025.2057340.1250" rel="external">شناسه DOI</a></div></article><article id="paper-d94ca43107" data-publication-type="journal"><span class="tag">پژوهش‌های دینی</span>
+<div class="actions"><a class="read" data-search="وصایای دهگانه و نهادهای اخلاقی اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib https://doi.org/10.22096/rc.2025.2057340.1250" href="paper-12d75ec7cd.html" aria-label="جزئیات وصایای دهگانه و نهادهای اخلاقی">مشاهده و استناد ←</a><a href="https://doi.org/10.22096/rc.2025.2057340.1250" rel="external">شناسه DOI</a></div></article><article id="paper-d94ca43107" data-publication-type="journal"><span class="tag">پژوهش‌های دینی</span>
 <h3 lang="fa" dir="auto"><a href="paper-d94ca43107.html">همگرایی و واگرایی خوف و طمأنینه در مواجهه با ذکر الهی</a></h3><p class="authors"><a href="reza-mollazadeh-yamchi.html" data-person="1">رضا ملازاده یامچی</a>، <a href="meisam-shoaib.html" data-person="0">میثم شعیب</a></p>
 <p class="paper-question">قرآن در یک جا از لرزش دل مؤمن و در جایی دیگر از آرامش قلب سخن می‌گوید. این دو تجربه چه نسبتی با هم دارند؟</p>
+<p class="note-match" hidden><strong>از راهنمای مطالعه</strong> <span>آیه ۲ انفال و آیه ۲۸ رعد را در کنار یکدیگر بخوانید. موضوع ترس، منشأ آرامش و موقعیتی که یاد خدا در آن رخ می‌دهد، سه راه برای مقایسه این دو تجربه‌اند.</span></p>
 <p class="meta">۱۴۰۴، شمارهٔ ۵۰، صص ۱۷۷–۱۹۹</p>
-<div class="actions"><a class="read" data-search="خوف و آرامش در یاد خدا قرآن در یک جا از لرزش دل مؤمن و در جایی دیگر از آرامش قلب سخن می‌گوید. این دو تجربه چه نسبتی با هم دارند؟ اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-d94ca43107.html" aria-label="جزئیات خوف و آرامش در یاد خدا">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2935730" rel="external">مگیران</a></div></article></div></section></section><!-- publications:end --><nav class="actions end-nav" aria-label="دیگر مقاله‌ها"><a href="publications.html">همهٔ مقالات نویسا</a><a href="reza-mollazadeh-yamchi.html">مقالات رضا ملازاده یامچی</a></nav>
+<div class="actions"><a class="read" data-search="خوف و آرامش در یاد خدا اخلاق و تربیت Reza Mollazadeh Yamchi Meisam Shoaib" href="paper-d94ca43107.html" aria-label="جزئیات خوف و آرامش در یاد خدا">مشاهده و استناد ←</a><a href="https://www.magiran.com/paper/2935730" rel="external">مگیران</a></div></article></div></section></section><!-- publications:end --><nav class="actions end-nav" aria-label="دیگر مقاله‌ها"><a href="publications.html">همهٔ مقالات نویسا</a><a href="reza-mollazadeh-yamchi.html">مقالات رضا ملازاده یامچی</a></nav>
 </main><footer><div class="wrap bar"><a href="/">نویسا پژوهش</a><nav class="row" aria-label="ارتباط با نویسا"><a href="/#contact">ارتباط با ما</a><a href="https://t.me/Minimal_110">تلگرام</a><a href="https://eitaa.com/Minimal_110">ایتا</a><a href="#main">بالای صفحه ↑</a></nav></div></footer>
 <script>'use strict';
 (() => {
- const byId = id => document.getElementById(id);
- const copy = byId('copy');
- if (copy) {
-   copy.hidden = false;
-   copy.onclick = async () => {
-     const target = byId('citation');
-     try {
-       await navigator.clipboard.writeText(target.innerText);
-       byId('notice').textContent = 'استناد کپی شد.';
-     } catch {
-       const range = document.createRange();
-       range.selectNodeContents(target);
-       getSelection().removeAllRanges();
-       getSelection().addRange(range);
-       byId('notice').textContent = 'متن انتخاب شد. از گزینهٔ کپی مرورگر استفاده کنید.';
-     }
-   };
-   return;
- }
- const q = byId('paper-q'), author = byId('author');
- const all = selector => [...document.querySelectorAll(selector)];
- const groups = all('.group'), topics = all('.topics button');
- const fa = n => n.toLocaleString('fa-IR');
- function norm(v){
-   return v.toLowerCase().normalize('NFKD').replace(/[ىئي]/g,'ی').replace(/ك/g,'ک')
-    .replace(/[ةۀ]/g,'ه').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16))
-    .replace(/[^\p{Letter}\p{Number}]/gu,'');
- }
- const cards = all('[data-publication-type]').map(node => ({
-   node, topic:node.closest('.group').dataset.topic,
-   people:[...node.querySelectorAll('.authors a')].map(a=>a.dataset.person),
-   text:norm(node.textContent+' '+node.querySelector('.read').dataset.search)
- }));
- let topic = 'all';
+ const byId=id=>document.getElementById(id);
+ const all=sel=>[...document.querySelectorAll(sel)];
+ const root=byId('papers'), q=byId('paper-q'), author=byId('author');
+ const tabs=all('#topics button'), groups=all('.group');
+ const fa=n=>n.toLocaleString('fa-IR');
+ const norm=v=>v.toLowerCase().normalize('NFKD').replace(/[ىئي]/g,'ی').replace(/ك/g,'ک')
+   .replace(/[ةۀ]/g,'ه').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16))
+   .replace(/[^\p{Letter}\p{Number}]/gu,'');
+ const names=JSON.parse(root.dataset.names);
+ const byName=new Map(names.flatMap(([slug,...aliases],i)=>aliases.map(s=>[norm(s),String(i)])));
+ const paths=names.map(row=>row[0]);
+ const cards=all('[data-publication-type]').map(node=>{
+   const note=node.querySelector('.note-match');
+   const people=[...node.querySelectorAll('.authors a')].map(a=>a.dataset.person);
+   const text=norm([...node.querySelectorAll('.tag,h3,.authors,.paper-question,.meta')].map(n=>n.textContent).join(' ')+
+       ' '+node.querySelector('.read').dataset.search);
+   return {node,topic:node.closest('.group').dataset.topic,people,text,note,reading:norm(note.querySelector('span').textContent)};
+ });
+ let topic='all';
  function filter(){
-   const words = q.value.split(/\s+/).map(norm).filter(Boolean);
-   const who = author.value;
-   let count = 0;
-   const sums = {all:0};
+   let input=q.value.trim();
+   const suffix=input.replace(/^(?:مقالات(?:\s+الباحث)?|مقاله‌های|آثار|اثار|مؤلفات|articles by|papers by)\s+/iu,'');
+   if(suffix!==input&&[...byName.keys()].some(key=>norm(suffix).startsWith(key)))input=suffix;
+   const person=byName.get(norm(input));
+   const words=person===undefined?input.split(/\s+/).map(norm).filter(Boolean):[];
+   const who=author.value;
+   const focus=who==='all'?(person??root.dataset.owner):who;
+   let count=0;
+   const sums={all:0};
    for(const item of cards){
-     const ok = (who==='all'||(who==='both'?item.people.length===2:item.people.includes(who))) && words.every(w=>item.text.includes(w));
+     const ok=(who==='all'||(who==='both'?item.people.length===2:item.people.includes(who)))&&
+       (person===undefined||item.people.includes(person))&&
+       words.every(w=>item.text.includes(w)||item.reading.includes(w));
      if(ok){sums.all++;sums[item.topic]=(sums[item.topic]||0)+1}
-     item.node.hidden = !ok || (topic!=='all' && topic!==item.topic);
+     item.node.hidden=!ok||(topic!=='all'&&topic!==item.topic);
+     item.note.hidden=item.node.hidden||words.every(w=>item.text.includes(w));
      if(!item.node.hidden)count++;
    }
-   for(const b of topics){
+   for(const b of tabs){
      b.setAttribute('aria-pressed',String(topic===b.dataset.topic));
      b.querySelector('small').textContent=fa(sums[b.dataset.topic]||0);
    }
    for(const g of groups)g.hidden=!g.querySelector('article:not([hidden])');
+   // Only show curated examples when the author's whole group is in scope.
+   for(const g of all('.focus,.active-bio')){
+     g.hidden=!count||words.length>0||(g.dataset.for??root.dataset.owner)!==focus;
+   }
    byId('empty').hidden=!!count;
    byId('paper-count').textContent=fa(count)+' مقاله از '+fa(cards.length);
  }
- function reset(){q.value='';author.value='all';topic='all';filter()}
- for(const b of topics)b.onclick=()=>{topic=b.dataset.topic;filter()};
- for(const el of all('[data-reset]'))el.onclick=()=>{reset();q.focus()};
- q.addEventListener('input',filter);
- author.onchange=filter;
- function reveal(){
-   const id=location.hash.slice(1),target=byId(id);
-   if(target && id.startsWith('paper-') && target.closest('article')){
-     reset();target.closest('article').scrollIntoView();
+ function reset(){q.value='';author.value='all';topic='all'}
+ // The fragment survives refresh, copy and back navigation without sending a search to the server.
+ function reflect(){
+   filter();
+   const params=new URLSearchParams();
+   const who=author.value;
+   if(who!=='all')params.set('author',paths[who]||who);
+   if(topic!=='all')params.set('topic',topic);
+   if(q.value.trim())params.set('q',q.value.trim());
+   const route=who==='both'&&topic==='all'&&!params.has('q')?'shared':
+     who==='all'&&topic!=='all'&&!params.has('q')?'subject-'+topic:
+     'papers'+(params.toString()?'?'+params:'');
+   if(location.hash!=='#'+route)history.replaceState(history.state,'','#'+route);
+ }
+ function route(){
+   const hash=location.hash.slice(1), target=byId(hash);
+   if(target&&hash.startsWith('paper-')&&target.closest('article')){
+     reset();filter();target.closest('article').scrollIntoView();return;
+   }
+   if(hash==='shared'||hash==='papers'||hash.startsWith('papers?')||/^subject-[1-5]$/.test(hash)){
+     reset();
+     const params=new URLSearchParams(hash.split('?')[1]||'');
+     const key=hash==='shared'?'both':params.get('author');
+     const pick=key==='both'?'both':String(paths.indexOf(key));
+     if([...author.options].some(o=>o.value===pick))author.value=pick;
+     const t=hash.startsWith('subject-')?hash.slice(8):params.get('topic');
+     const button=tabs.find(b=>b.dataset.topic===t);
+     if(button)topic=t;
+     q.value=params.get('q')||'';
+     filter();root.scrollIntoView({block:'start'});
+     (button||(hash==='shared'?author:root)).focus({preventScroll:true});
+   }else{
+     reset();filter();
    }
  }
- byId('filters').hidden=false;
- byId('topics').hidden=false;
- window.addEventListener('hashchange',reveal);
- window.addEventListener('pageshow',filter);
- filter();reveal();
-})();
-
-(() => {
-  const find = id => document.getElementById(id);
-  const paperList = find('papers'), selector = find('author'), query = find('paper-q');
-  const tabs = [...find('topics').querySelectorAll('button')];
-  const guides = [...paperList.querySelectorAll('.focus')];
-  // Show only the general introduction when all of its suggested papers belong to the current view.
-  function sync() {
-    for (const guide of guides) guide.hidden = !!query.value.trim() || selector.value !== 'all';
-  }
-  function reflect() {
-    sync();
-    const chosen = tabs.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.topic;
-    const route = query.value.trim() || !['all','both'].includes(selector.value) ? 'papers'
-      : selector.value==='both' ? (chosen==='all'?'shared':'papers')
-      : chosen==='all' ? 'papers' : 'subject-'+chosen;
-    if(location.hash!=='#'+route) history.replaceState(history.state,'','#'+route);
-  }
-  let navigating = false;
-  function route(){
-    const hash=location.hash.slice(1);
-    const button=tabs.find(b=>hash==='subject-'+b.dataset.topic);
-    if (hash==='shared' || button || hash==='papers'){
-      navigating=true;
-      find('paper-clear').click();
-      if(button) button.click();
-      if(hash==='shared'){
-        selector.value='both';
-        selector.dispatchEvent(new Event('change'));
-      }
-      navigating=false;
-      paperList.scrollIntoView({block:'start'});
-      (button || (hash==='shared' ? selector : query)).focus({preventScroll:true});
-    }
-    sync();
-  }
-  const onChange = () => { if(!navigating) reflect(); };
-  tabs.forEach(b=>b.addEventListener('click',onChange));
-  query.addEventListener('input',onChange);
-  selector.addEventListener('change',onChange);
-  paperList.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',onChange));
-  // A repeat click on the active jump does not emit hashchange.
-  document.querySelectorAll('.researcher .jump,.researcher .joint').forEach(a=>a.addEventListener('click',evt=>{
-    if(!evt.ctrlKey&&!evt.metaKey&&!evt.shiftKey&&!evt.altKey&&a.hash===location.hash){
-      evt.preventDefault();route();
-    }
-  }));
-  addEventListener('hashchange',route);
-  addEventListener('pageshow',sync);
-  route();
+ for(const b of tabs)b.onclick=()=>{topic=b.dataset.topic;reflect()};
+ for(const b of all('[data-reset]'))b.onclick=()=>{reset();reflect();q.focus()};
+ q.addEventListener('input',reflect);
+ author.onchange=reflect;
+ all('a.jump,a.joint').forEach(a=>a.addEventListener('click',evt=>{
+   if(!evt.ctrlKey&&!evt.metaKey&&!evt.shiftKey&&!evt.altKey&&a.hash&&a.hash===location.hash){
+     evt.preventDefault();route();
+   }
+ }));
+ byId('filters').hidden=false;byId('topics').hidden=false;
+ window.addEventListener('hashchange',route);
+ window.addEventListener('pageshow',event=>{if(!event.persisted)filter()});
+ route();
 })();
 </script></body></html>

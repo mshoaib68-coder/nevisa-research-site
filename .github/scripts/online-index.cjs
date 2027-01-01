@@ -21,11 +21,11 @@ const targets=new Set(),pairs=new Set();
 const dest=b=>specific[b.key]||hosts[b.key[0]][2]+b.key.slice(1)+hosts[b.key[0]][3];
 const clean=s=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[آإأ]/g,'ا').replace(/[^\p{L}\p{N}]/gu,'');
 for(const b of books){
- assert.ok(/^[esfgul][1-9]\d{0,7}$/.test(b.key)&&Object.hasOwn(categories,b.subject));
+ assert.ok(/^[esfgulx][1-9]\d{0,7}$/.test(b.key)&&Object.hasOwn(categories,b.subject));
  const id=b.key[0];
- if(id==='u'||id==='l'){
+ if(id==='u'||id==='l'||id==='x'){
    const u=new URL(dest(b));
-   assert.ok(u.protocol==='https:'&&u.hostname===(id==='u'?'www.unicef.org':'mehdigoudarzi.com')&&!u.username&&!u.password);
+   assert.ok(u.protocol==='https:'&&u.hostname===({u:'www.unicef.org',l:'mehdigoudarzi.com',x:'www.ekhtebar.ir'})[id]&&!u.username&&!u.password&&specific[b.key]&&!u.search&&!u.hash&&u.pathname.length>1);
  }else assert.equal(hosts[id][2],id==='g'?'https://www.gutenberg.org/ebooks/':urls[id]);
  assert.equal(hosts[id][3],id==='f'?'/':'');
  for(const text of [b.title,b.author,b.keywords])assert.ok(typeof text==='string'&&!/[<>\n]|https?:|t\.me\/|\.pdf\b/i.test(text));
@@ -40,7 +40,17 @@ function update(html,pattern,content){
 function patchSearch(code){
  const citations=JSON.parse(fs.readFileSync(path.join(__dirname,'publications.json'),'utf8')).articles.map(a=>[a.title,a.slug,a.authors.join('، ')]);
  for(const [,slug] of citations)assert.ok(/^paper-[a-z0-9-]+$/.test(slug)&&fs.existsSync(path.join(__dirname,'../../'+slug+'.html')));
- const data={citations,hosts,categories,assets,specific,sizes,chapters,total,books:books.map(b=>[b.key,b.subject,b.title,b.author,b.keywords])};
+ const connections={};
+ const reviewed=JSON.parse(fs.readFileSync(path.join(__dirname,'article-resources.json'),'utf8'));
+ const slugs=new Set(citations.map(row=>row[1]));
+ for(const [slug,keys] of Object.entries(reviewed)){
+   assert(slugs.has(slug)&&new Set(keys).size===keys.length&&keys.length>0);
+   for(const key of keys){
+     assert(books.some(b=>b.key===key),'Missing reviewed book '+key);
+     (connections[key]??=[]).push(slug);
+   }
+ }
+ const data={citations,connections,hosts,categories,assets,specific,sizes,chapters,total,books:books.map(b=>[b.key,b.subject,b.title,b.author,b.keywords])};
  return update(code,/\/\* online-data:start \*\/[\s\S]*?\/\* online-data:end \*\//,'/* online-data:start */'+json(data)+'/* online-data:end */');
 }
 function home(html){

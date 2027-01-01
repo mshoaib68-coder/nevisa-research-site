@@ -5,7 +5,7 @@ const path=require('node:path');
 function syncJournalSearch(check){
   const fs=require('node:fs'), file=path.resolve(__dirname,'../../index.html');
   const data=JSON.parse(fs.readFileSync(path.join(__dirname,'publications.json'),'utf8'));
-  const {profiles,home}=JSON.parse(fs.readFileSync(path.join(__dirname,'author-profiles.json'),'utf8'));
+  const {profiles,home,topics}=JSON.parse(fs.readFileSync(path.join(__dirname,'author-profiles.json'),'utf8'));
   const titles={
     people:data.people.map((p,i)=>[p.name,p.file,p.alternateName.join('|'),
       profiles[i].topics.map(t=>[t.id,t.picks[0],data.articles.filter(a=>a.topic===t.id&&a.authors.includes(p.name)).length])]),
@@ -21,9 +21,18 @@ function syncJournalSearch(check){
     if(!pattern.test(next))throw Error('Missing homepage profile marker '+pattern);
     next=next.replace(pattern,replace);
   }
-  profiles.forEach(({card,ar},i)=>{
-    const intro=new RegExp('(<p id="teamBio'+(1-i)+'">[^<]*</p>)(?:<p class="team-focus"[^>]*>[^<]*</p>)?');
-    patch(intro,(_,role)=>role+'<p class="team-focus" data-fa="'+esc(card)+'" data-ar="'+esc(ar)+'">'+esc(card)+'</p>');
+  const version=filename=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../../',filename))).digest('hex').slice(0,12);
+  const versioned=file=>file+'?v='+version(file);
+  for(const [id,route] of [['homePapers','publications.html'],['homeMeisam',profiles[0].file],['homeReza',profiles[1].file]]){
+    patch(new RegExp('<a [^>]*id="'+id+'"[^>]*>'),tag=>tag.replace(/href="[^"]+"/,'href="'+versioned(route)+'"'));
+  }
+  profiles.forEach(({bio,ar,file},i)=>{
+    const localized=(fa,arabic)=>'data-fa="'+esc(fa)+'" data-ar="'+esc(arabic)+'">'+esc(fa);
+    const counts=titles.people[i][3], own=counts.reduce((n,t)=>n+t[2],0);
+    const target=versioned(file);
+    const intro=new RegExp('(<p id="teamBio'+(1-i)+'">[^<]*</p>)[\\s\\S]*?(?=<p class="profile-links">)');
+    const nav=counts.map(([k,,count])=>'<a href="'+target+'#subject-'+k+'" '+localized(topics[k][0]+' · '+count.toLocaleString('fa-IR'),topics[k][1]+' · '+count.toLocaleString('ar'))+'</a>').join('');
+    patch(intro,(_,role)=>role+'<p class="team-focus" '+localized(bio,ar)+'</p><nav class="team-subjects" aria-label="'+data.people[i].name+'">'+nav+'</nav><a class="team-all" href="'+target+'" '+localized('نمایه و هر '+own.toLocaleString('fa-IR')+' مقاله ←','الملف وجميع المقالات ('+own.toLocaleString('ar')+') ←')+'</a>');
   });
   patch(/(<script type="application\/ld\+json">)(\{"@context":"https:\/\/schema.org","@graph":[^<]+)<\/script>/,(_,head,raw)=>{
     const obj=JSON.parse(raw);
