@@ -137,6 +137,54 @@ const server=http.createServer((req,res)=>{
   await page.locator('.paper .authors a').first().click();
   assert.ok((await page.locator('h1').innerText()).includes('ملازاده'));
   await fits();
+  const directory=require('./author-profiles.json');
+  for(const [index,p] of journals.people.entries()){
+    const own=journals.articles.filter(a=>a.authors.includes(p.name));
+    const shared=own.filter(a=>journals.people.every(q=>a.authors.includes(q.name)));
+    const guide=directory.profiles[index];
+    await page.goto(origin+'/'+p.file);
+    assert.equal(await visiblePapers.count(),own.length);
+    assert.equal(await page.locator('.focus:visible').count(),5);
+    assert.equal(await page.locator('.paper-question').count(),own.length);
+    assert.equal(await page.locator('.researcher p').innerText(),guide.bio);
+    for(const t of guide.topics){
+      const example=page.locator('#subject-'+t.id+' .examples a');
+      assert.deepEqual(await example.evaluateAll(a=>a.map(x=>x.getAttribute('href'))),t.picks.map(k=>k+'.html'));
+    }
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:860});await fits();
+    }
+    await page.locator('.joint').click();
+    await page.waitForFunction(()=>document.getElementById('author').value==='both');
+    assert.equal(await visiblePapers.count(),shared.length);
+    assert.equal(await page.locator('.focus:visible').count(),0);
+    await page.locator('.researcher .jump').click();
+    await page.waitForFunction(()=>document.getElementById('author').value==='all');
+    assert.equal(await visiblePapers.count(),own.length);
+    for(const t of guide.topics){
+      await page.locator('#topics button[data-topic="'+t.id+'"]').click();
+      assert.equal(await visiblePapers.count(),own.filter(x=>x.topic===t.id).length);
+      assert.equal(new URL(page.url()).hash,'#subject-'+t.id);
+      assert.equal(await page.locator('.focus:visible').count(),1);
+    }
+    await page.reload();
+    assert.equal(await visiblePapers.count(),own.filter(x=>x.topic===guide.topics.at(-1).id).length);
+    await page.locator('#paper-clear').click();
+    await page.locator('#paper-q').fill('الصلاة الوسطى');
+    assert.equal(await visiblePapers.count(),2);
+    await page.locator('#paper-clear').click();
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(origin+'/');
+    for(const alias of [p.name,...p.alternateName]){
+     await page.locator('#homeFindInput').fill(alias);
+     await page.locator('#homeFindGo').click();
+     await page.locator('#foundItems a[href="'+p.file+'"]').waitFor();
+     const hits=page.locator('#foundItems a[href^="paper-"]');
+     assert.deepEqual((await hits.evaluateAll(rows=>rows.map(x=>x.getAttribute('href')))).slice(0,5),guide.topics.map(t=>t.picks[0]+'.html'));
+     await page.locator('#closeFound').click();
+    }
+  }
+  console.log('PROFILE_RESEARCH_BREADTH_AND_AUTHOR_QUERY_PASS');
   await page.goto(origin+'/publications.html#paper-magiran-3050977-e69721');
   assert.ok(await page.locator('#paper-magiran-3050977').evaluate(n=>n.getBoundingClientRect().top<innerHeight && n.getBoundingClientRect().bottom>0));
   await page.setViewportSize({width:320,height:690});
