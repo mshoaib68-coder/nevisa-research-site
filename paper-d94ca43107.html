@@ -26,6 +26,12 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
 @media(max-width:800px){.grid,.managers,.details,.further{grid-template-columns:minmax(0,1fr);gap:14px}.hero{padding:24px}.art{width:44%;left:-12%;opacity:.18}.hero p{font-size:.95rem}.bar{gap:3px 15px}.bar nav{gap:13px}.card,.panel,.grid article{padding:17px 18px}.tools{padding:12px}.finder{flex-basis:100%}.tools select{flex:1;min-width:0}.topics{gap:7px}.topics button{padding:5px 10px;font-size:.83rem;gap:5px}.profile-links{gap:3px 14px}.group{margin:18px 0 26px}.hero .latin{display:block;margin:3px 0}.grid h3{font-size:1.01rem}.question{font-size:1.05rem}.catalog{padding-top:20px}.guide{font-size:.94rem}}
 @media(max-width:520px){.bar{justify-content:center}.bar nav{width:100%;justify-content:space-around;gap:8px;font-size:.83rem}.bar{padding:5px 0}.hero{padding:20px;border-radius:18px}.hero p{line-height:1.9}.brand{font-size:1.12rem}.tools{gap:9px}.sub,.meta{font-size:.86rem}.profile-links a{min-height:40px}.profile-links{margin-top:8px;padding-top:6px}.actions{gap:5px 12px}.row{gap:4px 12px}.card h2{font-size:1.1rem}.art{display:none}.trail{font-size:.78rem;padding:5px 0}.topics button{flex-grow:1;justify-content:center}.card .jump{font-size:.82rem}.catalog h2{font-size:1.08rem}}
 @media print{header,footer,.art,.jump,.tools,.topics,.actions button,.skip,.further,.more,.trail{display:none!important}.hero,.hero *{background:white!important;color:#111!important}.hero,.panel{padding:8px;box-shadow:none}.grid,.details{display:block}.grid article,.panel{break-inside:avoid;box-shadow:none;margin:10px 0}.actions a[href^=http]:after{content:attr(href);direction:ltr;font-size:9pt}}
+
+.related-books{align-items:stretch;flex-direction:column;font-size:.94rem;gap:12px;padding-top:16px}
+.related-books p{border-inline-start:3px solid var(--accent);padding-inline-start:12px;line-height:1.8}
+.related-books p a{font-weight:650;min-height:30px}
+.related-books small{font-size:.85rem}
+.related-books h2{margin:0}
 </style></head>
 <body><a class="skip" href="#main">رفتن به محتوا</a>
 <header><div class="wrap bar"><a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 27Q9 22 2 24V8Q10 7 16 12Q22 7 30 8V24Q22 22 16 27V12"/><path fill="#bd803c" stroke="none" d="M16 0L20 5 16 9 12 5Z"/></svg> نویسا پژوهش</a><nav class="row" aria-label="بخش‌های سایت"><a href="publications.html">مقالات</a><a href="library.html">گنجینه کتاب</a><a href="academy.html">دوره‌های آموزشی</a><a href="/#about">درباره ما</a></nav></div></header>
@@ -36,7 +42,7 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
 <section class="panel reading"><h2>راهنمای مطالعه</h2><p>آیه ۲ انفال و آیه ۲۸ رعد را در کنار یکدیگر بخوانید. موضوع ترس، منشأ آرامش و موقعیتی که یاد خدا در آن رخ می‌دهد، سه راه برای مقایسه این دو تجربه‌اند.</p></section>
 <section class="panel"><h2>استناد به مقاله</h2><p class="citation" id="citation">رضا ملازاده یامچی، میثم شعیب. «همگرایی و واگرایی خوف و طمأنینه در مواجهه با ذکر الهی». پژوهش‌های دینی، ۱۴۰۴، شمارهٔ ۵۰، صص ۱۷۷–۱۹۹.</p><div class="actions"><button id="copy" class="pill solid" hidden>کپی استناد</button><output id="notice" aria-live="polite"></output></div></section></div>
 <aside class="panel"><h2>نشریه و منابع</h2><p><bdi>پژوهش‌های دینی</bdi></p><p class="sub">۱۴۰۴، شمارهٔ ۵۰، صص ۱۷۷–۱۹۹</p><div class="actions"><a href="https://www.magiran.com/paper/2935730" rel="external">مگیران</a> <a href="https://ensani.ir/fa/article/629413" rel="external">پرتال علوم انسانی</a></div>
-<div class="actions"><a href="publications.html#paper-d94ca43107">جایگاه مقاله در فهرست ←</a></div></aside></div></article>
+<div class="actions"><a href="publications.html#paper-d94ca43107">جایگاه مقاله در فهرست ←</a></div><section class="actions related-books"><h2>پیشنهاد برای مطالعهٔ بیشتر</h2><p><a href="library.html#read-e11023">ميزان الحكمة</a><br><small class="sub">محمد محمدی ری‌شهری</small></p><a href="sources-hadith.html">راهنمای منابع حدیث و رجال ←</a></section></aside></div></article>
 <h2 class="more">برای مطالعه در همین زمینه</h2><div class="further"><a href="paper-7bea44aca2.html" class="t1"><span class="tag">تفسیر و معناشناسی</span><bdi lang="fa">بازتعریف نسبت ابتلاء و نصر در آیه ۲۱۴ بقره؛ تحلیل کارکرد نحوی-کلامی حرف «حتی»</bdi></a><a href="paper-magiran-2935002.html" class="t5"><span class="tag">اخلاق و تربیت</span><bdi lang="fa">تبارشناسی یک متناقض نما؛ تحلیل حرص بر حیات به مثابه مکانیزم دفاعی در برابر معرفت</bdi></a></div>
 </main><footer><div class="wrap bar"><a href="/">نویسا پژوهش</a><nav class="row" aria-label="ارتباط با نویسا"><a href="/#contact">ارتباط با ما</a><a href="https://t.me/Minimal_110">تلگرام</a><a href="https://eitaa.com/Minimal_110">ایتا</a><a href="#main">بالای صفحه ↑</a></nav></div></footer>
 <script>'use strict';
@@ -60,55 +66,5 @@ header{background:white;border-bottom:1px solid var(--rule)}.bar,.spread{justify
    };
    return;
  }
- const q = byId('paper-q'), author = byId('author');
- const all = selector => [...document.querySelectorAll(selector)];
- const groups = all('.group'), topics = all('.topics button');
- const fa = n => n.toLocaleString('fa-IR');
- function norm(v){
-   return v.toLowerCase().normalize('NFKD').replace(/[ىئي]/g,'ی').replace(/ك/g,'ک')
-    .replace(/[ةۀ]/g,'ه').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16))
-    .replace(/[^\p{Letter}\p{Number}]/gu,'');
- }
- const cards = all('[data-publication-type]').map(node => ({
-   node, topic:node.closest('.group').dataset.topic,
-   people:[...node.querySelectorAll('.authors a')].map(a=>a.dataset.person),
-   text:norm(node.textContent+' '+node.querySelector('.read').dataset.search)
- }));
- let topic = 'all';
- function filter(){
-   const words = q.value.split(/\s+/).map(norm).filter(Boolean);
-   const who = author.value;
-   let count = 0;
-   const sums = {all:0};
-   for(const item of cards){
-     const ok = (who==='all'||(who==='both'?item.people.length===2:item.people.includes(who))) && words.every(w=>item.text.includes(w));
-     if(ok){sums.all++;sums[item.topic]=(sums[item.topic]||0)+1}
-     item.node.hidden = !ok || (topic!=='all' && topic!==item.topic);
-     if(!item.node.hidden)count++;
-   }
-   for(const b of topics){
-     b.setAttribute('aria-pressed',String(topic===b.dataset.topic));
-     b.querySelector('small').textContent=fa(sums[b.dataset.topic]||0);
-   }
-   for(const g of groups)g.hidden=!g.querySelector('article:not([hidden])');
-   byId('empty').hidden=!!count;
-   byId('paper-count').textContent=fa(count)+' مقاله از '+fa(cards.length);
- }
- function reset(){q.value='';author.value='all';topic='all';filter()}
- for(const b of topics)b.onclick=()=>{topic=b.dataset.topic;filter()};
- for(const el of all('[data-reset]'))el.onclick=()=>{reset();q.focus()};
- q.addEventListener('input',filter);
- author.onchange=filter;
- function reveal(){
-   const id=location.hash.slice(1),target=byId(id);
-   if(target && id.startsWith('paper-') && target.closest('article')){
-     reset();target.closest('article').scrollIntoView();
-   }
- }
- byId('filters').hidden=false;
- byId('topics').hidden=false;
- window.addEventListener('hashchange',reveal);
- window.addEventListener('pageshow',filter);
- filter();reveal();
 })();
 </script></body></html>

@@ -184,6 +184,67 @@ const server=http.createServer((req,res)=>{
      await page.locator('#closeFound').click();
     }
   }
+  // Each path to an author should present the same biography and full topic selection.
+  await page.goto(origin+'/');
+  await page.evaluate(()=>setLang('fa'));
+  await page.locator('footer a[href="#about"]').click();
+  for(const [i,guide] of directory.profiles.entries()){
+    const card=page.locator('#teamProfiles article').nth(i);
+    assert.equal(await card.locator('.team-focus').innerText(),guide.bio);
+    assert.equal(await card.locator('.team-subjects a').count(),guide.topics.length);
+  }
+  await page.locator('#teamProfiles article').first().locator('.team-all').click();
+  assert.equal(await page.locator('.researcher p').innerText(),directory.profiles[0].bio);
+  await page.goto(origin+'/');
+  await page.locator('#homePapers').click();
+  assert.match(page.url(),/\/publications\.html\?v=[a-f0-9]{12}$/);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:844});await fits();
+  }
+  for(const [i,p] of journals.people.entries()){
+    const card=page.locator('.managers article').nth(i),guide=directory.profiles[i];
+    const hash=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,p.file))).digest('hex').slice(0,12);
+    assert.equal(await page.locator('.bylines a').nth(i).getAttribute('href'),p.file+'?v='+hash);
+    assert.equal(await card.locator('.jump').getAttribute('href'),p.file+'?v='+hash);
+    assert.equal(await card.locator('.focus-line').innerText(),guide.bio);
+    assert.equal(await card.locator('.areas a').count(),guide.topics.length);
+    const own=journals.articles.filter(a=>a.authors.includes(p.name));
+    for(const alias of [p.name,'مقالات '+p.name,'آثار '+p.name,...p.alternateName]){
+      await page.fill('#paper-q',alias);
+      assert.equal(await visiblePapers.count(),own.length,alias);
+      assert.equal(await page.locator('.active-bio:visible p').innerText(),guide.bio);
+      assert.equal(await page.locator('.focus:visible').count(),5);
+    }
+    await page.locator('#paper-clear').click();
+    await page.selectOption('#author',String(i));
+    await page.reload();
+    assert.equal(await page.locator('#author').inputValue(),String(i));
+    assert.equal(await visiblePapers.count(),own.length);
+    const group=guide.topics[0];
+    await page.locator('#topics button[data-topic="'+group.id+'"]').click();
+    await page.reload();
+    assert.equal(await visiblePapers.count(),own.filter(a=>a.topic===group.id).length);
+    assert.equal(await page.locator('.focus:visible').count(),1);
+    const links=await page.locator('.focus:visible .examples a').evaluateAll(a=>a.map(el=>el.getAttribute('href')));
+    assert.deepEqual(links,group.picks.map(k=>k+'.html'));
+    await page.locator('#paper-clear').click();
+  }
+  await page.fill('#paper-q','مقالات میثم شعیب وقف');
+  await page.reload();
+  assert.equal(await page.locator('#paper-q').inputValue(),'مقالات میثم شعیب وقف');
+  assert.ok(await visiblePapers.count()>0);
+  assert.equal(await page.locator('.focus:visible').count(),0);
+  await page.fill('#paper-q','ارجاع پیشنهادی ابزار هوشمند');
+  assert.ok(await page.locator('#paper-noormags-2873062 .note-match').isVisible());
+  await page.locator('.managers .areas a').first().click();
+  assert.ok(page.url().endsWith('meisam-shoaib.html#subject-2'));
+  assert.equal(await visiblePapers.count(),journals.articles.filter(a=>a.topic===2&&a.authors.includes(journals.people[0].name)).length);
+  await page.locator('#paper-1f683c4a5e .read').click();
+  await page.locator('.related-books a[href="library.html#read-x1"]').click();
+  await page.locator('#read-x1 summary').click();
+  await page.locator('#read-x1 .neighbor-list a[href="paper-1f683c4a5e.html"]').click();
+  assert.ok(page.url().endsWith('/paper-1f683c4a5e.html'));
+  console.log('Author directory, filter recovery, reading notes and two-way legal references passed');
   console.log('PROFILE_RESEARCH_BREADTH_AND_AUTHOR_QUERY_PASS');
   await page.goto(origin+'/publications.html#paper-magiran-3050977-e69721');
   assert.ok(await page.locator('#paper-magiran-3050977').evaluate(n=>n.getBoundingClientRect().top<innerHeight && n.getBoundingClientRect().bottom>0));

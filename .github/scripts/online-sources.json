@@ -135,6 +135,12 @@
       "موسوعة القوانين الإيرانية",
       "https://mehdigoudarzi.com/post/",
       ""
+    ],
+    "x": [
+      "اختبار · بازنشر غیردولتی",
+      "اختبار · إعادة نشر غير رسمية",
+      "https://www.ekhtebar.ir/",
+      ""
     ]
   },
   "books": [
@@ -1418,11 +1424,51 @@
       "title": "Three translations of the Koran (Al-Qur'an) side by side",
       "author": "Abdullah Yusuf Ali · Marmaduke Pickthall · M. H. Shakir",
       "keywords": "ترجمه انگلیسی قرآن مقایسه ترجمه های قرآن انگلیسی english"
+    },
+    {
+      "key": "x1",
+      "subject": "law",
+      "title": "قانون مدنی ایران",
+      "author": "ایران · متن قانون برای پژوهش",
+      "keywords": "حقوق مدنی قانون مدنی ایران عقد قرارداد وقف ارث خانواده نکاح طلاق اموال معاملات تعهدات"
+    },
+    {
+      "key": "x2",
+      "subject": "law",
+      "title": "قانون آیین دادرسی دادگاه‌های عمومی و انقلاب در امور مدنی",
+      "author": "ایران · متن قانون برای پژوهش",
+      "keywords": "قانون آیین دادرسی مدنی دعوای حقوقی دادخواست فرجام و تجدید نظر"
+    },
+    {
+      "key": "x3",
+      "subject": "law",
+      "title": "قانون آیین دادرسی کیفری",
+      "author": "ایران · متن قانون برای پژوهش",
+      "keywords": "آیین دادرسی کیفری تحقیقات مقدماتی دادسرا دادگاه کیفری"
+    },
+    {
+      "key": "x4",
+      "subject": "law",
+      "title": "قانون مجازات اسلامی، کتاب اول تا چهارم",
+      "author": "ایران · متن قانون برای پژوهش",
+      "keywords": "حقوق جزا مجازات کیفری حدود قصاص دیات جنایت"
+    },
+    {
+      "key": "u2",
+      "subject": "law",
+      "title": "حقوق کودکان و اصول کسب‌وکار",
+      "author": "یونیسف ایران",
+      "keywords": "حقوق کودک حقوق کودکان کار مسئولیت شرکت‌ها اصول کسب و کار حقوق تجارت حمایت از کودک"
     }
   ],
   "specific": {
     "u1": "https://www.unicef.org/iran/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4%20%D9%87%D8%A7/%D9%BE%DB%8C%D9%85%D8%A7%D9%86%E2%80%8C%D9%86%D8%A7%D9%85%D9%87-%D8%AD%D9%82%D9%88%D9%82-%DA%A9%D9%88%D8%AF%DA%A9",
-    "l1": "https://mehdigoudarzi.com/post/%D9%85%D8%AA%D9%86-%DA%A9%D8%A7%D9%85%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA"
+    "l1": "https://mehdigoudarzi.com/post/%D9%85%D8%AA%D9%86-%DA%A9%D8%A7%D9%85%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA",
+    "x1": "https://www.ekhtebar.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C/",
+    "x2": "https://www.ekhtebar.ir/%e2%80%8c%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%a2%d8%a6%d9%8a%d9%86-%d8%af%d8%a7%d8%af%d8%b1%d8%b3%d9%8a-%d8%af%d8%a7%d8%af%da%af%d8%a7%d9%87%d9%87%d8%a7%d9%8a-%d8%b9%d9%85%d9%88%d9%85%d9%8a-%d9%88/",
+    "x3": "https://www.ekhtebar.ir/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%a2%db%8c%db%8c%d9%86-%d8%af%d8%a7%d8%af%d8%b1%d8%b3%db%8c-%da%a9%db%8c%d9%81%d8%b1%db%8c-%d9%85%d8%b5%d9%88%d8%a8-1392-2/",
+    "x4": "https://www.ekhtebar.ir/%d9%85%d8%aa%d9%86-%d9%82%d8%a7%d9%86%d9%88%d9%86-%d9%85%d8%ac%d8%a7%d8%b2%d8%a7%d8%aa-%d8%a7%d8%b3%d9%84%d8%a7%d9%85%db%8c-%da%a9%d8%aa%d8%a7%d8%a8-%d8%a7%d9%88%d9%84-%d8%aa%d8%a7-%da%86%d9%87%d8%a7/",
+    "u2": "https://www.unicef.org/iran/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4%20%D9%87%D8%A7/%D8%AD%D9%82%D9%88%D9%82-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D8%A7%D8%B5%D9%88%D9%84-%DA%A9%D8%B3%D8%A8-%D9%88-%DA%A9%D8%A7%D8%B1"
   },
   "chapters": [
     "الفاتحة",
