@@ -255,6 +255,7 @@ const bookURL=k=>{
  return hosts[k[0]][2]+k.slice(1)+hosts[k[0]][3];
 };
 const nicknames={
+ e10102:'شرح لمعه شرح اللمعة شهید ثانی روضه بهیه',e10034:'لمعه دمشقیه شهید اول',
  e10088:'جواهر الکلام فی شرح شرایع الاسلام صاحب جواهر محمد حسن نجفی',
  e10099:'شرایع الاسلام شرائع الاسلام محقق حلی شرایع محقق حلی',
  e71613:'شرایع الاسلام محقق حلی',e10036:'المبسوط شیخ طوسی مبسوط طوسی',
@@ -304,12 +305,15 @@ function onlineRank(value,subject='all',host='all',field='all'){
  const raw=String(value||'').trim();
  if(raw&&(!onlineKey(raw)||/^(?:https?:|t\.me\/|@?nevisalibrary\/)/i.test(raw)))return [];
  const queries=parseQuery(raw),found=[],empty=!queries[0].full;
+ // An ignored word alone cannot establish a match with every book.
+ if(!empty&&!queries.some(q=>q.parts.length))return [];
  const allowed=field==='author'?[1]:field==='title'?[0]:[0,1,2,3,4];
  for(const item of directBooks){
   if((subject!=='all'&&item.subject!==subject)||(host!=='all'&&item.host!==host&&!item.alternates.some(k=>k[0]===host)))continue;
   if(empty){found.push({item,score:0});continue}
   const f=item.blob;let best=-1;
   for(const {full,parts} of queries){
+   if(!parts.length)continue;
    let n=0,ok=true;
    for(const word of parts){
     let weight=0;
@@ -328,7 +332,7 @@ function onlineRank(value,subject='all',host='all',field='all'){
 const assetUrl=name=>'data/'+name+'?v='+assets[name];
 const readAsset=async(name,asText=false)=>{
  if(!Object.hasOwn(assets,name))throw Error('Unknown index');
- const response=await fetch(assetUrl(name),{credentials:'omit',signal:AbortSignal.timeout(25000)});
+ const response=await fetch(assetUrl(name),{credentials:'omit',...(globalThis.AbortSignal?.timeout?{signal:AbortSignal.timeout(25000)}:{})});
  if(!response.ok)throw Error(name);
  return asText?response.text():response.json();
 };
@@ -344,9 +348,10 @@ function ingest(id,rows){
  addRows(rows);
 }
 let pending;
+const ingested=new Set();
 const loadCatalog=()=>{
- if(!pending)pending=Promise.allSettled(['e','m','s'].map(async id=>[id,await readAsset('catalog-'+id+'.json')])).then(results=>{
-  for(const r of results)if(r.status==='fulfilled')try{ingest(...r.value)}catch{}
+ if(!pending)pending=Promise.allSettled(['e','m','s'].filter(id=>!ingested.has(id)).map(async id=>[id,await readAsset('catalog-'+id+'.json')])).then(results=>{
+  for(const r of results)if(r.status==='fulfilled')try{ingest(...r.value);ingested.add(r.value[0])}catch{}
   const done=directBooks.length===total;
   if(!done)pending=null;
   return done;

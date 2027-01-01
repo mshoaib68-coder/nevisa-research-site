@@ -30,13 +30,18 @@
 <button id="myReaders" type="button" aria-pressed="false">نشان‌شده‌ها</button>
 </div>
 <nav id="readerFilters" aria-label="موضوع منابع برخط"><a href="#online" data-filter="all">همه <b>@@count@@</b></a>@@selector@@</nav>
-<p id="readerNote"></p>
+<nav class="research-tools">
+<a id="fieldGuide" href="sources.html" data-alt="دليل الموضوعات">راهنمای حوزه‌ها</a>
+<button type="button" id="copySearch" data-alt="نسخ رابط البحث">کپی پیوند جست‌وجو</button>
+<button type="button" id="exportMarks" hidden data-alt="تنزيل قائمة المراجع">دریافت فهرست منابع</button>
+</nav><p id="readerNote"></p>
 <div class="result-bar"><output id="readerCount" role="status" aria-live="polite"></output><button id="readerReset" type="button">پاک کردن فیلترها</button></div>
 </div>
-<aside id="readerExternal" hidden></aside>
+
 <div id="readerEmpty"  hidden><strong>اثری با این انتخاب پیدا نشد.</strong><p>بخشی از عنوان یا نام خانوادگی نویسنده را بنویسید و پایگاه را روی «همهٔ پایگاه‌ها» بگذارید.</p></div>
 <ul id="readerList">@@list@@</ul>
 <div class="more-line"><button id="readerMore" type="button" hidden>نمایش بیشتر</button></div>
+<aside id="readerExternal" hidden></aside>
 <aside class="reader-help">
 <div><h3>جست‌وجو در متن و مجموعه‌های بزرگ‌تر</h3>
 <p>در فهرست، عنوان و پدیدآورنده را جست‌وجو کنید. برای جست‌وجو در متن کتاب‌های دیگر، عبارت خود را با پیوندهای بالای نتایج به کتابخانهٔ میزبان بفرستید.</p>

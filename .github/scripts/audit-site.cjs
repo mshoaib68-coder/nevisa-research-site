@@ -235,6 +235,34 @@ const discovery=require('../../data/discovery.js');
   check(rank(q)[0]?.key===k,'Missing reference '+q);
  }
  assert.deepEqual(rank('فقه مقارن').map(b=>b.key),rank('فقه تطبیقی').map(b=>b.key));
+ for(const filler of ['در','و','کتاب','از','فی'])assert.equal(rank(filler).length,0);
+ assert.equal(rank('شرح لمعه')[0].key,'e10102');
+ assert.equal(rank('شهید ثانی شرح لمعه')[0].key,'e10102');
+ assert.equal(rank('تفسیر نمونه','quran','all','author').length,0);
+ assert.equal(rank('','all').length,api.total);
+ // The subject directory is the crawlable parent for all subject guides.
+require('./render-subjects.cjs').run(true);
+const guideHub=read('sources.html');
+assert(html.includes('href="sources.html"')&&libraryHtml.includes('href="sources.html"'));
+const domains=Object.keys(require('./subject-guides.json'));
+for(const file of ['sources.html',...domains.map(k=>'sources-'+k+'.html')]){
+ const page=read(file),route=canonical+file;
+ assert(file==='sources.html'||guideHub.includes('href="'+file+'"'));
+ assert.equal(sitemapHtml.split('<loc>'+route+'</loc>').length,2);
+ assert(page.includes('rel="canonical" href="'+route+'"'));
+ assert(page.includes('href="/#contact"')&&page.includes('href="publications.html"'));
+ assert.equal(page.match(/<h1>/g)?.length,1);
+ const title=page.match(/<title>([^<]+)<\/title>/)?.[1];
+ assert(title&&!seenTitles.has(title));seenTitles.add(title);
+ const schema=JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ const collection=schema['@graph'][0];
+ assert.equal(collection.url,route);assert.equal(collection.name,title);
+ assert.equal(collection.mainEntity.numberOfItems,file==='sources.html'?domains.length:4);
+ for(const link of page.matchAll(/href="([^"#?]+\.html)(?:[#?][^"]*)?"/g)){
+  if(!link[1].startsWith('https:'))assert(fs.existsSync(path.join(root,link[1])),link[1]);
+ }
+}
+console.log('Subject directory, '+domains.length+' guides, related papers and canonical paths verified');
  const verses=read('data/tanzil.txt');
  assert.equal(crypto.createHash('sha256').update(verses).digest('hex'),'228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610');
  assert.equal(verses.split('\n').filter(l=>/^\d+\|\d+\|/.test(l)).length,6236);

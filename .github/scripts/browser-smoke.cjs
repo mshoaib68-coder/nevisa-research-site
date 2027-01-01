@@ -5,9 +5,9 @@ const root=path.resolve(__dirname,'../..');
 const server=http.createServer((req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  const files={'/academy.html':['academy.html','text/html; charset=utf-8'],'/':['index.html','text/html; charset=utf-8'],'/data/content.js':['data/content.js','application/javascript; charset=utf-8'],'/data/shop.js':['data/shop.js','application/javascript; charset=utf-8'],'/data/discovery.js':['data/discovery.js','application/javascript; charset=utf-8'],'/library.html':['library.html','text/html; charset=utf-8'],'/publications.html':['publications.html','text/html; charset=utf-8'],'/arabic-research-iraq.html':['arabic-research-iraq.html','text/html; charset=utf-8']};
- if(/^\/(?:book|library|paper)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(/^\/(?:book|library|paper|sources)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
- if(['/research-training.html','/research-support.html','/educational-products.html','/translation-editing.html','/bookshop.html','/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
+ if(['/sources.html','/research-training.html','/research-support.html','/educational-products.html','/translation-editing.html','/bookshop.html','/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(['/data/catalog-e.json','/data/catalog-s.json','/data/catalog-m.json','/data/tanzil.txt','/data/concordance.json'].includes(p))files[p]=[p.slice(1),p.endsWith('.txt')?'text/plain; charset=utf-8':'application/json'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
@@ -614,7 +614,7 @@ const server=http.createServer((req,res)=>{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Reader overflow '+lang+' '+width);
    }
    await page.selectOption('#readerSource','f');
-   assert.equal(new URL(page.url()).hash,'#online');
+   assert.equal(new URL(page.url()).hash,'#online?source=f');
    assert.doesNotMatch(await page.title(),/الطبري/);
    assert.match(await readers.first().locator('a').getAttribute('href'),/^https:\/\/www\.sistani\.org\/persian\/book\//);
   }
@@ -675,6 +675,59 @@ const server=http.createServer((req,res)=>{
   await page.locator('#titleSearch').fill('جواهر الکلام');
   await page.locator('#matches a[href="#read-e10088"]').waitFor();
   console.log('NEVISA_MULTI_CATALOG_READER_SYNONYMS_VERSES_AND_CONCORDANCE_PASS');
+  // A subject is a real HTML page, even before a reader downloads any index.
+  await page.goto(origin+'/');
+  await page.evaluate(()=>setLang('fa'));
+  await page.locator('.online-banner a[href="sources.html"]').click();
+  assert.equal(await page.locator('.topics .tile').count(),13);
+  await page.locator('.topics a[href="sources-fiqh.html"]').click();
+  assert.equal(await page.locator('.refs article').count(),4);
+  assert.equal(await page.locator('.refs .paper').count(),2);
+  await page.locator('#language').click();
+  assert.match(await page.locator('h1').innerText(),/الفقه/);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:844});await fits();
+  }
+  await page.locator('#language').click();
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.examples a').first().click();
+  await page.locator('#online[data-ready="true"]').waitFor();
+  assert.equal(await page.locator('#readerQuery').inputValue(),'شرح لمعه');
+  assert.equal(await readers.first().getAttribute('id'),'read-e10102');
+  await page.reload();
+  await page.locator('#online[data-ready="true"]').waitFor();
+  assert.equal(await page.locator('#readerQuery').inputValue(),'شرح لمعه');
+  assert.equal(await page.locator('#fieldGuide').getAttribute('href'),'sources-fiqh.html');
+  await page.locator('#readerReset').click();
+  await page.locator('#readerQuery').fill('در');
+  assert.equal(await readers.count(),0);
+  await page.locator('#readerQuery').fill('مقاصد الشریعه');
+  await page.selectOption('#readerSource','s');
+  const primary=page.locator('#read-m47361 .read-actions a');
+  assert.equal(await primary.getAttribute('href'),'https://shamela.ws/book/17094');
+  await page.reload();await page.locator('#online[data-ready=true]').waitFor();
+  assert.equal(await page.locator('#readerSource').inputValue(),'s');
+  assert.equal(await primary.getAttribute('href'),'https://shamela.ws/book/17094');
+  await page.locator('#readerReset').click();
+  assert.ok((await readers.first().locator('h3').boundingBox()).y<844);
+  await page.locator('#myReaders').click();
+  await page.locator('#exportMarks').waitFor();
+  const savedFile=page.waitForEvent('download');
+  await page.locator('#exportMarks').click();
+  const dl=await savedFile;
+  assert.match(fs.readFileSync(await dl.path(),'utf8'),/https:\/\/lib\.eshia\.ir\/13058/);
+  await dl.delete();
+  await page.goto(origin+'/sources-quran.html');
+  const traffic=[];
+  const capture=req=>{if(req.url().includes('/data/catalog-'))traffic.push(req.url())};
+  page.on('request',capture);
+  await page.locator('.verse').click();
+  await page.locator('#textMatches a[href="https://tanzil.net/#2:40"]').waitFor();
+  assert.deepEqual(traffic,[]);
+  page.off('request',capture);
+  await page.locator('#readModes a[data-mode=catalog]').click();
+  await page.locator('#online[data-ready=true]').waitFor();
+  console.log('SUBJECT_GUIDES_DIRECT_READING_RELOAD_ALTERNATE_SOURCE_MARK_EXPORT_AND_LAZY_LOAD_PASS');
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}
