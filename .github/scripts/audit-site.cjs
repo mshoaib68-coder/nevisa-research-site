@@ -328,6 +328,19 @@ try{
  const names=[{id:'a',title:'کلاغ‌ها',author:'نادر ابراهیمی',cat:'الف'},{id:'b',title:'کلاغ‌ها',author:'ادیب ابراهیمی',cat:'ب'},{id:'c',title:'کلاغ‌ها',author:'نادر ابراهیمیان',cat:'ب'}];
  assert.deepEqual(discovery.rank(names,'کلاغها ابراهیمی').map(b=>b.id),['a','b']);
  assert.deepEqual(discovery.rank(names,'کلاغها ابراهیمی','ب').map(b=>b.id),['b']);
+ for(const [query,ids] of [
+  ['خاطرات ظل السلطان جلد ۲',['book-322']],['ظل‌السلطان جلد اول',['book-321']],
+  ['خاطرات ظل السلطان جلد ٣',[]],['ظل السلطان المجلد الثاني',['book-322']],
+  ['انیس الاعلام جلد سوم',['book-03']],['آتش بدون دود ج۷',['book-84']],
+  ['آتش بدون دود جلد ۷',['book-84']],['آتش بدون دود جلد هشتم',[]],
+  ['دایرةالمعارف بزرگ اسلامی جلد دوازدهم',['book-108']],
+  ['انیس الاعلام جلد ۲ جلد ۳',[]],['جلد ۰',[]],['یونگ شیخ الاسلام زاده',['book-320']]
+ ])assert.deepEqual(discovery.rank(data.books,query).map(b=>b.id),ids,query);
+ assert.deepEqual(discovery.rank(data.books,'خاطرات ظل السلطان جلد دوم','فقه'),[]);
+ assert.deepEqual(discovery.rank(data.books,'خاطرات ظل السلطان').map(b=>b.id).sort(),['book-321','book-322']);
+ const volumes=data.books.filter(b=>b.title.includes('جلد'));
+ for(const volume of volumes)assert.ok(discovery.rank(data.books,volume.title).some(b=>b.id===volume.id),volume.title);
+ console.log('Volume search verified for',volumes.length,'titles, Persian and Arabic ordinals, digits and absent volumes');
  assert.deepEqual(discovery.rank(data.books,'جورج اورول ١٩٨٤').map(b=>b.id),['book-277']);
  assert.ok(!discovery.rank(data.books,'کلاغ‌ها نادر ابراهیمی','فقه').some(b=>b.id==='book-68'));
  assert.equal(discovery.rank(data.books,'zzunknownzz').length,0);

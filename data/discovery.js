@@ -44,7 +44,7 @@ const topicRows=[
  ['scripture','مطالعهٔ تطبیقی متون دینی','الدراسة المقارنة للنصوص الدينية','comparative scripture',[1,2,3,4,5,52]],
  ['movements','بابیه، شیخیه و بهائیت','البابية والشيخية والبهائية','religious movements',[7,8,11,12,13,14,47]],
  ['sufism','تاریخ و اصطلاحات تصوف','تاريخ التصوف ومصطلحاته','sufism',[18,19,34,37,126,171,228,244,307]],
- ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,37,156,159,160,196,202,221,223,224,247,271,299]],
+ ['iran-history','تاریخ ایران و حکومت‌ها','تاريخ إيران ونظم الحكم','iranian history',[23,37,156,159,160,196,202,221,223,224,247,271,299,321,322]],
  ['history-method','نقد روایت تاریخی','نقد الرواية التاريخية','historiography',[40,161,192,193,194,247,259,265,271,285,286,293,295]],
  ['war','جنگ در تاریخ و روایت','الحرب في التاريخ والسرد','war and narrative',[74,180,213,218,265,285,286]],
  ['politics','قدرت و اندیشهٔ سیاسی','السلطة والفكر السياسي','political thought',[24,86,135,162,163,165,168,251,297]],
@@ -58,7 +58,7 @@ const topicRows=[
  ['family','روابط خانوادگی در داستان','العلاقات الأسرية في القصة','family in fiction',[25,26,114,187,230,236,237,290,294]],
  ['historic-fiction','رمان تاریخی','الرواية التاريخية','historical fiction',[77,79,80,81,82,83,84,122,123,124,130,179,203,206,207,223,224,233,278,311]],
  ['letters','نامه و نامه‌نگاری','الرسائل والمراسلات','correspondence',[76,149,196,241]],
- ['memoir','خاطره و خودزندگی‌نامه','المذكرات والسيرة الذاتية','memoir',[103,128,129,184,213,214,232]],
+ ['memoir','خاطره و خودزندگی‌نامه','المذكرات والسيرة الذاتية','memoir',[103,128,129,184,213,214,232,321,322]],
  ['science','تاریخ علم و اندیشهٔ علمی','تاريخ العلم والفكر العلمي','science and ideas',[55,167,205,268,283,318]],
  ['learning','تعلیم، تربیت و یادگیری','التربية والتعلم','education and learning',[172,178,216,231,239,241,254,267,274,279,309]],
  ['research','پژوهش، نگارش و ویرایش علمی','البحث والكتابة والتحرير الأكاديمي','academic writing',[170,177,189,229]],
@@ -97,7 +97,7 @@ const topicRows=[
  ['quran-history','تاریخ قرآن و مطالعات خاورشناسی','تاريخ القرآن والدراسات الاستشراقية','history of quranic studies',[60,260,261]],
  ['early-islam','سیره و تاریخ صدر اسلام','السيرة وتاريخ صدر الإسلام','early Islamic history',[247,265,285,286]],
  ['conversation','تحلیل گفت‌وگو و برداشت مخاطب','تحليل الحوار وفهم المخاطب','conversation analysis',[266,272,284]],
- ['behavior','شخصیت و تبیین رفتار','الشخصية وتفسير السلوك','personality psychology',[266,280,283,298]],
+ ['behavior','شخصیت و تبیین رفتار','الشخصية وتفسير السلوك','personality psychology',[266,280,283,298,320]],
  ['attention','توجه، حافظه و یادگیری','الانتباه والذاكرة والتعلّم','attention and memory',[274,279]],
  ['organization','برنامه‌ریزی و مدیریت زمان','التخطيط وإدارة الوقت','time management',[269,274,275,276,310]],
  ['health-culture','فرهنگ سلامت و باورهای عمومی','ثقافة الصحّة والمعتقدات الشائعة','health beliefs',[262,263,264,270]],
@@ -149,6 +149,23 @@ function crossIndex(books){
  return {byBook,topics,authors,categories};
 }
 
+// A volume number must match the bibliographic title. Numbers in a blurb
+// and isolated digits in titles such as 1984 are not volume selectors.
+const ordinals=new Map();
+[
+ ['اول','یک','یکم','الأول'],['دوم','دو','الثاني'],['سوم','سه','الثالث'],
+ ['چهارم','چهار','الرابع'],['پنجم','پنج','الخامس'],['ششم','شش','السادس'],
+ ['هفتم','هفت','السابع'],['هشتم','هشت','الثامن'],['نهم','نه','التاسع'],
+ ['دهم','ده','العاشر'],['یازدهم','یازده','الحادي عشر'],
+ ['دوازدهم','دوازده','الثاني عشر'],['سیزدهم','سیزده','الثالث عشر']
+].forEach((forms,i)=>forms.forEach(name=>ordinals.set(normalize(name),i+1)));
+const volumePattern=new RegExp('(?:^| )(?:(?:جلد|مجلد|المجلد|جزء|الجزء|ج) *([0-9]+)|(?:جلد|مجلد|المجلد|جزء|الجزء) ('+
+ [...ordinals.keys()].sort((a,b)=>b.length-a.length).join('|')+'))(?= |$)','u');
+function volumeOf(text){
+ const found=volumePattern.exec(text);
+ if(!found)return null;
+ return {number:found[1]?Number(found[1]):ordinals.get(found[2]),rest:text.replace(volumePattern,' ').trim()};
+}
 function rank(books,query,category='همه'){
  // Resolve a public source locally. Do not load a pasted URL or treat an unrelated link as keywords.
  const raw=String(query||'').trim().replace(/[\u200e\u200f\u2066-\u2069]/g,'').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16));
@@ -158,6 +175,12 @@ function rank(books,query,category='همه'){
   return books.filter(b=>(category==='همه'||b.cat===category)&&b.link===source);
  }
  if(/^(?:https?:\/\/|t\.me\/|@?nevisalibrary\/)/i.test(raw))return [];
+ const volume=volumeOf(normalize(query));
+ if(volume){
+  if(!Number.isSafeInteger(volume.number)||volume.number<1||volumeOf(volume.rest))return [];
+  const subset=books.filter(b=>volumeOf(fields(b).title)?.number===volume.number);
+  return rank(subset,volume.rest,category);
+ }
  const q=normalize(query).replace(/(^| )(?:عین صاد|عینصاد|ع ص|علی صفا[یئ]ی (?:ال)?حا[یئ]ری|صفا[یئ]ی حا[یئ]ری)(?= |$)/gu,'$1علی صفایی حائری');
  const terms=[...new Set(words(q))].slice(0,24),expanded=groups.filter(g=>g.some(x=>contains(q,x)));
  // An equivalent subject phrase can satisfy its own words only. For example
