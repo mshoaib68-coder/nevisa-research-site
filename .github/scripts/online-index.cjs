@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'online-sources.json'),'utf8'));
 const {books,hosts,categories,specific,chapters}=manifest;
 const assets={},sizes={},expanded=[...books];
-for(const file of ['catalog-e.json','catalog-m.json','catalog-s.json','concordance.json','tanzil.txt']){
+for(const file of ['catalog-e.json','catalog-m.json','catalog-s.json','concordance.json','tanzil.txt','law-index.json','reading-search.json']){
  const raw=fs.readFileSync(path.join(__dirname,'../../data/',file));
  assets[file]=require('node:crypto').createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex').slice(0,12);
  if(file.startsWith('catalog-')){

@@ -5,6 +5,7 @@ const crypto=require('node:crypto');
 function assetVersion(file){const bytes=fs.readFileSync(path.join(root,file));return crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex').slice(0,12);}
 const {parseContent}=require('./import-reviewed.cjs');
 const {validateEditorial}=require('./editorial-quality.cjs');
+require('./reading-index.cjs').build();
 const external=require('./online-index.cjs');
 const engine=path.join(root,'data/discovery.js');
 const before=fs.readFileSync(engine,'utf8'),after=external.patchSearch(before);

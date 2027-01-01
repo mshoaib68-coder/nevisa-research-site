@@ -41,7 +41,7 @@ function page(k){
     const a=articles.find(p=>p.slug===slug);assert(a&&/^paper-[a-z0-9-]+$/.test(slug)&&fs.existsSync(path.join(root,slug+'.html')));
     return `<a class="paper" href="${slug}.html"><b>${esc(a.title)}</b><span>${esc(a.authors.join('، '))}</span><small>${esc(a.cite)}</small></a>`;
   }).join('');
-  const lookup=k==='quran'?`<a class="verse" href="library.html#text-quran?q=2%3A40">${t('مشاهدهٔ آیهٔ ۴۰ بقره','اقرأ الآية ٤٠ من سورة البقرة')} ←</a>`:'';
+  const lookup=k==='law'?'<a class="verse" href="library.html#text-law">'+t('یافتن ماده‌های قوانین ایران','البحث في مواد القوانين الإيرانية')+' ←</a>':k==='quran'?`<a class="verse" href="library.html#text-quran?q=2%3A40">${t('مشاهدهٔ آیهٔ ۴۰ بقره','اقرأ الآية ٤٠ من سورة البقرة')} ←</a>`:'';
   content=`<section class="two"><div><h2>${t('کتاب‌ها و متون','الكتب والنصوص')}</h2><div class="refs">${refs}</div></div>
   <aside><h2>${t('یک پرسش پژوهشی','سؤال بحثي')}</h2><div class="prompt"><h3>${t(...guide.question)}</h3><p>${t(...guide.method)}</p>${lookup}</div></aside></section>
   <section><h2>${t('مقاله‌های مرتبط در نویسا','مقالات ذات صلة في نویسا')}</h2><div class="refs">${papers}</div></section>
@@ -49,7 +49,7 @@ function page(k){
  }else{
   content=`<section><h2>${t('انتخاب حوزهٔ پژوهش','اختر مجال البحث')}</h2><nav class="topics">${tiles(keys)}</nav></section>
   <section class="note"><h2>${t('دامنهٔ جست‌وجو','نطاق البحث')}</h2><p>${t('جست‌وجوی کتاب بر عنوان، نام پدیدآور و موضوع تکیه دارد. پیوند مطالعه، صفحهٔ اثر یا فهرست فصل‌ها را در کتابخانهٔ مبدأ باز می‌کند. چاپ و شمارهٔ صفحه را در همان نسخه بررسی کنید.','يتيح الفهرس البحث بالعنوان والمؤلف والموضوع. يفتح رابط القراءة صفحة الكتاب أو فهرس فصوله في المكتبة الأصلية. تحقّق من الطبعة ورقم الصفحة في النسخة التي تقرؤها.')}</p>
-  <a href="library.html#text-quran">${t('جست‌وجوی متن قرآن','البحث في نص القرآن')}</a> · <a href="library.html#text-english">${t('نمایهٔ دو کتاب انگلیسی','فهرس كتابين بالإنجليزية')}</a></section>`;
+  <a href="library.html#text-quran">${t('جست‌وجوی متن قرآن','البحث في نص القرآن')}</a> · <a href="library.html#text-law">${t('جست‌وجوی مواد قوانین','البحث في مواد القوانين')}</a> · <a href="library.html#text-notes">${t('متن معرفی‌ها و راهنماها','نصوص التعريف والأدلة')}</a> · <a href="library.html#text-english">${t('نمایهٔ دو کتاب انگلیسی','فهرس كتابين بالإنجليزية')}</a></section>`;
  }
  const examples=k?guide.terms.map(x=>`<a href="${reader(k)}?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(''):'';
  return `<!doctype html>
