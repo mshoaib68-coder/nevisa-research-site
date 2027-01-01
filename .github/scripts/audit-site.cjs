@@ -221,6 +221,35 @@ const discovery=require('../../data/discovery.js');
   check(libraryHtml.includes('id="read-'+b.key+'"')&&libraryHtml.includes('href="'+b.href+'" target="_blank" rel="noopener noreferrer"'),'Missing static reader '+b.key);
  }
  const api=discovery.online;
+ const notes=require('./reading-index.cjs').build(true), law=require('../../data/law-index.json');
+ const corpora={x1:1325,x2:525,x3:698,x4:728};
+ assert.deepEqual(Object.keys(law),Object.keys(corpora));
+ for(const [k,size] of Object.entries(corpora)){
+  const data=law[k];
+  assert.equal(data.url,api.bookURL(k));
+  assert.equal(data.labels.length,size);
+  assert.equal(new Set(data.labels).size,size);
+  assert.equal(data.sections.length,size);
+  assert(data.sections.every(x=>Number.isInteger(x)&&x>=0&&x<data.anchors.length));
+  assert(data.labels.every(s=>/^[1-9]\d{0,3}r?$/.test(s)));
+  for(const postings of Object.values(data.terms)){
+   assert(postings.length>0&&postings.every((n,i)=>Number.isInteger(n)&&n>=0&&n<size&&(!i||postings[i-1]<n)));
+  }
+ }
+ for(const [q,key,num] of [['مادهٔ ۱۹۰ قانون مدنی','x1',190],['ماده ۲۱۸ مکرر قانون مدنی','x1',218],['ماده ١٩٠ قانون آیین دادرسی مدنی','x2',190],['دادرسی کیفری ماده ۵۵','x3',55],['ماده 55 قانون مجازات اسلامی','x4',55]]){
+  const r=api.statuteMatches(law,q);
+  assert.equal(r.length,1,q); assert.equal(r[0].key,key);assert.equal(r[0].num,num);
+ }
+ assert(api.statuteMatches(law,'وقف','x1').some(r=>r.num===55));
+ assert.equal(api.statuteMatches(law,'ماده ۱۹۰').length,4);
+ assert.equal(api.statuteMatches(law,'۱۹۰ ۱۲۳').length,0);
+ assert.equal(api.statuteMatches(law,'ماده ۹۹۹۹').length,0);
+ assert.equal(api.statuteMatches(law,'ماده ۶۵۳','x1').length,0);
+ assert.equal(api.statuteMatches(law,'__proto__').length,0);
+ assert.equal(api.readingMatches(notes,'«ابزار هوشمند»','paper')[0].href,'paper-noormags-2873062.html');
+ assert.equal(api.readingMatches(notes,'مسیحیت','book').some(x=>x.kind==='paper'),false);
+ assert.equal(api.readingMatches(notes,'کلاغها نادر ابراهیمی')[0].href,'library-kalagh-ha-nader-ebrahimi.html');
+ console.log('Checked four statute indexes and '+notes.length+' public reading notes');
  const bridges=require('./article-resources.json');
  for(const {slug} of require('./publications.json').articles){
   const detail=read(slug+'.html');

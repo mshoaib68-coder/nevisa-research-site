@@ -7,6 +7,8 @@
 <nav id="readModes" aria-label="نوع جست‌وجو">
 <a data-mode="catalog" href="#online" data-alt="دليل الكتب">فهرست منابع</a>
 <a data-mode="quran" href="#text-quran" data-alt="نص القرآن">متن قرآن</a>
+<a data-mode="law" href="#text-law" data-alt="مواد القوانين">مواد قوانین</a>
+<a data-mode="notes" href="#text-notes" data-alt="أدلة القراءة">نوشته‌های نویسا</a>
 <a data-mode="english" href="#text-english" data-alt="نصّ كتابين بالإنجليزية">متن دو کتاب انگلیسی</a>
 </nav>
 <section id="textFinder" hidden>
@@ -19,6 +21,23 @@
 <div id="englishCredit">
 <button type="button" data-term="love">love</button><button type="button" data-term="wisdom">wisdom</button><button type="button" data-term="philosophy">philosophy</button>
 <p data-alt="يعرض البحث فصول تاريخ الفلسفة في الإسلام وصوفية الإسلام التي وردت فيها جميع الكلمات وعدد مرات ورود كل كلمة.">جست‌وجو در فصل‌های «تاریخ فلسفه در اسلام» و «عارفان اسلام» از گوتنبرگ. هر نتیجه فصل حاوی همهٔ واژه‌ها، تعداد تکرار هر واژه و پیوند همان فصل را نشان می‌دهد.</p></div>
+<div id="lawCredit" hidden>
+<label for="lawScope" data-alt="اختر القانون الإيراني">انتخاب قانون</label>
+<select id="lawScope"><option value="all" data-alt="كل القوانين الأربعة">هر چهار قانون</option>
+<option value="x1" data-alt="القانون المدني">قانون مدنی</option>
+<option value="x2" data-alt="المرافعات المدنية">آیین دادرسی مدنی</option>
+<option value="x3" data-alt="الإجراءات الجزائية">آیین دادرسی کیفری</option>
+<option value="x4" data-alt="قانون العقوبات الإسلامي، الكتب ١ إلى ٤">مجازات اسلامی، کتاب اول تا چهارم</option></select>
+<div class="samples"><button type="button" data-term="ماده ۱۹۰ قانون مدنی" data-alt="المادة ١٩٠ من القانون المدني">مادهٔ ۱۹۰ قانون مدنی</button><button type="button" data-term="وقف">وقف</button><button type="button" data-term="شهادت شهود">شهادت شهود</button></div>
+<p data-alt="ابحث بالرقم أو بكلمات الفقرة الأولى في ٣٬٢٧٦ مدخلاً من نصوص فارسية. تفتح الروابط القسم الأقرب في موقع اختبار غير الرسمي. قد تغيب بعض المواد والتعديلات. راجع النص الرسمي قبل الاستشهاد.">شمارهٔ ماده یا واژه‌های بند آغازین را در ۳٬۲۷۶ مدخل بیابید. پیوندها نزدیک‌ترین بخش در بازنشر غیردولتی «اختبار» را باز می‌کنند. این نمایه همهٔ مواد، تبصره‌ها و اصلاحات را پوشش نمی‌دهد. پیش از استناد، متن رسمی را بررسی کنید.</p>
+</div>
+<div id="notesCredit" hidden>
+<label for="notesScope" data-alt="نوع المحتوى">نوع نوشته</label>
+<select id="notesScope"><option value="all" data-alt="الكل">همهٔ نوشته‌ها</option><option value="book" data-alt="تعريفات الكتب">معرفی کتاب‌ها</option><option value="paper" data-alt="أدلة المقالات">راهنمای مقاله‌ها</option></select>
+<div class="samples"><button type="button" data-term="داستان تمثیلی">داستان تمثیلی</button><button type="button" data-term="هوش مصنوعی">هوش مصنوعی</button><button type="button" data-term="المسيحية">المسيحية</button></div>
+<p data-alt="ابحث في نصوص التعريف بـ٣١٩ عملاً وأدلة قراءة ٧٧ مقالة. ضع العبارة بين « » للبحث المتطابق. لا يشمل البحث متون المؤلفات الأصلية.">متن معرفی ۳۱۹ اثر و راهنمای ۷۷ مقاله در نویسا را جست‌وجو کنید. برای یافتن عبارت دقیق آن را بین « » بگذارید. جست‌وجو شامل متن کامل اصل کتاب‌ها و مقالات نیست.</p>
+</div>
+<div id="textActions"><button id="resetText" type="button" data-alt="مسح البحث">پاک کردن</button><button type="button" id="shareText" data-alt="نسخ رابط البحث">کپی پیوند جست‌وجو</button><button type="button" id="retryText" data-alt="إعادة المحاولة" hidden>تلاش دوباره</button><span id="copyFeedback" role="status"></span></div>
 <output id="textCount" role="status"></output><ol id="textMatches"></ol><button type="button" id="textMore" hidden data-alt="المزيد">نمایش بیشتر</button>
 </section>
 <div class="portal-tools" hidden>

@@ -105,7 +105,16 @@ body.readers-open #catalogTop[hidden]{display:none}
 #online :is(a,button,input,select,summary):focus-visible{outline:3px solid #a9672d;outline-offset:3px}
 #readerList{align-items:stretch}.reader h3,.reader p,.passage{overflow-wrap:anywhere}
 #online #textFinder{background:white;border-radius:18px;padding:22px;margin:12px 0;border:1px solid #d3e4df}
-#textFinder label{font-weight:700}#textFinder p{margin:8px 0}
+#textFinder label{font-weight:700}
+#textFinder select{max-width:100%;padding:6px 10px;margin:9px;border:1px solid #94b7b6;border-radius:10px;background:white;color:var(--ink);font:inherit;min-height:44px}
+#textFinder #lawCredit,#textFinder #notesCredit{font-size:.91rem;color:#365064}
+#textFinder .samples,#textActions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-block:10px}
+#online #textActions button{border:1px solid #c4dcd6;background:white;color:#124d49}
+#online #textFinder [hidden]{display:none!important}
+#textFinder .note-badge{display:block;font-size:.85rem;color:#51636e}
+#textFinder mark{background:#ffebaf;color:#1d3040;border-radius:3px}
+#textFinder .passage{line-height:2}
+@media(max-width:600px){#textFinder select{display:block;margin:6px 0;width:100%}#textFinder .samples button{font-size:13px}}#textFinder p{margin:8px 0}
 #online #textQuery{display:block;width:100%;min-height:50px;font-size:18px;border:1px solid #94b7b6;border-radius:11px;padding:8px 15px;margin:8px 0}
 #textMatches{list-style:none;padding:0;margin:10px 0}.passage{border-top:1px solid #d5e3e2;padding:14px 0}
 .passage a{font-weight:700;display:inline-block}
@@ -141,6 +150,8 @@ body.readers-open #catalogTop[hidden]{display:none}
 <nav id="readModes" aria-label="نوع جست‌وجو">
 <a data-mode="catalog" href="#online" data-alt="دليل الكتب">فهرست منابع</a>
 <a data-mode="quran" href="#text-quran" data-alt="نص القرآن">متن قرآن</a>
+<a data-mode="law" href="#text-law" data-alt="مواد القوانين">مواد قوانین</a>
+<a data-mode="notes" href="#text-notes" data-alt="أدلة القراءة">نوشته‌های نویسا</a>
 <a data-mode="english" href="#text-english" data-alt="نصّ كتابين بالإنجليزية">متن دو کتاب انگلیسی</a>
 </nav>
 <section id="textFinder" hidden>
@@ -153,6 +164,23 @@ body.readers-open #catalogTop[hidden]{display:none}
 <div id="englishCredit">
 <button type="button" data-term="love">love</button><button type="button" data-term="wisdom">wisdom</button><button type="button" data-term="philosophy">philosophy</button>
 <p data-alt="يعرض البحث فصول تاريخ الفلسفة في الإسلام وصوفية الإسلام التي وردت فيها جميع الكلمات وعدد مرات ورود كل كلمة.">جست‌وجو در فصل‌های «تاریخ فلسفه در اسلام» و «عارفان اسلام» از گوتنبرگ. هر نتیجه فصل حاوی همهٔ واژه‌ها، تعداد تکرار هر واژه و پیوند همان فصل را نشان می‌دهد.</p></div>
+<div id="lawCredit" hidden>
+<label for="lawScope" data-alt="اختر القانون الإيراني">انتخاب قانون</label>
+<select id="lawScope"><option value="all" data-alt="كل القوانين الأربعة">هر چهار قانون</option>
+<option value="x1" data-alt="القانون المدني">قانون مدنی</option>
+<option value="x2" data-alt="المرافعات المدنية">آیین دادرسی مدنی</option>
+<option value="x3" data-alt="الإجراءات الجزائية">آیین دادرسی کیفری</option>
+<option value="x4" data-alt="قانون العقوبات الإسلامي، الكتب ١ إلى ٤">مجازات اسلامی، کتاب اول تا چهارم</option></select>
+<div class="samples"><button type="button" data-term="ماده ۱۹۰ قانون مدنی" data-alt="المادة ١٩٠ من القانون المدني">مادهٔ ۱۹۰ قانون مدنی</button><button type="button" data-term="وقف">وقف</button><button type="button" data-term="شهادت شهود">شهادت شهود</button></div>
+<p data-alt="ابحث بالرقم أو بكلمات الفقرة الأولى في ٣٬٢٧٦ مدخلاً من نصوص فارسية. تفتح الروابط القسم الأقرب في موقع اختبار غير الرسمي. قد تغيب بعض المواد والتعديلات. راجع النص الرسمي قبل الاستشهاد.">شمارهٔ ماده یا واژه‌های بند آغازین را در ۳٬۲۷۶ مدخل بیابید. پیوندها نزدیک‌ترین بخش در بازنشر غیردولتی «اختبار» را باز می‌کنند. این نمایه همهٔ مواد، تبصره‌ها و اصلاحات را پوشش نمی‌دهد. پیش از استناد، متن رسمی را بررسی کنید.</p>
+</div>
+<div id="notesCredit" hidden>
+<label for="notesScope" data-alt="نوع المحتوى">نوع نوشته</label>
+<select id="notesScope"><option value="all" data-alt="الكل">همهٔ نوشته‌ها</option><option value="book" data-alt="تعريفات الكتب">معرفی کتاب‌ها</option><option value="paper" data-alt="أدلة المقالات">راهنمای مقاله‌ها</option></select>
+<div class="samples"><button type="button" data-term="داستان تمثیلی">داستان تمثیلی</button><button type="button" data-term="هوش مصنوعی">هوش مصنوعی</button><button type="button" data-term="المسيحية">المسيحية</button></div>
+<p data-alt="ابحث في نصوص التعريف بـ٣١٩ عملاً وأدلة قراءة ٧٧ مقالة. ضع العبارة بين « » للبحث المتطابق. لا يشمل البحث متون المؤلفات الأصلية.">متن معرفی ۳۱۹ اثر و راهنمای ۷۷ مقاله در نویسا را جست‌وجو کنید. برای یافتن عبارت دقیق آن را بین « » بگذارید. جست‌وجو شامل متن کامل اصل کتاب‌ها و مقالات نیست.</p>
+</div>
+<div id="textActions"><button id="resetText" type="button" data-alt="مسح البحث">پاک کردن</button><button type="button" id="shareText" data-alt="نسخ رابط البحث">کپی پیوند جست‌وجو</button><button type="button" id="retryText" data-alt="إعادة المحاولة" hidden>تلاش دوباره</button><span id="copyFeedback" role="status"></span></div>
 <output id="textCount" role="status"></output><ol id="textMatches"></ol><button type="button" id="textMore" hidden data-alt="المزيد">نمایش بیشتر</button>
 </section>
 <div class="portal-tools" hidden>
@@ -376,7 +404,7 @@ body.readers-open #catalogTop[hidden]{display:none}
 <div role="status" aria-live="polite" id="readerStatus"></div>
 </section><section class="contact"><h2>ارتباط با مدیر نویسا</h2><p>برای همراهی تخصصی در مسیر پژوهش:</p><a class="cta" href="https://t.me/Minimal_110" rel="noopener">تلگرام</a><a class="cta" href="https://eitaa.com/Minimal_110" rel="noopener">ایتا</a></section><nav aria-label="خدمات و منابع"><a href="research-training.html">آموزش روش تحقیق و مقاله‌نویسی</a> · <a href="translation-editing.html">ترجمه تخصصی کتاب و مقاله و ویراستاری علمی</a> · <a href="research-support.html">مشاوره علمی و دستیار پژوهشی</a> · <a href="educational-products.html">درس‌نامه و پاورپوینت آموزشی</a> · <a href="library.html">کتابخانهٔ نویسا | جست‌وجوی منابع علوم اسلامی و متن قرآن</a></nav></main><footer>نویسا پژوهش | آموزش، مشاوره و خدمات تخصصی پژوهش</footer>
 <a href="#lookup" hidden id="catalogTop">جست‌وجو</a>
-<script src="data/discovery.js?v=e4e1bbd1c5a0"></script>
+<script src="data/discovery.js?v=840907a40f35"></script>
 <script>
 // Every outbound link is already present in the document without JavaScript.
 (()=>{
@@ -544,16 +572,29 @@ body.readers-open #catalogTop[hidden]{display:none}
    catch{window.prompt(say('پیوند جست‌وجو','رابط البحث'),link.href)}
  };
  const field=get('readerField'),status=get('indexState'),outside=get('readerExternal'),modes=get('readModes');
- let mode='catalog',verses,sections,epoch=0;
+ let mode='catalog',verses,sections,statutes,notes,epoch=0;
+ const lawScope=get('lawScope'),notesScope=get('notesScope');
+ const scope=()=>mode==='law'?lawScope:mode==='notes'?notesScope:null;
  const fullPanel=get('textFinder'),term=get('textQuery'),textList=get('textMatches'),next=get('textMore');
  let fullRows=[],textShown=0;
  const showText=()=>{
    const old=textShown;
    for(const row of fullRows.slice(textShown,textShown+12)){
     const li=create('li','passage');
-    const a=linkOut(row.name+' ↖',row.href);a.dir='auto';
+    const a=row.local?create('a','',row.name+' ←'):linkOut(row.name+' ↖',row.href);a.dir='auto';
+    if(row.local)a.href=row.href;
+    if(row.badge)li.append(create('small','note-badge',row.badge));
     const passage=create('p','',row.body);passage.dir='auto';
     if(mode==='quran')passage.lang='ar';
+    if(row.terms){
+     const pieces=row.body.split(/([\p{L}\p{M}\p{N}\u200c]+)/u);
+     const words=row.terms.flatMap(w=>w.split(' '));
+     passage.replaceChildren();
+     for(const piece of pieces){
+       const n=api.normalize(piece);
+       passage.append(n&&words.some(w=>n.includes(w))?create('mark','',piece):piece);
+     }
+    }
     li.append(a,passage);textList.append(li);textShown++;
    }
    next.hidden=textShown>=fullRows.length;
@@ -565,10 +606,30 @@ body.readers-open #catalogTop[hidden]{display:none}
    const n=++epoch;const q=term.value.trim();
    textList.replaceChildren();textShown=0;fullRows=[];next.hidden=true;
    const msg=get('textCount');
+   get('copyFeedback').textContent='';get('retryText').hidden=true;
+   get('shareText').hidden=!q;
+   if(!q&&scope()){msg.textContent=say('یک نمونه را انتخاب کنید یا عبارت خود را بنویسید.','اختر مثالًا أو اكتب عبارة البحث.');return}
    if(!q){msg.textContent=mode==='quran'?say('جست‌وجو در ۶٬۲۳۶ آیه، با عبارت عربی یا نشانی سوره و آیه','ابحث في ٦٬٢٣٦ آية بالنصّ العربي أو رقم السورة والآية'):say('جست‌وجوی واژه‌های انگلیسی در ۱۴ بخش از دو کتاب','ابحث بالكلمات الإنجليزية في ١٤ قسمًا من كتابين');return}
    msg.textContent=say('در حال جست‌وجو…','جارٍ البحث…');
    try{
-    if(mode==='quran'){
+    if(mode==='law'){
+     statutes??=api.readAsset('law-index.json');
+     const data=await statutes;if(n!==epoch)return;
+     const results=api.statuteMatches(data,q,lawScope.value);
+     for(const row of results){
+       const label=say('مادهٔ ','المادة ')+digits(row.num).replace(/[٬,]/g,'')+(row.repeat?say(' مکرر',' مكررة'):'');
+       const name=label+' · '+api.byKey.get(row.key).title;
+       const body=(row.section?row.section+' · ':'')+say('در صفحهٔ مقصد، «','ابحث في صفحة المصدر عن «')+label.replace('مادهٔ','ماده')+say('» را پیدا کنید.','».');
+       fullRows.push({name,href:row.href,body,badge:say('اختبار · بازنشر غیردولتی','اختبار · نسخة غير رسمية')});
+     }
+    }else if(mode==='notes'){
+     notes??=api.readAsset('reading-search.json');
+     const data=await notes;if(n!==epoch)return;
+     fullRows=api.readingMatches(data,q,notesScope.value).map(r=>({
+       name:r.title,href:r.href,body:r.body,terms:r.terms,local:true,
+       badge:[r.kind==='paper'?say('راهنمای مقاله','دليل المقالة'):say('معرفی اثر','تعريف الكتاب'),r.author,r.subject].filter(Boolean).join(' · ')
+     }));
+    }else if(mode==='quran'){
      verses??=api.readAsset('tanzil.txt',true).then(raw=>{
       const data=raw.split(/\r?\n/).filter(line=>/^\d+\|\d+\|/.test(line)).map(line=>line.split('|'));
       if(data.length!==6236)throw Error();
@@ -592,14 +653,27 @@ body.readers-open #catalogTop[hidden]{display:none}
       fullRows.push({name:api.byKey.get('g'+id).title+' · '+title,href:'https://www.gutenberg.org/cache/epub/'+id+'/pg'+id+'-images.html#'+encodeURIComponent(anchor),body:words.map(w=>w+' × '+freq[w]).join('  ·  ')});
      }
     }
-    msg.textContent=digits(fullRows.length)+say(' نتیجه',' نتيجة');showText();
-   }catch{if(n===epoch){verses=null;sections=null;msg.textContent=say('نمایه بارگیری نشد. دوباره تلاش کنید.','تعذّر تحميل الفهرس. حاول مجددًا.')}} 
+    msg.textContent=digits(fullRows.length)+say(' نتیجه',' نتيجة');
+    if(!fullRows.length&&scope())msg.textContent+=say(' · عبارت کوتاه‌تری بنویسید یا فیلتر را پاک کنید.',' · جرّب عبارة أقصر أو ألغِ التصفية.');
+    showText();
+   }catch{if(n===epoch){verses=null;sections=null;statutes=null;notes=null;get('retryText').hidden=false;msg.textContent=say('نمایه بارگیری نشد. دوباره تلاش کنید.','تعذّر تحميل الفهرس. حاول مجددًا.')}} 
  }
  function updateTerm(){
   const value=term.value.trim();
-  history.replaceState(history.state,'','#text-'+mode+(value?'?'+new URLSearchParams({q:value}):''));
+  const params=new URLSearchParams();
+  if(value)params.set('q',value);
+  if(scope()&&scope().value!=='all')params.set('scope',scope().value);
+  history.replaceState(history.state,'','#text-'+mode+(params.toString()?'?'+params:''));
   searchText();
  }
+ get('retryText').onclick=searchText;
+ lawScope.onchange=notesScope.onchange=updateTerm;
+ get('resetText').onclick=()=>{if(scope())scope().value='all';term.value='';updateTerm();term.focus()};
+ get('shareText').onclick=async()=>{
+   const url=new URL(location.href);url.search='';
+   try{await navigator.clipboard.writeText(url.href);get('copyFeedback').textContent=say('پیوند کپی شد.','نُسخ الرابط.')}
+   catch{window.prompt(say('پیوند جست‌وجو','رابط البحث'),url.href)}
+ };
  term.oninput=updateTerm;
  term.onkeydown=e=>{if(e.key==='Enter')textList.querySelector('a')?.focus()};
  function setMode(key){
@@ -609,13 +683,23 @@ body.readers-open #catalogTop[hidden]{display:none}
   for(const child of panel.querySelectorAll('.portal-tools,#readerList,.more-line,#readerEmpty,#readerExternal'))child.hidden=!isBooks;
   fullPanel.hidden=isBooks;
   if(isBooks)return;
-  get('quranCredit').hidden=key!=='quran';get('englishCredit').hidden=key==='quran';
-  term.value='';term.dir=key==='quran'?'rtl':'ltr';
+  get('quranCredit').hidden=key!=='quran';get('englishCredit').hidden=key!=='english';
+  get('notesCredit').hidden=key!=='notes';get('lawCredit').hidden=key!=='law';
+  if(scope())scope().value='all';
+  term.value='';term.dir=key==='english'?'ltr':'rtl';
   term.placeholder=key==='quran'?'إن مع العسر يسرا  ·  ۲:۲۵۵  ·  بقره ۲۵۵':'wisdom  ·  philosophy  ·  love';
   get('textLabel').textContent=key==='quran'?say('جست‌وجوی متن قرآن','البحث في القرآن'):say('واژه‌های انگلیسی در یک فصل','كلمات إنجليزية ضمن فصل واحد');
+  if(key==='law'){
+    get('textLabel').textContent=say('شمارهٔ ماده یا واژه‌های بند آغازین','رقم المادة أو كلمات الفقرة الأولى');
+    term.placeholder='ماده ۱۹۰ قانون مدنی  ·  وقف  ·  ۲۱۸ مکرر';
+  }
+  if(key==='notes'){
+    get('textLabel').textContent=say('جست‌وجو در متن معرفی‌ها و راهنماها','البحث في نصوص التعريف وأدلة القراءة');
+    term.placeholder=say('مثلاً تصویرگری، وقف یا «ابزار هوشمند»','مثل المسيحية أو «ابزار هوشمند»');
+  }
   searchText();
  }
- for(const sample of panel.querySelectorAll('button[data-term]'))sample.onclick=()=>{term.value=sample.dataset.term;updateTerm();term.focus()};
+ for(const sample of panel.querySelectorAll('button[data-term]'))sample.onclick=()=>{if(scope())scope().value='all';term.value=sample.dataset.term;updateTerm();term.focus()};
  let fetching=false;
  const loading=()=>{
   if(fetching||api.books.length===api.total)return;
@@ -711,7 +795,7 @@ body.readers-open #catalogTop[hidden]{display:none}
  function route(){
    const [hash,params='']=location.hash.slice(1).split('?'),requested=hash.startsWith('online-')?hash.slice(7):'';
    const key=hash.startsWith('read-')?hash.slice(5):'';
-   const active=hash==='online'||Object.hasOwn(api.topics,requested)||/^([esmfgulx])[1-9]\d{0,8}$/.test(key)||['text-quran','text-english'].includes(hash);
+   const active=hash==='online'||Object.hasOwn(api.topics,requested)||/^([esmfgulx])[1-9]\d{0,8}$/.test(key)||['text-quran','text-english','text-law','text-notes'].includes(hash);
    const wasActive=document.body.classList.contains('readers-open');
    document.body.classList.toggle('readers-open',active);panel.hidden=!active;
    const back=get('catalogTop');
@@ -722,9 +806,11 @@ body.readers-open #catalogTop[hidden]{display:none}
     if(wasActive)requestAnimationFrame(()=>{if(hash)get(hash)?.scrollIntoView({block:'start'});else window.scrollTo(0,0)});
     return;
    }
-   setMode(hash==='text-quran'?'quran':hash==='text-english'?'english':'catalog');
+   setMode(hash.startsWith('text-')?hash.slice(5):'catalog');
    if(mode!=='catalog'){
-    const value=new URLSearchParams(params).get('q');
+    const args=new URLSearchParams(params);
+    if(scope()&&[...scope().options].some(o=>o.value===args.get('scope')))scope().value=args.get('scope');
+    const value=args.get('q');
     if(value){term.value=value.slice(0,160);searchText()}
     document.title=modes.querySelector('[aria-current=true]').textContent+' | نویسا پژوهش';
     requestAnimationFrame(()=>modes.scrollIntoView({block:'start'}));
@@ -751,7 +837,7 @@ body.readers-open #catalogTop[hidden]{display:none}
     else panel.querySelector('.portal-tools').scrollIntoView({block:'start'});
    });
  }
- // Both text views share an input. Switch it before a quick keystroke can
+ // All text views share an input. Switch it before a quick keystroke can
  // arrive in the previous mode while a hashchange is still queued.
  modes.addEventListener('click',e=>{
   const a=e.target.closest('a[data-mode]');

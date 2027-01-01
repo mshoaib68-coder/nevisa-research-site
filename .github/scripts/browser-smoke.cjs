@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
  if(/^\/(?:book|library|paper|sources)-[a-z0-9-]+\.html$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),'text/html; charset=utf-8'];
  if(/^\/samples\/book-[a-z0-9-]+-(preview\.pdf|cover\.jpg)$/.test(p)&&fs.existsSync(path.join(root,p.slice(1))))files[p]=[p.slice(1),p.endsWith('.pdf')?'application/pdf':'image/jpeg'];
  if(['/sources.html','/research-training.html','/research-support.html','/educational-products.html','/translation-editing.html','/bookshop.html','/meisam-shoaib.html','/reza-mollazadeh-yamchi.html'].includes(p))files[p]=[p.slice(1),'text/html; charset=utf-8'];
- if(['/data/catalog-e.json','/data/catalog-s.json','/data/catalog-m.json','/data/tanzil.txt','/data/concordance.json'].includes(p))files[p]=[p.slice(1),p.endsWith('.txt')?'text/plain; charset=utf-8':'application/json'];
+ if(['/data/catalog-e.json','/data/catalog-s.json','/data/catalog-m.json','/data/tanzil.txt','/data/concordance.json','/data/law-index.json','/data/reading-search.json'].includes(p))files[p]=[p.slice(1),p.endsWith('.txt')?'text/plain; charset=utf-8':'application/json'];
  if(!files[p]){res.writeHead(404);return res.end()}
  res.setHeader('Content-Type',files[p][1]);res.end(fs.readFileSync(path.join(root,files[p][0])));
 });
@@ -789,6 +789,68 @@ const server=http.createServer((req,res)=>{
   await page.locator('#readModes a[data-mode=catalog]').click();
   await page.locator('#online[data-ready=true]').waitFor();
   console.log('SUBJECT_GUIDES_DIRECT_READING_RELOAD_ALTERNATE_SOURCE_MARK_EXPORT_AND_LAZY_LOAD_PASS');
+  {
+    const extra=[];
+    const track=req=>{if(/\/data\/(reading-search|law-index|catalog-[ems])\.json/.test(req.url()))extra.push(req.url())};
+    page.on('request',track);
+    await page.goto(origin+'/');
+    await page.evaluate(()=>setLang('fa'));
+    await page.goto(origin+'/sources-law.html');
+    await page.locator('.verse').click();
+    assert.equal(await page.locator('#readModes [aria-current=true]').getAttribute('data-mode'),'law');
+    assert.equal(extra.length,0);
+    const q=page.locator('#textQuery'), hits=page.locator('#textMatches a');
+    await q.fill('ماده ۱۹۰ قانون مدنی');
+    await hits.first().waitFor({timeout:8000});
+    assert.equal(extra.length,1);
+    assert.equal(await hits.count(),1);
+    assert.match(await hits.first().innerText(),/۱۹۰/);
+    assert.match(await hits.first().getAttribute('href'),/^https:\/\/www\.ekhtebar\.ir\/.*#%D/i);
+    await q.fill('ماده ١٩٠');
+    await page.selectOption('#lawScope','x3');
+    await page.reload();
+    await page.locator('#textMatches a').first().waitFor();
+    assert.equal(await page.locator('#lawScope').inputValue(),'x3');
+    assert.equal(await hits.count(),1);
+    assert.match(await hits.first().innerText(),/کیفری/);
+    await page.locator('#lawCredit button[data-term="وقف"]').click();
+    await page.locator('#textMore').waitFor();
+    await page.locator('#textMore').click();
+    assert.equal(await hits.count(),24);
+    assert.equal(await page.locator('#lawScope').inputValue(),'all');
+    await page.locator('#readModes [data-mode=notes]').click();
+    await q.fill('«ابزار هوشمند»');
+    await page.locator('#textMatches a[href="paper-noormags-2873062.html"]').waitFor();
+    assert.ok(await page.locator('#textMatches mark').count()>=2);
+    for(const width of [320,390,768,1280]){
+      await page.setViewportSize({width,height:844});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await page.selectOption('#notesScope','book');
+    assert.equal(await hits.count(),0);
+    await q.fill('کلاغها نادر ابراهیمی');
+    await page.locator('#textMatches a[href="library-kalagh-ha-nader-ebrahimi.html"]').waitFor({timeout:5000});
+    await page.locator('#resetText').click();
+    assert.equal(await hits.count(),0);
+    assert.equal(await page.locator('#notesScope').inputValue(),'all');
+    await page.goto(origin+'/');
+    await page.locator('#homeFindInput').fill('ماده ۲۱۸ مکرر قانون مدنی');
+    await page.locator('#homeFindGo').click();
+    await page.locator('#deeperSearch [href*="text-law"]').click();
+    await hits.first().waitFor();
+    assert.match(await hits.first().innerText(),/۲۱۸ مکرر/);
+    assert.equal(await hits.count(),1);
+    await q.fill('ماده ۹۹۹۹');
+    assert.equal(await hits.count(),0);
+    await page.goto(origin+'/');
+    await page.evaluate(()=>setLang('ar'));
+    await page.goto(origin+'/library.html#text-notes?q='+encodeURIComponent('المسيحية'));
+    await hits.first().waitFor();
+    assert.ok((await page.locator('#textLabel').innerText()).includes('البحث'));
+    assert(extra.every(url=>!url.includes('q=')&&!url.includes('scope=')));
+    page.off('request',track);
+    console.log('Persian statute concordance, local reading search, filters, Arabic, mobile and deep links passed');
+  }
   assert.equal(errors.length,0,errors.join('\n'));
   console.log('Chromium mobile smoke passed: six bilingual services, direct manager contact, 14 articles, FA/AR filters, search, modal, bilingual library entries with download routes and search, free/paid shop and order routing');
  }finally{await browser.close();server.close()}

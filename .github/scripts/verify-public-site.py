@@ -77,7 +77,8 @@ def seo_pages_from_entries(entries):
 # Additional public, immutable-at-build metadata. Included in both HTTPS
 # comparisons and the same explicit list used for publication.
 RESEARCH = ['data/catalog-e.json', 'data/catalog-m.json', 'data/catalog-s.json',
-            'data/tanzil.txt', 'data/concordance.json']
+            'data/tanzil.txt', 'data/concordance.json',
+            'data/law-index.json', 'data/reading-search.json']
 
 def seo_pages():
     entries = json.loads(pathlib.Path("data/library-seo.json").read_text(encoding="utf-8"))["entries"]
