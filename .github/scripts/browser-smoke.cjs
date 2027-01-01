@@ -393,6 +393,11 @@ const server=http.createServer((req,res)=>{
   await page.locator('#booksReset').click();
   assert.equal(await page.locator('#booksScope').inputValue(),'all');
   assert.equal(await page.locator('#booksSort').inputValue(),'best');
+  for(const [query,ids] of [['خاطرات ظل‌السلطان جلد ۲',['book-322']],['خاطرات ظل السلطان جلد ۳',[]],
+   ['آتش بدون دود جلد ۷',['book-84']],['انیس الاعلام جلد سوم',['book-03']],['ظل السلطان المجلد الأول',['book-321']]]){
+   await page.locator('#booksSearch').fill(query);
+   assert.deepEqual(await page.locator('#booksGrid article').evaluateAll(rows=>rows.map(r=>r.dataset.book)),ids,query);
+  }
   await page.locator('#booksSearch').fill('انيس الاعلام جلد ٣');
   assert.equal(await page.locator('#booksGrid article').first().getAttribute('data-book'),'book-03');
   assert.equal(await page.locator('#booksGrid article').count(),1);
